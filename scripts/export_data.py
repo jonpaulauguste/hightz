@@ -65,13 +65,19 @@ def write_snapshot(conn: sqlite3.Connection) -> Path:
     df.insert(0, "captured_at", captured_at.isoformat(timespec="seconds"))
 
     # One file per month keeps the directory small while staying append-only.
-    # Re-running in the same hour overwrites that hour rather than duplicating.
+    #
+    # Dedup is on the EXACT captured_at value, not a rounded hour. An earlier
+    # version stripped every row sharing the same hour, which silently deleted a
+    # real sample when a manual run landed in the same hour as a scheduled one.
+    # For an export whose whole purpose is measuring change over time, dropping
+    # a sample is the one unacceptable failure — extra samples cost nothing.
     path = SNAPSHOT_DIR / f"{captured_at:%Y-%m}.csv"
     if path.exists():
         existing = pd.read_csv(path)
-        hour = captured_at.strftime("%Y-%m-%dT%H")
-        existing = existing[~existing["captured_at"].str.startswith(hour)]
+        stamp = df["captured_at"].iloc[0]
+        existing = existing[existing["captured_at"] != stamp]
         df = pd.concat([existing, df], ignore_index=True)
+        df = df.sort_values(["captured_at", "id"], ignore_index=True)
 
     df.to_csv(path, index=False)
     print(f"snapshot: {len(df):,} rows -> {path.relative_to(PROJECT_ROOT)}")
