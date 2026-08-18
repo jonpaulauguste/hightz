@@ -17,12 +17,17 @@
 - [x] Deliverable: clean, queryable dataset (per-gameweek history accumulates from GW1)
 
 ## Phase 2 — Exploratory data analysis (1-2 weeks)
-- [ ] Correlation analysis: which stats predict points?
+- [x] Correlation analysis: which stats predict points?
 - [ ] Form vs fixtures vs underlying stats
-- [ ] Position-specific analysis (GK/DEF/MID/FWD score differently)
-- [ ] Visualise distributions, outliers, trends
-- [ ] Document findings in notebook
-- [ ] Identify candidate features for modeling
+- [x] Position-specific analysis (GK/DEF/MID/FWD score differently)
+- [x] Visualise distributions, outliers, trends
+- [x] Document findings in docs/eda-findings.md
+- [x] Identify candidate features for modeling
+
+## Phase 2.5 — Product definition
+- [x] Define feature set and data dependencies (docs/product-spec.md)
+- [x] Decide what needs a server vs what can be static
+- [ ] Frontend build order: fixtures/ticker → player database → price watch
 
 ## Phase 3 — First model (2-3 weeks)
 - [ ] Define the prediction target (next-GW points)
@@ -60,7 +65,7 @@
 - [ ] PWA manifest for installability
 
 ## Phase 7 — Polish and deploy (1-2 weeks)
-- [ ] Schedule the data refresh with GitHub Actions (free)
+- [x] Schedule the data refresh with GitHub Actions (free)
 - [ ] Deploy frontend to Vercel Hobby (free)
 - [ ] Only if a live API is needed: FastAPI on Render free tier + Supabase Postgres
 - [ ] Write comprehensive README

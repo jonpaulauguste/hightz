@@ -36,16 +36,44 @@ Running the pipeline on a schedule and committing the resulting JSON means:
 - The site is static, so it is fast and cannot fall over
 - The data pipeline and the website are decoupled and independently debuggable
 
-The trade-off is no live queries. Two things would eventually need a server:
-1. **Personalised advice** ("enter your FPL team id") — the FPL API sends no CORS
-   headers, so the browser cannot fetch a user's team directly. This needs a
-   server-side proxy.
-2. **Interactive optimisation** over a large search space, if it turns out to be
-   too slow to run in the browser.
+The trade-off is no live queries — and as of the product spec, two planned
+features do need them: connecting a personal team by id, and mini-leagues. Both
+are per-user and cannot be pre-rendered.
 
-Neither is needed before Phase 6. When one is, add a FastAPI service on Render's
-free tier — the static site keeps working regardless, so a sleeping API degrades
-one feature rather than taking the whole site down.
+**Revised position:** static-first for everything public, plus **Next.js Route
+Handlers on Vercel Hobby** for the two personalised features. Verified on
+2026-08-18: the FPL API returns no `Access-Control-Allow-*` headers at all, so a
+browser cannot call it directly and a server-side hop is unavoidable.
+
+Route handlers are the right shape for that hop:
+- Included free on Vercel Hobby — no second host, no separate deployment
+- Serverless, so they cost nothing when idle and start in milliseconds, unlike
+  the ~50s cold start of a free always-on container
+- Server-side, so CORS does not apply
+
+This replaces the earlier plan to add FastAPI on Render. FastAPI stays a
+reasonable option later if the Python model needs to run per-request, but nothing
+in the current spec requires it — predictions are precomputed.
+
+The static site keeps working regardless, so a proxy failure degrades two
+features rather than taking the site down.
+
+### Why data is committed to the repo rather than stored in a database
+GitHub Actions runners are ephemeral, so the SQLite file does not survive a run,
+and committing a binary `.db` would bloat git history.
+
+Instead the pipeline commits two kinds of small text files:
+
+- `data/exports/` — derived CSVs the frontend reads at build time. Rebuildable
+  from the API at any time, so these are a convenience.
+- `data/snapshots/` — price and transfer state, sampled every 3 hours. **This one
+  is irreplaceable.** The API exposes only the *current* value of
+  `transfers_in_event`; the rate of change that drives price rises cannot be
+  recovered after the fact. If the sampling stops, that data is gone.
+
+Together these are under 150KB and diff cleanly as text. A hosted Postgres
+(Supabase free tier) only becomes worth the complexity if the volume outgrows
+what git should hold — realistically a season or two away.
 
 ### Why SQLite first, Postgres later
 SQLite needs zero setup — no server, no credentials, just a file. For learning data

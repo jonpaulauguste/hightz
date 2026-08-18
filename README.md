@@ -63,6 +63,26 @@ python -m src.ingestion.pull_data --full       # snapshot + per-gameweek history
 python -m src.ingestion.pull_data --full --limit 20   # same, but only 20 players (quick test)
 ```
 
+### Analysis and export
+
+```bash
+python scripts/run_eda.py            # Phase 2 analysis, charts to outputs/eda/
+python scripts/export_data.py snapshot   # price/transfer state (committed)
+python scripts/export_data.py full       # snapshot + frontend exports
+```
+
+### Automation
+
+Three GitHub Actions workflows run this without intervention:
+
+| Workflow | Schedule | Purpose |
+|---|---|---|
+| `ci.yml` | every push/PR | ruff + pytest |
+| `refresh-snapshot.yml` | every 3 hours | price/transfer sampling for Price Watch |
+| `refresh-full.yml` | Tuesdays 03:00 UTC | full per-player history refresh |
+
+Budget: roughly 400 min/month of the 2,000 free minutes a private repo gets.
+
 The `--full` pull makes one request per player and is rate limited to 1 req/sec,
 so it takes roughly 10 minutes for a full season. Results are stored in
 `data/fpl.db` and raw responses are archived in `data/raw/`.
