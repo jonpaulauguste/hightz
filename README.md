@@ -1,4 +1,4 @@
-# FPL Predictor
+# Hightz
 
 A machine learning-powered Fantasy Premier League prediction app that forecasts player performance, suggests optimal transfers, and helps plan squads across upcoming gameweeks.
 
