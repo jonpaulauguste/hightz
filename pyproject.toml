@@ -1,0 +1,35 @@
+[project]
+name = "fpl-predictor"
+version = "0.1.0"
+description = "Machine learning predictions for Fantasy Premier League"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import sorting, N naming, UP pyupgrade,
+# B bugbear (real bug patterns), SIM simplification, ANN missing annotations,
+# D docstrings. Chosen to enforce the conventions in CLAUDE.md automatically
+# rather than by memory.
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "ANN", "D", "PL", "RUF"]
+ignore = [
+    "D203",    # conflicts with D211
+    "D213",    # conflicts with D212
+    "ANN401",  # Any is legitimate for decoded JSON of unknown shape
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests do not need docstrings on every function; the test name is the doc.
+"tests/*" = ["D103", "ANN001", "ANN201", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Makes `from src.ingestion import ...` work without installing the package.
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::DeprecationWarning"]
