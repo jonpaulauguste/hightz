@@ -1,0 +1,161 @@
+/**
+ * Server-side proxy helpers for the official FPL API.
+ *
+ * Why this exists at all: the FPL API returns no `Access-Control-Allow-*`
+ * headers, so a browser cannot call it directly. Anything per-user — your team,
+ * your mini-leagues — has to go through a server. On Vercel Hobby that is a
+ * Route Handler, which is free, serverless, and starts in milliseconds.
+ *
+ * Three rules every handler here follows:
+ *
+ * 1. **Validate before interpolating.** An id that is not a plain positive
+ *    integer never reaches a URL. Without this the handler is a server-side
+ *    request forgery: `/api/entry/..%2F..%2Fsomething-else`.
+ * 2. **Cache.** The upstream sends `max-age=300`; matching it protects both
+ *    this service and theirs.
+ * 3. **Rate limit per IP.** This proxy makes requests in our name, so one
+ *    abusive visitor is our problem, not theirs.
+ */
+
+const FPL_BASE = "https://fantasy.premierleague.com/api";
+
+const UPSTREAM_TIMEOUT_MS = 10_000;
+const CACHE_SECONDS = 300;
+
+// Deliberately generous — this guards against a script hammering the endpoint,
+// not against a person clicking around.
+const RATE_LIMIT_REQUESTS = 30;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+
+/**
+ * Parse a path segment as a positive integer id.
+ *
+ * Returns null for anything else, including "1e3", "01 " and "-1", so the
+ * caller can reject rather than guess.
+ */
+export function parseId(raw: string | undefined): number | null {
+  if (!raw || !/^\d{1,12}$/.test(raw)) return null;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
+}
+
+/*
+ * In-memory rate limiting.
+ *
+ * Honest about its limits: serverless instances do not share memory, so this
+ * caps abuse per instance rather than globally. That is enough to stop a naive
+ * loop and costs nothing. A real limit needs shared state (Upstash, Vercel KV),
+ * which is worth adding only once this is public.
+ */
+const hits = new Map<string, { count: number; resetAt: number }>();
+
+export function rateLimit(key: string): boolean {
+  const now = Date.now();
+  const entry = hits.get(key);
+
+  if (!entry || now > entry.resetAt) {
+    hits.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+
+  entry.count += 1;
+  if (entry.count > RATE_LIMIT_REQUESTS) return false;
+
+  // Opportunistic cleanup so the map cannot grow without bound on a warm
+  // instance. Cheap because it only runs on the request that trips the check.
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (now > v.resetAt) hits.delete(k);
+  }
+
+  return true;
+}
+
+export function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  return forwarded?.split(",")[0]?.trim() || "unknown";
+}
+
+export function jsonError(message: string, status: number): Response {
+  return Response.json({ error: message }, { status });
+}
+
+/**
+ * Fetch a path from the FPL API with a timeout.
+ *
+ * @param path Path relative to the API root. Callers must have validated any
+ *   interpolated values first — this function does not sanitise.
+ */
+export async function fetchUpstream(path: string): Promise<Response> {
+  return fetch(`${FPL_BASE}/${path}`, {
+    headers: {
+      "User-Agent": "hightz/0.1 (+https://github.com/jonpaulauguste/hightz)",
+      Accept: "application/json",
+    },
+    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    next: { revalidate: CACHE_SECONDS },
+  });
+}
+
+/** Standard success response with caching that mirrors the upstream. */
+export function jsonSuccess(data: unknown): Response {
+  return Response.json(data, {
+    headers: {
+      "Cache-Control": `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=${CACHE_SECONDS * 4}`,
+    },
+  });
+}
+
+/**
+ * Shared wrapper: rate limit, validate the id, call upstream, map failures to
+ * messages a person can act on.
+ */
+export async function proxyById(
+  request: Request,
+  rawId: string | undefined,
+  buildPaths: (id: number) => Record<string, string>,
+  notFoundMessage: string,
+): Promise<Response> {
+  if (!rateLimit(clientKey(request))) {
+    return jsonError("Too many requests. Wait a minute and try again.", 429);
+  }
+
+  const id = parseId(rawId);
+  if (id === null) {
+    return jsonError("That does not look like a valid ID. It should be a number.", 400);
+  }
+
+  const paths = buildPaths(id);
+
+  try {
+    const entries = await Promise.all(
+      Object.entries(paths).map(async ([key, path]) => {
+        const response = await fetchUpstream(path);
+        return [key, response] as const;
+      }),
+    );
+
+    // The first path is the required one; a 404 there means the id is wrong.
+    const [, primary] = entries[0];
+    if (primary.status === 404) return jsonError(notFoundMessage, 404);
+    if (!primary.ok) {
+      return jsonError("The FPL API is not responding properly right now.", 502);
+    }
+
+    const payload: Record<string, unknown> = {};
+    for (const [key, response] of entries) {
+      // Secondary paths are allowed to fail — picks 404 before a gameweek
+      // has started, which is normal rather than an error.
+      payload[key] = response.ok ? await response.json() : null;
+    }
+
+    return jsonSuccess(payload);
+  } catch (error) {
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
+    return jsonError(
+      timedOut
+        ? "The FPL API took too long to respond. Try again in a moment."
+        : "Could not reach the FPL API.",
+      504,
+    );
+  }
+}

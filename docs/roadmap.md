@@ -56,12 +56,14 @@
 - [ ] Tests for API endpoints
 
 ## Phase 6 — Web app (3-4 weeks)
-- [ ] Next.js project setup with TypeScript
-- [ ] Player predictions table (sortable, filterable)
+- [x] Next.js project setup with TypeScript
+- [x] Player database table (sortable, filterable) — predictions column pending a model
+- [x] Connect your team by ID + mini-league list
+- [x] Price watch (ownership/transfer pressure)
 - [ ] Squad planner with drag-and-drop
-- [ ] Fixture difficulty ticker (like PlanFPL)
+- [x] Fixture difficulty ticker
 - [ ] Transfer suggestions view
-- [ ] Responsive/mobile-first design
+- [x] Responsive/mobile-first design
 - [ ] PWA manifest for installability
 
 ## Phase 7 — Polish and deploy (1-2 weeks)

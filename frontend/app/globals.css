@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   HIGHTZ — "Floodlit"
+
+   The reference is a Saturday classified results page and a stadium
+   scoreboard, not a dashboard. Three rules hold the whole thing together:
+
+   1. Data is the decoration. No illustration, no ornamental icons, no cards.
+      The fixture grid and the numbers carry the visual interest.
+   2. Structure comes from hairlines and alignment — never from rounded boxes
+      with shadows. Nothing floats.
+   3. Colour encodes meaning or it does not appear. Lime is interactive,
+      the difficulty ramp is data. Nothing is coloured for decoration.
+
+   No gradients anywhere. Every fill is flat.
+   ========================================================================= */
+
+@theme {
+  /* Surfaces. Near-black with a cold cast, so the lime reads as light. */
+  --color-ink: #08090a;
+  --color-ink-raised: #0e1013;
+  --color-ink-sunk: #050607;
+
+  /* Hairlines do all the structural work. */
+  --color-line: #1a1e22;
+  --color-line-bright: #2b3238;
+
+  --color-chalk: #f2f3f4;
+  --color-dim: #8b9299;
+  --color-faint: #565d64;
+
+  /* Floodlight. The one interactive colour. */
+  --color-lime: #c7f53f;
+  --color-lime-sunk: #92b82a;
+
+  /* Alerts and price movement. */
+  --color-flare: #ff5a36;
+
+  /* Fixture difficulty ramp, 1 (easiest) to 5 (hardest).
+     3 is deliberately dull grey so neutral fixtures recede and the
+     extremes are what your eye lands on. */
+  --color-fdr-1: #2fd97a;
+  --color-fdr-2: #93d64a;
+  --color-fdr-3: #40474d;
+  --color-fdr-4: #ff8a3d;
+  --color-fdr-5: #ff3b30;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    background: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    /* Makes native controls — select menus, scrollbars, autofill — render in
+       the dark palette instead of the browser's default light chrome. */
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-ink);
+    /* A wide table should scroll inside its own container, never drag the
+       whole page sideways. `clip` still allows position: sticky, which
+       `hidden` would break for the table's frozen first column. */
+    overflow-x: clip;
+    color: var(--color-chalk);
+    font-family: var(--font-display);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Every number in this product is compared against another number in a
+     column, so figures must never shift width between values. */
+  .tnum,
+  table,
+  input,
+  select {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+
+  /* Scrollbars are visible UI in a wide fixture grid — style them rather
+     than hide them, so it is obvious there is more to the right. */
+  ::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-sunk);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-bright);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-faint);
+  }
+}
+
+@layer components {
+  /* Small-caps label. Used above every block instead of a heading, the way a
+     newspaper standfirst sits above a story. */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  /* Monumental figures — the countdown, big stats. Tight and heavy. */
+  .figure {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Square, flat select with a drawn caret. The native arrow is rounded and
+     sits at odds with everything else here. */
+  .select-flat {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-dim) 50%),
+      linear-gradient(135deg, var(--color-dim) 50%, transparent 50%);
+    background-position:
+      calc(100% - 13px) calc(50% + 1px),
+      calc(100% - 9px) calc(50% + 1px);
+    background-size:
+      4px 4px,
+      4px 4px;
+    background-repeat: no-repeat;
+    padding-right: 1.75rem;
+  }
+
+  /* Text link with a rule under it, editorial rather than a pill button. */
+  .link-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--color-line-bright);
+    padding-bottom: 0.125rem;
+    transition: border-color 0.12s, color 0.12s;
+  }
+  .link-rule:hover {
+    color: var(--color-lime);
+    border-color: var(--color-lime);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -13,8 +13,9 @@ Two different problems, two different exports:
    irreplaceable export.
 
 2. **Exports** (`data/exports/`) — derived tables the frontend reads at build
-   time. These are rebuildable from the API at any point, so they are a
-   convenience rather than a record.
+   time. Written as JSON because that is what the frontend consumes directly;
+   pandas reads it back with pd.read_json when needed. These are rebuildable
+   from the API at any point, so they are a convenience rather than a record.
 
 Run with:
     python scripts/export_data.py snapshot   # cheap, frequent
@@ -24,15 +25,24 @@ Run with:
 from __future__ import annotations
 
 import argparse
+import json
 import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 SNAPSHOT_DIR = PROJECT_ROOT / "data" / "snapshots"
+
+# How far back the price-watch window looks. FPL settles price changes once
+# a day at roughly 01:30 UK, so a day of samples is the natural unit.
+PRICE_WATCH_HOURS = 24
+
+# Below this many samples the deltas are noise, not a trend.
+MIN_SNAPSHOTS_FOR_TREND = 2
 EXPORT_DIR = PROJECT_ROOT / "data" / "exports"
 
 # Only the columns that change through the day. Keeping this narrow is what
@@ -125,11 +135,149 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
     written = []
     for name, sql in queries.items():
         df = pd.read_sql(sql, conn)
-        path = EXPORT_DIR / f"{name}.csv"
-        df.to_csv(path, index=False)
+        path = EXPORT_DIR / f"{name}.json"
+        # orient="records" gives a plain array of objects — the shape the
+        # frontend expects, and readable back via pd.read_json.
+        df.to_json(path, orient="records", indent=1)
         written.append(path)
         print(f"export: {len(df):>6,} rows -> {path.relative_to(PROJECT_ROOT)}")
+
+    # A tiny manifest so the frontend can show data freshness honestly rather
+    # than implying it is live.
+    manifest = {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "counts": {name: len(pd.read_sql(sql, conn)) for name, sql in queries.items()},
+    }
+    manifest_path = EXPORT_DIR / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    written.append(manifest_path)
+    print(f"export: manifest -> {manifest_path.relative_to(PROJECT_ROOT)}")
     return written
+
+
+def load_snapshots() -> pd.DataFrame:
+    """Read every snapshot CSV into one frame, oldest first.
+
+    Returns:
+        All samples ever taken, or an empty frame if none exist yet.
+    """
+    files = sorted(SNAPSHOT_DIR.glob("*.csv"))
+    if not files:
+        return pd.DataFrame()
+
+    frames = [pd.read_csv(path) for path in files]
+    combined = pd.concat(frames, ignore_index=True)
+    combined["captured_at"] = pd.to_datetime(combined["captured_at"], utc=True)
+    return combined.sort_values("captured_at")
+
+
+def write_price_watch(conn: sqlite3.Connection) -> Path:
+    """Derive who is gaining and losing owners, and write it for the frontend.
+
+    Two signals, because they become available at different times:
+
+    * **Ownership drift** — the change in `selected_by_percent`. Works all year
+      round, including pre-season, and is the only signal available before a
+      gameweek opens.
+    * **Net transfers** — `transfers_in_event` minus `transfers_out_event`.
+      These count transfers *within the current gameweek*, so they sit at zero
+      until Gameweek 1 opens and are the sharper signal once they move.
+
+    Neither is a price prediction. FPL's own change thresholds are unpublished
+    and depend on ownership, so this is deliberately reported as pressure, not
+    as a forecast.
+
+    Args:
+        conn: Open connection to fpl.db, for current player metadata.
+
+    Returns:
+        Path written.
+    """
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    path = EXPORT_DIR / "price_watch.json"
+
+    snapshots = load_snapshots()
+    players = pd.read_sql(
+        """
+        SELECT p.id, p.web_name, p.position, p.price, t.short_name AS team
+        FROM players p LEFT JOIN teams t ON t.id = p.team_id
+        """,
+        conn,
+    )
+
+    payload: dict[str, Any] = {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "window_hours": PRICE_WATCH_HOURS,
+        "snapshots": 0,
+        "has_transfer_data": False,
+        "movers": [],
+    }
+
+    if snapshots.empty:
+        path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+        print(f"price watch: no snapshots yet -> {path.relative_to(PROJECT_ROOT)}")
+        return path
+
+    latest_time = snapshots["captured_at"].max()
+    window = snapshots[
+        snapshots["captured_at"] >= latest_time - pd.Timedelta(hours=PRICE_WATCH_HOURS)
+    ]
+    capture_times = sorted(window["captured_at"].unique())
+    payload["snapshots"] = len(capture_times)
+    payload["window_from"] = pd.Timestamp(capture_times[0]).isoformat()
+    payload["window_to"] = pd.Timestamp(latest_time).isoformat()
+
+    if len(capture_times) < MIN_SNAPSHOTS_FOR_TREND:
+        path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+        print(
+            f"price watch: only {len(capture_times)} sample(s) -> {path.relative_to(PROJECT_ROOT)}"
+        )
+        return path
+
+    first = window[window["captured_at"] == capture_times[0]].set_index("id")
+    last = window[window["captured_at"] == latest_time].set_index("id")
+    hours = max((latest_time - capture_times[0]) / pd.Timedelta(hours=1), 1e-6)
+
+    joined = last.join(first, rsuffix="_first", how="inner")
+    joined["ownership_delta"] = joined["selected_by_percent"] - joined["selected_by_percent_first"]
+    joined["net_transfers"] = joined["transfers_in_event"] - joined["transfers_out_event"]
+    joined["net_transfers_first"] = (
+        joined["transfers_in_event_first"] - joined["transfers_out_event_first"]
+    )
+    joined["net_transfer_delta"] = joined["net_transfers"] - joined["net_transfers_first"]
+    joined["transfers_per_hour"] = joined["net_transfer_delta"] / hours
+
+    payload["has_transfer_data"] = bool((joined["net_transfers"].abs() > 0).any())
+
+    movers = joined.join(players.set_index("id"), how="inner", rsuffix="_now")
+    # Keep only players actually moving, so the frontend never has to filter
+    # a 592-row payload down to the handful that matter.
+    moving = (movers["ownership_delta"].abs() > 0) | (movers["net_transfer_delta"].abs() > 0)
+    movers = movers[moving]
+    movers = movers.reindex(movers["ownership_delta"].abs().sort_values(ascending=False).index)
+
+    payload["movers"] = [
+        {
+            "id": int(idx),
+            "web_name": row["web_name"],
+            "team": row["team"],
+            "position": row["position"],
+            "price": float(row["price"]),
+            "ownership": round(float(row["selected_by_percent"]), 1),
+            "ownership_delta": round(float(row["ownership_delta"]), 2),
+            "net_transfer_delta": int(row["net_transfer_delta"]),
+            "transfers_per_hour": round(float(row["transfers_per_hour"]), 1),
+            "cost_change_event": int(row["cost_change_event"]),
+        }
+        for idx, row in movers.head(60).iterrows()
+    ]
+
+    path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    print(
+        f"price watch: {len(payload['movers'])} mover(s) from {len(capture_times)} samples "
+        f"-> {path.relative_to(PROJECT_ROOT)}"
+    )
+    return path
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -147,6 +295,9 @@ def main(argv: list[str] | None = None) -> int:
 
     with sqlite3.connect(DB_PATH) as conn:
         write_snapshot(conn)
+        # Price watch is recomputed on every run, including the cheap 3-hourly
+        # one — that frequency is the entire point of the feature.
+        write_price_watch(conn)
         if args.mode == "full":
             write_exports(conn)
     return 0

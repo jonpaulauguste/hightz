@@ -1,0 +1,294 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+import type { Player, Position } from "@/lib/types";
+
+const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
+
+interface Column {
+  key: keyof Player;
+  label: string;
+  /** Column heading tooltip — these abbreviations are not obvious to everyone. */
+  hint: string;
+  format?: (value: number) => string;
+  /** Hide below this breakpoint to keep the table readable on a phone. */
+  hideBelow?: "sm" | "md" | "lg" | "xl";
+}
+
+const COLUMNS: Column[] = [
+  { key: "price", label: "£", hint: "Current price in millions", format: (v) => v.toFixed(1) },
+  { key: "total_points", label: "Pts", hint: "Total points last season" },
+  { key: "points_per_game", label: "PPG", hint: "Points per game", format: (v) => v.toFixed(1) },
+  { key: "minutes", label: "Mins", hint: "Minutes played", hideBelow: "sm" },
+  { key: "starts", label: "Starts", hint: "Matches started", hideBelow: "lg" },
+  {
+    key: "expected_goals",
+    label: "xG",
+    hint: "Expected goals — chance quality, not outcome",
+    format: (v) => v.toFixed(1),
+    hideBelow: "md",
+  },
+  {
+    key: "expected_assists",
+    label: "xA",
+    hint: "Expected assists",
+    format: (v) => v.toFixed(1),
+    hideBelow: "md",
+  },
+  {
+    key: "expected_goals_per_90",
+    label: "xG/90",
+    hint: "Expected goals per 90 minutes — fairer than a raw total",
+    format: (v) => v.toFixed(2),
+    hideBelow: "xl",
+  },
+  {
+    key: "defensive_contribution",
+    label: "DefC",
+    hint: "Defensive contribution: tackles, recoveries, blocks",
+    hideBelow: "xl",
+  },
+  {
+    key: "selected_by_percent",
+    label: "Own",
+    hint: "Percentage of managers who own this player",
+    format: (v) => `${v.toFixed(1)}%`,
+    hideBelow: "sm",
+  },
+];
+
+const HIDE_CLASS: Record<string, string> = {
+  sm: "hidden sm:table-cell",
+  md: "hidden md:table-cell",
+  lg: "hidden lg:table-cell",
+  xl: "hidden xl:table-cell",
+};
+
+/** Availability is the first thing to check and the easiest to miss. */
+function statusMark(player: Player) {
+  if (player.status === "a") return null;
+  const chance = player.chance_of_playing_next_round;
+  const label =
+    player.status === "i"
+      ? "Injured"
+      : player.status === "s"
+        ? "Suspended"
+        : player.status === "d"
+          ? `Doubtful${chance !== null ? ` — ${chance}%` : ""}`
+          : "Unavailable";
+  return (
+    <span
+      title={player.news || label}
+      className="ml-1.5 inline-block align-middle size-1.5 bg-flare"
+      aria-label={label}
+    />
+  );
+}
+
+export function PlayerTable({ players, teams }: { players: Player[]; teams: string[] }) {
+  const [query, setQuery] = useState("");
+  const [position, setPosition] = useState<Position | "ALL">("ALL");
+  const [team, setTeam] = useState("ALL");
+  const [sortKey, setSortKey] = useState<keyof Player>("total_points");
+  const [ascending, setAscending] = useState(false);
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+
+    const filtered = players.filter((p) => {
+      if (position !== "ALL" && p.position !== position) return false;
+      if (team !== "ALL" && p.team !== team) return false;
+      if (!needle) return true;
+      return (
+        p.web_name.toLowerCase().includes(needle) ||
+        p.full_name.toLowerCase().includes(needle) ||
+        p.team.toLowerCase().includes(needle)
+      );
+    });
+
+    return filtered.sort((a, b) => {
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      const diff = typeof av === "number" && typeof bv === "number"
+        ? av - bv
+        : String(av).localeCompare(String(bv));
+      return ascending ? diff : -diff;
+    });
+  }, [players, query, position, team, sortKey, ascending]);
+
+  function toggleSort(key: keyof Player) {
+    if (key === sortKey) {
+      setAscending((v) => !v);
+    } else {
+      setSortKey(key);
+      setAscending(false);
+    }
+  }
+
+  return (
+    <section>
+      {/* Filters sit on a rule. Inputs are square and flat — no pills. */}
+      <div className="rule flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search player or club"
+          aria-label="Search players"
+          className="bg-ink-raised border border-line-bright px-3 py-1.5 text-sm w-full sm:w-64 placeholder:text-faint focus:border-lime focus:outline-none"
+        />
+
+        <div className="flex items-center gap-3">
+          <span className="kicker">Position</span>
+          <div className="flex">
+            <Toggle active={position === "ALL"} onClick={() => setPosition("ALL")}>
+              All
+            </Toggle>
+            {POSITIONS.map((p) => (
+              <Toggle key={p} active={position === p} onClick={() => setPosition(p)}>
+                {p}
+              </Toggle>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="kicker">Club</span>
+          <select
+            value={team}
+            onChange={(e) => setTeam(e.target.value)}
+            aria-label="Filter by club"
+            className="select-flat bg-ink-raised border border-line-bright px-2 py-1.5 text-sm focus:border-lime focus:outline-none"
+          >
+            <option value="ALL">All</option>
+            {teams.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <span className="ml-auto font-mono text-xs text-faint tabular-nums">
+          {visible.length} of {players.length}
+        </span>
+      </div>
+
+      <div className="overflow-x-auto rule">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr>
+              <th
+                scope="col"
+                className="sticky left-0 z-10 bg-ink text-left px-3 py-3 border-b border-r border-line w-full min-w-[10rem]"
+              >
+                <span className="kicker">Player</span>
+              </th>
+              {COLUMNS.map((col) => (
+                <th
+                  key={String(col.key)}
+                  scope="col"
+                  title={col.hint}
+                  aria-sort={
+                    sortKey === col.key ? (ascending ? "ascending" : "descending") : "none"
+                  }
+                  className={`border-b border-line px-2 py-0 text-right ${
+                    col.hideBelow ? HIDE_CLASS[col.hideBelow] : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleSort(col.key)}
+                    className={`w-full text-right py-3 transition-colors ${
+                      sortKey === col.key ? "text-lime" : "text-faint hover:text-chalk"
+                    }`}
+                  >
+                    <span className="kicker !text-current">{col.label}</span>
+                    <span aria-hidden className="ml-1 text-[0.5rem]">
+                      {sortKey === col.key ? (ascending ? "▲" : "▼") : ""}
+                    </span>
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {visible.slice(0, 250).map((player) => (
+              <tr key={player.id} className="group hover:bg-ink-raised transition-colors">
+                <th
+                  scope="row"
+                  className="sticky left-0 z-10 bg-ink group-hover:bg-ink-raised text-left px-3 py-2 border-b border-r border-line transition-colors"
+                >
+                  <div className="font-display font-semibold text-sm tracking-tight truncate max-w-[12rem]">
+                    {player.web_name}
+                    {statusMark(player)}
+                  </div>
+                  <div className="font-mono text-[0.625rem] text-faint">
+                    {player.team} · {player.position}
+                  </div>
+                </th>
+                {COLUMNS.map((col) => {
+                  const raw = player[col.key];
+                  const value = typeof raw === "number" ? raw : 0;
+                  return (
+                    <td
+                      key={String(col.key)}
+                      className={`border-b border-line px-3 py-2 text-right whitespace-nowrap ${
+                        col.hideBelow ? HIDE_CLASS[col.hideBelow] : ""
+                      }`}
+                    >
+                      <span
+                        className={`font-mono text-sm tabular-nums ${
+                          sortKey === col.key ? "text-chalk" : "text-dim"
+                        }`}
+                      >
+                        {col.format ? col.format(value) : value}
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {visible.length === 0 && (
+        <p className="py-12 text-center text-dim text-sm">
+          Nothing matches that. Try a different spelling or clear the filters.
+        </p>
+      )}
+      {visible.length > 250 && (
+        <p className="mt-4 font-mono text-xs text-faint">
+          Showing the first 250. Narrow the filters to see further down.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Toggle({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`font-mono text-xs font-medium px-2.5 py-1 border transition-colors -ml-px first:ml-0 ${
+        active
+          ? "bg-lime text-ink border-lime"
+          : "border-line-bright text-dim hover:text-chalk hover:border-faint"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}

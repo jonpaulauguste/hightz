@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+
+import { PlayerTable } from "@/components/player-table";
+import { getPlayers, getTeams } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Players — Hightz",
+  description:
+    "Every Fantasy Premier League player with points, minutes, expected goals and ownership. Sortable on every column.",
+};
+
+export default function PlayersPage() {
+  const players = getPlayers();
+  const teams = getTeams()
+    .map((t) => t.short_name)
+    .sort();
+
+  return (
+    <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
+      <header className="max-w-3xl">
+        <div className="kicker">Players</div>
+        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
+          All {players.length}
+          <br />
+          of them.
+        </h1>
+        <p className="mt-6 text-lg text-dim leading-relaxed">
+          Sort on any column. Expected goals and assists are the ones worth trusting over a
+          short run — they describe the chances a player got, which repeats, rather than
+          whether they went in, which does not.
+        </p>
+      </header>
+
+      {/* Pre-season the API serves last season's totals, and pretending
+          otherwise would quietly mislead every number on this page. */}
+      <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
+        <span className="text-chalk font-semibold">Season totals are from 2025/26.</span> Until
+        Gameweek 1 is played, the FPL API still serves last season&apos;s numbers against
+        this season&apos;s prices. Read them as form guides, not as this year&apos;s form.
+      </p>
+
+      <div className="mt-10">
+        <PlayerTable players={players} teams={teams} />
+      </div>
+    </div>
+  );
+}

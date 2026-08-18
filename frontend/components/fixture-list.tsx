@@ -1,0 +1,51 @@
+import { longDate, time } from "@/lib/format";
+import type { Fixture } from "@/lib/types";
+
+/**
+ * Fixtures grouped by kickoff, as a results-page list rather than a card grid.
+ *
+ * Everything aligns to a single column rhythm: time, home, score/v, away. That
+ * alignment is what makes a long list scannable — cards would break it.
+ */
+export function FixtureList({ fixtures }: { fixtures: Fixture[] }) {
+  const byDay = new Map<string, Fixture[]>();
+  for (const fixture of fixtures) {
+    const key = fixture.kickoff_time ? longDate(fixture.kickoff_time) : "Date to be confirmed";
+    byDay.set(key, [...(byDay.get(key) ?? []), fixture]);
+  }
+
+  return (
+    <div>
+      {[...byDay].map(([day, dayFixtures]) => (
+        <div key={day} className="rule pt-3 pb-1">
+          <div className="kicker mb-2">{day}</div>
+          <ul>
+            {dayFixtures.map((f) => (
+              <li
+                key={f.id}
+                className="grid grid-cols-[3.5rem_1fr_auto_1fr] items-center gap-3 py-2 border-b border-line last:border-0 hover:bg-ink-raised transition-colors"
+              >
+                <span className="font-mono text-xs text-faint tabular-nums">
+                  {f.kickoff_time ? time(f.kickoff_time) : "TBC"}
+                </span>
+                <span className="font-display font-semibold text-sm text-right tracking-tight">
+                  {f.home}
+                </span>
+                <span className="font-mono text-xs text-faint px-2">
+                  {f.finished === 1 && f.team_h_score !== null ? (
+                    <span className="text-chalk font-bold tabular-nums">
+                      {f.team_h_score}–{f.team_a_score}
+                    </span>
+                  ) : (
+                    "v"
+                  )}
+                </span>
+                <span className="font-display font-semibold text-sm tracking-tight">{f.away}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}

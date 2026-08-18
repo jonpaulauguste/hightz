@@ -44,19 +44,19 @@ jobs:
       - name: Pull snapshot from FPL API
         run: python -m src.ingestion.pull_data --no-archive
 
-      - name: Export price/transfer snapshot
+      - name: Export snapshot and recompute price watch
         run: python scripts/export_data.py snapshot
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots
+          git add data/snapshots data/exports
           # --quiet exits non-zero when there IS something staged, so this
           # skips the commit cleanly on a no-op run instead of failing.
           if git diff --cached --quiet; then
             echo "No snapshot changes."
           else
-            git commit -m "data: price/transfer snapshot $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git commit -m "data: snapshot + price watch $(date -u +'%Y-%m-%dT%H:%MZ')"
             git push
           fi

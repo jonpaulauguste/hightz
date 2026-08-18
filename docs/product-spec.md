@@ -28,17 +28,19 @@ serverless functions satisfy it without giving up the static-first benefits.
 
 ## Feature map
 
-| # | Feature | Data source | Rendering | Server? |
-|---|---|---|---|---|
-| 1 | Deadline countdown | `gameweeks` export | Static + client clock | No |
-| 2 | Fixtures & fixture ticker | `fixtures` export | Static | No |
-| 3 | Player database | `players`, `player_gameweeks` exports | Static | No |
-| 4 | Team pages | `teams`, `fixtures` exports | Static | No |
-| 5 | Price watch | `data/snapshots/` diffs | Static, rebuilt every 3h | No |
-| 6 | Blog / news | Markdown in repo | Static | No |
-| 7 | Predicted points | Model output export | Static | No |
-| 8 | **Connect your team** | `/entry/{id}/` | Client-side fetch | **Yes — proxy** |
-| 9 | **Mini leagues** | `/leagues-classic/{id}/standings/` | Client-side fetch | **Yes — proxy** |
+Status as of the current build: ✅ built, ◻ not started.
+
+| # | Feature | Data source | Rendering | Server? | Built |
+|---|---|---|---|---|---|
+| 1 | Deadline countdown | `gameweeks` export | Static + client clock | No | ✅ |
+| 2 | Fixtures & fixture ticker | `fixtures` export | Static | No | ✅ |
+| 3 | Player database | `players`, `player_gameweeks` exports | Static | No | ✅ |
+| 4 | Team pages | `teams`, `fixtures` exports | Static | No | ✅ |
+| 5 | Price watch | `data/snapshots/` diffs | Static, rebuilt every 3h | No | ✅ |
+| 6 | Blog / news | Markdown in repo | Static | No | ◻ |
+| 7 | Predicted points | Model output export | Static | No | ◻ |
+| 8 | **Connect your team** | `/entry/{id}/` | Client-side fetch | **Yes — proxy** | ✅ |
+| 9 | **Mini leagues** | `/leagues-classic/{id}/standings/` | Client-side fetch | **Yes — proxy** | ◻ partial |
 
 ---
 

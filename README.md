@@ -55,6 +55,9 @@ pytest
 cd frontend && npm install && npm run dev
 ```
 
+The frontend reads `data/exports/*.json`. `npm run dev` and `npm run build` both
+sync those into `frontend/data/` first, so the pipeline must have run at least once.
+
 ### Data refresh commands
 
 ```bash
@@ -86,6 +89,29 @@ Budget: roughly 400 min/month of the 2,000 free minutes a private repo gets.
 The `--full` pull makes one request per player and is rate limited to 1 req/sec,
 so it takes roughly 10 minutes for a full season. Results are stored in
 `data/fpl.db` and raw responses are archived in `data/raw/`.
+
+## Frontend
+
+Next.js App Router, TypeScript, Tailwind v4. Design concept: **"Floodlit"** — a
+dark, typographic, data-dense layout modelled on a classified results page and a
+stadium scoreboard rather than a dashboard. No gradients, no cards, no
+illustration; structure comes from hairline rules and alignment, and colour only
+appears where it encodes something.
+
+| Route | Rendering | Notes |
+|---|---|---|
+| `/` | Static | Deadline countdown as the masthead, gameweek fixtures |
+| `/fixtures` | Static | Fixture ticker — difficulty-ranked runs, handles blanks and doubles |
+| `/players` | Static | All 592 players, sortable and filterable |
+| `/teams`, `/teams/[short]` | Static (21 pages) | Strength ratings, squads, upcoming runs |
+| `/price` | Static | Ownership and transfer pressure from the snapshot history |
+| `/squad` | Static shell | Connect an FPL team ID, stored in localStorage only |
+| `/api/entry/[id]` | Serverless | Proxy for `/entry/` + `/entry/history/` |
+| `/api/league/[id]` | Serverless | Proxy for classic league standings |
+
+The two API routes exist because the FPL API sends no CORS headers, so a browser
+cannot call it directly. They validate ids strictly, cache for 5 minutes, and
+rate limit per IP.
 
 ## Docs
 
