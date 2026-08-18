@@ -45,7 +45,11 @@ jobs:
 
       - name: Install dependencies
         working-directory: frontend
-        run: npm ci
+        # --legacy-peer-deps skips peer-dependency validation only; exact
+        # versions still come from the lockfile. Needed because `fdir` peer-
+        # depends on picomatch ^3||^4 while micromatch pins the hoisted copy
+        # to 2.3.2 — a tree npm accepts on macOS and rejects on Linux.
+        run: npm ci --legacy-peer-deps
 
       - name: Typecheck
         working-directory: frontend
