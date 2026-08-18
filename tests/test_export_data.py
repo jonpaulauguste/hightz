@@ -5,6 +5,7 @@ API never serves historical transfer counts — so these tests focus on the one
 failure that cannot be undone: losing a sample.
 """
 
+import json
 import sqlite3
 from datetime import UTC, datetime, timedelta
 
@@ -113,6 +114,62 @@ def test_full_export_writes_every_table(populated_db, tmp_path):
     with sqlite3.connect(populated_db) as conn:
         paths = export_data.write_exports(conn)
 
-    names = {p.stem for p in paths}
-    assert names == {"players", "teams", "fixtures", "gameweeks", "player_gameweeks"}
-    assert len(pd.read_csv(tmp_path / "exports" / "players.csv")) == 2
+    names = {path.stem for path in paths}
+    assert names == {
+        "players",
+        "teams",
+        "fixtures",
+        "gameweeks",
+        "player_gameweeks",
+        "manifest",
+    }
+    assert all(path.suffix == ".json" for path in paths)
+    assert len(pd.read_json(tmp_path / "exports" / "players.json")) == 2
+
+
+def test_manifest_records_counts(populated_db, tmp_path):
+    """The frontend states data freshness from this, so it must be truthful."""
+    with sqlite3.connect(populated_db) as conn:
+        export_data.write_exports(conn)
+
+    manifest = json.loads((tmp_path / "exports" / "manifest.json").read_text())
+    assert manifest["counts"]["players"] == 2
+    assert manifest["generated_at"]
+
+
+def test_price_watch_is_empty_without_enough_samples(populated_db, tmp_path):
+    """One snapshot cannot show movement, and must not pretend otherwise."""
+    with sqlite3.connect(populated_db) as conn:
+        export_data.write_snapshot(conn)
+        export_data.write_price_watch(conn)
+
+    watch = json.loads((tmp_path / "exports" / "price_watch.json").read_text())
+    assert watch["snapshots"] == 1
+    assert watch["movers"] == []
+    assert watch["has_transfer_data"] is False
+
+
+def test_price_watch_detects_ownership_movement(populated_db, tmp_path, monkeypatch):
+    """Two samples with a real ownership change should surface one mover."""
+    base = datetime(2026, 8, 18, 15, 0, 0, tzinfo=UTC)
+
+    freeze_clock(monkeypatch, base)
+    with sqlite3.connect(populated_db) as conn:
+        export_data.write_snapshot(conn)
+
+        # Simulate the second sample finding player 1 more widely owned.
+        conn.execute("UPDATE players SET selected_by_percent = 60.3 WHERE id = 1")
+        conn.commit()
+
+        freeze_clock(monkeypatch, base + timedelta(hours=3))
+        export_data.write_snapshot(conn)
+        export_data.write_price_watch(conn)
+
+    watch = json.loads((tmp_path / "exports" / "price_watch.json").read_text())
+    assert watch["snapshots"] == 2
+    assert len(watch["movers"]) == 1
+
+    mover = watch["movers"][0]
+    assert mover["id"] == 1
+    assert mover["ownership"] == 60.3
+    assert mover["ownership_delta"] == pytest.approx(4.0, abs=0.01)

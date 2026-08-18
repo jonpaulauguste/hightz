@@ -239,6 +239,23 @@ def write_price_watch(conn: sqlite3.Connection) -> Path:
     hours = max((latest_time - capture_times[0]) / pd.Timedelta(hours=1), 1e-6)
 
     joined = last.join(first, rsuffix="_first", how="inner")
+
+    # A NULL anywhere in these columns propagates to NaN and then blows up the
+    # int() casts below. The schema permits NULL and the API has changed shape
+    # between seasons, so treat a missing count as zero movement rather than
+    # letting one bad field take down the whole export.
+    numeric = [
+        "selected_by_percent",
+        "selected_by_percent_first",
+        "transfers_in_event",
+        "transfers_out_event",
+        "transfers_in_event_first",
+        "transfers_out_event_first",
+        "cost_change_event",
+    ]
+    for column in numeric:
+        if column in joined.columns:
+            joined[column] = pd.to_numeric(joined[column], errors="coerce").fillna(0)
     joined["ownership_delta"] = joined["selected_by_percent"] - joined["selected_by_percent_first"]
     joined["net_transfers"] = joined["transfers_in_event"] - joined["transfers_out_event"]
     joined["net_transfers_first"] = (
