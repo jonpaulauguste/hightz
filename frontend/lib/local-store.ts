@@ -1,0 +1,87 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+/**
+ * A typed value backed by localStorage, exposed as a React external store.
+ *
+ * Reading localStorage into state inside an effect is the obvious approach and
+ * the wrong one: it renders once with the wrong value, then again with the
+ * right one. `useSyncExternalStore` exists for precisely this — a value that
+ * lives outside React and that React needs to read consistently.
+ *
+ * Two details that matter:
+ *
+ * - **The snapshot is cached.** `getSnapshot` must return an identical
+ *   reference while the underlying value is unchanged, or React re-renders
+ *   forever. Parsing JSON on every call would return a fresh object each time,
+ *   so the parsed value is memoised against the raw string.
+ * - **The server snapshot is the fallback.** There is no localStorage on the
+ *   server, so SSR and hydration both render the fallback and React swaps in
+ *   the real value immediately after. That is the supported path, and it is
+ *   why this does not produce a hydration mismatch.
+ */
+export function createLocalStore<T>(key: string, fallback: T) {
+  const listeners = new Set<() => void>();
+
+  let cachedRaw: string | null = null;
+  let cachedValue: T = fallback;
+  let initialised = false;
+
+  function getSnapshot(): T {
+    const raw = window.localStorage.getItem(key);
+
+    if (initialised && raw === cachedRaw) return cachedValue;
+
+    cachedRaw = raw;
+    initialised = true;
+
+    if (raw === null) {
+      cachedValue = fallback;
+      return cachedValue;
+    }
+
+    try {
+      cachedValue = JSON.parse(raw) as T;
+    } catch {
+      // A corrupted entry costs the user their saved value, not a crash.
+      cachedValue = fallback;
+      window.localStorage.removeItem(key);
+      cachedRaw = null;
+    }
+
+    return cachedValue;
+  }
+
+  const getServerSnapshot = (): T => fallback;
+
+  function notify() {
+    for (const listener of listeners) listener();
+  }
+
+  function subscribe(listener: () => void): () => void {
+    listeners.add(listener);
+    // Same-tab writes do not fire `storage`; cross-tab writes do.
+    window.addEventListener("storage", listener);
+    return () => {
+      listeners.delete(listener);
+      window.removeEventListener("storage", listener);
+    };
+  }
+
+  function set(value: T): void {
+    window.localStorage.setItem(key, JSON.stringify(value));
+    notify();
+  }
+
+  function clear(): void {
+    window.localStorage.removeItem(key);
+    notify();
+  }
+
+  function use(): T {
+    return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  }
+
+  return { use, set, clear };
+}

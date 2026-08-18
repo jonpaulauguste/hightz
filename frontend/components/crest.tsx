@@ -1,0 +1,96 @@
+/**
+ * Club badges and player photographs, served from the Premier League CDN.
+ *
+ * Plain <img> rather than next/image on purpose. These are third-party assets
+ * we do not host, there are ~600 of them, and Vercel's Hobby plan meters image
+ * transformations. Optimising them would burn that quota for no benefit — the
+ * source files are already small and correctly sized.
+ *
+ * URL patterns verified against the live CDN on 2026-08-18:
+ *   badges  /premierleague/badges/70/t{team.code}.png
+ *   photos  /premierleague/photos/players/110x140/p{player.code}.png
+ * Note both key off `code`, not `id`. Using `id` returns 403.
+ */
+
+const CDN = "https://resources.premierleague.com/premierleague";
+
+export function Badge({
+  teamCode,
+  team,
+  size = 20,
+  className = "",
+}: {
+  teamCode: number | null | undefined;
+  team: string;
+  size?: number;
+  className?: string;
+}) {
+  if (!teamCode) {
+    return <span className={`inline-block ${className}`} style={{ width: size, height: size }} />;
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${CDN}/badges/70/t${teamCode}.png`}
+      alt=""
+      aria-hidden
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      className={`inline-block shrink-0 object-contain ${className}`}
+      style={{ width: size, height: size }}
+      // A missing badge should leave a gap, not a broken-image icon.
+      onError={(e) => {
+        e.currentTarget.style.visibility = "hidden";
+      }}
+      title={team}
+    />
+  );
+}
+
+export function PlayerPhoto({
+  playerCode,
+  name,
+  size = 40,
+  className = "",
+}: {
+  playerCode: number | null | undefined;
+  name: string;
+  size?: number;
+  className?: string;
+}) {
+  const initials = name
+    .split(/[\s.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("");
+
+  return (
+    <span
+      className={`relative inline-grid place-items-center shrink-0 overflow-hidden bg-ink-raised ${className}`}
+      style={{ width: size, height: size * 1.27 }}
+    >
+      {/* Initials sit underneath as the fallback, so a missing photo degrades
+          to something readable rather than an empty box. */}
+      <span className="absolute font-mono text-[0.625rem] text-faint">{initials}</span>
+      {playerCode ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`${CDN}/photos/players/110x140/p${playerCode}.png`}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          className="relative object-cover"
+          style={{ width: size, height: size * 1.27 }}
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+      ) : null}
+    </span>
+  );
+}

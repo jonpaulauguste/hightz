@@ -94,6 +94,159 @@ def write_snapshot(conn: sqlite3.Connection) -> Path:
     return path
 
 
+# How a fixture's difficulty scales a player's baseline output. Deliberately
+# gentle: fixture difficulty moves FPL returns, but far less than managers
+# assume, and an aggressive curve would make the projection look authoritative
+# when it is not.
+DIFFICULTY_MULTIPLIER = {1: 1.25, 2: 1.12, 3: 1.0, 4: 0.88, 5: 0.75}
+
+# How many gameweeks ahead to project.
+PROJECTION_GAMEWEEKS = 5
+
+# Minutes in a full season, used to turn appearances into a playing-time rate.
+SEASON_MINUTES = 38 * 90
+
+# Shrinkage strength, in games. A player needs roughly this many appearances
+# before their own points-per-game outweighs the positional average. Ten is
+# about a quarter of a season: enough to mean something, short enough that a
+# genuine breakout is not suppressed all year.
+SHRINKAGE_GAMES = 10
+
+# Only players with at least this many minutes inform the positional prior.
+# Including everyone would drag the baseline down with players who never play.
+PRIOR_MIN_MINUTES = 900
+
+
+def positional_priors(players: pd.DataFrame) -> dict[str, float]:
+    """Median points per game by position, among players who actually played.
+
+    Derived from the data rather than hardcoded, so it tracks rule changes --
+    the 2025/26 defensive-contribution points, for instance, moved defender
+    scoring materially.
+
+    Args:
+        players: Frame with `position`, `points_per_game` and `minutes`.
+
+    Returns:
+        position -> median points per game. Falls back to 3.0 for a position
+        with no qualifying players, which only happens on tiny test fixtures.
+    """
+    regulars = players[players["minutes"] >= PRIOR_MIN_MINUTES]
+    priors: dict[str, float] = {}
+
+    for position in ("GKP", "DEF", "MID", "FWD"):
+        group = regulars[regulars["position"] == position]["points_per_game"]
+        priors[position] = float(group.median()) if len(group) else 3.0
+
+    return priors
+
+
+def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFrame:
+    """Attach a naive per-gameweek points projection to each player.
+
+    **This is not a model.** It is transparent arithmetic, published so the site
+    has a forward-looking column before the trained model exists. Three terms:
+
+        rate      points per game, shrunk toward the positional median so a
+                  player with one good appearance is not rated as elite
+        minutes   share of available minutes played last season, because
+                  availability dominates FPL returns far more than talent
+        fixture   FPL's own difficulty rating, mapped to a gentle multiplier
+
+        projection = rate x minutes_share x availability x fixture_multiplier
+
+    The shrinkage and minutes terms exist because of a specific finding in the
+    EDA (docs/eda-findings.md): season-over-season correlation drops from 0.59
+    to 0.37 once you look only at regular starters, meaning most apparent
+    predictability is just "did they play at all". Without those terms a backup
+    goalkeeper with one 7-point cameo out-projects Haaland.
+
+    Everything it leans on is backward-looking, so it will over-rate last
+    season's performers and miss every breakout. The UI labels it "Proj" rather
+    than "xP" so it is never confused with the real model.
+
+    Args:
+        players: The players export frame, including `team` and `position`.
+        conn: Open connection, for fixtures and gameweeks.
+
+    Returns:
+        The frame with a `proj` column: a list of PROJECTION_GAMEWEEKS floats.
+    """
+    upcoming = [
+        row[0]
+        for row in conn.execute(
+            "SELECT id FROM gameweeks WHERE finished = 0 ORDER BY id LIMIT ?",
+            (PROJECTION_GAMEWEEKS,),
+        )
+    ]
+
+    fixtures = pd.read_sql(
+        """
+        SELECT f.event, h.short_name AS home, a.short_name AS away,
+               f.team_h_difficulty, f.team_a_difficulty
+        FROM fixtures f
+        LEFT JOIN teams h ON h.id = f.team_h
+        LEFT JOIN teams a ON a.id = f.team_a
+        WHERE f.event IS NOT NULL
+        """,
+        conn,
+    )
+
+    # team -> event -> list of difficulties. Built once rather than per player.
+    by_team: dict[str, dict[int, list[int]]] = {}
+    for _, fixture in fixtures.iterrows():
+        event = int(fixture["event"])
+        if event not in upcoming:
+            continue
+        for side, difficulty in (
+            (fixture["home"], fixture["team_h_difficulty"]),
+            (fixture["away"], fixture["team_a_difficulty"]),
+        ):
+            if pd.isna(side) or pd.isna(difficulty):
+                continue
+            by_team.setdefault(side, {}).setdefault(event, []).append(int(difficulty))
+
+    priors = positional_priors(players)
+
+    def availability_of(player: pd.Series) -> float:
+        """Probability the player features, from status and injury percentage."""
+        if player.get("status") == "a":
+            return 1.0
+        # An explicit percentage beats the status flag; a flagged player with
+        # no percentage is treated as not playing.
+        chance = player.get("chance_of_playing_next_round")
+        return float(chance) / 100 if pd.notna(chance) else 0.0
+
+    def rate_of(player: pd.Series) -> float:
+        """Points per game, shrunk toward the positional median."""
+        observed = float(player.get("points_per_game") or 0)
+        minutes = float(player.get("minutes") or 0)
+        prior = priors.get(player.get("position"), 3.0)
+
+        games = minutes / 90
+        weight = games / (games + SHRINKAGE_GAMES)
+        return observed * weight + prior * (1 - weight)
+
+    def project(player: pd.Series) -> list[float]:
+        minutes = float(player.get("minutes") or 0)
+        minutes_share = min(minutes / SEASON_MINUTES, 1.0)
+
+        expected = rate_of(player) * minutes_share * availability_of(player)
+        schedule = by_team.get(player.get("team"), {})
+
+        return [
+            round(
+                sum(expected * DIFFICULTY_MULTIPLIER.get(d, 1.0) for d in schedule.get(event, [])),
+                2,
+            )
+            for event in upcoming
+        ]
+
+    result = players.copy()
+    result["proj"] = result.apply(project, axis=1)
+    return result
+
+
 def write_exports(conn: sqlite3.Connection) -> list[Path]:
     """Write the derived tables the frontend consumes.
 
@@ -107,7 +260,8 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
 
     queries = {
         "players": """
-            SELECT p.id, p.web_name, p.full_name, p.position, t.short_name AS team,
+            SELECT p.id, p.code, p.web_name, p.full_name, p.position,
+                   t.short_name AS team, t.code AS team_code,
                    p.price, p.total_points, p.minutes, p.starts, p.form,
                    p.points_per_game, p.selected_by_percent, p.status, p.news,
                    p.chance_of_playing_next_round,
@@ -135,6 +289,8 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
     written = []
     for name, sql in queries.items():
         df = pd.read_sql(sql, conn)
+        if name == "players":
+            df = add_projection(df, conn)
         path = EXPORT_DIR / f"{name}.json"
         # orient="records" gives a plain array of objects — the shape the
         # frontend expects, and readable back via pd.read_json.

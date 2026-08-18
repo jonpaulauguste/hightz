@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from "react";
 
+import { Badge, PlayerPhoto } from "@/components/crest";
 import type { Player, Position } from "@/lib/types";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 
 interface Column {
-  key: keyof Player;
+  key: keyof Row;
   label: string;
   /** Column heading tooltip — these abbreviations are not obvious to everyone. */
   hint: string;
@@ -18,6 +19,12 @@ interface Column {
 
 const COLUMNS: Column[] = [
   { key: "price", label: "£", hint: "Current price in millions", format: (v) => v.toFixed(1) },
+  {
+    key: "proj5",
+    label: "Proj 5",
+    hint: "Projected points over the next five gameweeks. Arithmetic, not a model — points per game, scaled by availability and fixture difficulty.",
+    format: (v) => v.toFixed(1),
+  },
   { key: "total_points", label: "Pts", hint: "Total points last season" },
   { key: "points_per_game", label: "PPG", hint: "Points per game", format: (v) => v.toFixed(1) },
   { key: "minutes", label: "Mins", hint: "Minutes played", hideBelow: "sm" },
@@ -66,7 +73,7 @@ const HIDE_CLASS: Record<string, string> = {
 };
 
 /** Availability is the first thing to check and the easiest to miss. */
-function statusMark(player: Player) {
+function statusMark(player: Row) {
   if (player.status === "a") return null;
   const chance = player.chance_of_playing_next_round;
   const label =
@@ -86,17 +93,25 @@ function statusMark(player: Player) {
   );
 }
 
+/** Players with the projection flattened to a sortable scalar. */
+type Row = Player & { proj5: number };
+
 export function PlayerTable({ players, teams }: { players: Player[]; teams: string[] }) {
+  const rows: Row[] = useMemo(
+    () => players.map((p) => ({ ...p, proj5: (p.proj ?? []).reduce((a, b) => a + b, 0) })),
+    [players],
+  );
+
   const [query, setQuery] = useState("");
   const [position, setPosition] = useState<Position | "ALL">("ALL");
   const [team, setTeam] = useState("ALL");
-  const [sortKey, setSortKey] = useState<keyof Player>("total_points");
+  const [sortKey, setSortKey] = useState<keyof Row>("proj5");
   const [ascending, setAscending] = useState(false);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
-    const filtered = players.filter((p) => {
+    const filtered = rows.filter((p) => {
       if (position !== "ALL" && p.position !== position) return false;
       if (team !== "ALL" && p.team !== team) return false;
       if (!needle) return true;
@@ -115,9 +130,9 @@ export function PlayerTable({ players, teams }: { players: Player[]; teams: stri
         : String(av).localeCompare(String(bv));
       return ascending ? diff : -diff;
     });
-  }, [players, query, position, team, sortKey, ascending]);
+  }, [rows, query, position, team, sortKey, ascending]);
 
-  function toggleSort(key: keyof Player) {
+  function toggleSort(key: keyof Row) {
     if (key === sortKey) {
       setAscending((v) => !v);
     } else {
@@ -171,7 +186,7 @@ export function PlayerTable({ players, teams }: { players: Player[]; teams: stri
         </div>
 
         <span className="ml-auto font-mono text-xs text-faint tabular-nums">
-          {visible.length} of {players.length}
+          {visible.length} of {rows.length}
         </span>
       </div>
 
@@ -220,12 +235,18 @@ export function PlayerTable({ players, teams }: { players: Player[]; teams: stri
                   scope="row"
                   className="sticky left-0 z-10 bg-ink group-hover:bg-ink-raised text-left px-3 py-2 border-b border-r border-line transition-colors"
                 >
-                  <div className="font-display font-semibold text-sm tracking-tight truncate max-w-[12rem]">
-                    {player.web_name}
-                    {statusMark(player)}
-                  </div>
-                  <div className="font-mono text-[0.625rem] text-faint">
-                    {player.team} · {player.position}
+                  <div className="flex items-center gap-2.5">
+                    <PlayerPhoto playerCode={player.code} name={player.web_name} size={26} />
+                    <div className="min-w-0">
+                      <div className="font-display font-semibold text-sm tracking-tight truncate max-w-[11rem]">
+                        {player.web_name}
+                        {statusMark(player)}
+                      </div>
+                      <div className="flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
+                        <Badge teamCode={player.team_code} team={player.team} size={12} />
+                        {player.team} · {player.position}
+                      </div>
+                    </div>
                   </div>
                 </th>
                 {COLUMNS.map((col) => {

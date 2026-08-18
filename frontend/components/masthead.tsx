@@ -7,6 +7,7 @@ import { useState } from "react";
 import { CountdownChip } from "./countdown";
 
 const NAV = [
+  { href: "/planner", label: "Planner" },
   { href: "/squad", label: "Squad" },
   { href: "/fixtures", label: "Fixtures" },
   { href: "/players", label: "Players" },

@@ -125,22 +125,19 @@ export function CountdownHero({ deadline }: { deadline: string }) {
        worth calling monumental, and shrinking the type to fit would throw away
        the whole point of this block. From `sm` up it becomes one row. */
     <div
-      className="grid grid-cols-2 gap-x-6 gap-y-8 sm:flex sm:items-start sm:gap-[clamp(0.75rem,3vw,2.5rem)]"
+      className="grid grid-cols-4 gap-x-3 sm:flex sm:items-start sm:gap-[clamp(0.6rem,2vw,1.6rem)]"
       role="timer"
     >
       {units.map(([label, value], i) => (
-        <div
-          key={label}
-          className="flex items-start sm:gap-[clamp(0.75rem,3vw,2.5rem)]"
-        >
+        <div key={label} className="flex items-start sm:gap-[clamp(0.6rem,2vw,1.6rem)]">
           <div>
             <div
-              className="figure text-[clamp(3.75rem,17vw,11rem)] text-chalk"
+              className="figure text-[clamp(2.75rem,11vw,6.5rem)] text-chalk"
               suppressHydrationWarning
             >
               {value === null ? "--" : pad(value)}
             </div>
-            <div className="kicker mt-3 sm:mt-4">{label}</div>
+            <div className="kicker mt-2 sm:mt-3">{label}</div>
           </div>
 
           {/* Separator: two hairline squares rather than a typographic colon,
@@ -149,10 +146,10 @@ export function CountdownHero({ deadline }: { deadline: string }) {
           {i < units.length - 1 && (
             <div
               aria-hidden
-              className="hidden sm:flex flex-col justify-center gap-[clamp(0.5rem,1.7vw,1.2rem)] h-[clamp(3rem,14.45vw,9.35rem)] select-none"
+              className="hidden sm:flex flex-col justify-center gap-[clamp(0.4rem,1.1vw,0.8rem)] h-[clamp(2.35rem,9.35vw,5.5rem)] select-none"
             >
-              <span className="block size-[clamp(0.25rem,0.7vw,0.5rem)] bg-line-bright" />
-              <span className="block size-[clamp(0.25rem,0.7vw,0.5rem)] bg-line-bright" />
+              <span className="block size-[clamp(0.2rem,0.45vw,0.35rem)] bg-line-bright" />
+              <span className="block size-[clamp(0.2rem,0.45vw,0.35rem)] bg-line-bright" />
             </div>
           )}
         </div>

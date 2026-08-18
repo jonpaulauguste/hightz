@@ -36,6 +36,7 @@ export function Colophon({ generatedAt }: { generatedAt: string }) {
             <div>
               <div className="kicker">Pages</div>
               <ul className="mt-2 space-y-1 text-sm text-dim">
+                <li><Link href="/planner" className="hover:text-lime">Planner</Link></li>
                 <li><Link href="/fixtures" className="hover:text-lime">Fixtures</Link></li>
                 <li><Link href="/players" className="hover:text-lime">Players</Link></li>
                 <li><Link href="/teams" className="hover:text-lime">Teams</Link></li>

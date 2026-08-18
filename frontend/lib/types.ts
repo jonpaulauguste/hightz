@@ -4,6 +4,10 @@ export type Position = "GKP" | "DEF" | "MID" | "FWD";
 
 export interface Player {
   id: number;
+  /** Premier League asset code — drives the photo URL. Not the same as `id`. */
+  code: number;
+  /** Club asset code — drives the badge URL. Not the same as the team's `id`. */
+  team_code: number;
   web_name: string;
   full_name: string;
   position: Position;
@@ -25,6 +29,11 @@ export interface Player {
   expected_assists_per_90: number;
   defensive_contribution: number;
   ict_index: number;
+  /**
+   * Naive projected points for the next five gameweeks, one entry each.
+   * Arithmetic, not a model — see add_projection() in scripts/export_data.py.
+   */
+  proj: number[];
 }
 
 export interface Team {

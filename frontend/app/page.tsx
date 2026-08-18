@@ -25,12 +25,12 @@ export default function Home() {
           Not a hero section. The countdown is the largest thing on the page
           because it is the number every manager actually feels. No CTA
           buttons, no strapline about the product. */}
-      <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-10 sm:pt-16 pb-12">
+      <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
         <div className="kicker">
           {nextGameweek?.name ?? "Season"} · Deadline
         </div>
 
-        <div className="mt-6 sm:mt-10">
+        <div className="mt-4 sm:mt-6">
           {nextGameweek ? (
             <CountdownHero deadline={nextGameweek.deadline_time} />
           ) : (
@@ -39,7 +39,7 @@ export default function Home() {
         </div>
 
         {deadlineIso && (
-          <p className="mt-10 max-w-2xl text-lg sm:text-xl leading-snug text-dim">
+          <p className="mt-7 max-w-2xl text-base sm:text-lg leading-snug text-dim">
             <span className="text-chalk font-semibold">
               {longDate(deadlineIso)}, {time(deadlineIso)} {ukZoneLabel(deadlineIso)}.
             </span>{" "}
@@ -103,6 +103,11 @@ export default function Home() {
             <div>
               <h2 className="kicker">Start here</h2>
               <ul className="mt-4">
+                <IndexRow
+                  href="/planner"
+                  title="Squad planner"
+                  detail="Build 15 against the real budget and club limits"
+                />
                 <IndexRow
                   href="/squad"
                   title="Your squad"
