@@ -247,6 +247,61 @@ def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFr
     return result
 
 
+def write_rules(bootstrap_path: Path | None = None) -> Path | None:
+    """Export the game's own rules: chip windows, budget, squad limits.
+
+    The frontend used to hardcode "£100m" and "max 3 per club". Those are
+    published by the API in `game_settings`, and FPL does change them between
+    seasons — the free-transfer cap moved from 2 to 5, and chips became
+    twice-per-season. Reading them from the source means a rule change arrives
+    with the next data pull instead of needing a code edit.
+
+    Args:
+        bootstrap_path: Raw bootstrap-static JSON. Defaults to the newest
+            archived pull.
+
+    Returns:
+        Path written, or None if no raw bootstrap is available.
+    """
+    if bootstrap_path is None:
+        archived = sorted((PROJECT_ROOT / "data" / "raw").glob("bootstrap-static-*.json"))
+        if not archived:
+            print("rules: no archived bootstrap-static, skipping")
+            return None
+        bootstrap_path = archived[-1]
+
+    bootstrap = json.loads(bootstrap_path.read_text(encoding="utf-8"))
+    settings = bootstrap.get("game_settings", {})
+
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    path = EXPORT_DIR / "rules.json"
+
+    payload = {
+        # squad_total_spend is in tenths of a million, like every other price.
+        "budget": settings.get("squad_total_spend", 1000) / 10,
+        "squad_size": settings.get("squad_squadsize", 15),
+        "starting_xi": settings.get("squad_squadplay", 11),
+        "max_per_club": settings.get("squad_team_limit", 3),
+        # One free transfer a week, plus however many the game lets you bank.
+        "max_free_transfers": 1 + settings.get("max_extra_free_transfers", 0),
+        # Each chip appears once per half of the season, with its own window.
+        "chips": [
+            {
+                "id": chip["id"],
+                "name": chip["name"],
+                "type": chip.get("chip_type"),
+                "start_event": chip.get("start_event"),
+                "stop_event": chip.get("stop_event"),
+            }
+            for chip in bootstrap.get("chips", [])
+        ],
+    }
+
+    path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    print(f"export: rules ({len(payload['chips'])} chips) -> {path.relative_to(PROJECT_ROOT)}")
+    return path
+
+
 def write_exports(conn: sqlite3.Connection) -> list[Path]:
     """Write the derived tables the frontend consumes.
 
@@ -308,6 +363,11 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
     manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     written.append(manifest_path)
     print(f"export: manifest -> {manifest_path.relative_to(PROJECT_ROOT)}")
+
+    rules_path = write_rules()
+    if rules_path is not None:
+        written.append(rules_path)
+
     return written
 
 

@@ -15,6 +15,7 @@ import type {
   Manifest,
   Player,
   PriceWatch,
+  Rules,
   Team,
   TickerCell,
 } from "./types";
@@ -31,6 +32,7 @@ export const getFixtures = (): Fixture[] => read<Fixture[]>("fixtures");
 export const getGameweeks = (): Gameweek[] => read<Gameweek[]>("gameweeks");
 export const getManifest = (): Manifest => read<Manifest>("manifest");
 export const getPriceWatch = (): PriceWatch => read<PriceWatch>("price_watch");
+export const getRules = (): Rules => read<Rules>("rules");
 
 /** The gameweek whose deadline is next, or null once the season has ended. */
 export function getNextGameweek(): Gameweek | null {

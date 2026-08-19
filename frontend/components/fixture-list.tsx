@@ -1,3 +1,4 @@
+import { Badge } from "@/components/crest";
 import { longDate, time } from "@/lib/format";
 import type { Fixture } from "@/lib/types";
 
@@ -7,7 +8,14 @@ import type { Fixture } from "@/lib/types";
  * Everything aligns to a single column rhythm: time, home, score/v, away. That
  * alignment is what makes a long list scannable — cards would break it.
  */
-export function FixtureList({ fixtures }: { fixtures: Fixture[] }) {
+export function FixtureList({
+  fixtures,
+  badges,
+}: {
+  fixtures: Fixture[];
+  /** short_name -> club asset code, for badges. Omit to render text only. */
+  badges?: Record<string, number>;
+}) {
   const byDay = new Map<string, Fixture[]>();
   for (const fixture of fixtures) {
     const key = fixture.kickoff_time ? longDate(fixture.kickoff_time) : "Date to be confirmed";
@@ -28,8 +36,9 @@ export function FixtureList({ fixtures }: { fixtures: Fixture[] }) {
                 <span className="font-mono text-xs text-faint tabular-nums">
                   {f.kickoff_time ? time(f.kickoff_time) : "TBC"}
                 </span>
-                <span className="font-display font-semibold text-sm text-right tracking-tight">
+                <span className="flex items-center justify-end gap-2 font-display font-semibold text-sm tracking-tight">
                   {f.home}
+                  <Badge teamCode={badges?.[f.home]} team={f.home} size={18} />
                 </span>
                 <span className="font-mono text-xs text-faint px-2">
                   {f.finished === 1 && f.team_h_score !== null ? (
@@ -40,7 +49,10 @@ export function FixtureList({ fixtures }: { fixtures: Fixture[] }) {
                     "v"
                   )}
                 </span>
-                <span className="font-display font-semibold text-sm tracking-tight">{f.away}</span>
+                <span className="flex items-center gap-2 font-display font-semibold text-sm tracking-tight">
+                  <Badge teamCode={badges?.[f.away]} team={f.away} size={18} />
+                  {f.away}
+                </span>
               </li>
             ))}
           </ul>

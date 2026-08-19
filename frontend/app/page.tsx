@@ -16,6 +16,7 @@ export default function Home() {
   const players = getPlayers();
   const teams = getTeams();
 
+  const badges = Object.fromEntries(teams.map((t) => [t.short_name, t.code]));
   const firstKickoff = fixtures[0];
   const deadlineIso = nextGameweek?.deadline_time ?? null;
 
@@ -93,7 +94,7 @@ export default function Home() {
               </div>
               <div className="mt-4">
                 {fixtures.length > 0 ? (
-                  <FixtureList fixtures={fixtures} />
+                  <FixtureList fixtures={fixtures} badges={badges} />
                 ) : (
                   <p className="text-dim text-sm py-8">No fixtures scheduled yet.</p>
                 )}

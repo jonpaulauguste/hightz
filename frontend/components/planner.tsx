@@ -3,24 +3,31 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
-import {
-  BUDGET,
-  MAX_PER_CLUB,
-  SLOTS,
-  type Slot,
-  type Squad,
-  projectedPoints,
-  readSquad,
-  rejectionReason,
-} from "@/lib/squad";
+import { ChipsPanel } from "@/components/chips-panel";
+import { FixtureStrip } from "@/components/fixture-strip";
 import { createLocalStore } from "@/lib/local-store";
+import {
+  POSITIONS,
+  SQUAD_SHAPE,
+  STARTING_XI,
+  type Squad,
+  canSubstitute,
+  emptySquad,
+  normalise,
+  positionOf,
+  projectedPoints,
+  rejectionReason,
+  substitute,
+  summarise,
+  withPlayer,
+  withoutPlayer,
+} from "@/lib/squad";
 import { useTeamId } from "@/lib/use-team-id";
-import type { Gameweek, Player } from "@/lib/types";
+import type { Gameweek, Player, Position, Rules, TickerCell } from "@/lib/types";
 
-// Both persist across visits and stay in the browser — same reasoning as the
-// team ID: no accounts, no database, nothing of the reader's to leak.
-const squadStore = createLocalStore<Squad>("hightz.squad", {});
-const captainStore = createLocalStore<number | null>("hightz.captain", null);
+// Stays in the browser — same reasoning as the team ID: no accounts, no
+// database, nothing of the reader's to leak.
+const squadStore = createLocalStore<unknown>("hightz.squad.v2", null);
 
 interface Pick {
   element: number;
@@ -28,37 +35,88 @@ interface Pick {
   is_captain: boolean;
 }
 
-export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: Gameweek[] }) {
+/** Which slot the picker is filling. */
+interface SlotRef {
+  position: Position;
+  index: number;
+}
+
+export function Planner({
+  players,
+  gameweeks,
+  rules,
+  horizon,
+  fixturesByTeam,
+}: {
+  players: Player[];
+  gameweeks: Gameweek[];
+  rules: Rules;
+  /** Gameweek numbers the planner projects over. */
+  horizon: number[];
+  /** club short name -> that club's fixtures across `horizon`. */
+  fixturesByTeam: Record<string, TickerCell[][]>;
+}) {
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
 
-  const squad = squadStore.use();
-  const captainId = captainStore.use();
-  const [activeSlot, setActiveSlot] = useState<Slot | null>(null);
+  const stored = squadStore.use();
+  const squad = useMemo(() => normalise(stored, byId), [stored, byId]);
+
+  const [activeSlot, setActiveSlot] = useState<SlotRef | null>(null);
+  const [subbing, setSubbing] = useState<number | null>(null);
   const [gameweekIndex, setGameweekIndex] = useState(0);
   const [importState, setImportState] = useState<string | null>(null);
+  const [usedChips, setUsedChips] = useState<string[]>([]);
 
   const teamId = useTeamId();
 
-  const state = readSquad(squad, byId);
-  const projected = projectedPoints(squad, byId, gameweekIndex, captainId);
-  const upcoming = gameweeks.filter((gw) => gw.finished === 0).slice(0, 5);
+  const summary = summarise(squad, byId);
+  const projected = projectedPoints(squad, byId, gameweekIndex);
+  const upcoming = gameweeks.filter((gw) => horizon.includes(gw.id));
 
-  function assign(slotId: string, playerId: number) {
-    squadStore.set({ ...squad, [slotId]: playerId });
-    setActiveSlot(null);
+  function save(next: Squad) {
+    squadStore.set(next);
   }
 
-  function clearSlot(slotId: string) {
-    const next = { ...squad };
-    const removed = next[slotId];
-    delete next[slotId];
-    squadStore.set(next);
-    if (removed === captainId) captainStore.set(null);
+  function assign(slot: SlotRef, player: Player) {
+    save(withPlayer(squad, slot.position, slot.index, player, byId, gameweekIndex));
+    setActiveSlot(null);
+    setSubbing(null);
+  }
+
+  function clearSlot(slot: SlotRef) {
+    save(withoutPlayer(squad, slot.position, slot.index, byId, gameweekIndex));
+    setSubbing(null);
+  }
+
+  function setCaptain(id: number | null) {
+    save({ ...squad, captain: id });
+  }
+
+  /**
+   * Tap-tap substitution: first tap arms a player, second tap swaps them.
+   *
+   * Chosen over drag-and-drop because it works identically with a mouse, a
+   * finger and a keyboard, and because a fifteen-shirt pitch on a phone is a
+   * bad place to be dragging things.
+   */
+  function tapPlayer(id: number) {
+    if (subbing === null) {
+      setSubbing(id);
+      return;
+    }
+    if (subbing === id) {
+      setSubbing(null);
+      return;
+    }
+
+    const next = substitute(squad, subbing, id, byId) ?? substitute(squad, id, subbing, byId);
+    if (next) save(next);
+    setSubbing(null);
   }
 
   function reset() {
-    squadStore.clear();
-    captainStore.clear();
+    squadStore.set(emptySquad());
+    setSubbing(null);
     setImportState(null);
   }
 
@@ -76,27 +134,40 @@ export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: 
         return;
       }
 
-      // FPL orders picks 1-15: 1-11 are starters, 12-15 the bench, and within
-      // that the order already matches positional order. Map them onto our
-      // slots by position rather than trusting index alignment.
       const picks = (body.picks ?? []) as Pick[];
-      const next: Squad = {};
-      const remaining = [...SLOTS];
-      let captain: number | null = null;
+      let next = emptySquad();
+      const cursor: Record<Position, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
 
+      // FPL orders picks 1-15, with 1-11 the starting eleven. Slot each player
+      // into the next free space for their position, then set the eleven
+      // directly rather than relying on auto-start.
       for (const pick of picks) {
         const player = byId.get(pick.element);
         if (!player) continue;
-        const slotIndex = remaining.findIndex((s) => s.position === player.position);
-        if (slotIndex === -1) continue;
-        next[remaining[slotIndex].id] = player.id;
-        remaining.splice(slotIndex, 1);
-        if (pick.is_captain) captain = player.id;
+        const index = cursor[player.position];
+        if (index >= SQUAD_SHAPE[player.position]) continue;
+        cursor[player.position] += 1;
+        next = withPlayer(next, player.position, index, player, byId);
       }
 
-      squadStore.set(next);
-      captainStore.set(captain);
-      setImportState(`Loaded ${Object.keys(next).length} players from your team.`);
+      const starterIds = picks
+        .filter((p) => p.position <= STARTING_XI)
+        .map((p) => p.element)
+        .filter((id) => byId.has(id));
+
+      next = {
+        ...next,
+        starters: starterIds,
+        captain: picks.find((p) => p.is_captain)?.element ?? null,
+      };
+
+      save(next);
+      // History records which chips have already been played, so the panel can
+      // strike them through rather than offering them again.
+      setUsedChips(
+        ((body.chips ?? []) as Array<{ name: string }>).map((chip) => chip.name),
+      );
+      setImportState(`Loaded your Gameweek ${gameweek} squad.`);
     } catch {
       setImportState("Could not reach the server.");
     }
@@ -105,18 +176,22 @@ export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: 
   return (
     <div className="grid xl:grid-cols-[1fr_minmax(0,26rem)] gap-8 xl:gap-12">
       <div>
-        {/* ── Summary bar ─────────────────────────────────────────────── */}
-        <div className="rule flex flex-wrap items-baseline gap-x-10 gap-y-4 py-4">
-          <Figure label="Picked" value={`${state.filled}/15`} />
+        <div className="rule flex flex-wrap items-baseline gap-x-8 gap-y-4 py-4">
+          <Figure label="Picked" value={`${summary.filled}/15`} />
           <Figure
             label="Cost"
-            value={`£${state.cost.toFixed(1)}m`}
-            tone={state.overBudget ? "bad" : undefined}
+            value={`£${summary.cost.toFixed(1)}m`}
+            tone={summary.overBudget ? "bad" : undefined}
           />
           <Figure
             label="Bank"
-            value={`£${state.bank.toFixed(1)}m`}
-            tone={state.bank < 0 ? "bad" : undefined}
+            value={`£${summary.bank.toFixed(1)}m`}
+            tone={summary.bank < 0 ? "bad" : undefined}
+          />
+          <Figure
+            label="Shape"
+            value={summary.formationLabel}
+            tone={summary.legalFormation ? undefined : "bad"}
           />
           <Figure label="Proj" value={projected.toFixed(1)} tone="good" />
 
@@ -142,17 +217,17 @@ export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: 
           </div>
         </div>
 
-        {(state.overBudget || state.clubBreaches.length > 0) && (
-          <div className="mt-4 border-l-2 border-flare pl-4 text-sm">
-            {state.overBudget && (
+        {(summary.overBudget || summary.clubBreaches.length > 0) && (
+          <div className="mt-4 border-l-2 border-flare pl-4 text-sm space-y-1">
+            {summary.overBudget && (
               <p className="text-chalk">
-                Over budget by £{Math.abs(state.bank).toFixed(1)}m. FPL gives you £
-                {BUDGET.toFixed(1)}m.
+                Over budget by £{Math.abs(summary.bank).toFixed(1)}m. FPL gives you £
+                {rules.budget.toFixed(1)}m.
               </p>
             )}
-            {state.clubBreaches.length > 0 && (
+            {summary.clubBreaches.length > 0 && (
               <p className="text-chalk">
-                More than {MAX_PER_CLUB} players from {state.clubBreaches.join(", ")}.
+                More than {rules.max_per_club} players from {summary.clubBreaches.join(", ")}.
               </p>
             )}
           </div>
@@ -164,7 +239,7 @@ export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: 
               Load my FPL squad <span aria-hidden>→</span>
             </button>
           )}
-          {state.filled > 0 && (
+          {summary.filled > 0 && (
             <button
               type="button"
               onClick={reset}
@@ -176,15 +251,36 @@ export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: 
           {importState && <span className="font-mono text-xs text-faint">{importState}</span>}
         </div>
 
+        <p className="mt-4 text-xs text-faint leading-relaxed max-w-2xl">
+          {subbing !== null ? (
+            <span className="text-lime">
+              Tap a highlighted player to swap them in. Anything greyed out would leave an
+              illegal shape.
+            </span>
+          ) : (
+            <>
+              Tap a shirt to start a substitution, then tap who they swap with. Your formation
+              follows whoever is on the pitch — three at the back and five in midfield is just
+              as valid as four and four.
+            </>
+          )}
+        </p>
+
         <Pitch
           squad={squad}
           byId={byId}
-          captainId={captainId}
+          fixturesByTeam={fixturesByTeam}
           gameweekIndex={gameweekIndex}
-          onPick={setActiveSlot}
+          subbing={subbing}
+          onOpenPicker={setActiveSlot}
           onClear={clearSlot}
-          onCaptain={(id) => captainStore.set(id)}
+          onCaptain={setCaptain}
+          onTap={tapPlayer}
         />
+      </div>
+
+      <div className="xl:col-span-2">
+        <ChipsPanel rules={rules} gameweeks={gameweeks} usedChips={usedChips} />
       </div>
 
       <PickerPanel
@@ -200,15 +296,7 @@ export function Planner({ players, gameweeks }: { players: Player[]; gameweeks: 
   );
 }
 
-function Figure({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone?: "good" | "bad";
-}) {
+function Figure({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" }) {
   const colour = tone === "bad" ? "text-flare" : tone === "good" ? "text-lime" : "text-chalk";
   return (
     <div>
@@ -218,114 +306,174 @@ function Figure({
   );
 }
 
-function Pitch({
-  squad,
-  byId,
-  captainId,
-  gameweekIndex,
-  onPick,
-  onClear,
-  onCaptain,
-}: {
+interface PitchProps {
   squad: Squad;
   byId: Map<number, Player>;
-  captainId: number | null;
+  fixturesByTeam: Record<string, TickerCell[][]>;
   gameweekIndex: number;
-  onPick: (slot: Slot) => void;
-  onClear: (slotId: string) => void;
+  subbing: number | null;
+  onOpenPicker: (slot: SlotRef) => void;
+  onClear: (slot: SlotRef) => void;
   onCaptain: (id: number | null) => void;
-}) {
-  const rows: Slot[][] = [
-    SLOTS.filter((s) => s.starter && s.position === "GKP"),
-    SLOTS.filter((s) => s.starter && s.position === "DEF"),
-    SLOTS.filter((s) => s.starter && s.position === "MID"),
-    SLOTS.filter((s) => s.starter && s.position === "FWD"),
-  ];
-  const bench = SLOTS.filter((s) => !s.starter);
+  onTap: (id: number) => void;
+}
+
+function Pitch(props: PitchProps) {
+  const { squad, byId } = props;
+
+  // Rows are built from who is actually starting, so the shape on screen is
+  // the shape of the team rather than a fixed template.
+  const starterRows = POSITIONS.map((position) =>
+    squad.starters
+      .filter((id) => byId.get(id)?.position === position)
+      .map((id) => ({ id, position })),
+  );
+
+  // Empty slots still need somewhere to live. Any unfilled slot for a position
+  // is offered on the pitch row while there is room in the eleven, and on the
+  // bench otherwise.
+  const emptySlots: Record<Position, number[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
+  for (const position of POSITIONS) {
+    squad.picks[position].forEach((id, index) => {
+      if (id === undefined) emptySlots[position].push(index);
+    });
+  }
+
+  const benchIds = POSITIONS.flatMap((position) =>
+    squad.picks[position].filter(
+      (id): id is number => id !== undefined && !squad.starters.includes(id),
+    ),
+  );
+
+  const roomInXI = squad.starters.length < STARTING_XI;
 
   return (
-    <div className="mt-8">
-      {/* Flat ink, not a green pitch photograph. The layout alone reads as a
-          team sheet, and a texture would fight everything else on the site. */}
-      <div className="border border-line bg-ink-sunk p-4 sm:p-8 space-y-6 sm:space-y-8">
-        {rows.map((row, i) => (
-          <div key={i} className="flex justify-center gap-2 sm:gap-4">
-            {row.map((slot) => (
-              <SlotCard
-                key={slot.id}
-                slot={slot}
-                player={squad[slot.id] ? byId.get(squad[slot.id]!) : undefined}
-                isCaptain={squad[slot.id] === captainId}
-                gameweekIndex={gameweekIndex}
-                onPick={onPick}
-                onClear={onClear}
-                onCaptain={onCaptain}
-              />
-            ))}
-          </div>
-        ))}
+    <div className="mt-6">
+      <div className="pitch border border-line p-4 sm:p-8 space-y-6 sm:space-y-10">
+        <div aria-hidden className="pitch-box top-0 h-[13%] w-[46%]" />
+        <div aria-hidden className="pitch-box top-0 h-[5.5%] w-[22%]" />
+
+        {POSITIONS.map((position, row) => {
+          const starters = starterRows[row];
+          // Offer at most one empty slot per row, so an unfilled squad does not
+          // render fifteen placeholders on the grass.
+          const placeholder = roomInXI ? emptySlots[position][0] : undefined;
+          if (starters.length === 0 && placeholder === undefined) return null;
+
+          return (
+            <div key={position} className="relative flex justify-center gap-2 sm:gap-3">
+              {starters.map(({ id }) => (
+                <PlayerCard key={id} id={id} onPitch {...props} />
+              ))}
+              {placeholder !== undefined && (
+                <EmptyCard
+                  key={`${position}-${placeholder}`}
+                  position={position}
+                  onClick={() => props.onOpenPicker({ position, index: placeholder })}
+                  onPitch
+                />
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-2 border border-line bg-ink-raised p-4">
-        <div className="kicker mb-3">Bench</div>
-        <div className="flex justify-center gap-2 sm:gap-4">
-          {bench.map((slot) => (
-            <SlotCard
-              key={slot.id}
-              slot={slot}
-              player={squad[slot.id] ? byId.get(squad[slot.id]!) : undefined}
-              isCaptain={false}
-              gameweekIndex={gameweekIndex}
-              onPick={onPick}
-              onClear={onClear}
-              onCaptain={onCaptain}
-            />
+        <div className="kicker mb-3">
+          Bench{benchIds.length > 0 && ` · ${benchIds.length}`}
+        </div>
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+          {benchIds.map((id) => (
+            <PlayerCard key={id} id={id} onPitch={false} {...props} />
           ))}
+          {POSITIONS.flatMap((position) =>
+            emptySlots[position]
+              // Anything already offered on the pitch is not repeated here.
+              .filter((index) => !(roomInXI && index === emptySlots[position][0]))
+              .map((index) => (
+                <EmptyCard
+                  key={`${position}-${index}`}
+                  position={position}
+                  onClick={() => props.onOpenPicker({ position, index })}
+                  onPitch={false}
+                />
+              )),
+          )}
         </div>
       </div>
     </div>
   );
 }
 
-function SlotCard({
-  slot,
-  player,
-  isCaptain,
+function EmptyCard({
+  position,
+  onClick,
+  onPitch,
+}: {
+  position: Position;
+  onClick: () => void;
+  onPitch: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`w-[5rem] sm:w-[6.25rem] py-3 grid place-items-center gap-1 border border-dashed transition-colors ${
+        onPitch
+          ? "border-white/25 bg-ink/40 text-chalk/50 hover:border-lime hover:text-lime"
+          : "border-line-bright text-faint hover:border-lime hover:text-lime"
+      }`}
+    >
+      <span className="text-lg leading-none">+</span>
+      <span className="kicker !text-[0.5625rem] !text-current">{position}</span>
+    </button>
+  );
+}
+
+function PlayerCard({
+  id,
+  onPitch,
+  squad,
+  byId,
   gameweekIndex,
-  onPick,
+  subbing,
+  fixturesByTeam,
+  onOpenPicker,
   onClear,
   onCaptain,
-}: {
-  slot: Slot;
-  player: Player | undefined;
-  isCaptain: boolean;
-  gameweekIndex: number;
-  onPick: (slot: Slot) => void;
-  onClear: (slotId: string) => void;
-  onCaptain: (id: number | null) => void;
-}) {
-  if (!player) {
-    return (
-      <button
-        type="button"
-        onClick={() => onPick(slot)}
-        className="w-[4.25rem] sm:w-24 border border-dashed border-line-bright hover:border-lime text-faint hover:text-lime transition-colors py-3 grid place-items-center gap-1"
-      >
-        <span className="text-lg leading-none">+</span>
-        <span className="kicker !text-[0.5625rem]">{slot.position}</span>
-      </button>
-    );
-  }
+  onTap,
+}: PitchProps & { id: number; onPitch: boolean }) {
+  const player = byId.get(id);
+  if (!player) return null;
+
+  const position = positionOf(squad, id);
+  const index = position ? squad.picks[position].indexOf(id) : -1;
+
+  const isCaptain = squad.captain === id;
+  const armed = subbing === id;
+  // While a substitution is armed, everyone who cannot legally swap with the
+  // armed player is dimmed. That is the whole feedback mechanism.
+  const eligible = subbing !== null && !armed && canSubstitute(squad, subbing, id, byId);
+  const blocked = subbing !== null && !armed && !eligible;
 
   const points = player.proj?.[gameweekIndex] ?? 0;
 
   return (
-    <div className="w-[4.25rem] sm:w-24 border border-line bg-ink hover:border-line-bright transition-colors">
+    <div
+      className={`w-[5rem] sm:w-[6.25rem] border transition-all ${
+        armed
+          ? "border-lime ring-1 ring-lime"
+          : eligible
+            ? "border-lime/70"
+            : "border-black/40"
+      } ${blocked ? "opacity-30" : ""} ${onPitch ? "bg-ink/95" : "bg-ink"}`}
+    >
       <button
         type="button"
-        onClick={() => onPick(slot)}
-        className="w-full p-1.5 grid place-items-center gap-1"
-        title={`Replace ${player.web_name}`}
+        onClick={() => onTap(id)}
+        disabled={blocked}
+        className="w-full p-1.5 grid place-items-center gap-1 disabled:cursor-not-allowed"
+        title={armed ? "Tap another player to swap" : `Substitute ${player.web_name}`}
       >
         <PlayerPhoto playerCode={player.code} name={player.web_name} size={30} />
         <span className="font-display font-semibold text-[0.6875rem] leading-tight truncate w-full text-center">
@@ -335,19 +483,27 @@ function SlotCard({
           <Badge teamCode={player.team_code} team={player.team} size={10} />
           £{player.price.toFixed(1)}
         </span>
+
+        {/* The next five, so you can see the run you are buying into rather
+            than only this week's number. */}
+        <FixtureStrip
+          cells={fixturesByTeam[player.team] ?? []}
+          highlight={gameweekIndex}
+          compact={!onPitch}
+        />
       </button>
 
-      <div className="flex border-t border-line">
+      <div className="flex border-t border-black/40">
         <span className="flex-1 grid place-items-center py-1 font-mono text-[0.625rem] font-bold text-lime tabular-nums">
           {(isCaptain ? points * 2 : points).toFixed(1)}
         </span>
-        {slot.starter && (
+        {onPitch && (
           <button
             type="button"
-            onClick={() => onCaptain(isCaptain ? null : player.id)}
+            onClick={() => onCaptain(isCaptain ? null : id)}
             aria-pressed={isCaptain}
             title={isCaptain ? "Remove captaincy" : "Make captain"}
-            className={`w-6 border-l border-line font-mono text-[0.625rem] font-bold transition-colors ${
+            className={`w-5 border-l border-black/40 font-mono text-[0.625rem] font-bold transition-colors ${
               isCaptain ? "bg-lime text-ink" : "text-faint hover:text-chalk"
             }`}
           >
@@ -356,9 +512,17 @@ function SlotCard({
         )}
         <button
           type="button"
-          onClick={() => onClear(slot.id)}
+          onClick={() => position && onOpenPicker({ position, index })}
+          title={`Replace ${player.web_name}`}
+          className="w-5 border-l border-black/40 font-mono text-[0.625rem] text-faint hover:text-chalk transition-colors"
+        >
+          ⇄
+        </button>
+        <button
+          type="button"
+          onClick={() => position && onClear({ position, index })}
           title={`Remove ${player.web_name}`}
-          className="w-6 border-l border-line font-mono text-[0.625rem] text-faint hover:text-flare transition-colors"
+          className="w-5 border-l border-black/40 font-mono text-[0.625rem] text-faint hover:text-flare transition-colors"
         >
           ×
         </button>
@@ -376,12 +540,12 @@ function PickerPanel({
   onAssign,
   onClose,
 }: {
-  slot: Slot | null;
+  slot: SlotRef | null;
   players: Player[];
   squad: Squad;
   byId: Map<number, Player>;
   gameweekIndex: number;
-  onAssign: (slotId: string, playerId: number) => void;
+  onAssign: (slot: SlotRef, player: Player) => void;
   onClose: () => void;
 }) {
   const [query, setQuery] = useState("");
@@ -398,13 +562,13 @@ function PickerPanel({
           p.web_name.toLowerCase().includes(needle) ||
           p.team.toLowerCase().includes(needle),
       )
-      .map((p) => ({ player: p, reason: rejectionReason(p, slot, squad, byId) }))
+      .map((p) => ({
+        player: p,
+        reason: rejectionReason(p, slot.position, slot.index, squad, byId),
+      }))
       .sort((a, b) => {
-        // Selectable players first, then by projection.
         if (!a.reason !== !b.reason) return a.reason ? 1 : -1;
-        const ap = a.player.proj?.[gameweekIndex] ?? 0;
-        const bp = b.player.proj?.[gameweekIndex] ?? 0;
-        return bp - ap;
+        return (b.player.proj?.[gameweekIndex] ?? 0) - (a.player.proj?.[gameweekIndex] ?? 0);
       })
       .slice(0, 120);
   }, [slot, players, query, squad, byId, gameweekIndex]);
@@ -414,12 +578,16 @@ function PickerPanel({
       <aside className="border border-line-bright p-6 h-fit xl:sticky xl:top-20">
         <div className="kicker">Picker</div>
         <p className="mt-3 text-sm text-dim leading-relaxed">
-          Tap an empty shirt to fill it. The list only offers players who fit that slot,
-          your remaining budget and the three-per-club limit — anything that would be
-          illegal is greyed out with the reason.
+          Tap an empty shirt to fill it. The list only offers players who fit that slot, your
+          remaining budget and the three-per-club limit — anything illegal is greyed out with
+          the reason.
+        </p>
+        <p className="mt-4 text-sm text-dim leading-relaxed">
+          Once you have players on the pitch, tap two of them to substitute. The formation
+          readout updates as you go and turns red if the shape is not legal.
         </p>
         <p className="mt-4 text-sm text-faint leading-relaxed">
-          Your squad saves in this browser as you go. Nothing is sent anywhere.
+          Your squad saves in this browser. Nothing is sent anywhere.
         </p>
       </aside>
     );
@@ -428,12 +596,7 @@ function PickerPanel({
   return (
     <aside className="border border-line-bright h-fit xl:sticky xl:top-20 max-h-[calc(100dvh-6rem)] flex flex-col">
       <div className="flex items-baseline justify-between gap-4 p-4 border-b border-line">
-        <div>
-          <div className="kicker">Choose a {slot.position}</div>
-          <div className="mt-1 font-mono text-xs text-faint">
-            {slot.starter ? "Starting XI" : "Bench"}
-          </div>
-        </div>
+        <div className="kicker">Choose a {slot.position}</div>
         <button
           type="button"
           onClick={onClose}
@@ -460,7 +623,7 @@ function PickerPanel({
             <button
               type="button"
               disabled={reason !== null}
-              onClick={() => onAssign(slot.id, player.id)}
+              onClick={() => onAssign(slot, player)}
               className="w-full flex items-center gap-3 px-4 py-2 border-b border-line text-left transition-colors enabled:hover:bg-ink-raised disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <PlayerPhoto playerCode={player.code} name={player.web_name} size={24} />

@@ -2,12 +2,15 @@
 
 import { useMemo, useState } from "react";
 
+import { Badge } from "@/components/crest";
 import { FDR_LABEL, FDR_STYLE, fdrStyle } from "@/lib/fdr";
 import type { TickerCell } from "@/lib/types";
 
 export interface TickerRow {
   short: string;
   name: string;
+  /** Club asset code for the badge. */
+  code: number;
   /** One entry per gameweek in `gameweeks`. Empty = blank, 2+ = double. */
   cells: TickerCell[][];
 }
@@ -26,9 +29,12 @@ const RANGES = [3, 5, 8, 10] as const;
 export function FixtureTicker({
   rows,
   gameweeks,
+  badges,
 }: {
   rows: TickerRow[];
   gameweeks: number[];
+  /** short_name -> club asset code, for opponent badges inside each cell. */
+  badges: Record<string, number>;
 }) {
   const [range, setRange] = useState<number>(5);
   const [sort, setSort] = useState<SortMode>("easiest");
@@ -123,9 +129,16 @@ export function FixtureTicker({
                   scope="row"
                   className="sticky left-0 z-10 bg-ink group-hover:bg-ink-raised text-left px-3 py-2 border-b border-r border-line transition-colors"
                 >
-                  <span className="font-display font-bold text-sm tracking-tight">{row.short}</span>
-                  <span className="hidden lg:block text-[0.6875rem] text-faint truncate max-w-[9rem]">
-                    {row.name}
+                  <span className="flex items-center gap-2">
+                    <Badge teamCode={row.code} team={row.name} size={18} />
+                    <span className="min-w-0">
+                      <span className="block font-display font-bold text-sm tracking-tight">
+                        {row.short}
+                      </span>
+                      <span className="hidden lg:block text-[0.6875rem] text-faint truncate max-w-[8rem]">
+                        {row.name}
+                      </span>
+                    </span>
                   </span>
                 </th>
 
@@ -145,9 +158,18 @@ export function FixtureTicker({
                             } grid place-items-center px-1`}
                             title={`${cell.isHome ? "Home" : "Away"} v ${cell.opponent} — ${FDR_LABEL[cell.difficulty]}`}
                           >
-                            <span className="font-mono text-[0.6875rem] font-bold leading-none">
+                            <span className="flex items-center gap-1 font-mono text-[0.6875rem] font-bold leading-none">
+                              {/* The badge sits on a saturated difficulty fill, so it
+                                  needs its own contrast — a hairline ring separates it
+                                  from the colour behind it. */}
+                              <Badge
+                                teamCode={badges[cell.opponent]}
+                                team={cell.opponent}
+                                size={cells.length > 1 ? 11 : 14}
+                                className="ring-1 ring-black/15 bg-white/85 p-px"
+                              />
                               {cell.opponent}
-                              <span className="opacity-60">{cell.isHome ? " H" : " A"}</span>
+                              <span className="opacity-60">{cell.isHome ? "H" : "A"}</span>
                             </span>
                           </div>
                         ))}

@@ -14,9 +14,7 @@ export default function SquadPage() {
       <header className="max-w-3xl">
         <div className="kicker">Your squad</div>
         <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          Bring your
-          <br />
-          own team.
+          Your Squad.
         </h1>
         <p className="mt-6 text-lg text-dim leading-relaxed">
           Type in your team ID and Hightz will pull your history, your rank and the

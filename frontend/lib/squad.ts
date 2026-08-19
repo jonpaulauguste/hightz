@@ -1,47 +1,341 @@
 /**
- * Squad rules and validation for the planner.
+ * Squad rules, formations and substitutions.
  *
  * These are FPL's actual constraints, kept in one place so the pitch, the
  * picker and the validation banner cannot disagree about what is legal.
+ *
+ * The important modelling decision: **formation is derived, not chosen.** FPL
+ * does not ask you to pick 4-4-2 and then fill it — you own fifteen players,
+ * start eleven, and whatever shape that produces is your formation, provided
+ * it is legal. Modelling it the other way round (fixed slots per position)
+ * makes 3-5-2 and 3-4-3 unreachable, so `starters` is the source of truth and
+ * the shape falls out of it.
  */
 
 import type { Player, Position } from "./types";
 
 export const BUDGET = 100.0;
 export const MAX_PER_CLUB = 3;
+export const STARTING_XI = 11;
+
+export const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 
 /** Squad composition: 2 GKP, 5 DEF, 5 MID, 3 FWD — fifteen players. */
 export const SQUAD_SHAPE: Record<Position, number> = { GKP: 2, DEF: 5, MID: 5, FWD: 3 };
 
-export interface Slot {
-  id: string;
-  position: Position;
-  starter: boolean;
+/**
+ * Legal counts in a starting eleven, per position.
+ *
+ * Exactly one keeper; at least three defenders and one forward, because you
+ * cannot field a back line or an attack of nobody. Everything between is
+ * allowed, which is what makes 3-4-3, 3-5-2, 4-4-2, 5-3-2 and 5-4-1 all valid.
+ */
+export const FORMATION_LIMITS: Record<Position, { min: number; max: number }> = {
+  GKP: { min: 1, max: 1 },
+  DEF: { min: 3, max: 5 },
+  MID: { min: 2, max: 5 },
+  FWD: { min: 1, max: 3 },
+};
+
+/** Player ids by position, at fixed lengths. `undefined` is an empty slot. */
+export type Picks = Record<Position, (number | undefined)[]>;
+
+export interface Squad {
+  picks: Picks;
+  /** Ids of the eleven who start. Order is not meaningful. */
+  starters: number[];
+  captain: number | null;
+}
+
+export function emptySquad(): Squad {
+  return {
+    picks: {
+      GKP: Array<number | undefined>(SQUAD_SHAPE.GKP).fill(undefined),
+      DEF: Array<number | undefined>(SQUAD_SHAPE.DEF).fill(undefined),
+      MID: Array<number | undefined>(SQUAD_SHAPE.MID).fill(undefined),
+      FWD: Array<number | undefined>(SQUAD_SHAPE.FWD).fill(undefined),
+    },
+    starters: [],
+    captain: null,
+  };
 }
 
 /**
- * Fixed 1-4-4-2 on the pitch with a four-man bench.
+ * Repair a squad loaded from storage.
  *
- * Fixing the formation at the slot level is what keeps this simple: the eleven
- * starters and four substitutes together add up to exactly FPL's 2/5/5/3, so
- * composition can never drift out of legality no matter what the user picks.
+ * A saved squad can outlive the shape that produced it — an older release, a
+ * hand-edited localStorage entry, a player who has left the league. Rather
+ * than trusting it, everything is re-derived: unknown ids dropped, arrays
+ * resized, starters filtered to players actually owned, captain cleared if
+ * they are no longer starting.
  */
-export const SLOTS: Slot[] = [
-  { id: "gk1", position: "GKP", starter: true },
-  ...["def1", "def2", "def3", "def4"].map((id) => ({ id, position: "DEF" as Position, starter: true })),
-  ...["mid1", "mid2", "mid3", "mid4"].map((id) => ({ id, position: "MID" as Position, starter: true })),
-  ...["fwd1", "fwd2"].map((id) => ({ id, position: "FWD" as Position, starter: true })),
-  { id: "gk2", position: "GKP", starter: false },
-  { id: "def5", position: "DEF", starter: false },
-  { id: "mid5", position: "MID", starter: false },
-  { id: "fwd3", position: "FWD", starter: false },
-];
+export function normalise(raw: unknown, byId: Map<number, Player>): Squad {
+  const squad = emptySquad();
+  if (typeof raw !== "object" || raw === null) return squad;
 
-/** slot id -> player id. A missing key is an empty slot. */
-export type Squad = Record<string, number | undefined>;
+  const input = raw as Partial<Squad>;
 
-export interface SquadState {
-  players: (Player | undefined)[];
+  for (const position of POSITIONS) {
+    const saved = input.picks?.[position];
+    if (!Array.isArray(saved)) continue;
+
+    for (let i = 0; i < SQUAD_SHAPE[position]; i++) {
+      const id = saved[i];
+      const player = typeof id === "number" ? byId.get(id) : undefined;
+      // Guard against a player who has changed position between seasons.
+      if (player && player.position === position) squad.picks[position][i] = id;
+    }
+  }
+
+  const owned = new Set(allIds(squad));
+  squad.starters = (input.starters ?? []).filter((id) => owned.has(id)).slice(0, STARTING_XI);
+
+  const captain = input.captain ?? null;
+  squad.captain = captain !== null && squad.starters.includes(captain) ? captain : null;
+
+  return ensureLegalXI(squad, byId);
+}
+
+export function allIds(squad: Squad): number[] {
+  return POSITIONS.flatMap((position) =>
+    squad.picks[position].filter((id): id is number => id !== undefined),
+  );
+}
+
+export function positionOf(squad: Squad, id: number): Position | null {
+  for (const position of POSITIONS) {
+    if (squad.picks[position].includes(id)) return position;
+  }
+  return null;
+}
+
+export type Formation = Record<Position, number>;
+
+export function formationOf(squad: Squad, byId: Map<number, Player>): Formation {
+  const counts: Formation = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+  for (const id of squad.starters) {
+    const player = byId.get(id);
+    if (player) counts[player.position] += 1;
+  }
+  return counts;
+}
+
+/** "4-4-2" — outfield only, the way football writes it. */
+export function formationLabel(formation: Formation): string {
+  return `${formation.DEF}-${formation.MID}-${formation.FWD}`;
+}
+
+export function isLegalFormation(formation: Formation): boolean {
+  const total = POSITIONS.reduce((sum, p) => sum + formation[p], 0);
+  if (total !== STARTING_XI) return false;
+
+  return POSITIONS.every(
+    (p) => formation[p] >= FORMATION_LIMITS[p].min && formation[p] <= FORMATION_LIMITS[p].max,
+  );
+}
+
+/**
+ * Would starting this exact set of players be legal?
+ *
+ * Used to decide whether a substitution is allowed before it happens, so the
+ * UI can grey out an illegal swap rather than performing it and then
+ * complaining.
+ */
+function isLegalStarterSet(starters: number[], byId: Map<number, Player>): boolean {
+  const counts: Formation = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+  for (const id of starters) {
+    const player = byId.get(id);
+    if (player) counts[player.position] += 1;
+  }
+  return isLegalFormation(counts);
+}
+
+/**
+ * Swap a starter and a substitute.
+ *
+ * Returns the new squad, or null if the swap would produce an illegal shape —
+ * benching your only keeper, or dropping to two defenders.
+ */
+export function substitute(
+  squad: Squad,
+  outId: number,
+  inId: number,
+  byId: Map<number, Player>,
+): Squad | null {
+  const starting = squad.starters.includes(outId);
+  const benched = !squad.starters.includes(inId);
+  if (!starting || !benched) return null;
+
+  const starters = squad.starters.filter((id) => id !== outId).concat(inId);
+  if (!isLegalStarterSet(starters, byId)) return null;
+
+  return {
+    ...squad,
+    starters,
+    // A captain who has just been benched cannot stay captain.
+    captain: squad.captain === outId ? null : squad.captain,
+  };
+}
+
+/** Can these two players swap places, in either direction? */
+export function canSubstitute(
+  squad: Squad,
+  a: number,
+  b: number,
+  byId: Map<number, Player>,
+): boolean {
+  return substitute(squad, a, b, byId) !== null || substitute(squad, b, a, byId) !== null;
+}
+
+/**
+ * Every legal outfield shape: ten players across DEF, MID and FWD.
+ *
+ * Enumerated once rather than derived at call time — there are only eight, and
+ * having them as data makes it obvious what "legal formation" actually means.
+ * 3-4-3, 3-5-2, 4-3-3, 4-4-2, 4-5-1, 5-2-3, 5-3-2, 5-4-1.
+ */
+export const LEGAL_FORMATIONS: Formation[] = (() => {
+  const shapes: Formation[] = [];
+
+  for (let def = FORMATION_LIMITS.DEF.min; def <= FORMATION_LIMITS.DEF.max; def++) {
+    for (let mid = FORMATION_LIMITS.MID.min; mid <= FORMATION_LIMITS.MID.max; mid++) {
+      const fwd = STARTING_XI - 1 - def - mid;
+      if (fwd < FORMATION_LIMITS.FWD.min || fwd > FORMATION_LIMITS.FWD.max) continue;
+      shapes.push({ GKP: 1, DEF: def, MID: mid, FWD: fwd });
+    }
+  }
+
+  return shapes;
+})();
+
+/**
+ * Choose the highest-projecting legal eleven from the players available.
+ *
+ * Tries every legal shape and keeps the best. Existing starters are preferred
+ * over bench players of equal projection, so a manual substitution is not
+ * silently undone the next time the squad changes.
+ *
+ * Returns the current starters unchanged when they already form a legal XI —
+ * this only ever repairs an invalid state, it does not second-guess the user.
+ */
+export function ensureLegalXI(
+  squad: Squad,
+  byId: Map<number, Player>,
+  gameweekIndex = 0,
+): Squad {
+  const owned = new Set(allIds(squad));
+  const starters = squad.starters.filter((id) => owned.has(id));
+
+  if (isLegalStarterSet(starters, byId)) {
+    return starters.length === squad.starters.length
+      ? squad
+      : { ...squad, starters, captain: starters.includes(squad.captain ?? -1) ? squad.captain : null };
+  }
+
+  const existing = new Set(starters);
+  const byPosition: Record<Position, Player[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
+
+  for (const id of owned) {
+    const player = byId.get(id);
+    if (player) byPosition[player.position].push(player);
+  }
+
+  const score = (player: Player) => player.proj?.[gameweekIndex] ?? 0;
+
+  for (const position of POSITIONS) {
+    byPosition[position].sort((a, b) => {
+      // Keep an existing starter ahead of an equally-projecting substitute.
+      const bias = Number(existing.has(b.id)) - Number(existing.has(a.id));
+      return bias !== 0 ? bias : score(b) - score(a);
+    });
+  }
+
+  let best: { ids: number[]; total: number } | null = null;
+
+  for (const shape of LEGAL_FORMATIONS) {
+    const ids: number[] = [];
+    let total = 0;
+    let feasible = true;
+
+    for (const position of POSITIONS) {
+      const available = byPosition[position];
+      if (available.length < shape[position]) {
+        feasible = false;
+        break;
+      }
+      for (const player of available.slice(0, shape[position])) {
+        ids.push(player.id);
+        total += score(player);
+      }
+    }
+
+    if (feasible && (best === null || total > best.total)) best = { ids, total };
+  }
+
+  // Not enough players for any legal shape yet — leave the squad alone rather
+  // than inventing an eleven out of a half-filled bench.
+  if (best === null) return { ...squad, starters: [], captain: null };
+
+  return {
+    ...squad,
+    starters: best.ids,
+    captain: best.ids.includes(squad.captain ?? -1) ? squad.captain : null,
+  };
+}
+
+/**
+ * Add a player to a slot.
+ *
+ * The starting eleven is repaired afterwards rather than patched here: working
+ * out whether one more player can legally start requires knowing the whole
+ * shape, which is exactly what ensureLegalXI already does.
+ */
+export function withPlayer(
+  squad: Squad,
+  position: Position,
+  index: number,
+  player: Player,
+  byId: Map<number, Player>,
+  gameweekIndex = 0,
+): Squad {
+  const picks: Picks = { ...squad.picks, [position]: [...squad.picks[position]] };
+  const replaced = picks[position][index];
+  picks[position][index] = player.id;
+
+  // Drop the outgoing player, and the incoming one from wherever else they sat.
+  const starters = squad.starters.filter((id) => id !== replaced && id !== player.id);
+  const captain = squad.captain === replaced ? null : squad.captain;
+
+  // A straight replacement inherits the outgoing player's place in the eleven.
+  const wasStarting = replaced !== undefined && squad.starters.includes(replaced);
+  if (wasStarting) starters.push(player.id);
+
+  return ensureLegalXI({ picks, starters, captain }, byId, gameweekIndex);
+}
+
+export function withoutPlayer(
+  squad: Squad,
+  position: Position,
+  index: number,
+  byId: Map<number, Player>,
+  gameweekIndex = 0,
+): Squad {
+  const picks: Picks = { ...squad.picks, [position]: [...squad.picks[position]] };
+  const removed = picks[position][index];
+  picks[position][index] = undefined;
+
+  return ensureLegalXI(
+    {
+      picks,
+      starters: squad.starters.filter((id) => id !== removed),
+      captain: squad.captain === removed ? null : squad.captain,
+    },
+    byId,
+    gameweekIndex,
+  );
+}
+
+export interface SquadSummary {
   filled: number;
   cost: number;
   bank: number;
@@ -49,15 +343,16 @@ export interface SquadState {
   overBudget: boolean;
   clubBreaches: string[];
   complete: boolean;
+  formation: Formation;
+  formationLabel: string;
+  legalFormation: boolean;
 }
 
-export function readSquad(squad: Squad, byId: Map<number, Player>): SquadState {
-  const players = SLOTS.map((slot) => {
-    const id = squad[slot.id];
-    return id === undefined ? undefined : byId.get(id);
-  });
+export function summarise(squad: Squad, byId: Map<number, Player>): SquadSummary {
+  const picked = allIds(squad)
+    .map((id) => byId.get(id))
+    .filter((p): p is Player => p !== undefined);
 
-  const picked = players.filter((p): p is Player => p !== undefined);
   const cost = picked.reduce((sum, p) => sum + p.price, 0);
 
   const clubCounts = new Map<string, number>();
@@ -65,19 +360,19 @@ export function readSquad(squad: Squad, byId: Map<number, Player>): SquadState {
     clubCounts.set(player.team, (clubCounts.get(player.team) ?? 0) + 1);
   }
 
-  const clubBreaches = [...clubCounts]
-    .filter(([, count]) => count > MAX_PER_CLUB)
-    .map(([team]) => team);
+  const formation = formationOf(squad, byId);
 
   return {
-    players,
     filled: picked.length,
     cost: Math.round(cost * 10) / 10,
     bank: Math.round((BUDGET - cost) * 10) / 10,
     clubCounts,
     overBudget: cost > BUDGET + 1e-9,
-    clubBreaches,
-    complete: picked.length === SLOTS.length,
+    clubBreaches: [...clubCounts].filter(([, n]) => n > MAX_PER_CLUB).map(([team]) => team),
+    complete: picked.length === 15,
+    formation,
+    formationLabel: formationLabel(formation),
+    legalFormation: isLegalFormation(formation),
   };
 }
 
@@ -90,27 +385,27 @@ export function readSquad(squad: Squad, byId: Map<number, Player>): SquadState {
  */
 export function rejectionReason(
   player: Player,
-  slot: Slot,
+  position: Position,
+  index: number,
   squad: Squad,
   byId: Map<number, Player>,
 ): string | null {
-  if (player.position !== slot.position) {
-    return `${player.web_name} is a ${player.position}`;
+  if (player.position !== position) return `${player.web_name} is a ${player.position}`;
+
+  const occupant = squad.picks[position][index];
+  if (allIds(squad).includes(player.id) && occupant !== player.id) {
+    return "Already in your squad";
   }
 
-  const alreadyIn = Object.entries(squad).some(
-    ([slotId, id]) => id === player.id && slotId !== slot.id,
-  );
-  if (alreadyIn) return "Already in your squad";
+  const without = withoutPlayer(squad, position, index, byId);
+  const summary = summarise(without, byId);
 
-  const state = readSquad({ ...squad, [slot.id]: undefined }, byId);
-
-  if (state.cost + player.price > BUDGET + 1e-9) {
-    const spare = Math.round((BUDGET - state.cost) * 10) / 10;
+  if (summary.cost + player.price > BUDGET + 1e-9) {
+    const spare = Math.round((BUDGET - summary.cost) * 10) / 10;
     return `£${player.price.toFixed(1)}m — you have £${spare.toFixed(1)}m`;
   }
 
-  if ((state.clubCounts.get(player.team) ?? 0) >= MAX_PER_CLUB) {
+  if ((summary.clubCounts.get(player.team) ?? 0) >= MAX_PER_CLUB) {
     return `Already have ${MAX_PER_CLUB} from ${player.team}`;
   }
 
@@ -118,28 +413,22 @@ export function rejectionReason(
 }
 
 /**
- * Projected points for the squad in one gameweek.
+ * Projected points for the gameweek.
  *
- * Only starters count, and the captain's score is doubled — matching how FPL
- * actually scores, so the number means something rather than being a sum of
+ * Only starters count and the captain doubles, matching how FPL actually
+ * scores — so the number means something rather than being a sum of
  * everything you own.
  */
 export function projectedPoints(
   squad: Squad,
   byId: Map<number, Player>,
   gameweekIndex: number,
-  captainId: number | null,
 ): number {
   let total = 0;
 
-  for (const slot of SLOTS) {
-    if (!slot.starter) continue;
-    const id = squad[slot.id];
-    if (id === undefined) continue;
-
-    const player = byId.get(id);
-    const points = player?.proj?.[gameweekIndex] ?? 0;
-    total += id === captainId ? points * 2 : points;
+  for (const id of squad.starters) {
+    const points = byId.get(id)?.proj?.[gameweekIndex] ?? 0;
+    total += id === squad.captain ? points * 2 : points;
   }
 
   return Math.round(total * 10) / 10;

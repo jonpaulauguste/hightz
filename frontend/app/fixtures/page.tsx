@@ -25,9 +25,14 @@ export default function FixturesPage() {
   const grid = buildTicker(fixtures, teams, upcoming);
 
   // Maps do not cross the server/client boundary, so flatten to plain arrays.
+  // short_name -> club asset code, so components can render badges without
+  // needing the whole teams array threaded through them.
+  const badges = Object.fromEntries(teams.map((t) => [t.short_name, t.code]));
+
   const rows: TickerRow[] = teams.map((team) => ({
     short: team.short_name,
     name: team.name,
+    code: team.code,
     cells: upcoming.map((gw) => grid.get(team.short_name)?.get(gw) ?? []),
   }));
 
@@ -42,9 +47,7 @@ export default function FixturesPage() {
       <header className="max-w-3xl">
         <div className="kicker">Fixtures</div>
         <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          Who has the
-          <br />
-          kind run.
+          The Fixtures.
         </h1>
         <p className="mt-6 text-lg text-dim leading-relaxed">
           Every club&apos;s next fixtures, coloured by difficulty and ordered so the easiest
@@ -54,14 +57,14 @@ export default function FixturesPage() {
       </header>
 
       <div className="mt-12">
-        <FixtureTicker rows={rows} gameweeks={upcoming} />
+        <FixtureTicker rows={rows} gameweeks={upcoming} badges={badges} />
       </div>
 
       {nextFixtures.length > 0 && (
         <section className="mt-20 max-w-3xl">
           <h2 className="kicker">{nextGameweek?.name} in full</h2>
           <div className="mt-4">
-            <FixtureList fixtures={nextFixtures} />
+            <FixtureList fixtures={nextFixtures} badges={badges} />
           </div>
         </section>
       )}

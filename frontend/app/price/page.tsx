@@ -30,7 +30,7 @@ export default function PricePage() {
       <header className="max-w-3xl">
         <div className="kicker">Price watch</div>
         <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          Who is moving.
+          Price Watch.
         </h1>
         <p className="mt-6 text-lg text-dim leading-relaxed">
           FPL changes prices once a day, overnight, driven by how many managers are

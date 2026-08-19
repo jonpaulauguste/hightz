@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * Club badges and player photographs, served from the Premier League CDN.
  *
@@ -5,6 +7,11 @@
  * we do not host, there are ~600 of them, and Vercel's Hobby plan meters image
  * transformations. Optimising them would burn that quota for no benefit — the
  * source files are already small and correctly sized.
+ *
+ * Client components only because of the onError fallback — a failed asset has
+ * to hide itself, and the browser's broken-image icon would be far worse than
+ * a gap. The pages that use them still prerender statically; only these leaves
+ * hydrate, and they carry almost no JavaScript.
  *
  * URL patterns verified against the live CDN on 2026-08-18:
  *   badges  /premierleague/badges/70/t{team.code}.png

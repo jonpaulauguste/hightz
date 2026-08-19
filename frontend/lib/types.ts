@@ -38,6 +38,8 @@ export interface Player {
 
 export interface Team {
   id: number;
+  /** Club asset code — drives the badge URL. Not the same as `id`. */
+  code: number;
   name: string;
   short_name: string;
   strength: number;
@@ -111,4 +113,22 @@ export interface PriceWatch {
   snapshots: number;
   has_transfer_data: boolean;
   movers: Mover[];
+}
+
+export interface ChipRule {
+  id: number;
+  name: string;
+  type: string | null;
+  start_event: number | null;
+  stop_event: number | null;
+}
+
+/** The game's own rules, read from the FPL API rather than hardcoded. */
+export interface Rules {
+  budget: number;
+  squad_size: number;
+  starting_xi: number;
+  max_per_club: number;
+  max_free_transfers: number;
+  chips: ChipRule[];
 }

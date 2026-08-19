@@ -20,12 +20,10 @@ export default function PlayersPage() {
       <header className="max-w-3xl">
         <div className="kicker">Players</div>
         <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          All {players.length}
-          <br />
-          of them.
+          The Players.
         </h1>
         <p className="mt-6 text-lg text-dim leading-relaxed">
-          Sort on any column. Expected goals and assists are the ones worth trusting over a
+          All {players.length} of them, sortable on any column. Expected goals and assists are the ones worth trusting over a
           short run — they describe the chances a player got, which repeats, rather than
           whether they went in, which does not.
         </p>

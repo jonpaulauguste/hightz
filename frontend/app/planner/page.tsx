@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 
 import { Planner } from "@/components/planner";
-import { getGameweeks, getPlayers } from "@/lib/data";
+import {
+  buildTicker,
+  getFixtures,
+  getGameweeks,
+  getNextGameweek,
+  getPlayers,
+  getRules,
+  getTeams,
+} from "@/lib/data";
+import type { TickerCell } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Planner — Hightz",
@@ -10,14 +19,33 @@ export const metadata: Metadata = {
 };
 
 export default function PlannerPage() {
+  const teams = getTeams();
+  const gameweeks = getGameweeks();
+  const nextGameweek = getNextGameweek();
+
+  // The five gameweeks the planner reasons about, everywhere.
+  const horizon = gameweeks
+    .filter((gw) => (nextGameweek ? gw.id >= nextGameweek.id : gw.finished === 0))
+    .map((gw) => gw.id)
+    .slice(0, 5);
+
+  const grid = buildTicker(getFixtures(), teams, horizon);
+
+  // Maps do not cross the server/client boundary, so flatten to a plain object
+  // keyed by club short name.
+  const fixturesByTeam: Record<string, TickerCell[][]> = Object.fromEntries(
+    teams.map((team) => [
+      team.short_name,
+      horizon.map((gw) => grid.get(team.short_name)?.get(gw) ?? []),
+    ]),
+  );
+
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       <header className="max-w-3xl">
         <div className="kicker">Planner</div>
         <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          Build it before
-          <br />
-          you commit it.
+          The Planner.
         </h1>
         <p className="mt-6 text-lg text-dim leading-relaxed">
           Fifteen players, £100.0m, no more than three from any club — the same rules the
@@ -35,7 +63,13 @@ export default function PlannerPage() {
       </p>
 
       <div className="mt-12">
-        <Planner players={getPlayers()} gameweeks={getGameweeks()} />
+        <Planner
+          players={getPlayers()}
+          gameweeks={gameweeks}
+          rules={getRules()}
+          horizon={horizon}
+          fixturesByTeam={fixturesByTeam}
+        />
       </div>
     </div>
   );
