@@ -330,8 +330,7 @@ function Pitch(props: PitchProps) {
   );
 
   // Empty slots still need somewhere to live. Any unfilled slot for a position
-  // is offered on the pitch row while there is room in the eleven, and on the
-  // bench otherwise.
+  // is offered on the pitch row while there is room in the eleven.
   const emptySlots: Record<Position, number[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
   for (const position of POSITIONS) {
     squad.picks[position].forEach((id, index) => {
@@ -339,13 +338,34 @@ function Pitch(props: PitchProps) {
     });
   }
 
-  const benchIds = POSITIONS.flatMap((position) =>
-    squad.picks[position].filter(
-      (id): id is number => id !== undefined && !squad.starters.includes(id),
-    ),
-  );
-
   const roomInXI = squad.starters.length < STARTING_XI;
+
+  /**
+   * The bench is always exactly four tiles: one keeper, three outfield.
+   *
+   * FPL's squad is always 2 GKP / 5 DEF / 5 MID / 3 FWD = 15, and the starting
+   * eleven is always 11, so the bench is always the remaining four — never
+   * more, never fewer, even mid-build with an incomplete squad. Earlier this
+   * rendered every unfilled slot on the bench, which meant a half-built squad
+   * showed a dozen placeholders instead of four.
+   *
+   * One slot comes from GKP (there are always at least one non-starting GKP
+   * slot, since starters can include at most one keeper), then up to three
+   * more from DEF, MID, FWD in that order — filled players first in each
+   * position's own slot order, so an actual bench player never gets bumped by
+   * an empty slot ahead of them.
+   */
+  const benchSlots: Array<{ position: Position; index: number }> = [];
+  for (const position of POSITIONS) {
+    const cap = position === "GKP" ? 1 : 4 - benchSlots.length;
+    const indices = squad.picks[position]
+      .map((id, index) => ({ id, index }))
+      .filter(({ id }) => id === undefined || !squad.starters.includes(id))
+      .map(({ index }) => index)
+      .slice(0, cap);
+
+    for (const index of indices) benchSlots.push({ position, index });
+  }
 
   return (
     <div className="mt-6">
@@ -379,26 +399,21 @@ function Pitch(props: PitchProps) {
       </div>
 
       <div className="mt-2 border border-line bg-ink-raised p-4">
-        <div className="kicker mb-3">
-          Bench{benchIds.length > 0 && ` · ${benchIds.length}`}
-        </div>
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-          {benchIds.map((id) => (
-            <PlayerCard key={id} id={id} onPitch={false} {...props} />
-          ))}
-          {POSITIONS.flatMap((position) =>
-            emptySlots[position]
-              // Anything already offered on the pitch is not repeated here.
-              .filter((index) => !(roomInXI && index === emptySlots[position][0]))
-              .map((index) => (
-                <EmptyCard
-                  key={`${position}-${index}`}
-                  position={position}
-                  onClick={() => props.onOpenPicker({ position, index })}
-                  onPitch={false}
-                />
-              )),
-          )}
+        <div className="kicker mb-3">Bench</div>
+        <div className="flex justify-center gap-2 sm:gap-3">
+          {benchSlots.map(({ position, index }) => {
+            const id = squad.picks[position][index];
+            return id !== undefined ? (
+              <PlayerCard key={`${position}-${index}`} id={id} onPitch={false} {...props} />
+            ) : (
+              <EmptyCard
+                key={`${position}-${index}`}
+                position={position}
+                onClick={() => props.onOpenPicker({ position, index })}
+                onPitch={false}
+              />
+            );
+          })}
         </div>
       </div>
     </div>
