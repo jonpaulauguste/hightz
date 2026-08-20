@@ -63,6 +63,7 @@ export function Planner({
 
   const [activeSlot, setActiveSlot] = useState<SlotRef | null>(null);
   const [subbing, setSubbing] = useState<number | null>(null);
+  const [dragging, setDragging] = useState<number | null>(null);
   const [gameweekIndex, setGameweekIndex] = useState(0);
   const [importState, setImportState] = useState<string | null>(null);
   const [usedChips, setUsedChips] = useState<string[]>([]);
@@ -99,6 +100,11 @@ export function Planner({
    * finger and a keyboard, and because a fifteen-shirt pitch on a phone is a
    * bad place to be dragging things.
    */
+  function swap(a: number, b: number) {
+    const next = substitute(squad, a, b, byId) ?? substitute(squad, b, a, byId);
+    if (next) save(next);
+  }
+
   function tapPlayer(id: number) {
     if (subbing === null) {
       setSubbing(id);
@@ -109,9 +115,17 @@ export function Planner({
       return;
     }
 
-    const next = substitute(squad, subbing, id, byId) ?? substitute(squad, id, subbing, byId);
-    if (next) save(next);
+    swap(subbing, id);
     setSubbing(null);
+  }
+
+  /* Drag-and-drop mirrors the tap path exactly — same validation, same swap.
+     Both exist because they suit different inputs: dragging is quicker with a
+     mouse, tapping is the only one that works with a keyboard or a screen
+     reader, and neither is allowed to do something the other cannot. */
+  function dropOn(targetId: number) {
+    if (dragging !== null && dragging !== targetId) swap(dragging, targetId);
+    setDragging(null);
   }
 
   function reset() {
@@ -259,9 +273,9 @@ export function Planner({
             </span>
           ) : (
             <>
-              Tap a shirt to start a substitution, then tap who they swap with. Your formation
-              follows whoever is on the pitch — three at the back and five in midfield is just
-              as valid as four and four.
+              Drag a shirt onto another to swap them, or tap one then the other. Your
+              formation follows whoever is on the pitch — three at the back and five in
+              midfield is just as valid as four and four.
             </>
           )}
         </p>
@@ -272,15 +286,22 @@ export function Planner({
           fixturesByTeam={fixturesByTeam}
           gameweekIndex={gameweekIndex}
           subbing={subbing}
+          dragging={dragging}
+          onDragStart={setDragging}
+          onDragEnd={() => setDragging(null)}
+          onDrop={dropOn}
           onOpenPicker={setActiveSlot}
           onClear={clearSlot}
           onCaptain={setCaptain}
           onTap={tapPlayer}
         />
-      </div>
 
-      <div className="xl:col-span-2">
-        <ChipsPanel rules={rules} gameweeks={gameweeks} usedChips={usedChips} />
+        <ChipsPanel
+          rules={rules}
+          gameweeks={gameweeks}
+          usedChips={usedChips}
+          selectedGameweek={upcoming[gameweekIndex]?.id ?? 1}
+        />
       </div>
 
       <PickerPanel
@@ -312,6 +333,10 @@ interface PitchProps {
   fixturesByTeam: Record<string, TickerCell[][]>;
   gameweekIndex: number;
   subbing: number | null;
+  dragging: number | null;
+  onDragStart: (id: number) => void;
+  onDragEnd: () => void;
+  onDrop: (id: number) => void;
   onOpenPicker: (slot: SlotRef) => void;
   onClear: (slot: SlotRef) => void;
   onCaptain: (id: number | null) => void;
@@ -452,7 +477,11 @@ function PlayerCard({
   byId,
   gameweekIndex,
   subbing,
+  dragging,
   fixturesByTeam,
+  onDragStart,
+  onDragEnd,
+  onDrop,
   onOpenPicker,
   onClear,
   onCaptain,
@@ -465,23 +494,48 @@ function PlayerCard({
   const index = position ? squad.picks[position].indexOf(id) : -1;
 
   const isCaptain = squad.captain === id;
-  const armed = subbing === id;
-  // While a substitution is armed, everyone who cannot legally swap with the
-  // armed player is dimmed. That is the whole feedback mechanism.
-  const eligible = subbing !== null && !armed && canSubstitute(squad, subbing, id, byId);
-  const blocked = subbing !== null && !armed && !eligible;
+
+  // A player is "active" if they are the one being moved, whether that move
+  // started with a tap or a drag. Both produce the same highlight states so
+  // the two interactions look identical.
+  const active = subbing ?? dragging;
+  const armed = active === id;
+  const eligible = active !== null && !armed && canSubstitute(squad, active, id, byId);
+  const blocked = active !== null && !armed && !eligible;
 
   const points = player.proj?.[gameweekIndex] ?? 0;
 
   return (
     <div
+      draggable={!blocked}
+      onDragStart={(event) => {
+        // Firefox requires data on the transfer or the drag never starts.
+        event.dataTransfer.setData("text/plain", String(id));
+        event.dataTransfer.effectAllowed = "move";
+        onDragStart(id);
+      }}
+      onDragEnd={onDragEnd}
+      onDragOver={(event) => {
+        // preventDefault is what marks an element as a valid drop target.
+        if (eligible) {
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+        }
+      }}
+      onDrop={(event) => {
+        if (!eligible) return;
+        event.preventDefault();
+        onDrop(id);
+      }}
       className={`w-[5rem] sm:w-[6.25rem] border transition-all ${
         armed
           ? "border-lime ring-1 ring-lime"
           : eligible
-            ? "border-lime/70"
+            ? "border-lime/70 border-dashed"
             : "border-black/40"
-      } ${blocked ? "opacity-30" : ""} ${onPitch ? "bg-ink/95" : "bg-ink"}`}
+      } ${blocked ? "opacity-30" : ""} ${dragging === id ? "opacity-50" : ""} ${
+        onPitch ? "bg-ink/95" : "bg-ink"
+      } ${!blocked ? "cursor-grab active:cursor-grabbing" : ""}`}
     >
       <button
         type="button"
@@ -598,8 +652,9 @@ function PickerPanel({
           the reason.
         </p>
         <p className="mt-4 text-sm text-dim leading-relaxed">
-          Once you have players on the pitch, tap two of them to substitute. The formation
-          readout updates as you go and turns red if the shape is not legal.
+          Once you have players on the pitch, drag one onto another to substitute — or tap
+          one then the other, which works with a keyboard too. The formation readout
+          updates as you go and turns red if the shape is not legal.
         </p>
         <p className="mt-4 text-sm text-faint leading-relaxed">
           Your squad saves in this browser. Nothing is sent anywhere.

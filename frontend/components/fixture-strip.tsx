@@ -2,13 +2,14 @@ import { fdrStyle } from "@/lib/fdr";
 import type { TickerCell } from "@/lib/types";
 
 /**
- * A team's next few fixtures as a row of difficulty-coloured cells.
+ * A team's next few fixtures as opponent codes on difficulty-coloured cells.
  *
- * The same visual language as the fixture ticker, shrunk to fit inside a
- * player card. Planning ahead is the whole point of the planner, and a squad
- * you cannot see the fixtures for is just a team sheet.
+ * Case carries home/away, the way fixture tickers have always done it:
+ * `ARS` is home, `ars` is away. That frees the cell to spend all its colour on
+ * difficulty, and it survives being shrunk to fit under a player card — an
+ * H/A suffix would not.
  *
- * `highlight` marks the gameweek currently selected, so it is obvious which
+ * `highlight` rings the gameweek currently selected, so it is obvious which
  * cell the projected points on the card refer to.
  */
 export function FixtureStrip({
@@ -21,6 +22,9 @@ export function FixtureStrip({
   highlight?: number;
   compact?: boolean;
 }) {
+  const height = compact ? "h-3.5" : "h-4";
+  const text = compact ? "text-[0.5rem]" : "text-[0.5625rem]";
+
   return (
     <div className="flex gap-px w-full">
       {cells.map((fixtures, i) => {
@@ -31,20 +35,25 @@ export function FixtureStrip({
             <span
               key={i}
               title="Blank gameweek — no fixture"
-              className={`flex-1 border border-dashed border-white/25 ${
-                compact ? "h-2" : "h-3"
-              } ${isCurrent ? "ring-1 ring-lime" : ""}`}
-            />
+              className={`flex-1 ${height} grid place-items-center border border-dashed border-white/20 font-mono ${text} text-faint ${
+                isCurrent ? "ring-1 ring-lime" : ""
+              }`}
+            >
+              –
+            </span>
           );
         }
 
-        // A double gameweek shows both fixtures stacked in the same column, so
-        // the extra game is visible rather than averaged away.
+        // A double gameweek stacks both fixtures in the same column, so the
+        // extra game stays visible rather than being averaged away.
         return (
           <span
             key={i}
             title={fixtures
-              .map((f) => `GW+${i + 1} ${f.isHome ? "vs" : "at"} ${f.opponent} (${f.difficulty})`)
+              .map(
+                (f) =>
+                  `GW+${i + 1} ${f.isHome ? "vs" : "at"} ${f.opponent} (difficulty ${f.difficulty})`,
+              )
               .join(" · ")}
             className={`flex-1 flex flex-col gap-px ${isCurrent ? "ring-1 ring-lime" : ""}`}
           >
@@ -52,9 +61,15 @@ export function FixtureStrip({
               <span
                 key={j}
                 className={`${fdrStyle(fixture.difficulty)} block ${
-                  compact ? (fixtures.length > 1 ? "h-1" : "h-2") : fixtures.length > 1 ? "h-1.5" : "h-3"
-                }`}
-              />
+                  fixtures.length > 1 ? "h-1.5" : height
+                } grid place-items-center font-mono ${text} font-bold leading-none tracking-tight`}
+              >
+                {fixtures.length > 1
+                  ? null
+                  : fixture.isHome
+                    ? fixture.opponent.toUpperCase()
+                    : fixture.opponent.toLowerCase()}
+              </span>
             ))}
           </span>
         );

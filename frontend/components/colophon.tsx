@@ -39,6 +39,7 @@ export function Colophon({ generatedAt }: { generatedAt: string }) {
                 <li><Link href="/planner" className="hover:text-lime">Planner</Link></li>
                 <li><Link href="/fixtures" className="hover:text-lime">Fixtures</Link></li>
                 <li><Link href="/players" className="hover:text-lime">Players</Link></li>
+                <li><Link href="/compare" className="hover:text-lime">Compare</Link></li>
                 <li><Link href="/teams" className="hover:text-lime">Teams</Link></li>
                 <li><Link href="/price" className="hover:text-lime">Price watch</Link></li>
               </ul>

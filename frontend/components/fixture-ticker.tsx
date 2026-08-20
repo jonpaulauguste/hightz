@@ -29,12 +29,9 @@ const RANGES = [3, 5, 8, 10] as const;
 export function FixtureTicker({
   rows,
   gameweeks,
-  badges,
 }: {
   rows: TickerRow[];
   gameweeks: number[];
-  /** short_name -> club asset code, for opponent badges inside each cell. */
-  badges: Record<string, number>;
 }) {
   const [range, setRange] = useState<number>(5);
   const [sort, setSort] = useState<SortMode>("easiest");
@@ -158,18 +155,13 @@ export function FixtureTicker({
                             } grid place-items-center px-1`}
                             title={`${cell.isHome ? "Home" : "Away"} v ${cell.opponent} — ${FDR_LABEL[cell.difficulty]}`}
                           >
-                            <span className="flex items-center gap-1 font-mono text-[0.6875rem] font-bold leading-none">
-                              {/* The badge sits on a saturated difficulty fill, so it
-                                  needs its own contrast — a hairline ring separates it
-                                  from the colour behind it. */}
-                              <Badge
-                                teamCode={badges[cell.opponent]}
-                                team={cell.opponent}
-                                size={cells.length > 1 ? 11 : 14}
-                                className="ring-1 ring-black/15 bg-white/85 p-px"
-                              />
-                              {cell.opponent}
-                              <span className="opacity-60">{cell.isHome ? "H" : "A"}</span>
+                            {/* No badge here on purpose: the fill already carries
+                                difficulty, and a crest on top of saturated colour
+                                fights it. Identity lives in the club column. */}
+                            <span className="font-mono text-[0.6875rem] font-bold leading-none tracking-tight">
+                              {cell.isHome
+                                ? cell.opponent.toUpperCase()
+                                : cell.opponent.toLowerCase()}
                             </span>
                           </div>
                         ))}

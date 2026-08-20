@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PlayerTable } from "@/components/player-table";
 import { getPlayers, getTeams } from "@/lib/data";
@@ -35,6 +36,12 @@ export default function PlayersPage() {
         <span className="text-chalk font-semibold">Season totals are from 2025/26.</span> Until
         Gameweek 1 is played, the FPL API still serves last season&apos;s numbers against
         this season&apos;s prices. Read them as form guides, not as this year&apos;s form.
+      </p>
+
+      <p className="mt-6">
+        <Link href="/compare" className="link-rule text-sm text-dim">
+          Compare players side by side <span aria-hidden>→</span>
+        </Link>
       </p>
 
       <div className="mt-10">

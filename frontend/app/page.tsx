@@ -125,6 +125,11 @@ export default function Home() {
                   detail={`${players.length} players, sortable on every column`}
                 />
                 <IndexRow
+                  href="/compare"
+                  title="Compare players"
+                  detail="Up to four, side by side, on one scale"
+                />
+                <IndexRow
                   href="/teams"
                   title="Teams"
                   detail={`${teams.length} clubs, strength and upcoming runs`}

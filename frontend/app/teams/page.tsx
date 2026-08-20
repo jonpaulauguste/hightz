@@ -24,7 +24,6 @@ export default function TeamsPage() {
     .slice(0, 5);
 
   const grid = buildTicker(fixtures, teams, upcoming);
-  const badges = Object.fromEntries(teams.map((t) => [t.short_name, t.code]));
   const sorted = [...teams].sort((a, b) => a.name.localeCompare(b.name));
 
   /*
@@ -133,15 +132,11 @@ export default function TeamsPage() {
                         <span
                           key={`${gw}-${i}`}
                           title={`GW${gw} ${cell.isHome ? "home" : "away"} v ${cell.opponent}`}
-                          className={`${fdrStyle(cell.difficulty)} w-16 h-7 flex items-center justify-center gap-1 font-mono text-[0.625rem] font-bold`}
+                          className={`${fdrStyle(cell.difficulty)} w-14 h-7 grid place-items-center font-mono text-[0.625rem] font-bold tracking-tight`}
                         >
-                          <Badge
-                            teamCode={badges[cell.opponent]}
-                            team={cell.opponent}
-                            size={13}
-                            className="ring-1 ring-black/15 bg-white/85 p-px"
-                          />
-                          {cell.opponent}
+                          {cell.isHome
+                            ? cell.opponent.toUpperCase()
+                            : cell.opponent.toLowerCase()}
                           <span className="sr-only">{cell.isHome ? " home" : " away"}</span>
                         </span>
                       ));

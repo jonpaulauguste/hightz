@@ -57,7 +57,7 @@ export default function FixturesPage() {
       </header>
 
       <div className="mt-12">
-        <FixtureTicker rows={rows} gameweeks={upcoming} badges={badges} />
+        <FixtureTicker rows={rows} gameweeks={upcoming} />
       </div>
 
       {nextFixtures.length > 0 && (
