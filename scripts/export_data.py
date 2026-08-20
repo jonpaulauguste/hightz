@@ -319,7 +319,7 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
                    t.short_name AS team, t.code AS team_code,
                    p.price, p.total_points, p.minutes, p.starts, p.form,
                    p.points_per_game, p.selected_by_percent, p.status, p.news,
-                   p.chance_of_playing_next_round,
+                   p.chance_of_playing_next_round, p.news_added,
                    p.goals_scored, p.assists, p.clean_sheets, p.goals_conceded,
                    p.saves, p.bonus, p.bps,
                    p.influence, p.creativity, p.threat, p.ict_index,

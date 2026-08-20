@@ -17,6 +17,7 @@ export interface Player {
   selected_by_percent: number;
   status: string;
   news: string | null;
+  news_added: string | null;
   chance_of_playing_next_round: number | null;
 
   total_points: number;

@@ -15,6 +15,7 @@ const NAV = [
   { href: "/explore", label: "Explore" },
   { href: "/teams", label: "Teams" },
   { href: "/price", label: "Price" },
+  { href: "/news", label: "News" },
 ];
 
 export function Masthead({ deadline, gameweek }: { deadline: string | null; gameweek: string | null }) {
