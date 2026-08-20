@@ -3,27 +3,119 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { clubColours } from "@/lib/club-colours";
 import { longDate, time, ukZoneLabel } from "@/lib/format";
-import { type NewsKind, buildFeed, groupByDay, newsLabel, newsTone } from "@/lib/news";
+import { type NewsItem, type NewsKind, buildFeed, groupByDay, newsLabel, newsTone } from "@/lib/news";
 import type { Player } from "@/lib/types";
 
 const KINDS: Array<NewsKind | "all"> = ["all", "injury", "doubt", "suspension", "transfer"];
 
+type Sort = "newest" | "owned";
+
+/**
+ * A player's chance of featuring, drawn as four blocks.
+ *
+ * The game only ever gives 0, 25, 50, 75 or 100, so a continuous bar would
+ * imply a precision that is not there. Four blocks match the four real steps.
+ * Zero gets words instead of an empty meter, because four unlit blocks read as
+ * "no data" when what is meant is "he is not playing".
+ */
+function ChanceMeter({ chance }: { chance: number }) {
+  if (chance === 0) return <span className="text-flare">Ruled out</span>;
+
+  const lit = Math.round(chance / 25);
+
+  return (
+    <span className="flex items-center gap-1.5" title={`${chance}% chance of playing`}>
+      <span className="flex gap-px" aria-hidden>
+        {[1, 2, 3, 4].map((step) => (
+          <span
+            key={step}
+            className={`h-2 w-1.5 ${step <= lit ? "bg-chalk" : "bg-line-bright"}`}
+          />
+        ))}
+      </span>
+      <span className="tabular-nums">{chance}% to play</span>
+    </span>
+  );
+}
+
+function NewsCard({ item }: { item: NewsItem }) {
+  const { player } = item;
+  const colour = clubColours(player.team).primary;
+
+  return (
+    <article className="relative flex flex-col bg-ink-raised border border-line hover:border-line-bright transition-colors">
+      {/* Club colour as a spine rather than a fill: it identifies the club at a
+          glance without tinting the text it sits next to. */}
+      <span
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-[3px]"
+        style={{ background: colour }}
+      />
+
+      <div className="flex items-start gap-3 p-4 pl-5">
+        <PlayerPhoto playerCode={player.code} name={player.web_name} size={40} />
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="font-display font-semibold tracking-tight truncate">
+              {player.web_name}
+            </h3>
+            <span
+              className={`shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.12em] ${newsTone(item.kind)}`}
+            >
+              {newsLabel(item.kind)}
+            </span>
+          </div>
+
+          <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
+            <Badge teamCode={player.team_code} team={player.team} size={12} />
+            {player.team} · {player.position} · £{player.price.toFixed(1)}m
+          </div>
+        </div>
+      </div>
+
+      <p className="px-5 pb-4 text-sm text-dim leading-snug">{item.text}</p>
+
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-2.5 font-mono text-[0.625rem] text-faint">
+        {item.addedAt && (
+          <span className="tabular-nums">
+            {time(item.addedAt)} {ukZoneLabel(item.addedAt)}
+          </span>
+        )}
+        {/* A departed player's availability is not news; his replacement is. */}
+        {item.chance !== null && item.kind !== "transfer" && <ChanceMeter chance={item.chance} />}
+        <span
+          className={`ml-auto tabular-nums ${player.selected_by_percent >= 5 ? "text-dim" : ""}`}
+        >
+          {player.selected_by_percent.toFixed(1)}% owned
+        </span>
+      </div>
+    </article>
+  );
+}
+
 export function NewsFeed({ players, teams }: { players: Player[]; teams: string[] }) {
   const [kind, setKind] = useState<NewsKind | "all">("all");
   const [team, setTeam] = useState("ALL");
+  const [sort, setSort] = useState<Sort>("newest");
 
   const feed = useMemo(() => buildFeed(players), [players]);
 
-  const filtered = useMemo(
-    () =>
-      feed
-        .filter((item) => kind === "all" || item.kind === kind)
-        .filter((item) => team === "ALL" || item.player.team === team),
-    [feed, kind, team],
-  );
+  const filtered = useMemo(() => {
+    const rows = feed
+      .filter((item) => kind === "all" || item.kind === kind)
+      .filter((item) => team === "ALL" || item.player.team === team);
 
-  const days = groupByDay(filtered);
+    // Ownership order answers a different question to chronology: not what is
+    // newest, but what breaks the most teams.
+    return sort === "owned"
+      ? [...rows].sort((a, b) => b.player.selected_by_percent - a.player.selected_by_percent)
+      : rows;
+  }, [feed, kind, team, sort]);
+
+  const days = sort === "newest" ? groupByDay(filtered) : [];
 
   return (
     <section>
@@ -66,6 +158,27 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
           </select>
         </div>
 
+        <div className="flex items-center gap-3">
+          <span className="kicker">Order</span>
+          <div className="flex">
+            {(["newest", "owned"] as Sort[]).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setSort(s)}
+                aria-pressed={sort === s}
+                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+                  sort === s
+                    ? "bg-lime text-ink border-lime"
+                    : "border-line-bright text-dim hover:text-chalk"
+                }`}
+              >
+                {s === "newest" ? "Newest" : "Most owned"}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <span className="ml-auto font-mono text-xs text-faint tabular-nums">
           {filtered.length} of {feed.length}
         </span>
@@ -73,60 +186,29 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
 
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-dim text-sm">Nothing matches those filters.</p>
+      ) : sort === "owned" ? (
+        <div className="grid gap-3 pt-6 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((item) => (
+            <NewsCard key={item.player.id} item={item} />
+          ))}
+        </div>
       ) : (
         days.map(([day, items]) => (
-          <div key={day} className="rule pt-4 pb-2">
-            <div className="kicker mb-3">
-              {day === "unknown" ? "Undated" : longDate(`${day}T12:00:00Z`)}
+          <div key={day} className="rule pt-4 pb-6">
+            <div className="flex items-baseline justify-between gap-3">
+              <div className="kicker">
+                {day === "unknown" ? "Undated" : longDate(`${day}T12:00:00Z`)}
+              </div>
+              <div className="font-mono text-[0.625rem] text-faint tabular-nums">
+                {items.length}
+              </div>
             </div>
-            <ul>
+
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {items.map((item) => (
-                <li
-                  key={item.player.id}
-                  className="grid grid-cols-[auto_1fr_auto] items-start gap-3 py-3 border-b border-line last:border-0 hover:bg-ink-raised transition-colors"
-                >
-                  <PlayerPhoto
-                    playerCode={item.player.code}
-                    name={item.player.web_name}
-                    size={32}
-                  />
-
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-display font-semibold text-sm tracking-tight">
-                        {item.player.web_name}
-                      </span>
-                      <span className="flex items-center gap-1 font-mono text-[0.625rem] text-faint">
-                        <Badge
-                          teamCode={item.player.team_code}
-                          team={item.player.team}
-                          size={11}
-                        />
-                        {item.player.team} · {item.player.position} · £
-                        {item.player.price.toFixed(1)}m
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm text-dim leading-snug">{item.text}</p>
-                  </div>
-
-                  <div className="text-right shrink-0">
-                    <div className={`font-mono text-[0.625rem] ${newsTone(item.kind)}`}>
-                      {newsLabel(item.kind)}
-                    </div>
-                    {item.chance !== null && (
-                      <div className="mt-0.5 font-mono text-xs tabular-nums text-faint">
-                        {item.chance}%
-                      </div>
-                    )}
-                    {item.addedAt && (
-                      <div className="mt-0.5 font-mono text-[0.5625rem] text-faint">
-                        {time(item.addedAt)} {ukZoneLabel(item.addedAt)}
-                      </div>
-                    )}
-                  </div>
-                </li>
+                <NewsCard key={item.player.id} item={item} />
               ))}
-            </ul>
+            </div>
           </div>
         ))
       )}

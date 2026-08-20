@@ -26,14 +26,12 @@ export default function ExplorePage() {
         </p>
       </header>
 
-      {/* Be explicit about what the API does and does not publish, so nobody
-          goes looking for a metric that was never available. */}
+      {/* Head off the search for a metric that was never going to be here. */}
       <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
-        <span className="text-chalk font-semibold">On the metrics here:</span> the FPL API
-        publishes expected goals and assists, its own Influence/Creativity/Threat indices,
-        and the defensive-contribution family. It does not publish shots, touches in the box,
-        or big chances — those are Opta data and are not free. Threat and Creativity are the
-        closest available proxies for shot volume and chance creation.
+        <span className="text-chalk font-semibold">Looking for shots or big chances?</span>{" "}
+        Nobody gives those away for free. Threat is the closest stand-in — it is built from
+        shot volume and where the shots came from — and Creativity does the same job for
+        chances created.
       </p>
 
       <div className="mt-10">

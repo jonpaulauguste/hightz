@@ -150,9 +150,8 @@ export default function TeamsPage() {
       </div>
 
       <p className="mt-4 text-xs text-faint max-w-2xl leading-relaxed">
-        Strength ratings come straight from the FPL API. Higher is stronger. They are the
-        game&apos;s own view, updated through the season, and they are what the difficulty
-        colours are ultimately derived from.
+        Strength is the game&apos;s own rating of each side — higher is stronger, revised
+        through the season, and the root of every difficulty colour on this site.
       </p>
     </div>
   );

@@ -55,12 +55,12 @@ export default function PlayersPage() {
         </p>
       </header>
 
-      {/* Pre-season the API serves last season's totals, and pretending
-          otherwise would quietly mislead every number on this page. */}
+      {/* Pre-season these are last season's totals, and pretending otherwise
+          would quietly mislead every number on this page. */}
       <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
-        <span className="text-chalk font-semibold">Season totals are from 2025/26.</span> Until
-        Gameweek 1 is played, the FPL API still serves last season&apos;s numbers against
-        this season&apos;s prices. Read them as form guides, not as this year&apos;s form.
+        <span className="text-chalk font-semibold">These are 2025/26 totals.</span> Until a
+        ball is kicked, last season is all anyone has — old numbers, new prices. Read them as
+        a form guide, not as this year&apos;s form.
       </p>
 
       <p className="mt-6">
