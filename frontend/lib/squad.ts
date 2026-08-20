@@ -93,7 +93,52 @@ export function normalise(raw: unknown, byId: Map<number, Player>): Squad {
   const captain = input.captain ?? null;
   squad.captain = captain !== null && squad.starters.includes(captain) ? captain : null;
 
-  return ensureLegalXI(squad, byId);
+  // Clamp rather than re-pick. An incomplete squad has an incomplete eleven by
+  // definition, and re-deriving it here used to wipe every starter on the way
+  // back out of storage — which meant a player you had just placed on the
+  // pitch reappeared on the bench.
+  return { ...squad, starters: clampStarters(squad.starters, byId) };
+}
+
+/**
+ * Trim a starter list to something a squad could legally grow into.
+ *
+ * Caps the total at eleven and each position at its maximum, but does not
+ * require the minimums or a full eleven — those only apply to a finished team,
+ * and applying them mid-build throws away work in progress.
+ */
+function clampStarters(starters: number[], byId: Map<number, Player>): number[] {
+  const counts: Formation = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+  const kept: number[] = [];
+
+  for (const id of starters) {
+    if (kept.length >= STARTING_XI) break;
+    const player = byId.get(id);
+    if (!player) continue;
+    if (counts[player.position] >= FORMATION_LIMITS[player.position].max) continue;
+    counts[player.position] += 1;
+    kept.push(id);
+  }
+
+  return kept;
+}
+
+/**
+ * Could this set of starters still become a legal eleven?
+ *
+ * Maxima and the eleven-player ceiling always apply. Minimums do not, because
+ * a squad with three players picked has zero forwards and that is fine.
+ */
+function withinStarterLimits(starters: number[], byId: Map<number, Player>): boolean {
+  if (starters.length > STARTING_XI) return false;
+
+  const counts: Formation = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+  for (const id of starters) {
+    const player = byId.get(id);
+    if (player) counts[player.position] += 1;
+  }
+
+  return POSITIONS.every((p) => counts[p] <= FORMATION_LIMITS[p].max);
 }
 
 export function allIds(squad: Squad): number[] {
@@ -167,7 +212,18 @@ export function substitute(
   if (!starting || !benched) return null;
 
   const starters = squad.starters.filter((id) => id !== outId).concat(inId);
-  if (!isLegalStarterSet(starters, byId)) return null;
+
+  /*
+   * A finished eleven must stay fully legal — minimums included, so you cannot
+   * bench your last forward. A part-built one only has to stay within the
+   * maxima, because its minimums are not met yet and never could be. Without
+   * this split, no substitution worked until the fifteenth player was picked.
+   */
+  const complete = squad.starters.length === STARTING_XI;
+  const ok = complete
+    ? isLegalStarterSet(starters, byId)
+    : withinStarterLimits(starters, byId);
+  if (!ok) return null;
 
   return {
     ...squad,
@@ -422,6 +478,47 @@ export function layout(
   }
 
   return { pitch, bench };
+}
+
+/**
+ * Move a player into a specific slot, filled or empty.
+ *
+ * This is what dragging a shirt onto an empty space does. Only a slot of the
+ * player's own position can take them, since squad slots are position-bound;
+ * everything else is a substitution, handled above.
+ */
+export function moveToSlot(
+  squad: Squad,
+  playerId: number,
+  position: Position,
+  index: number,
+  onPitch: boolean,
+  byId: Map<number, Player>,
+): Squad | null {
+  const player = byId.get(playerId);
+  if (!player || player.position !== position) return null;
+  if (squad.picks[position][index] !== undefined) return null;
+
+  const from = positionOf(squad, playerId);
+  if (from === null) return null;
+
+  const picks: Picks = {
+    ...squad.picks,
+    [position]: [...squad.picks[position]],
+  };
+  picks[position][picks[position].indexOf(playerId)] = undefined;
+  picks[position][index] = playerId;
+
+  const starters = squad.starters.filter((id) => id !== playerId);
+  if (onPitch) starters.push(playerId);
+
+  if (!withinStarterLimits(starters, byId)) return null;
+
+  return {
+    picks,
+    starters,
+    captain: starters.includes(squad.captain ?? -1) ? squad.captain : null,
+  };
 }
 
 export interface SquadSummary {

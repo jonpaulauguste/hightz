@@ -320,9 +320,16 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
                    p.price, p.total_points, p.minutes, p.starts, p.form,
                    p.points_per_game, p.selected_by_percent, p.status, p.news,
                    p.chance_of_playing_next_round,
-                   p.expected_goals, p.expected_assists, p.expected_goal_involvements,
+                   p.goals_scored, p.assists, p.clean_sheets, p.goals_conceded,
+                   p.saves, p.bonus, p.bps,
+                   p.influence, p.creativity, p.threat, p.ict_index,
+                   p.expected_goals, p.expected_assists,
+                   p.expected_goal_involvements, p.expected_goals_conceded,
                    p.expected_goals_per_90, p.expected_assists_per_90,
-                   p.defensive_contribution, p.ict_index
+                   p.expected_goal_involvements_per_90, p.expected_goals_conceded_per_90,
+                   p.clean_sheets_per_90, p.saves_per_90, p.starts_per_90,
+                   p.defensive_contribution, p.defensive_contribution_per_90,
+                   p.tackles, p.recoveries, p.clearances_blocks_interceptions
             FROM players p LEFT JOIN teams t ON t.id = p.team_id
             ORDER BY p.total_points DESC
         """,

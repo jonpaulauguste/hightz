@@ -4,36 +4,60 @@ export type Position = "GKP" | "DEF" | "MID" | "FWD";
 
 export interface Player {
   id: number;
-  /** Premier League asset code — drives the photo URL. Not the same as `id`. */
+  /** Player asset code — drives the photo URL. Not the same as `id`. */
   code: number;
-  /** Club asset code — drives the badge URL. Not the same as the team's `id`. */
-  team_code: number;
   web_name: string;
   full_name: string;
   position: Position;
   team: string;
+  /** Club asset code, for the badge. */
+  team_code: number;
+
   price: number;
-  total_points: number;
-  minutes: number;
-  starts: number;
-  form: number;
-  points_per_game: number;
   selected_by_percent: number;
   status: string;
   news: string | null;
   chance_of_playing_next_round: number | null;
+
+  total_points: number;
+  points_per_game: number;
+  form: number;
+  minutes: number;
+  starts: number;
+  starts_per_90: number;
+
+  goals_scored: number;
+  assists: number;
+  clean_sheets: number;
+  clean_sheets_per_90: number;
+  goals_conceded: number;
+  saves: number;
+  saves_per_90: number;
+  bonus: number;
+  bps: number;
+
+  influence: number;
+  creativity: number;
+  threat: number;
+  ict_index: number;
+
   expected_goals: number;
   expected_assists: number;
   expected_goal_involvements: number;
+  expected_goals_conceded: number;
   expected_goals_per_90: number;
   expected_assists_per_90: number;
+  expected_goal_involvements_per_90: number;
+  expected_goals_conceded_per_90: number;
+
   defensive_contribution: number;
-  ict_index: number;
-  /**
-   * Naive projected points for the next five gameweeks, one entry each.
-   * Arithmetic, not a model — see add_projection() in scripts/export_data.py.
-   */
-  proj: number[];
+  defensive_contribution_per_90: number;
+  tackles: number;
+  recoveries: number;
+  clearances_blocks_interceptions: number;
+
+  /** Naive per-gameweek projection over the planning horizon. Not a model. */
+  proj?: number[];
 }
 
 export interface Team {

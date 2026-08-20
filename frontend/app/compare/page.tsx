@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Compare } from "@/components/compare";
 import { getPlayers } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Compare players — Hightz",
+  title: "Compare — Hightz",
   description:
-    "Put up to four Fantasy Premier League players side by side across points, expected goals, minutes and price.",
+    "Compare Fantasy Premier League players side by side on a radar of expected goals, assists, threat, creativity and defensive work.",
 };
 
 export default function ComparePage() {
@@ -16,24 +15,20 @@ export default function ComparePage() {
       <header className="max-w-3xl">
         <div className="kicker">Compare</div>
         <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          Side by side.
+          Two players,
+          <br />
+          one shape.
         </h1>
         <p className="mt-6 text-lg text-dim leading-relaxed">
-          Four players, ten metrics, one scale. Every bar is a percentile against regular
-          starters, because 25 expected goals means nothing until you know what everyone
-          else managed.
+          Pick players of the same position and see what kind of footballer each one is.
+          Every axis is a percentile against their positional peers, so the shape shows
+          strengths rather than raw totals.
         </p>
       </header>
 
-      <div className="mt-10">
+      <div className="mt-12">
         <Compare players={getPlayers()} />
       </div>
-
-      <p className="mt-12 text-sm text-dim">
-        <Link href="/players" className="link-rule">
-          <span aria-hidden>←</span> Back to all players
-        </Link>
-      </p>
     </div>
   );
 }
