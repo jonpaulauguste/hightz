@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { clubColours } from "@/lib/club-colours";
 import { ChipsPanel } from "@/components/chips-panel";
 import { FixtureStrip } from "@/components/fixture-strip";
 import { createLocalStore } from "@/lib/local-store";
@@ -342,7 +343,8 @@ interface PitchProps {
   gameweekIndex: number;
   subbing: number | null;
   dragging: number | null;
-  onDragStart: (id: number) => void;
+  /** null clears the drag, which is what dragend does. */
+  onDragStart: (id: number | null) => void;
   onDragEnd: () => void;
   onDrop: (id: number) => void;
   onOpenPicker: (slot: SlotRef) => void;
@@ -418,7 +420,7 @@ function EmptyCard({
     <button
       type="button"
       onClick={onClick}
-      className={`w-[5rem] sm:w-[6.25rem] py-3 grid place-items-center gap-1 border border-dashed transition-colors ${
+      className={`w-[5.5rem] sm:w-[7rem] py-3 grid place-items-center gap-1 border border-dashed transition-colors ${
         onPitch
           ? "border-white/25 bg-ink/40 text-chalk/50 hover:border-lime hover:text-lime"
           : "border-line-bright text-faint hover:border-lime hover:text-lime"
@@ -435,17 +437,16 @@ function PlayerCard({
   onPitch,
   squad,
   byId,
+  fixturesByTeam,
   gameweekIndex,
   subbing,
   dragging,
-  fixturesByTeam,
-  onDragStart,
-  onDragEnd,
-  onDrop,
   onOpenPicker,
   onClear,
   onCaptain,
   onTap,
+  onDragStart,
+  onDrop,
 }: PitchProps & { id: number; onPitch: boolean }) {
   const player = byId.get(id);
   if (!player) return null;
@@ -454,107 +455,116 @@ function PlayerCard({
   const index = position ? squad.picks[position].indexOf(id) : -1;
 
   const isCaptain = squad.captain === id;
-
-  // A player is "active" if they are the one being moved, whether that move
-  // started with a tap or a drag. Both produce the same highlight states so
-  // the two interactions look identical.
-  const active = subbing ?? dragging;
-  const armed = active === id;
-  const eligible = active !== null && !armed && canSubstitute(squad, active, id, byId);
-  const blocked = active !== null && !armed && !eligible;
+  const armed = subbing === id;
+  // While a substitution is armed, everyone who cannot legally swap with the
+  // armed player is dimmed. That is the whole feedback mechanism.
+  const eligible = subbing !== null && !armed && canSubstitute(squad, subbing, id, byId);
+  const blocked = subbing !== null && !armed && !eligible;
+  const dropTarget = dragging !== null && dragging !== id && canSubstitute(squad, dragging, id, byId);
 
   const points = player.proj?.[gameweekIndex] ?? 0;
 
+  /*
+   * The club's colour carries the card.
+   *
+   * A shirt photo on flat ink reads as a list; a shirt on its own club colour
+   * reads as a team sheet, and you can find your Arsenal players without
+   * reading a word. The colour is laid under a dark scrim rather than used at
+   * full strength — a pitch of twenty saturated blocks would drown out the
+   * numbers, which are the actual content.
+   */
+  const { primary } = clubColours(player.team);
+
   return (
     <div
-      draggable={!blocked}
-      onDragStart={(event) => {
-        // Firefox requires data on the transfer or the drag never starts.
-        event.dataTransfer.setData("text/plain", String(id));
-        event.dataTransfer.effectAllowed = "move";
+      draggable
+      onDragStart={(e) => {
+        e.dataTransfer.effectAllowed = "move";
         onDragStart(id);
       }}
-      onDragEnd={onDragEnd}
-      onDragOver={(event) => {
-        // preventDefault is what marks an element as a valid drop target.
-        if (eligible) {
-          event.preventDefault();
-          event.dataTransfer.dropEffect = "move";
-        }
+      onDragOver={(e) => {
+        if (dropTarget) e.preventDefault();
       }}
-      onDrop={(event) => {
-        if (!eligible) return;
-        event.preventDefault();
+      onDrop={(e) => {
+        e.preventDefault();
         onDrop(id);
       }}
-      className={`w-[5rem] sm:w-[6.25rem] border transition-all ${
+      onDragEnd={() => onDragStart(null)}
+      className={`relative w-[5.5rem] sm:w-[7rem] border transition-all cursor-grab active:cursor-grabbing ${
         armed
           ? "border-lime ring-1 ring-lime"
-          : eligible
-            ? "border-lime/70 border-dashed"
-            : "border-black/40"
-      } ${blocked ? "opacity-30" : ""} ${dragging === id ? "opacity-50" : ""} ${
-        onPitch ? "bg-ink/95" : "bg-ink"
-      } ${!blocked ? "cursor-grab active:cursor-grabbing" : ""}`}
+          : dropTarget
+            ? "border-lime border-dashed"
+            : eligible
+              ? "border-lime/70"
+              : "border-black/50"
+      } ${blocked ? "opacity-30" : ""}`}
+      style={{ backgroundColor: primary }}
     >
-      <button
-        type="button"
-        onClick={() => onTap(id)}
-        disabled={blocked}
-        className="w-full p-1.5 grid place-items-center gap-1 disabled:cursor-not-allowed"
-        title={armed ? "Tap another player to swap" : `Substitute ${player.web_name}`}
-      >
-        <PlayerPhoto playerCode={player.code} name={player.web_name} size={30} />
-        <span className="font-display font-semibold text-[0.6875rem] leading-tight truncate w-full text-center">
-          {player.web_name}
-        </span>
-        <span className="flex items-center gap-1 font-mono text-[0.5625rem] text-faint">
-          <Badge teamCode={player.team_code} team={player.team} size={10} />
-          £{player.price.toFixed(1)}
-        </span>
+      {/* Scrim: keeps the club colour readable as a tint and the text legible
+          on clubs whose colour is nearly white. */}
+      <div aria-hidden className="absolute inset-0 bg-ink/62 pointer-events-none" />
 
-        {/* The next five, so you can see the run you are buying into rather
-            than only this week's number. */}
-        <FixtureStrip
-          cells={fixturesByTeam[player.team] ?? []}
-          highlight={gameweekIndex}
-          compact={!onPitch}
-        />
-      </button>
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => onTap(id)}
+          disabled={blocked}
+          className="w-full px-1.5 pt-2 pb-1 grid place-items-center gap-1 disabled:cursor-not-allowed"
+          title={armed ? "Tap another player to swap" : `Substitute ${player.web_name}`}
+        >
+          <PlayerPhoto playerCode={player.code} name={player.web_name} size={40} />
+          <span className="font-display font-semibold text-xs leading-tight truncate w-full text-center">
+            {player.web_name}
+          </span>
+          <span className="flex items-center gap-1 font-mono text-[0.5625rem] text-chalk/70">
+            <Badge teamCode={player.team_code} team={player.team} size={11} />
+            £{player.price.toFixed(1)}
+          </span>
 
-      <div className="flex border-t border-black/40">
-        <span className="flex-1 grid place-items-center py-1 font-mono text-[0.625rem] font-bold text-lime tabular-nums">
-          {(isCaptain ? points * 2 : points).toFixed(1)}
-        </span>
-        {onPitch && (
+          {/* The next five, so you can see the run you are buying into rather
+              than only this week's number. */}
+          <FixtureStrip
+            cells={fixturesByTeam[player.team] ?? []}
+            highlight={gameweekIndex}
+            compact={!onPitch}
+          />
+        </button>
+
+        <div className="flex border-t border-black/50">
+          <span className="flex-1 grid place-items-center py-1 font-mono text-[0.6875rem] font-bold text-lime tabular-nums">
+            {(isCaptain ? points * 2 : points).toFixed(1)}
+          </span>
+          {onPitch && (
+            <button
+              type="button"
+              onClick={() => onCaptain(isCaptain ? null : id)}
+              aria-pressed={isCaptain}
+              title={isCaptain ? "Remove captaincy" : "Make captain"}
+              className={`w-6 border-l border-black/50 font-mono text-[0.625rem] font-bold transition-colors ${
+                isCaptain ? "bg-lime text-ink" : "text-chalk/60 hover:text-chalk"
+              }`}
+            >
+              C
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => onCaptain(isCaptain ? null : id)}
-            aria-pressed={isCaptain}
-            title={isCaptain ? "Remove captaincy" : "Make captain"}
-            className={`w-5 border-l border-black/40 font-mono text-[0.625rem] font-bold transition-colors ${
-              isCaptain ? "bg-lime text-ink" : "text-faint hover:text-chalk"
-            }`}
+            onClick={() => position && onOpenPicker({ position, index, onPitch })}
+            title={`Replace ${player.web_name}`}
+            className="w-6 border-l border-black/50 font-mono text-[0.625rem] text-chalk/60 hover:text-chalk transition-colors"
           >
-            C
+            ⇄
           </button>
-        )}
-        <button
-          type="button"
-          onClick={() => position && onOpenPicker({ position, index, onPitch })}
-          title={`Replace ${player.web_name}`}
-          className="w-5 border-l border-black/40 font-mono text-[0.625rem] text-faint hover:text-chalk transition-colors"
-        >
-          ⇄
-        </button>
-        <button
-          type="button"
-          onClick={() => position && onClear({ position, index, onPitch })}
-          title={`Remove ${player.web_name}`}
-          className="w-5 border-l border-black/40 font-mono text-[0.625rem] text-faint hover:text-flare transition-colors"
-        >
-          ×
-        </button>
+          <button
+            type="button"
+            onClick={() => position && onClear({ position, index, onPitch })}
+            title={`Remove ${player.web_name}`}
+            className="w-6 border-l border-black/50 font-mono text-[0.625rem] text-chalk/60 hover:text-flare transition-colors"
+          >
+            ×
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -30,11 +30,11 @@ import type { Player, Position } from "@/lib/types";
 /* The drawing box is wider than it is tall because the axis labels sit
    outside the shape and the left and right ones are the longest. A square
    viewBox clipped them to "ions / 90". */
-const WIDTH = 360;
-const HEIGHT = 300;
+const WIDTH = 420;
+const HEIGHT = 340;
 const CX = WIDTH / 2;
 const CY = HEIGHT / 2;
-const RADIUS = 92;
+const RADIUS = 112;
 const LABEL_RADIUS = 1.24;
 const RINGS = 4;
 
@@ -95,10 +95,10 @@ export function PlayerRadar({
 
   return (
     <div>
-      <div className="flex flex-col lg:flex-row items-center gap-8">
+      <div className="flex flex-col items-center gap-8">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          className="w-full max-w-[23rem] shrink-0"
+          className="w-full max-w-[34rem]"
           role="img"
           aria-label={`Radar comparing ${players.map((p) => p.web_name).join(" and ")}`}
         >
@@ -138,7 +138,7 @@ export function PlayerRadar({
                   fill={colour}
                   fillOpacity={series.length > 1 ? 0.18 : 0.3}
                   stroke={colour}
-                  strokeWidth={2}
+                  strokeWidth={2.5}
                   strokeLinejoin="round"
                   /* A second cue that does not depend on colour at all, so the
                      chart still reads for a colour-blind viewer and when two
@@ -146,7 +146,7 @@ export function PlayerRadar({
                   strokeDasharray={DASHES[seriesIndex % DASHES.length]}
                 />
                 {shape.map(([x, y], i) => (
-                  <circle key={i} cx={x} cy={y} r={3} fill={colour} />
+                  <circle key={i} cx={x} cy={y} r={3.5} fill={colour} />
                 ))}
               </g>
             );
@@ -166,8 +166,8 @@ export function PlayerRadar({
                 textAnchor={anchor}
                 dominantBaseline="middle"
                 className="font-mono"
-                fontSize={9}
-                fill="var(--color-faint)"
+                fontSize={10}
+                fill="var(--color-dim)"
               >
                 {metric?.short ?? metric?.label ?? key}
               </text>
@@ -177,7 +177,7 @@ export function PlayerRadar({
 
         {/* Read-out. The radar shows shape; the table gives the actual numbers,
             because a percentile alone never answers "how many goals". */}
-        <div className="w-full min-w-0">
+        <div className="w-full min-w-0 max-w-3xl">
           <table className="w-full border-collapse">
             <thead>
               <tr>

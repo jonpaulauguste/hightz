@@ -97,7 +97,7 @@ export function normalise(raw: unknown, byId: Map<number, Player>): Squad {
   // definition, and re-deriving it here used to wipe every starter on the way
   // back out of storage — which meant a player you had just placed on the
   // pitch reappeared on the bench.
-  return { ...squad, starters: clampStarters(squad.starters, byId) };
+  return ensureLegalXI({ ...squad, starters: clampStarters(squad.starters, byId) }, byId);
 }
 
 /**
@@ -328,9 +328,10 @@ export function ensureLegalXI(
     if (feasible && (best === null || total > best.total)) best = { ids, total };
   }
 
-  // Not enough players for any legal shape yet — leave the squad alone rather
-  // than inventing an eleven out of a half-filled bench.
-  if (best === null) return { ...squad, starters: [], captain: null };
+  // Not enough players for any legal shape yet. Leave the squad exactly as it
+  // is: a part-built eleven is the normal state while picking, and clearing it
+  // would throw away every choice made so far.
+  if (best === null) return squad;
 
   return {
     ...squad,
@@ -354,6 +355,7 @@ export function withPlayer(
   player: Player,
   byId: Map<number, Player>,
   startOnPitch: boolean,
+  gameweekIndex = 0,
 ): Squad {
   const picks: Picks = { ...squad.picks, [position]: [...squad.picks[position]] };
   const replaced = picks[position][index];
@@ -365,7 +367,9 @@ export function withPlayer(
 
   if (startOnPitch && starters.length < STARTING_XI) starters.push(player.id);
 
-  return { picks, starters, captain };
+  // Once the fifteenth player lands, an eleven becomes reachable — fill it,
+  // preserving whoever is already starting.
+  return ensureLegalXI({ picks, starters, captain }, byId, gameweekIndex);
 }
 
 export function withoutPlayer(squad: Squad, position: Position, index: number): Squad {
@@ -457,16 +461,28 @@ export function layout(
     const starting = slots.filter(
       (slot) => slot.playerId !== undefined && squad.starters.includes(slot.playerId),
     );
+    // Mutable: the pitch may need to draw from here to fill its shape.
     const benched = slots.filter(
       (slot) => slot.playerId !== undefined && !squad.starters.includes(slot.playerId),
     );
     const empty = slots.filter((slot) => slot.playerId === undefined);
 
-    // Starters take the pitch first; empty slots pad the rest of the shape so
-    // there is always somewhere to click to fill the team.
+    /*
+     * Starters take the pitch first, then empty slots, then — if the shape
+     * still is not full — players currently benched.
+     *
+     * That last fallback matters. Without it, a position whose slots are all
+     * filled but under-started could not be padded at all: the pitch came up
+     * short and the surplus sat on the bench, producing ten starters and five
+     * substitutes. The eleven and the four are structural, so the layout has
+     * to honour them whatever state the squad is in.
+     */
     const onPitch = [...starting];
     while (onPitch.length < shape[position] && empty.length > 0) {
       onPitch.push(empty.shift() as Tile);
+    }
+    while (onPitch.length < shape[position] && benched.length > 0) {
+      onPitch.push(benched.shift() as Tile);
     }
 
     // Any starter beyond what the shape allows spills to the bench. Only

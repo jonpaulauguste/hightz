@@ -62,7 +62,7 @@ export function Compare({ players }: { players: Player[] }) {
   }
 
   return (
-    <div className="grid xl:grid-cols-[minmax(0,22rem)_1fr] gap-8 xl:gap-12">
+    <div className="grid lg:grid-cols-[minmax(0,20rem)_1fr] gap-8 lg:gap-12">
       <div>
         <div className="rule pt-4 flex items-center gap-3">
           <span className="kicker">Position</span>
