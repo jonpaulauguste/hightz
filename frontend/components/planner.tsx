@@ -15,11 +15,13 @@ import {
   type Tile,
   layout,
   canSubstitute,
+  cheapestByPosition,
   emptySquad,
   normalise,
   positionOf,
   projectedPoints,
   rejectionReason,
+  reserveForEmptySlots,
   substitute,
   summarise,
   withPlayer,
@@ -61,6 +63,8 @@ export function Planner({
   fixturesByTeam: Record<string, TickerCell[][]>;
 }) {
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
+  // Floor price per position, used to reserve funds for slots still to fill.
+  const cheapest = useMemo(() => cheapestByPosition(players), [players]);
 
   const stored = squadStore.use();
   const squad = useMemo(() => normalise(stored, byId), [stored, byId]);
@@ -318,6 +322,7 @@ export function Planner({
         players={players}
         squad={squad}
         byId={byId}
+        cheapest={cheapest}
         gameweekIndex={gameweekIndex}
         onAssign={assign}
         onClose={() => setActiveSlot(null)}
@@ -575,6 +580,7 @@ function PickerPanel({
   players,
   squad,
   byId,
+  cheapest,
   gameweekIndex,
   onAssign,
   onClose,
@@ -583,6 +589,7 @@ function PickerPanel({
   players: Player[];
   squad: Squad;
   byId: Map<number, Player>;
+  cheapest: Record<Position, number>;
   gameweekIndex: number;
   onAssign: (slot: SlotRef, player: Player) => void;
   onClose: () => void;
@@ -603,14 +610,14 @@ function PickerPanel({
       )
       .map((p) => ({
         player: p,
-        reason: rejectionReason(p, slot.position, slot.index, squad, byId),
+        reason: rejectionReason(p, slot.position, slot.index, squad, byId, cheapest),
       }))
       .sort((a, b) => {
         if (!a.reason !== !b.reason) return a.reason ? 1 : -1;
         return (b.player.proj?.[gameweekIndex] ?? 0) - (a.player.proj?.[gameweekIndex] ?? 0);
       })
       .slice(0, 120);
-  }, [slot, players, query, squad, byId, gameweekIndex]);
+  }, [slot, players, query, squad, byId, cheapest, gameweekIndex]);
 
   if (!slot) {
     return (
@@ -656,6 +663,17 @@ function PickerPanel({
           className="w-full bg-ink-raised border border-line-bright px-3 py-2 text-sm placeholder:text-faint focus:border-lime focus:outline-none"
         />
       </div>
+
+      {candidates.length > 0 && candidates.every(({ reason }) => reason !== null) && (
+        <div className="px-4 py-3 border-b border-line bg-ink-raised">
+          <p className="text-sm text-chalk">Nothing here fits your budget.</p>
+          <p className="mt-1 text-xs text-dim leading-relaxed">
+            You have £{summarise(squad, byId).bank.toFixed(1)}m, and £
+            {reserveForEmptySlots(squad, cheapest, slot).toFixed(1)}m of that is needed for
+            your other empty slots. Remove or downgrade someone to free up money.
+          </p>
+        </div>
+      )}
 
       <ul className="overflow-y-auto">
         {candidates.map(({ player, reason }) => (

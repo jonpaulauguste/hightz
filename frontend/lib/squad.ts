@@ -579,6 +579,60 @@ export function summarise(squad: Squad, byId: Map<number, Player>): SquadSummary
 }
 
 /**
+ * The cheapest available player for each position.
+ *
+ * Read from the actual pool rather than hardcoded, because FPL's floor prices
+ * move between seasons and a stale constant would silently mis-price the
+ * reserve calculation below.
+ */
+export function cheapestByPosition(players: Iterable<Player>): Record<Position, number> {
+  const cheapest: Record<Position, number> = {
+    GKP: Infinity,
+    DEF: Infinity,
+    MID: Infinity,
+    FWD: Infinity,
+  };
+
+  for (const player of players) {
+    if (player.price < cheapest[player.position]) cheapest[player.position] = player.price;
+  }
+
+  for (const position of POSITIONS) {
+    if (!Number.isFinite(cheapest[position])) cheapest[position] = 0;
+  }
+
+  return cheapest;
+}
+
+/**
+ * Money that must be left untouched to fill the squad's remaining empty slots.
+ *
+ * Without this you can spend the entire budget on twelve players and then
+ * find the last three slots unfillable, with every candidate greyed out and no
+ * explanation — which is exactly the dead end this was reported as. FPL's own
+ * game reserves the floor price of each outstanding slot, and so does this.
+ *
+ * @param exclude Slot being filled right now, which is paid for separately.
+ */
+export function reserveForEmptySlots(
+  squad: Squad,
+  cheapest: Record<Position, number>,
+  exclude?: { position: Position; index: number },
+): number {
+  let reserve = 0;
+
+  for (const position of POSITIONS) {
+    squad.picks[position].forEach((id, index) => {
+      if (id !== undefined) return;
+      if (exclude && exclude.position === position && exclude.index === index) return;
+      reserve += cheapest[position];
+    });
+  }
+
+  return Math.round(reserve * 10) / 10;
+}
+
+/**
  * Why a given player cannot go into a given slot, or null if they can.
  *
  * Returning the reason rather than a boolean lets the picker grey a player out
@@ -591,6 +645,7 @@ export function rejectionReason(
   index: number,
   squad: Squad,
   byId: Map<number, Player>,
+  cheapest?: Record<Position, number>,
 ): string | null {
   if (player.position !== position) return `${player.web_name} is a ${player.position}`;
 
@@ -602,9 +657,21 @@ export function rejectionReason(
   const without = withoutPlayer(squad, position, index);
   const summary = summarise(without, byId);
 
+  const spare = Math.round((BUDGET - summary.cost) * 10) / 10;
+
   if (summary.cost + player.price > BUDGET + 1e-9) {
-    const spare = Math.round((BUDGET - summary.cost) * 10) / 10;
     return `£${player.price.toFixed(1)}m — you have £${spare.toFixed(1)}m`;
+  }
+
+  // Affordable on its own, but only if the slots still to be filled can be
+  // afforded too. Buying here at the cost of stranding three empty slots is
+  // not a legal squad, it is a dead end.
+  if (cheapest) {
+    const reserve = reserveForEmptySlots(squad, cheapest, { position, index });
+    if (summary.cost + player.price + reserve > BUDGET + 1e-9) {
+      const affordable = Math.round((spare - reserve) * 10) / 10;
+      return `£${player.price.toFixed(1)}m — only £${affordable.toFixed(1)}m spare once the rest of the squad is covered`;
+    }
   }
 
   if ((summary.clubCounts.get(player.team) ?? 0) >= MAX_PER_CLUB) {
