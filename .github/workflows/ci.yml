@@ -59,6 +59,12 @@ jobs:
         working-directory: frontend
         run: npx eslint .
 
+      - name: Test
+        working-directory: frontend
+        # Live scoring cannot be verified against a real gameweek until one is
+        # being played, so the bonus and scoring rules are pinned by tests.
+        run: npm test
+
       - name: Build
         # Also proves the committed data/exports are valid: the build reads
         # them, so a malformed export fails here rather than in production.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { ConnectTeam } from "@/components/connect-team";
+import { LiveScore } from "@/components/live-score";
+import { getGameweeks, getPlayers } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Your squad — Hightz",
@@ -24,6 +26,7 @@ export default function SquadPage() {
 
       <div className="mt-12">
         <ConnectTeam />
+        <LiveScore players={getPlayers()} gameweeks={getGameweeks()} />
       </div>
     </div>
   );

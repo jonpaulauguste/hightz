@@ -22,6 +22,11 @@ const FPL_BASE = "https://fantasy.premierleague.com/api";
 const UPSTREAM_TIMEOUT_MS = 10_000;
 const CACHE_SECONDS = 300;
 
+// Live scores move every few minutes, so they get their own much shorter
+// window. Long enough that a crowd watching the same league shares one
+// upstream request, short enough that a goal shows up while people care.
+export const LIVE_CACHE_SECONDS = 30;
+
 // Deliberately generous — this guards against a script hammering the endpoint,
 // not against a person clicking around.
 const RATE_LIMIT_REQUESTS = 30;
@@ -85,24 +90,51 @@ export function jsonError(message: string, status: number): Response {
  * @param path Path relative to the API root. Callers must have validated any
  *   interpolated values first — this function does not sanitise.
  */
-export async function fetchUpstream(path: string): Promise<Response> {
+export async function fetchUpstream(path: string, revalidate = CACHE_SECONDS): Promise<Response> {
   return fetch(`${FPL_BASE}/${path}`, {
     headers: {
       "User-Agent": "hightz/0.1 (+https://github.com/jonpaulauguste/hightz)",
       Accept: "application/json",
     },
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-    next: { revalidate: CACHE_SECONDS },
+    next: { revalidate },
   });
 }
 
 /** Standard success response with caching that mirrors the upstream. */
-export function jsonSuccess(data: unknown): Response {
+export function jsonSuccess(data: unknown, seconds = CACHE_SECONDS): Response {
   return Response.json(data, {
     headers: {
-      "Cache-Control": `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=${CACHE_SECONDS * 4}`,
+      "Cache-Control": `public, s-maxage=${seconds}, stale-while-revalidate=${seconds * 4}`,
     },
   });
+}
+
+/**
+ * Run an async job over a list, a few at a time.
+ *
+ * A live mini-league needs one upstream request per manager. Firing fifty at
+ * once is rude to an API that asks for restraint and gets us rate limited;
+ * doing them one after another takes too long for a page load. A small window
+ * is the middle.
+ */
+export async function mapWithLimit<T, R>(
+  items: T[],
+  limit: number,
+  job: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await job(items[index]);
+    }
+  });
+
+  await Promise.all(workers);
+  return results;
 }
 
 /**

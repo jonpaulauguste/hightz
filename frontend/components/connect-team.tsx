@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { setLeagueId } from "@/lib/use-league-id";
 import { setTeamId, useTeamId } from "@/lib/use-team-id";
 
 interface EntryLeague {
@@ -261,9 +263,15 @@ function TeamSummary({ entry, history }: { entry: Entry; history: Payload["histo
                 key={league.id}
                 className="flex items-baseline justify-between gap-4 py-2.5 border-b border-line"
               >
-                <span className="font-display font-semibold text-sm tracking-tight">
+                {/* Straight into the live table for that league, rather than
+                    leaving the reader to find it and pick it again. */}
+                <Link
+                  href="/leagues"
+                  onClick={() => setLeagueId(String(league.id))}
+                  className="font-display font-semibold text-sm tracking-tight hover:text-lime transition-colors"
+                >
                   {league.name}
-                </span>
+                </Link>
                 <span className="font-mono text-xs text-faint tabular-nums">
                   {league.entry_rank ? `#${league.entry_rank.toLocaleString("en-GB")}` : "—"}
                 </span>

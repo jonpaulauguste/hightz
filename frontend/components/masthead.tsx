@@ -9,8 +9,10 @@ import { CountdownChip } from "./countdown";
 const NAV = [
   { href: "/planner", label: "Planner" },
   { href: "/squad", label: "Squad" },
+  { href: "/leagues", label: "Leagues" },
   { href: "/fixtures", label: "Fixtures" },
   { href: "/players", label: "Players" },
+  { href: "/leaders", label: "Leaders" },
   { href: "/compare", label: "Compare" },
   { href: "/explore", label: "Explore" },
   { href: "/teams", label: "Teams" },

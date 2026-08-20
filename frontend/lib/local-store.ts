@@ -83,5 +83,15 @@ export function createLocalStore<T>(key: string, fallback: T) {
     return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   }
 
-  return { use, set, clear };
+  /**
+   * Read the value outside React.
+   *
+   * For event handlers and callbacks that need the current value without
+   * subscribing to it. Browser only — there is no localStorage on the server.
+   */
+  function read(): T {
+    return typeof window === "undefined" ? fallback : getSnapshot();
+  }
+
+  return { use, read, set, clear };
 }
