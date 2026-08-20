@@ -22,6 +22,7 @@ gameweeks.
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -95,10 +96,19 @@ class EvaluationResult:
         )
 
 
-def _score(
+def score_fold(
     actual: pd.Series, predicted: pd.Series, minutes: pd.Series
 ) -> tuple[float, float, float, int]:
-    """Errors for one fold: overall MAE and RMSE, plus starters-only MAE."""
+    """Errors for one fold: overall MAE and RMSE, plus starters-only MAE.
+
+    Args:
+        actual: Observed values.
+        predicted: Predicted values, indexed like `actual`.
+        minutes: Minutes played, for the starters-only split.
+
+    Returns:
+        (mae, rmse, mae_starters, n_starters).
+    """
     error = predicted - actual
     mae = float(error.abs().mean())
     rmse = float(np.sqrt((error**2).mean()))
@@ -110,50 +120,97 @@ def _score(
     return mae, rmse, mae_starters, n_starters
 
 
+@dataclass(frozen=True)
+class Split:
+    """How the walk-forward is cut.
+
+    Args:
+        min_train_gameweeks: Gameweeks that must exist before scoring starts.
+        time_column: Column that orders the data. `round` within one season;
+            `period` for a table spanning several, where four different
+            gameweek 5s would otherwise collapse into one point in time.
+    """
+
+    min_train_gameweeks: int = MIN_TRAIN_GAMEWEEKS
+    time_column: str = "round"
+
+
+# The default cut: a single season, ordered by gameweek. Safe to share because
+# Split is frozen.
+BY_GAMEWEEK = Split()
+
+# For a table spanning several seasons, built by src.features.build.
+BY_PERIOD = Split(time_column="period")
+
+
+def folds(
+    frame: pd.DataFrame, split: Split = BY_GAMEWEEK
+) -> Iterator[tuple[int, pd.DataFrame, pd.DataFrame]]:
+    """Yield (gameweek, train, test) for each step of the walk-forward.
+
+    Split out from walk_forward so that anything needing a different metric —
+    a classifier's log loss, a calibration curve — iterates the *same* splits
+    rather than re-implementing them slightly differently.
+
+    Args:
+        frame: Modelling table with a time column.
+        split: How to cut the folds.
+
+    Yields:
+        The gameweek being scored, the rows strictly before it, and its rows.
+    """
+    if frame.empty or split.time_column not in frame.columns:
+        return
+
+    time = frame[split.time_column]
+
+    for gameweek in sorted(time.dropna().unique()):
+        train = frame[time < gameweek]
+        test = frame[time == gameweek]
+
+        # Not enough history behind this gameweek to train on yet.
+        if train[split.time_column].nunique() < split.min_train_gameweeks or test.empty:
+            continue
+
+        yield int(gameweek), train, test
+
+
 def walk_forward(
     frame: pd.DataFrame,
     predict: object,
     name: str,
+    *,
     target: str = "total_points",
-    min_train_gameweeks: int = MIN_TRAIN_GAMEWEEKS,
+    split: Split = BY_GAMEWEEK,
 ) -> EvaluationResult:
     """Evaluate a prediction function by sliding forward one gameweek at a time.
 
     Args:
-        frame: Modelling table from src.features.build, with a `round` column.
+        frame: Modelling table from src.features.build, with a time column.
         predict: Callable taking (train_frame, test_frame) and returning
             predictions for the test rows. Fitting happens inside, per fold,
             so no model ever sees data from after the gameweek it predicts.
         name: Label for the result.
         target: Column being predicted.
-        min_train_gameweeks: Gameweeks that must exist before scoring starts.
+        split: How to cut the folds.
 
     Returns:
         The per-fold results and pooled metrics.
     """
     result = EvaluationResult(name=name)
-    if frame.empty or "round" not in frame.columns:
+    if frame.empty or split.time_column not in frame.columns:
         logger.warning("%s: nothing to evaluate", name)
         return result
 
-    gameweeks = sorted(frame["round"].dropna().unique())
-
-    for gameweek in gameweeks:
-        train = frame[frame["round"] < gameweek]
-        test = frame[frame["round"] == gameweek]
-
-        # Not enough history behind this gameweek to train on yet.
-        if train["round"].nunique() < min_train_gameweeks or test.empty:
-            continue
-
+    for gameweek, train, test in folds(frame, split):
         predicted = pd.Series(predict(train, test), index=test.index)  # type: ignore[operator]
-        mae, rmse, mae_starters, n_starters = _score(
+        mae, rmse, mae_starters, n_starters = score_fold(
             test[target], predicted, test.get("minutes", pd.Series(0, index=test.index))
         )
 
         result.folds.append(
             FoldResult(
-                gameweek=int(gameweek),
+                gameweek=gameweek,
                 n_train=len(train),
                 n_test=len(test),
                 mae=mae,
@@ -212,14 +269,27 @@ BASELINES = {
 }
 
 
-def evaluate_baselines(frame: pd.DataFrame) -> list[EvaluationResult]:
+def evaluate_baselines(
+    frame: pd.DataFrame,
+    *,
+    baselines: dict | None = None,
+    target: str = "total_points",
+    split: Split = BY_GAMEWEEK,
+) -> list[EvaluationResult]:
     """Run every baseline over the same walk-forward split.
 
     Args:
         frame: Modelling table from src.features.build.
+        baselines: Name to predict-function mapping. Defaults to the points
+            baselines in this module; the minutes model brings its own.
+        target: Column being predicted.
+        split: How to cut the folds.
 
     Returns:
         One result per baseline, best MAE first.
     """
-    results = [walk_forward(frame, fn, name) for name, fn in BASELINES.items()]
+    results = [
+        walk_forward(frame, fn, name, target=target, split=split)
+        for name, fn in (baselines or BASELINES).items()
+    ]
     return sorted(results, key=lambda r: (np.isnan(r.mae), r.mae))

@@ -14,6 +14,7 @@ def test_schema_creates_all_tables(db):
         "players",
         "fixtures",
         "player_gameweeks",
+        "player_gameweek_history",
         "player_seasons",
     }
     assert all(count == 0 for count in counts.values())

@@ -48,6 +48,10 @@ ROLLING_COLUMNS = [
 # What the model predicts.
 TARGET = "total_points"
 
+# The four positions that describe a footballer. Anything else in the data is
+# not one — see load_history().
+PLAYER_POSITIONS = ("GKP", "DEF", "MID", "FWD")
+
 
 def load_gameweeks(conn: sqlite3.Connection) -> pd.DataFrame:
     """Read per-gameweek history joined to player and fixture context.
@@ -139,12 +143,19 @@ def add_availability_features(frame: pd.DataFrame) -> pd.DataFrame:
         frame: Frame with lagged minutes columns already added.
 
     Returns:
-        The frame with `started_last3`, `minutes_share_last3` and `is_home`.
+        The frame with `minutes_last`, `started_last3`, `minutes_share_last3`
+        and `is_home`.
     """
     if frame.empty:
         return frame
 
     grouped = frame.groupby("player_id", sort=False)
+
+    if "minutes" in frame.columns:
+        # Last week alone, not averaged. A player dropped for one game and a
+        # player easing back from injury have the same three-game mean and very
+        # different next weeks; only the most recent match separates them.
+        frame["minutes_last"] = grouped["minutes"].shift(1)
 
     if "starts" in frame.columns:
         previous_starts = grouped["starts"].shift(1)
@@ -231,6 +242,7 @@ def feature_columns(frame: pd.DataFrame) -> list[str]:
     safe_suffixes = tuple(f"_last{w}" for w in ROLLING_WINDOWS)
     explicit = {
         "games_played",
+        "minutes_last",
         "started_last3",
         "minutes_share_last3",
         "is_home",
@@ -243,3 +255,95 @@ def feature_columns(frame: pd.DataFrame) -> list[str]:
         for column in frame.columns
         if column.endswith(safe_suffixes) or column.startswith("career_") or column in explicit
     ]
+
+
+# --- Multi-season history -------------------------------------------------
+#
+# Everything above works on the current season, straight from the API. The
+# functions below do the same job for the imported archive of completed
+# seasons, which is the only way to have a training set before the season in
+# progress has produced one.
+
+
+def load_history(conn: sqlite3.Connection, seasons: tuple[str, ...] | None = None) -> pd.DataFrame:
+    """Read imported past-season history, shaped like the live table.
+
+    The archive is renamed rather than special-cased: `element` becomes a
+    season-scoped `player_id`, so every feature function above works on this
+    frame unchanged. That matters more than it looks — one code path means the
+    no-leakage guarantee is tested once and holds for both.
+
+    Args:
+        conn: Open connection to fpl.db.
+        seasons: Restrict to these season labels. Defaults to everything
+            imported.
+
+    Returns:
+        One row per player per match, with `season` and a `period` column that
+        orders gameweeks across season boundaries.
+    """
+    query = "SELECT * FROM player_gameweek_history"
+    params: tuple[str, ...] = ()
+
+    if seasons:
+        placeholders = ", ".join("?" for _ in seasons)
+        query += f" WHERE season IN ({placeholders})"
+        params = seasons
+
+    frame = pd.read_sql(f"{query} ORDER BY season, element, round", conn, params=params)
+
+    if frame.empty:
+        logger.warning("player_gameweek_history is empty — run scripts.import_history")
+        return frame
+
+    # 2024-25 introduced the Assistant Manager chip, which made *managers*
+    # pickable assets with position "AM". They are not footballers, they have
+    # no minutes, and leaving them in would train the model on 322 rows of a
+    # different game entirely.
+    if "position" in frame.columns:
+        managers = ~frame["position"].isin(PLAYER_POSITIONS)
+        if managers.any():
+            logger.info(
+                "dropped %d non-player rows (%s)",
+                int(managers.sum()),
+                ", ".join(sorted(frame.loc[managers, "position"].unique())),
+            )
+            frame = frame[~managers].copy()
+
+    start_year = frame["season"].str.slice(0, 4).astype(int)
+    frame["player_id"] = start_year * 100_000 + frame["element"]
+
+    # A single monotonic clock across seasons, so a walk-forward split can run
+    # from August 2022 to May 2026 without treating four different gameweek 5s
+    # as the same point in time.
+    frame["period"] = (start_year - start_year.min()) * 100 + frame["round"]
+
+    return frame
+
+
+def build_history_table(
+    conn: sqlite3.Connection, seasons: tuple[str, ...] | None = None
+) -> pd.DataFrame:
+    """Build a modelling table from past-season history.
+
+    Args:
+        conn: Open connection to fpl.db.
+        seasons: Restrict to these season labels.
+
+    Returns:
+        One row per player-gameweek with backward-looking features, ordered by
+        `period`. First appearances are dropped, as in build_training_table().
+    """
+    frame = load_history(conn, seasons)
+    if frame.empty:
+        return frame
+
+    frame = add_lagged_features(frame)
+    frame = add_availability_features(frame)
+    frame = add_fixture_features(frame)
+
+    before = len(frame)
+    frame = frame[frame["games_played"] > 0].copy()
+    logger.info("dropped %d first-appearance rows with no history", before - len(frame))
+
+    return frame.sort_values(["period", "player_id"]).reset_index(drop=True)

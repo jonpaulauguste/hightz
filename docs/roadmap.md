@@ -30,13 +30,14 @@
 - [ ] Frontend build order: fixtures/ticker → player database → price watch
 
 ## Phase 3 — First model (2-3 weeks)
-- [ ] Define the prediction target (next-GW points)
-- [ ] Create train/test split respecting time ordering
-- [ ] Build a naive baseline (rolling average)
-- [ ] Train linear regression
-- [ ] Train random forest
-- [ ] Evaluate with MAE/RMSE, compare to baseline
-- [ ] Log experiments in model-log.md
+- [x] Define the prediction target — minutes first, points second (per the EDA)
+- [x] Create train/test split respecting time ordering (walk-forward)
+- [x] Build naive baselines (last match, rolling average, positional mean)
+- [x] Import past-season history — the current season had zero rows to train on
+- [x] Train the minutes model (gradient-boosted, three-class)
+- [x] Evaluate with MAE/RMSE and calibration, compare to baselines
+- [x] Log experiments in model-log.md
+- [ ] Expected points, built on top of P(60+ minutes)
 
 ## Phase 4 — Model iteration (2-4 weeks)
 - [ ] Feature engineering: fixture difficulty, home/away, minutes reliability

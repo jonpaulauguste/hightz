@@ -96,16 +96,29 @@ The FPL API only exposes the **current** season. `/element-summary/{id}/` gives 
 player's gameweek-by-gameweek history for this season and nothing before it. A
 model trained on one season of ~380 matches will be thin.
 
-This is an open decision for Phase 3. Options:
-- **Accumulate:** keep running the pipeline and archiving snapshots, building
-  history over time. Free and self-contained, but slow to pay off.
-- **Import past seasons** from a public archive of FPL data (several exist on
-  GitHub as CSVs going back to 2016/17). Much more training data immediately, at
-  the cost of a second data source to validate and keep aligned with the API
-  schema, which has changed between seasons.
+**Decided (Phase 3): import past seasons.** The plan had been to prove the
+pipeline on the current season and import history later, when more data became
+the blocker. It became the blocker immediately: the season had not started, so
+there were zero training rows and no model could be evaluated at all.
 
-Recommendation: build and evaluate on the current season first so the pipeline is
-proven, then import past seasons in Phase 4 when more data is the actual blocker.
+`src/ingestion/archive.py` imports per-gameweek history for 2022-23 to 2025-26
+from an MIT-licensed community archive of the same endpoints
+(https://github.com/vaastav/Fantasy-Premier-League) — about 110,000
+player-gameweeks. Three decisions worth recording:
+
+- **Its own table.** `player_gameweek_history` is separate from
+  `player_gameweeks`. The rows are second-hand and should be able to say so, and
+  FPL reassigns element ids every summer, so the archive's `element` cannot be
+  joined to `players(id)` the way the live table can.
+- **2022-23 is the cut-off.** Earlier files exist, but the EDA found expected
+  goals are exactly zero before 2022-23. Rows whose most valuable features are
+  all null are worse than no rows.
+- **Completed seasons only.** The season in progress comes from the API. Loading
+  it from both sources would give every current gameweek two versions of the
+  truth.
+
+The alternative — accumulating snapshots week by week — still happens, and stays
+the long-run plan for data the archive does not carry.
 
 ### Train/test split strategy
 FPL data is sequential — you can't randomly split because future gameweeks would leak into training. We use a **walk-forward** split: train on GW 1-N, test on GW N+1, then slide the window forward. This mirrors how the model would actually be used (predicting the next gameweek from past data).

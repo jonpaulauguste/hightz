@@ -239,3 +239,63 @@ CREATE TABLE IF NOT EXISTS player_seasons (
     clearances_blocks_interceptions INTEGER,
     PRIMARY KEY (player_id, season_name)
 );
+
+-- Per-gameweek history for *completed past seasons*, imported from the
+-- community archive rather than the FPL API, which serves per-gameweek history
+-- only for the season in progress.
+--
+-- Kept in its own table rather than merged into player_gameweeks for two
+-- reasons. First, provenance: these rows come from a third party and a model
+-- trained on them should be able to say so. Second, identity: FPL reassigns
+-- element ids every season, so `element` here is unique only within a season
+-- and cannot be joined to players(id) the way player_gameweeks can.
+CREATE TABLE IF NOT EXISTS player_gameweek_history (
+    season                     TEXT NOT NULL,
+    element                    INTEGER NOT NULL,
+    fixture                    INTEGER NOT NULL,
+    round                      INTEGER,
+    name                       TEXT,
+    position                   TEXT,
+    team                       TEXT,
+    opponent_team              INTEGER,
+    was_home                   INTEGER,
+    kickoff_time               TEXT,
+    minutes                    INTEGER,
+    starts                     INTEGER,
+    total_points               INTEGER,
+    goals_scored               INTEGER,
+    assists                    INTEGER,
+    clean_sheets               INTEGER,
+    goals_conceded             INTEGER,
+    own_goals                  INTEGER,
+    penalties_saved            INTEGER,
+    penalties_missed           INTEGER,
+    yellow_cards               INTEGER,
+    red_cards                  INTEGER,
+    saves                      INTEGER,
+    bonus                      INTEGER,
+    bps                        INTEGER,
+    influence                  REAL,
+    creativity                 REAL,
+    threat                     REAL,
+    ict_index                  REAL,
+    expected_goals             REAL,
+    expected_assists           REAL,
+    expected_goal_involvements REAL,
+    expected_goals_conceded    REAL,
+    defensive_contribution     INTEGER,
+    tackles                    INTEGER,
+    recoveries                 INTEGER,
+    clearances_blocks_interceptions INTEGER,
+    value                      INTEGER,
+    selected                   INTEGER,
+    transfers_in               INTEGER,
+    transfers_out              INTEGER,
+    transfers_balance          INTEGER,
+    -- Element ids are reassigned between seasons, so the season is part of the
+    -- key. Within a season a player meets each fixture once.
+    PRIMARY KEY (season, element, fixture)
+);
+
+CREATE INDEX IF NOT EXISTS idx_pgwh_season_round ON player_gameweek_history(season, round);
+CREATE INDEX IF NOT EXISTS idx_pgwh_element ON player_gameweek_history(season, element);

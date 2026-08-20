@@ -13,8 +13,10 @@ import pytest
 from src.features.build import (
     ROLLING_WINDOWS,
     add_lagged_features,
+    build_history_table,
     build_training_table,
     feature_columns,
+    load_history,
 )
 from src.ingestion import database, transform
 
@@ -147,3 +149,79 @@ def test_build_runs_against_a_real_schema(db, bootstrap, fixtures, element_summa
     assert frame["round"].item() == 2
     assert frame["total_points_last3"].item() == 8.0
     assert frame["total_points"].item() == 2.0
+
+
+# --- Multi-season history --------------------------------------------------
+
+
+def history_rows(season: str, position: str = "MID", element: int = 1) -> pd.DataFrame:
+    """Three gameweeks of archive-shaped history for one player."""
+    return pd.DataFrame(
+        {
+            "season": season,
+            "element": element,
+            "fixture": [1, 2, 3],
+            "round": [1, 2, 3],
+            "position": position,
+            "minutes": [90, 45, 0],
+            "starts": [1, 0, 0],
+            "total_points": [6, 2, 0],
+            "was_home": [1, 0, 1],
+        }
+    )
+
+
+def test_managers_are_not_treated_as_footballers(db):
+    """The Assistant Manager chip made managers pickable assets with position AM.
+
+    They have no minutes and no relationship to anything the model predicts, so
+    they have to be removed before they become 322 rows of a different game.
+    """
+    database.upsert(db, "player_gameweek_history", history_rows("2024-25", position="AM"))
+    database.upsert(
+        db, "player_gameweek_history", history_rows("2024-25", position="MID", element=2)
+    )
+
+    frame = load_history(db)
+
+    assert frame["position"].unique().tolist() == ["MID"]
+
+
+def test_the_same_element_id_in_two_seasons_is_two_players(db):
+    """FPL reassigns ids every summer; splicing the careers would be invisible."""
+    database.upsert(db, "player_gameweek_history", history_rows("2023-24"))
+    database.upsert(db, "player_gameweek_history", history_rows("2024-25"))
+
+    frame = load_history(db)
+
+    assert frame["player_id"].nunique() == 2
+
+
+def test_period_orders_gameweeks_across_seasons(db):
+    """Gameweek 3 of 2023-24 must sort before gameweek 1 of 2024-25."""
+    database.upsert(db, "player_gameweek_history", history_rows("2023-24"))
+    database.upsert(db, "player_gameweek_history", history_rows("2024-25"))
+
+    frame = load_history(db)
+    earlier = frame.loc[frame["season"] == "2023-24", "period"].max()
+    later = frame.loc[frame["season"] == "2024-25", "period"].min()
+
+    assert earlier < later
+
+
+def test_form_never_carries_across_a_season_boundary(db):
+    """Last May's minutes are not this August's form — different squad, different player."""
+    database.upsert(db, "player_gameweek_history", history_rows("2023-24"))
+    database.upsert(db, "player_gameweek_history", history_rows("2024-25"))
+
+    frame = build_history_table(db)
+    first_of_new_season = frame[(frame["season"] == "2024-25") & (frame["round"] == 2)]
+
+    # Round 2 is the first row kept (round 1 has no history), and its three-game
+    # mean must see only round 1 of its own season.
+    assert first_of_new_season["minutes_last3"].iloc[0] == 90
+
+
+def test_empty_history_returns_empty_without_raising(db):
+    assert load_history(db).empty
+    assert build_history_table(db).empty

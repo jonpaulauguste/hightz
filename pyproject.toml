@@ -22,7 +22,8 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 # Tests do not need docstrings on every function; the test name is the doc.
-"tests/*" = ["D103", "ANN001", "ANN201", "PLR2004"]
+# Stub doubles inside tests do not need annotations either.
+"tests/*" = ["D103", "ANN001", "ANN002", "ANN003", "ANN201", "ANN202", "PLR2004"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

@@ -74,6 +74,20 @@ python scripts/export_data.py snapshot   # price/transfer state (committed)
 python scripts/export_data.py full       # snapshot + frontend exports
 ```
 
+### Modelling
+
+```bash
+python -m scripts.import_history        # past-season history to train on (once)
+python -m scripts.evaluate_model --history   # points baselines a model must beat
+python -m scripts.train_minutes              # minutes model, walk-forward
+```
+
+The FPL API only serves per-gameweek history for the season in progress, so
+`import_history` pulls four completed seasons (~110,000 player-gameweeks) from
+an MIT-licensed community archive into their own table. Downloads are cached
+under `data/raw/archive/` and never committed. See
+[docs/model-log.md](docs/model-log.md) for results.
+
 ### Automation
 
 Three GitHub Actions workflows run this without intervention:

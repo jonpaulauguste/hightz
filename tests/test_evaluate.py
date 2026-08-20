@@ -12,6 +12,7 @@ import pytest
 from src.models.evaluate import (
     EvaluationResult,
     FoldResult,
+    Split,
     baseline_last3,
     baseline_zero,
     evaluate_baselines,
@@ -81,7 +82,7 @@ def test_each_fold_scores_exactly_one_gameweek():
 def test_early_gameweeks_are_skipped_until_enough_history():
     """Scoring GW1 against nothing would be meaningless, so it is not scored."""
     frame = modelling_frame(gameweeks=8)
-    result = walk_forward(frame, baseline_zero, "zero", min_train_gameweeks=3)
+    result = walk_forward(frame, baseline_zero, "zero", split=Split(min_train_gameweeks=3))
 
     assert result.folds
     assert min(f.gameweek for f in result.folds) >= 4
