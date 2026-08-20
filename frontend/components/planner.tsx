@@ -11,6 +11,8 @@ import {
   SQUAD_SHAPE,
   STARTING_XI,
   type Squad,
+  type Tile,
+  layout,
   canSubstitute,
   emptySquad,
   normalise,
@@ -35,10 +37,11 @@ interface Pick {
   is_captain: boolean;
 }
 
-/** Which slot the picker is filling. */
+/** Which slot the picker is filling, and whether it is on the pitch. */
 interface SlotRef {
   position: Position;
   index: number;
+  onPitch: boolean;
 }
 
 export function Planner({
@@ -79,13 +82,13 @@ export function Planner({
   }
 
   function assign(slot: SlotRef, player: Player) {
-    save(withPlayer(squad, slot.position, slot.index, player, byId, gameweekIndex));
+    save(withPlayer(squad, slot.position, slot.index, player, byId, slot.onPitch));
     setActiveSlot(null);
     setSubbing(null);
   }
 
   function clearSlot(slot: SlotRef) {
-    save(withoutPlayer(squad, slot.position, slot.index, byId, gameweekIndex));
+    save(withoutPlayer(squad, slot.position, slot.index));
     setSubbing(null);
   }
 
@@ -106,6 +109,11 @@ export function Planner({
   }
 
   function tapPlayer(id: number) {
+    // Substitutions need a legal eleven to swap within. Before the squad is
+    // complete, tapping arms nothing — there is nothing valid to swap with —
+    // so the click is left to the explicit replace and remove buttons.
+    if (squad.starters.length < STARTING_XI) return;
+
     if (subbing === null) {
       setSubbing(id);
       return;
@@ -161,7 +169,7 @@ export function Planner({
         const index = cursor[player.position];
         if (index >= SQUAD_SHAPE[player.position]) continue;
         cursor[player.position] += 1;
-        next = withPlayer(next, player.position, index, player, byId);
+        next = withPlayer(next, player.position, index, player, byId, false);
       }
 
       const starterIds = picks
@@ -346,103 +354,55 @@ interface PitchProps {
 function Pitch(props: PitchProps) {
   const { squad, byId } = props;
 
-  // Rows are built from who is actually starting, so the shape on screen is
-  // the shape of the team rather than a fixed template.
-  const starterRows = POSITIONS.map((position) =>
-    squad.starters
-      .filter((id) => byId.get(id)?.position === position)
-      .map((id) => ({ id, position })),
-  );
-
-  // Empty slots still need somewhere to live. Any unfilled slot for a position
-  // is offered on the pitch row while there is room in the eleven.
-  const emptySlots: Record<Position, number[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
-  for (const position of POSITIONS) {
-    squad.picks[position].forEach((id, index) => {
-      if (id === undefined) emptySlots[position].push(index);
-    });
-  }
-
-  const roomInXI = squad.starters.length < STARTING_XI;
-
-  /**
-   * The bench is always exactly four tiles: one keeper, three outfield.
-   *
-   * FPL's squad is always 2 GKP / 5 DEF / 5 MID / 3 FWD = 15, and the starting
-   * eleven is always 11, so the bench is always the remaining four — never
-   * more, never fewer, even mid-build with an incomplete squad. Earlier this
-   * rendered every unfilled slot on the bench, which meant a half-built squad
-   * showed a dozen placeholders instead of four.
-   *
-   * One slot comes from GKP (there are always at least one non-starting GKP
-   * slot, since starters can include at most one keeper), then up to three
-   * more from DEF, MID, FWD in that order — filled players first in each
-   * position's own slot order, so an actual bench player never gets bumped by
-   * an empty slot ahead of them.
-   */
-  const benchSlots: Array<{ position: Position; index: number }> = [];
-  for (const position of POSITIONS) {
-    const cap = position === "GKP" ? 1 : 4 - benchSlots.length;
-    const indices = squad.picks[position]
-      .map((id, index) => ({ id, index }))
-      .filter(({ id }) => id === undefined || !squad.starters.includes(id))
-      .map(({ index }) => index)
-      .slice(0, cap);
-
-    for (const index of indices) benchSlots.push({ position, index });
-  }
+  // Eleven pitch tiles and four bench tiles, always — filled or empty.
+  const { pitch, bench } = layout(squad, byId);
 
   return (
     <div className="mt-6">
-      <div className="pitch border border-line p-4 sm:p-8 space-y-6 sm:space-y-10">
+      <div className="pitch border border-line p-4 sm:p-8 space-y-5 sm:space-y-8">
         <div aria-hidden className="pitch-box top-0 h-[13%] w-[46%]" />
         <div aria-hidden className="pitch-box top-0 h-[5.5%] w-[22%]" />
 
-        {POSITIONS.map((position, row) => {
-          const starters = starterRows[row];
-          // Offer at most one empty slot per row, so an unfilled squad does not
-          // render fifteen placeholders on the grass.
-          const placeholder = roomInXI ? emptySlots[position][0] : undefined;
-          if (starters.length === 0 && placeholder === undefined) return null;
-
-          return (
-            <div key={position} className="relative flex justify-center gap-2 sm:gap-3">
-              {starters.map(({ id }) => (
-                <PlayerCard key={id} id={id} onPitch {...props} />
-              ))}
-              {placeholder !== undefined && (
-                <EmptyCard
-                  key={`${position}-${placeholder}`}
-                  position={position}
-                  onClick={() => props.onOpenPicker({ position, index: placeholder })}
-                  onPitch
-                />
-              )}
-            </div>
-          );
-        })}
+        {POSITIONS.map((position) => (
+          <div key={position} className="relative flex justify-center gap-2 sm:gap-3">
+            {pitch[position].map((tile) => (
+              <TileCard key={`${tile.position}-${tile.index}`} tile={tile} {...props} />
+            ))}
+          </div>
+        ))}
       </div>
 
       <div className="mt-2 border border-line bg-ink-raised p-4">
         <div className="kicker mb-3">Bench</div>
         <div className="flex justify-center gap-2 sm:gap-3">
-          {benchSlots.map(({ position, index }) => {
-            const id = squad.picks[position][index];
-            return id !== undefined ? (
-              <PlayerCard key={`${position}-${index}`} id={id} onPitch={false} {...props} />
-            ) : (
-              <EmptyCard
-                key={`${position}-${index}`}
-                position={position}
-                onClick={() => props.onOpenPicker({ position, index })}
-                onPitch={false}
-              />
-            );
-          })}
+          {bench.map((tile) => (
+            <TileCard key={`${tile.position}-${tile.index}`} tile={tile} {...props} />
+          ))}
         </div>
       </div>
     </div>
   );
+}
+
+/** Renders a squad slot: the player in it, or an empty shirt to fill. */
+function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
+  if (tile.playerId === undefined) {
+    return (
+      <EmptyCard
+        position={tile.position}
+        onPitch={tile.onPitch}
+        onClick={() =>
+          props.onOpenPicker({
+            position: tile.position,
+            index: tile.index,
+            onPitch: tile.onPitch,
+          })
+        }
+      />
+    );
+  }
+
+  return <PlayerCard id={tile.playerId} onPitch={tile.onPitch} {...props} />;
 }
 
 function EmptyCard({
@@ -581,7 +541,7 @@ function PlayerCard({
         )}
         <button
           type="button"
-          onClick={() => position && onOpenPicker({ position, index })}
+          onClick={() => position && onOpenPicker({ position, index, onPitch })}
           title={`Replace ${player.web_name}`}
           className="w-5 border-l border-black/40 font-mono text-[0.625rem] text-faint hover:text-chalk transition-colors"
         >
@@ -589,7 +549,7 @@ function PlayerCard({
         </button>
         <button
           type="button"
-          onClick={() => position && onClear({ position, index })}
+          onClick={() => position && onClear({ position, index, onPitch })}
           title={`Remove ${player.web_name}`}
           className="w-5 border-l border-black/40 font-mono text-[0.625rem] text-faint hover:text-flare transition-colors"
         >

@@ -286,9 +286,10 @@ export function ensureLegalXI(
 /**
  * Add a player to a slot.
  *
- * The starting eleven is repaired afterwards rather than patched here: working
- * out whether one more player can legally start requires knowing the whole
- * shape, which is exactly what ensureLegalXI already does.
+ * `startOnPitch` comes from the tile that was clicked: filling a shirt on the
+ * grass starts the player, filling a bench tile does not. That is more
+ * predictable than inferring intent, and the layout already guarantees the
+ * tile is legal for the current shape.
  */
 export function withPlayer(
   squad: Squad,
@@ -296,7 +297,7 @@ export function withPlayer(
   index: number,
   player: Player,
   byId: Map<number, Player>,
-  gameweekIndex = 0,
+  startOnPitch: boolean,
 ): Squad {
   const picks: Picks = { ...squad.picks, [position]: [...squad.picks[position]] };
   const replaced = picks[position][index];
@@ -306,33 +307,121 @@ export function withPlayer(
   const starters = squad.starters.filter((id) => id !== replaced && id !== player.id);
   const captain = squad.captain === replaced ? null : squad.captain;
 
-  // A straight replacement inherits the outgoing player's place in the eleven.
-  const wasStarting = replaced !== undefined && squad.starters.includes(replaced);
-  if (wasStarting) starters.push(player.id);
+  if (startOnPitch && starters.length < STARTING_XI) starters.push(player.id);
 
-  return ensureLegalXI({ picks, starters, captain }, byId, gameweekIndex);
+  return { picks, starters, captain };
 }
 
-export function withoutPlayer(
-  squad: Squad,
-  position: Position,
-  index: number,
-  byId: Map<number, Player>,
-  gameweekIndex = 0,
-): Squad {
+export function withoutPlayer(squad: Squad, position: Position, index: number): Squad {
   const picks: Picks = { ...squad.picks, [position]: [...squad.picks[position]] };
   const removed = picks[position][index];
   picks[position][index] = undefined;
 
-  return ensureLegalXI(
-    {
-      picks,
-      starters: squad.starters.filter((id) => id !== removed),
-      captain: squad.captain === removed ? null : squad.captain,
-    },
-    byId,
-    gameweekIndex,
+  // Deliberately not re-picking the eleven here. Removing someone should leave
+  // an empty shirt exactly where they were, not reshuffle the whole team.
+  return {
+    picks,
+    starters: squad.starters.filter((id) => id !== removed),
+    captain: squad.captain === removed ? null : squad.captain,
+  };
+}
+
+/**
+ * The shape an empty or half-built squad is laid out in.
+ *
+ * 4-4-2 purely because it is the most familiar; nothing depends on it. As soon
+ * as eleven players are starting, the real formation takes over.
+ */
+export const DEFAULT_SHAPE: Formation = { GKP: 1, DEF: 4, MID: 4, FWD: 2 };
+
+/**
+ * The shape to lay the pitch out in right now.
+ *
+ * Once eleven are starting this is simply their formation. Before that, it is
+ * the legal shape that accommodates whoever is already on the pitch with the
+ * least slack — so adding players rearranges the layout as little as possible
+ * rather than snapping back to a default on every click.
+ */
+export function currentShape(squad: Squad, byId: Map<number, Player>): Formation {
+  const counts = formationOf(squad, byId);
+  if (isLegalFormation(counts)) return counts;
+
+  const fits = LEGAL_FORMATIONS.filter((shape) =>
+    POSITIONS.every((position) => shape[position] >= counts[position]),
   );
+  if (fits.length === 0) return DEFAULT_SHAPE;
+
+  const slack = (shape: Formation) =>
+    POSITIONS.reduce((sum, p) => sum + (shape[p] - counts[p]), 0);
+  const distanceFromDefault = (shape: Formation) =>
+    POSITIONS.reduce((sum, p) => sum + Math.abs(shape[p] - DEFAULT_SHAPE[p]), 0);
+
+  return fits.sort(
+    (a, b) => slack(a) - slack(b) || distanceFromDefault(a) - distanceFromDefault(b),
+  )[0];
+}
+
+/** One tile on the pitch or bench: a squad slot, filled or empty. */
+export interface Tile {
+  position: Position;
+  /** Index of this slot within its position group. */
+  index: number;
+  playerId?: number;
+  onPitch: boolean;
+}
+
+/**
+ * Arrange the fifteen squad slots into eleven pitch tiles and four bench tiles.
+ *
+ * This fixes a real bug: the pitch used to render only the slots that happened
+ * to be filled plus one placeholder per row, so an empty squad showed three
+ * boxes instead of fifteen and there was no way to build a full team.
+ *
+ * Every slot appears exactly once, and the counts are structural rather than
+ * incidental: the shape puts N of each position on the pitch, and the squad
+ * always holds 2/5/5/3, so the bench is always the remaining four — one keeper
+ * and three outfield, whatever the formation.
+ */
+export function layout(
+  squad: Squad,
+  byId: Map<number, Player>,
+): { pitch: Record<Position, Tile[]>; bench: Tile[] } {
+  const shape = currentShape(squad, byId);
+  const pitch = {} as Record<Position, Tile[]>;
+  const bench: Tile[] = [];
+
+  for (const position of POSITIONS) {
+    const slots: Tile[] = squad.picks[position].map((playerId, index) => ({
+      position,
+      index,
+      playerId,
+      onPitch: false,
+    }));
+
+    const starting = slots.filter(
+      (slot) => slot.playerId !== undefined && squad.starters.includes(slot.playerId),
+    );
+    const benched = slots.filter(
+      (slot) => slot.playerId !== undefined && !squad.starters.includes(slot.playerId),
+    );
+    const empty = slots.filter((slot) => slot.playerId === undefined);
+
+    // Starters take the pitch first; empty slots pad the rest of the shape so
+    // there is always somewhere to click to fill the team.
+    const onPitch = [...starting];
+    while (onPitch.length < shape[position] && empty.length > 0) {
+      onPitch.push(empty.shift() as Tile);
+    }
+
+    // Any starter beyond what the shape allows spills to the bench. Only
+    // reachable from a squad loaded out of storage in an odd state.
+    const spill = onPitch.splice(shape[position]);
+
+    pitch[position] = onPitch.map((tile) => ({ ...tile, onPitch: true }));
+    bench.push(...spill, ...benched, ...empty);
+  }
+
+  return { pitch, bench };
 }
 
 export interface SquadSummary {
@@ -397,7 +486,7 @@ export function rejectionReason(
     return "Already in your squad";
   }
 
-  const without = withoutPlayer(squad, position, index, byId);
+  const without = withoutPlayer(squad, position, index);
   const summary = summarise(without, byId);
 
   if (summary.cost + player.price > BUDGET + 1e-9) {
