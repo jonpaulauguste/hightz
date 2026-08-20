@@ -2,7 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PlayerTable } from "@/components/player-table";
-import { getPlayers, getTeams } from "@/lib/data";
+import {
+  buildTicker,
+  getFixtures,
+  getGameweeks,
+  getNextGameweek,
+  getPlayers,
+  getTeams,
+} from "@/lib/data";
+import type { TickerCell } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Players — Hightz",
@@ -12,7 +20,24 @@ export const metadata: Metadata = {
 
 export default function PlayersPage() {
   const players = getPlayers();
-  const teams = getTeams()
+  const allTeams = getTeams();
+  const gameweeks = getGameweeks();
+  const nextGameweek = getNextGameweek();
+
+  const horizon = gameweeks
+    .filter((gw) => (nextGameweek ? gw.id >= nextGameweek.id : gw.finished === 0))
+    .map((gw) => gw.id)
+    .slice(0, 5);
+
+  const grid = buildTicker(getFixtures(), allTeams, horizon);
+  const fixturesByTeam: Record<string, TickerCell[][]> = Object.fromEntries(
+    allTeams.map((team) => [
+      team.short_name,
+      horizon.map((gw) => grid.get(team.short_name)?.get(gw) ?? []),
+    ]),
+  );
+
+  const teams = allTeams
     .map((t) => t.short_name)
     .sort();
 
@@ -45,7 +70,7 @@ export default function PlayersPage() {
       </p>
 
       <div className="mt-10">
-        <PlayerTable players={players} teams={teams} />
+        <PlayerTable players={players} teams={teams} fixturesByTeam={fixturesByTeam} />
       </div>
     </div>
   );

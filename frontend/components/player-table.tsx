@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
-import type { Player, Position } from "@/lib/types";
+import { PlayerDetail } from "@/components/player-detail";
+import type { Player, Position, TickerCell } from "@/lib/types";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 
@@ -96,7 +97,19 @@ function statusMark(player: Row) {
 /** Players with the projection flattened to a sortable scalar. */
 type Row = Player & { proj5: number };
 
-export function PlayerTable({ players, teams }: { players: Player[]; teams: string[] }) {
+export function PlayerTable({
+  players,
+  teams,
+  fixturesByTeam,
+}: {
+  players: Player[];
+  teams: string[];
+  /** club short name -> upcoming fixtures, for the expanded row. */
+  fixturesByTeam?: Record<string, TickerCell[][]>;
+}) {
+  // Which row is open. Only one at a time — several expanded rows at once
+  // makes the table impossible to scan, which is the whole point of it.
+  const [expanded, setExpanded] = useState<number | null>(null);
   const rows: Row[] = useMemo(
     () => players.map((p) => ({ ...p, proj5: (p.proj ?? []).reduce((a, b) => a + b, 0) })),
     [players],
@@ -230,7 +243,14 @@ export function PlayerTable({ players, teams }: { players: Player[]; teams: stri
           </thead>
           <tbody>
             {visible.slice(0, 250).map((player) => (
-              <tr key={player.id} className="group hover:bg-ink-raised transition-colors">
+              <Fragment key={player.id}>
+              <tr
+                onClick={() => setExpanded(expanded === player.id ? null : player.id)}
+                aria-expanded={expanded === player.id}
+                className={`group cursor-pointer transition-colors ${
+                  expanded === player.id ? "bg-ink-raised" : "hover:bg-ink-raised"
+                }`}
+              >
                 <th
                   scope="row"
                   className="sticky left-0 z-10 bg-ink group-hover:bg-ink-raised text-left px-3 py-2 border-b border-r border-line transition-colors"
@@ -270,6 +290,19 @@ export function PlayerTable({ players, teams }: { players: Player[]; teams: stri
                   );
                 })}
               </tr>
+
+              {expanded === player.id && (
+                <tr>
+                  <td colSpan={COLUMNS.length + 1} className="p-0">
+                    <PlayerDetail
+                      player={player}
+                      allPlayers={players}
+                      fixtures={fixturesByTeam?.[player.team]}
+                    />
+                  </td>
+                </tr>
+              )}
+              </Fragment>
             ))}
           </tbody>
         </table>
