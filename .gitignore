@@ -63,3 +63,10 @@ htmlcov/
 *.key
 *credentials*
 secrets.json
+
+# Local AI assistant instructions — kept out of the repository
+CLAUDE.md
+AGENTS.md
+docs/claude-prompts.md
+frontend/CLAUDE.md
+frontend/AGENTS.md
