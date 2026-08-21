@@ -46,54 +46,97 @@ const getSnapshot = () => currentSecond;
 // hydration mismatch.
 const getServerSnapshot = () => null;
 
+/**
+ * The shared clock, in whole seconds. Null on the server.
+ *
+ * Exported so anything that needs to know what time it is — which gameweek is
+ * next, whether a deadline has passed — reads the same cached value rather
+ * than starting its own interval. The caching matters: `useSyncExternalStore`
+ * requires two calls in one render to agree, and `Date.now()` does not.
+ */
+export function useNowSeconds(): number | null {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
 interface Remaining {
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
-  passed: boolean;
 }
 
-function useCountdown(deadline: string): Remaining | null {
-  const nowSeconds = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  if (nowSeconds === null) return null;
+/** Just enough of a gameweek to count down to it. */
+export interface Deadline {
+  id: number;
+  name: string;
+  deadline_time: string;
+}
 
-  const total = Math.floor(new Date(deadline).getTime() / 1000) - nowSeconds;
-  if (total <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0, passed: true };
+/**
+ * The next deadline that has not passed.
+ *
+ * Chosen from the whole fixture calendar on every tick rather than from the
+ * `is_next` flag in the static export. That flag is only correct until the
+ * pipeline next runs — the moment a deadline passes, a build from an hour ago
+ * is pointing at a gameweek you can no longer make transfers for. Reading the
+ * dates directly means the clock rolls onto the following gameweek by itself,
+ * the second the current one locks.
+ */
+export function nextDeadline(gameweeks: Deadline[], nowSeconds: number): Deadline | null {
+  let soonest: Deadline | null = null;
+  let soonestAt = Infinity;
+
+  for (const gameweek of gameweeks) {
+    const at = Date.parse(gameweek.deadline_time) / 1000;
+    if (!Number.isFinite(at) || at <= nowSeconds) continue;
+    if (at < soonestAt) {
+      soonest = gameweek;
+      soonestAt = at;
+    }
+  }
+
+  return soonest;
+}
+
+function useNextDeadline(gameweeks: Deadline[]): {
+  gameweek: Deadline | null;
+  remaining: Remaining | null;
+} {
+  const nowSeconds = useNowSeconds();
+  if (nowSeconds === null) return { gameweek: null, remaining: null };
+
+  const gameweek = nextDeadline(gameweeks, nowSeconds);
+  if (!gameweek) return { gameweek: null, remaining: null };
+
+  const total = Math.max(0, Math.floor(Date.parse(gameweek.deadline_time) / 1000) - nowSeconds);
 
   return {
-    days: Math.floor(total / 86400),
-    hours: Math.floor((total % 86400) / 3600),
-    minutes: Math.floor((total % 3600) / 60),
-    seconds: total % 60,
-    passed: false,
+    gameweek,
+    remaining: {
+      days: Math.floor(total / 86400),
+      hours: Math.floor((total % 86400) / 3600),
+      minutes: Math.floor((total % 3600) / 60),
+      seconds: total % 60,
+    },
   };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Compact countdown for the masthead. */
-export function CountdownChip({
-  deadline,
-  gameweek,
-}: {
-  deadline: string;
-  gameweek: string | null;
-}) {
-  const r = useCountdown(deadline);
+export function CountdownChip({ gameweeks }: { gameweeks: Deadline[] }) {
+  const { gameweek, remaining } = useNextDeadline(gameweeks);
 
   return (
     <div className="flex items-baseline gap-2 border border-line-bright px-2.5 py-1">
       <span className="kicker hidden sm:inline !text-[0.625rem]">
-        {gameweek?.replace("Gameweek", "GW") ?? "Next"}
+        {gameweek?.name.replace("Gameweek", "GW") ?? "Next"}
       </span>
       <span className="font-mono text-sm font-bold tabular-nums text-lime">
-        {r === null ? (
+        {remaining === null ? (
           <span className="text-faint">--:--:--</span>
-        ) : r.passed ? (
-          "LIVE"
         ) : (
-          `${r.days}d ${pad(r.hours)}:${pad(r.minutes)}:${pad(r.seconds)}`
+          `${remaining.days}d ${pad(remaining.hours)}:${pad(remaining.minutes)}:${pad(remaining.seconds)}`
         )}
       </span>
     </div>
@@ -106,18 +149,14 @@ export function CountdownChip({
  * This is the hero. Not a headline about the product — the number every
  * manager actually feels, set as large as the viewport allows.
  */
-export function CountdownHero({ deadline }: { deadline: string }) {
-  const r = useCountdown(deadline);
-
-  if (r?.passed) {
-    return <div className="figure text-[clamp(2.5rem,10vw,7rem)] text-lime">DEADLINE PASSED</div>;
-  }
+export function CountdownHero({ gameweeks }: { gameweeks: Deadline[] }) {
+  const { remaining } = useNextDeadline(gameweeks);
 
   const units: Array<[string, number | null]> = [
-    ["days", r?.days ?? null],
-    ["hrs", r?.hours ?? null],
-    ["min", r?.minutes ?? null],
-    ["sec", r?.seconds ?? null],
+    ["days", remaining?.days ?? null],
+    ["hrs", remaining?.hours ?? null],
+    ["min", remaining?.minutes ?? null],
+    ["sec", remaining?.seconds ?? null],
   ];
 
   return (

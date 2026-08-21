@@ -1,0 +1,61 @@
+"use client";
+
+import { CountdownHero, type Deadline, nextDeadline, useNowSeconds } from "@/components/countdown";
+import { longDate, time, ukZoneLabel } from "@/lib/format";
+
+/** The first match of a gameweek, for the line under the clock. */
+export interface FirstKickoff {
+  home: string;
+  away: string;
+}
+
+/**
+ * The home page's opening block.
+ *
+ * A client component so the whole thing — heading, clock and sentence — agrees
+ * on which gameweek is next. Deriving the heading on the server from a static
+ * flag while the clock derived its own answer in the browser is how you end up
+ * with "Gameweek 1" above a countdown to Gameweek 2.
+ */
+export function DeadlineHero({
+  gameweeks,
+  firstKickoff,
+}: {
+  gameweeks: Deadline[];
+  firstKickoff: Record<number, FirstKickoff>;
+}) {
+  const nowSeconds = useNowSeconds();
+  const gameweek = nowSeconds === null ? null : nextDeadline(gameweeks, nowSeconds);
+  const kickoff = gameweek ? firstKickoff[gameweek.id] : undefined;
+
+  return (
+    <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
+      <div className="kicker">{gameweek?.name ?? "Season"} · Deadline</div>
+
+      <div className="mt-4 sm:mt-6">
+        {gameweeks.length > 0 ? (
+          <CountdownHero gameweeks={gameweeks} />
+        ) : (
+          <div className="figure text-[clamp(3rem,10vw,7rem)] text-dim">SEASON OVER</div>
+        )}
+      </div>
+
+      {/* Suppressed because the server cannot know the reader's clock, so this
+          sentence is deliberately absent until hydration rather than wrong. */}
+      <p className="mt-7 max-w-2xl text-base sm:text-lg leading-snug text-dim min-h-[3.5rem]">
+        {gameweek && (
+          <>
+            <span className="text-chalk font-semibold">
+              {longDate(gameweek.deadline_time)}, {time(gameweek.deadline_time)}{" "}
+              {ukZoneLabel(gameweek.deadline_time)}.
+            </span>{" "}
+            {kickoff
+              ? `${kickoff.home} v ${kickoff.away} kicks off first.`
+              : "Fixtures to be confirmed."}{" "}
+            After that your team is locked, so the arguing has to happen before then.
+          </>
+        )}
+      </p>
+    </section>
+  );
+}

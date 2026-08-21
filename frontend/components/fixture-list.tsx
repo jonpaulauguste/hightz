@@ -11,10 +11,13 @@ import type { Fixture } from "@/lib/types";
 export function FixtureList({
   fixtures,
   badges,
+  inProgress,
 }: {
   fixtures: Fixture[];
   /** short_name -> club asset code, for badges. Omit to render text only. */
   badges?: Record<string, number>;
+  /** Fixture ids currently being played, drawn in the live colour. */
+  inProgress?: Set<number>;
 }) {
   const byDay = new Map<string, Fixture[]>();
   for (const fixture of fixtures) {
@@ -40,9 +43,17 @@ export function FixtureList({
                   {f.home}
                   <Badge teamCode={badges?.[f.home]} team={f.home} size={18} />
                 </span>
+                {/* A score exists from the first whistle, but the game
+                    leaves a match "unfinished" until bonus is applied an hour
+                    later. Keying the scoreline off `finished` meant a 3-0 still
+                    showed as "v" all evening; it keys off the score itself. */}
                 <span className="font-mono text-xs text-faint px-2">
-                  {f.finished === 1 && f.team_h_score !== null ? (
-                    <span className="text-chalk font-bold tabular-nums">
+                  {f.team_h_score !== null ? (
+                    <span
+                      className={`font-bold tabular-nums ${
+                        inProgress?.has(f.id) ? "text-lime" : "text-chalk"
+                      }`}
+                    >
                       {f.team_h_score}–{f.team_a_score}
                     </span>
                   ) : (

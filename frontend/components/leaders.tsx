@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { applySeasonTotals } from "@/lib/season";
 import type { Player, Position } from "@/lib/types";
+import { useNow } from "@/lib/use-now";
 
 /** One leaderboard: what it measures and how to show it. */
 interface Board {
@@ -63,20 +65,35 @@ const BOARDS: Board[] = [
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
 const TOP_N = 5;
+const REFRESH_MS = 60_000;
 
 export function Leaders({ players }: { players: Player[] }) {
   const [position, setPosition] = useState<Position | "ALL">("ALL");
+  const now = useNow(REFRESH_MS);
+
+  // The static export is rebuilt on a schedule, so during a gameweek it is
+  // behind. These boards are the most visibly wrong place for that — an hour
+  // after a 3-0 the scorers should be on the goals board — so live totals are
+  // laid over the top as soon as they arrive.
+  const current = useMemo(
+    () => applySeasonTotals(players, now?.players ?? null),
+    [players, now],
+  );
 
   const pool = useMemo(
-    () => (position === "ALL" ? players : players.filter((p) => p.position === position)),
-    [players, position],
+    () => (position === "ALL" ? current : current.filter((p) => p.position === position)),
+    [current, position],
   );
 
   const boards = useMemo(
     () =>
       BOARDS.map((board) => ({
         board,
-        rows: [...pool]
+        rows: pool
+          // Nobody on zero. Three players have scored in the whole season so
+          // far; padding the goals board out to five with a pair of noughts
+          // says nothing and reads like a bug.
+          .filter((player) => board.get(player) > 0)
           // Ties broken by points, then by name, so the order is stable rather
           // than whatever the input happened to be.
           .sort(
@@ -87,11 +104,13 @@ export function Leaders({ players }: { players: Player[] }) {
           )
           .slice(0, TOP_N),
       }))
-        // A board of zeros is not a leaderboard. Goalkeepers have no assists
-        // and midfielders have no saves; those boards simply do not apply.
-        .filter(({ board, rows }) => rows.length > 0 && board.get(rows[0]) > 0),
+        // Goalkeepers have no assists and midfielders have no saves; a board
+        // with nobody on it simply does not apply.
+        .filter(({ rows }) => rows.length > 0),
     [pool],
   );
+
+  const inPlay = (now?.fixtures ?? []).some((f) => f.started && !f.finished);
 
   return (
     <section>
@@ -114,10 +133,23 @@ export function Leaders({ players }: { players: Player[] }) {
             </button>
           ))}
         </div>
-        <span className="ml-auto font-mono text-xs text-faint tabular-nums">
+        <span className="ml-auto flex items-center gap-3 font-mono text-xs text-faint tabular-nums">
+          {inPlay && (
+            <span className="flex items-center gap-1.5 text-lime">
+              <span className="h-1.5 w-1.5 bg-lime animate-pulse" aria-hidden />
+              Live
+            </span>
+          )}
           {pool.length} players
         </span>
       </div>
+
+      {boards.length === 0 && (
+        <p className="mt-10 text-dim">
+          Nothing to rank yet — the season has not produced a goal, an assist or a clean
+          sheet so far. The boards fill up as the first matches are played.
+        </p>
+      )}
 
       <div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
         {boards.map(({ board, rows }) => (

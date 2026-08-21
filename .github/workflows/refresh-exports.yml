@@ -1,0 +1,64 @@
+name: Refresh exports
+
+# Rebuilds the JSON the frontend is built from, once a day.
+#
+# Why this exists separately from the weekly full refresh: season totals reset
+# in August and then change every time a match is played. A weekly export meant
+# that for six days out of seven the players table, the planner and the
+# leaderboards were showing numbers from before the weekend — and on the first
+# weekend of a season, from a season that had already ended.
+#
+# Live pages top themselves up from /api/now, but that only helps a reader with
+# JavaScript on the page they are looking at. The exported baseline should be
+# roughly right on its own.
+#
+# Cost: ~1.5 min per run x 30 runs/month ~= 45 min/month. The expensive part of
+# the pipeline is the per-player history pull, which stays weekly in
+# refresh-full.yml — this only needs bootstrap-static and fixtures.
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # daily, 04:30 UTC — after the previous day's games
+  workflow_dispatch:
+
+# Shares a group with the other data jobs so two runs never race on the commit.
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Pull current state from FPL API
+        run: python -m src.ingestion.pull_data --no-archive
+
+      - name: Rebuild frontend exports
+        run: python scripts/export_data.py full
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/exports data/snapshots
+          if git diff --cached --quiet; then
+            echo "No export changes."
+          else
+            git commit -m "data: refresh exports $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git push
+          fi

@@ -3,6 +3,7 @@ import {
   fetchUpstream,
   jsonError,
   jsonSuccess,
+  LIVE,
   LIVE_CACHE_SECONDS,
   parseId,
   rateLimit,
@@ -37,7 +38,7 @@ export async function GET(
 
   try {
     const [picksResponse, snapshot] = await Promise.all([
-      fetchUpstream(`entry/${teamId}/event/${gameweek}/picks/`, LIVE_CACHE_SECONDS),
+      fetchUpstream(`entry/${teamId}/event/${gameweek}/picks/`, LIVE),
       buildSnapshot(gameweek),
     ]);
 

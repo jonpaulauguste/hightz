@@ -12,7 +12,7 @@
 
 import { pendingBonus } from "@/lib/bonus";
 import { getPlayers, getTeams } from "@/lib/data";
-import { fetchUpstream, LIVE_CACHE_SECONDS } from "@/lib/fpl-proxy";
+import { fetchUpstream, LIVE } from "@/lib/fpl-proxy";
 import type { LiveFixture, LiveSnapshot } from "@/lib/live";
 
 /** Shape of the fields we read from `event/{gw}/live/`. */
@@ -82,8 +82,8 @@ function toFixture(fixture: UpstreamFixture): LiveFixture {
  */
 export async function buildSnapshot(gameweek: number): Promise<LiveSnapshot | null> {
   const [liveResponse, fixturesResponse] = await Promise.all([
-    fetchUpstream(`event/${gameweek}/live/`, LIVE_CACHE_SECONDS),
-    fetchUpstream(`fixtures/?event=${gameweek}`, LIVE_CACHE_SECONDS),
+    fetchUpstream(`event/${gameweek}/live/`, LIVE),
+    fetchUpstream(`fixtures/?event=${gameweek}`, LIVE),
   ]);
 
   if (!liveResponse.ok || !fixturesResponse.ok) return null;

@@ -26,9 +26,9 @@ export default function LeadersPage() {
       </header>
 
       <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
-        <span className="text-chalk font-semibold">These are 2025/26 totals.</span> Until a
-        ball is kicked, last season is all anyone has. The boards reset as this season
-        builds.
+        <span className="text-chalk font-semibold">This season only.</span> The boards update
+        while the matches are on, so a scorer turns up here about a minute after the ball
+        does. Early in August that makes for some very short lists.
       </p>
 
       <div className="mt-10">

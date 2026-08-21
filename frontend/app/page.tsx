@@ -1,24 +1,27 @@
 import Link from "next/link";
 
-import { CountdownHero } from "@/components/countdown";
-import { longDate, time, ukZoneLabel } from "@/lib/format";
-import { FixtureList } from "@/components/fixture-list";
-import {
-  getFixturesForGameweek,
-  getNextGameweek,
-  getPlayers,
-  getTeams,
-} from "@/lib/data";
+import { DeadlineHero, type FirstKickoff } from "@/components/deadline-hero";
+import { LiveFixtures } from "@/components/live-fixtures";
+import { getFixtures, getGameweeks, getPlayers, getTeams } from "@/lib/data";
 
 export default function Home() {
-  const nextGameweek = getNextGameweek();
-  const fixtures = nextGameweek ? getFixturesForGameweek(nextGameweek.id) : [];
+  const gameweeks = getGameweeks();
+  const fixtures = getFixtures();
   const players = getPlayers();
   const teams = getTeams();
 
   const badges = Object.fromEntries(teams.map((t) => [t.short_name, t.code]));
-  const firstKickoff = fixtures[0];
-  const deadlineIso = nextGameweek?.deadline_time ?? null;
+
+  // The opening fixture of each gameweek, so the hero can name it without
+  // shipping the whole fixture list twice.
+  const firstKickoff: Record<number, FirstKickoff> = {};
+  for (const fixture of [...fixtures].sort((a, b) =>
+    (a.kickoff_time ?? "").localeCompare(b.kickoff_time ?? ""),
+  )) {
+    if (fixture.event !== null && !(fixture.event in firstKickoff)) {
+      firstKickoff[fixture.event] = { home: fixture.home, away: fixture.away };
+    }
+  }
 
   return (
     <>
@@ -26,31 +29,7 @@ export default function Home() {
           Not a hero section. The countdown is the largest thing on the page
           because it is the number every manager actually feels. No CTA
           buttons, no strapline about the product. */}
-      <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
-        <div className="kicker">
-          {nextGameweek?.name ?? "Season"} · Deadline
-        </div>
-
-        <div className="mt-4 sm:mt-6">
-          {nextGameweek ? (
-            <CountdownHero deadline={nextGameweek.deadline_time} />
-          ) : (
-            <div className="figure text-[clamp(3rem,10vw,7rem)] text-dim">SEASON OVER</div>
-          )}
-        </div>
-
-        {deadlineIso && (
-          <p className="mt-7 max-w-2xl text-base sm:text-lg leading-snug text-dim">
-            <span className="text-chalk font-semibold">
-              {longDate(deadlineIso)}, {time(deadlineIso)} {ukZoneLabel(deadlineIso)}.
-            </span>{" "}
-            {firstKickoff
-              ? `${firstKickoff.home} v ${firstKickoff.away} kicks off first.`
-              : "Fixtures to be confirmed."}{" "}
-            After that your team is locked, so the arguing has to happen before then.
-          </p>
-        )}
-      </section>
+      <DeadlineHero gameweeks={gameweeks} firstKickoff={firstKickoff} />
 
       {/* ── What this is ──────────────────────────────────────────────────
           One paragraph, plain language, no feature grid. */}
@@ -86,19 +65,12 @@ export default function Home() {
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10">
           <div className="grid lg:grid-cols-[1fr_minmax(0,26rem)] gap-12 lg:gap-20">
             <div>
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="kicker">{nextGameweek?.name ?? "Next gameweek"} fixtures</h2>
+              <LiveFixtures gameweeks={gameweeks} fixtures={fixtures} badges={badges} />
+              <p className="mt-4">
                 <Link href="/fixtures" className="link-rule text-sm text-dim">
                   Fixture ticker <span aria-hidden>→</span>
                 </Link>
-              </div>
-              <div className="mt-4">
-                {fixtures.length > 0 ? (
-                  <FixtureList fixtures={fixtures} badges={badges} />
-                ) : (
-                  <p className="text-dim text-sm py-8">No fixtures scheduled yet.</p>
-                )}
-              </div>
+              </p>
             </div>
 
             <div>

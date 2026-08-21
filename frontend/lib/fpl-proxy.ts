@@ -22,10 +22,13 @@ const FPL_BASE = "https://fantasy.premierleague.com/api";
 const UPSTREAM_TIMEOUT_MS = 10_000;
 const CACHE_SECONDS = 300;
 
-// Live scores move every few minutes, so they get their own much shorter
-// window. Long enough that a crowd watching the same league shares one
-// upstream request, short enough that a goal shows up while people care.
+// How long our own response may be reused by the CDN. Long enough that a
+// crowd watching the same league shares one upstream request, short enough
+// that a goal shows up while people care.
 export const LIVE_CACHE_SECONDS = 30;
+
+/** Pass as `revalidate` to skip Next's data cache — see fetchUpstream. */
+export const LIVE = 0;
 
 // Deliberately generous — this guards against a script hammering the endpoint,
 // not against a person clicking around.
@@ -89,6 +92,16 @@ export function jsonError(message: string, status: number): Response {
  *
  * @param path Path relative to the API root. Callers must have validated any
  *   interpolated values first — this function does not sanitise.
+ * @param revalidate Seconds to keep the response in Next's data cache. Pass
+ *   LIVE (0) to bypass it entirely.
+ *
+ * Why live data bypasses the cache rather than using a short window: Next's
+ * data cache is stale-while-revalidate, so the first request after a window
+ * expires is served the *old* body while a new one is fetched in the
+ * background. For a match score that means showing 0-0 an hour after full
+ * time — which is exactly what it did. Sharing between viewers is handled by
+ * the Cache-Control header on our own response instead, which is a plain
+ * expiry rather than a stale-first one.
  */
 export async function fetchUpstream(path: string, revalidate = CACHE_SECONDS): Promise<Response> {
   return fetch(`${FPL_BASE}/${path}`, {
@@ -97,7 +110,7 @@ export async function fetchUpstream(path: string, revalidate = CACHE_SECONDS): P
       Accept: "application/json",
     },
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-    next: { revalidate },
+    ...(revalidate === LIVE ? { cache: "no-store" as const } : { next: { revalidate } }),
   });
 }
 

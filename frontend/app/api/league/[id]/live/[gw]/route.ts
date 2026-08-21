@@ -3,6 +3,7 @@ import {
   fetchUpstream,
   jsonError,
   jsonSuccess,
+  LIVE,
   LIVE_CACHE_SECONDS,
   mapWithLimit,
   parseId,
@@ -69,7 +70,7 @@ export async function GET(
 
   try {
     const [leagueResponse, snapshot] = await Promise.all([
-      fetchUpstream(`leagues-classic/${leagueId}/standings/`, LIVE_CACHE_SECONDS),
+      fetchUpstream(`leagues-classic/${leagueId}/standings/`, LIVE),
       buildSnapshot(gameweek),
     ]);
 
@@ -103,7 +104,7 @@ export async function GET(
     await mapWithLimit(scored, CONCURRENCY, async (row) => {
       const response = await fetchUpstream(
         `entry/${row.entry}/event/${gameweek}/picks/`,
-        LIVE_CACHE_SECONDS,
+        LIVE,
       );
 
       // A manager with no picks for this gameweek — joined late, or the

@@ -94,9 +94,15 @@ Three GitHub Actions workflows run this without intervention:
 
 | Workflow | Schedule | Purpose |
 |---|---|---|
-| `ci.yml` | every push/PR | ruff + pytest |
+| `ci.yml` | every push/PR | ruff + pytest + frontend build and tests |
 | `refresh-snapshot.yml` | every 3 hours | price/transfer sampling for Price Watch |
+| `refresh-exports.yml` | daily 04:30 UTC | rebuild the JSON the frontend is built from |
 | `refresh-full.yml` | Tuesdays 03:00 UTC | full per-player history refresh |
+
+Pages that need to be right *now* rather than this morning — live mini-league
+tables, your running gameweek score, the leaderboards, the scoreline on the
+front page — top themselves up from `/api/now` and `/api/live/{gw}` in the
+browser. The exports are the baseline, not the whole story.
 
 Budget: roughly 400 min/month of the 2,000 free minutes a private repo gets.
 

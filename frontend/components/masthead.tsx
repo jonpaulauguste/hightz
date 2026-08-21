@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { CountdownChip } from "./countdown";
+import { CountdownChip, type Deadline } from "./countdown";
 
 const NAV = [
   { href: "/planner", label: "Planner" },
@@ -20,7 +20,7 @@ const NAV = [
   { href: "/news", label: "News" },
 ];
 
-export function Masthead({ deadline, gameweek }: { deadline: string | null; gameweek: string | null }) {
+export function Masthead({ gameweeks }: { gameweeks: Deadline[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -57,7 +57,7 @@ export function Masthead({ deadline, gameweek }: { deadline: string | null; game
           </div>
 
           <div className="flex items-center gap-3">
-            {deadline && <CountdownChip deadline={deadline} gameweek={gameweek} />}
+            {gameweeks.length > 0 && <CountdownChip gameweeks={gameweeks} />}
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}

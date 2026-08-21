@@ -3,7 +3,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 
 import { Masthead } from "@/components/masthead";
 import { Colophon } from "@/components/colophon";
-import { getManifest, getNextGameweek } from "@/lib/data";
+import { getGameweeks, getManifest } from "@/lib/data";
 
 import "./globals.css";
 
@@ -32,13 +32,12 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const nextGameweek = getNextGameweek();
   const manifest = getManifest();
 
   return (
     <html lang="en-GB" className={`${archivo.variable} ${jetbrains.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">
-        <Masthead deadline={nextGameweek?.deadline_time ?? null} gameweek={nextGameweek?.name ?? null} />
+        <Masthead gameweeks={getGameweeks()} />
         <main className="flex-1">{children}</main>
         <Colophon generatedAt={manifest.generated_at} />
       </body>
