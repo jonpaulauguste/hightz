@@ -1,6 +1,7 @@
 "use client";
 
 import { createLocalStore } from "./local-store";
+import { isStoredId } from "./stored-id";
 
 /**
  * The mini-league you were last looking at.
@@ -9,7 +10,7 @@ import { createLocalStore } from "./local-store";
  * league — the one with people they know in it — and picking it again every
  * visit is friction for no reason.
  */
-const store = createLocalStore<string | null>("hightz.leagueId", null);
+const store = createLocalStore<string | null>("hightz.leagueId", null, isStoredId);
 
 export const useLeagueId = store.use;
 

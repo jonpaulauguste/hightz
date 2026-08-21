@@ -30,10 +30,28 @@ export const LIVE_CACHE_SECONDS = 30;
 /** Pass as `revalidate` to skip Next's data cache — see fetchUpstream. */
 export const LIVE = 0;
 
-// Deliberately generous — this guards against a script hammering the endpoint,
-// not against a person clicking around.
-const RATE_LIMIT_REQUESTS = 30;
+/*
+ * Rate limiting is priced by what a request costs *us*, not by how many
+ * requests it is.
+ *
+ * These handlers call the FPL API in our name, and they do not all cost the
+ * same. Loading a page is two upstream calls; scoring a mini-league is one per
+ * manager, up to fifty. A flat "thirty requests a minute" therefore permits
+ * thirty requests or fifteen hundred upstream calls depending on which URL is
+ * chosen, which is not a limit so much as a suggestion.
+ *
+ * So each route declares its cost and spends from one budget.
+ */
+const RATE_LIMIT_BUDGET = 60;
 const RATE_LIMIT_WINDOW_MS = 60_000;
+
+/** What a handler spends. Roughly the number of upstream calls it makes. */
+export const COST = {
+  /** A page-load request: one or two upstream calls. */
+  cheap: 2,
+  /** A mini-league table: one call per manager, capped at fifty. */
+  league: 20,
+} as const;
 
 /**
  * Parse a path segment as a positive integer id.
@@ -55,19 +73,31 @@ export function parseId(raw: string | undefined): number | null {
  * loop and costs nothing. A real limit needs shared state (Upstash, Vercel KV),
  * which is worth adding only once this is public.
  */
-const hits = new Map<string, { count: number; resetAt: number }>();
+const hits = new Map<string, { spent: number; resetAt: number }>();
 
-export function rateLimit(key: string): boolean {
+/**
+ * Spend `cost` against a key's budget.
+ *
+ * @returns false when the budget is exhausted, and the caller should 429.
+ */
+export function rateLimit(key: string, cost: number = COST.cheap): boolean {
   const now = Date.now();
   const entry = hits.get(key);
 
   if (!entry || now > entry.resetAt) {
-    hits.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    // Refuse an over-budget request without recording it. Banking the spend
+    // here would lock the key out for the rest of the window on the strength
+    // of a request that was never served.
+    if (cost > RATE_LIMIT_BUDGET) return false;
+
+    hits.set(key, { spent: cost, resetAt: now + RATE_LIMIT_WINDOW_MS });
     return true;
   }
 
-  entry.count += 1;
-  if (entry.count > RATE_LIMIT_REQUESTS) return false;
+  // Checked before spending, so one oversized request cannot overdraw the
+  // budget and lock the key out for the rest of the window.
+  if (entry.spent + cost > RATE_LIMIT_BUDGET) return false;
+  entry.spent += cost;
 
   // Opportunistic cleanup so the map cannot grow without bound on a warm
   // instance. Cheap because it only runs on the request that trips the check.

@@ -1,5 +1,6 @@
 import {
   clientKey,
+  COST,
   fetchUpstream,
   jsonError,
   jsonSuccess,
@@ -56,7 +57,7 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string; gw: string }> },
 ) {
-  if (!rateLimit(clientKey(request))) {
+  if (!rateLimit(clientKey(request), COST.league)) {
     return jsonError("Too many requests. Wait a minute and try again.", 429);
   }
 

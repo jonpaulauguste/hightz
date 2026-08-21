@@ -133,6 +133,16 @@ The two API routes exist because the FPL API sends no CORS headers, so a browser
 cannot call it directly. They validate ids strictly, cache for 5 minutes, and
 rate limit per IP.
 
+## Security
+
+No accounts, no database, no cookies, no API keys — most of the attack surface
+simply is not there. What remains is six read-only proxy routes and whatever a
+reader can put in their own browser storage, both of which are validated and
+rate limited. Sharing a link never shares your team.
+
+See [docs/security.md](docs/security.md) for the model, the known limits, and
+what deliberately does not apply.
+
 ## Docs
 
 - [Architecture](docs/architecture.md) — system design and decision rationale

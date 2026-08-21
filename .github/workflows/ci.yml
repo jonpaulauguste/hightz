@@ -32,6 +32,14 @@ jobs:
         # being up. That is the whole point of splitting fetch from transform.
         run: pytest
 
+      - name: Audit Python dependencies
+        # Fails the build on a known advisory. A dependency with a published
+        # CVE is a problem whether or not this week's commit touched it, so it
+        # is checked on every run rather than on a schedule nobody reads.
+        run: |
+          pip install pip-audit
+          pip-audit --requirement requirements.txt --strict
+
   frontend:
     runs-on: ubuntu-latest
     steps:
@@ -64,6 +72,12 @@ jobs:
         # Live scoring cannot be verified against a real gameweek until one is
         # being played, so the bonus and scoring rules are pinned by tests.
         run: npm test
+
+      - name: Audit npm dependencies
+        working-directory: frontend
+        # High and critical only. Blocking a build on a low-severity advisory
+        # in a build-time dev dependency trains people to ignore the step.
+        run: npm audit --audit-level=high
 
       - name: Build
         # Also proves the committed data/exports are valid: the build reads

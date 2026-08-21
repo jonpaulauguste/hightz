@@ -21,7 +21,7 @@ import { useSyncExternalStore } from "react";
  *   the real value immediately after. That is the supported path, and it is
  *   why this does not produce a hydration mismatch.
  */
-export function createLocalStore<T>(key: string, fallback: T) {
+export function createLocalStore<T>(key: string, fallback: T, validate?: (value: unknown) => value is T) {
   const listeners = new Set<() => void>();
 
   let cachedRaw: string | null = null;
@@ -42,7 +42,15 @@ export function createLocalStore<T>(key: string, fallback: T) {
     }
 
     try {
-      cachedValue = JSON.parse(raw) as T;
+      const parsed: unknown = JSON.parse(raw);
+
+      // localStorage is writable by anyone at the keyboard and survives
+      // across releases, so what comes back is untrusted input rather than
+      // the type it was written as. Anything that fails the check is
+      // discarded instead of being cast and passed on.
+      if (validate && !validate(parsed)) throw new TypeError("rejected stored value");
+
+      cachedValue = parsed as T;
     } catch {
       // A corrupted entry costs the user their saved value, not a crash.
       cachedValue = fallback;

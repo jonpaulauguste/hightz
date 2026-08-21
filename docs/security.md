@@ -1,0 +1,145 @@
+# Security
+
+What this app actually exposes, what protects it, and — as much as anything —
+what is deliberately not here.
+
+## The shape of the thing
+
+Most security advice assumes an app with accounts, a database and a session.
+Hightz has none of those, and that absence is the single biggest thing keeping
+it safe. There is no login, so there are no credentials to steal. There is no
+server-side store of anything belonging to a reader, so there is nothing to
+leak. There is no API key anywhere, because the FPL API does not use one.
+
+Two things run:
+
+- **A static site.** Pages are built from JSON committed by a scheduled
+  pipeline. No server executes anything per visitor.
+- **Six read-only proxy routes** under `/api`. They exist because the FPL API
+  sends no CORS headers, so a browser cannot call it directly. They take a
+  numeric id, fetch a public FPL endpoint, and return trimmed JSON. They accept
+  no request body, write nothing, and store nothing.
+
+The attack surface is therefore: what a visitor can put in a URL, what they can
+put in their own browser storage, and what those routes will do on their behalf.
+
+## What protects it
+
+### Input validation
+
+Every id in a route path goes through `parseId()`, which accepts a plain
+positive integer of at most twelve digits and rejects everything else —
+including `../`, encoded traversal, `1e3`, negatives and whitespace. Without it
+the proxy would be a server-side request forgery gadget: whatever appeared in
+the path would be interpolated into an upstream URL. Tested in
+`frontend/tests/security.test.ts`.
+
+Values read back out of `localStorage` are validated on the way out, not cast.
+`localStorage` is writable by anyone at the keyboard and survives across
+releases, so what comes back is untrusted input that happens to have been
+written by us. Team and league ids are checked against a digits-only pattern;
+a saved squad is fully re-derived by `normalise()`, which drops unknown player
+ids, resizes arrays and clears a captain who is no longer in the eleven.
+
+### SQL
+
+Every value is bound with `?`. SQLite cannot parameterise a table or column
+name, so those are formatted in — and `_identifier()` refuses anything that is
+not letters, digits and underscores before that happens. Today every identifier
+is a literal in our own code, which is a fact about the current callers rather
+than a property of the function; the guard is what stops that changing quietly.
+
+There is no user-facing SQL surface at all. The database is a local file used
+by a batch pipeline, never by a request.
+
+### Escaping
+
+React escapes text nodes, and nothing in the codebase uses
+`dangerouslySetInnerHTML`, `eval` or `new Function`. This matters more than it
+looks: mini-league tables render **other people's** team and manager names,
+which are user-generated content from strangers.
+
+### Rate limiting and abuse
+
+The routes are priced by what they cost *us*, not by how many requests they
+are. Loading a page is two upstream calls; scoring a mini-league is one per
+manager, up to fifty. A flat request limit would allow either thirty requests
+or fifteen hundred upstream calls a minute depending on which URL was chosen.
+Each route declares a cost and spends from one per-IP budget.
+
+Fan-out is capped: a league table scores at most fifty entries, at most six
+requests in flight, and the result is cached for thirty seconds so a whole
+family refreshing at once costs one upstream call.
+
+**Known limit:** the budget lives in memory, and serverless instances do not
+share memory, so it caps abuse per instance rather than globally. That is
+enough to stop a naive loop and costs nothing. A real limit needs shared state
+(Vercel KV, Upstash) and is worth adding if this ever goes public.
+
+### Headers
+
+Set in `frontend/next.config.ts` for every path:
+
+| Header | Why |
+|---|---|
+| `Content-Security-Policy` | `default-src 'self'`; the only external origin allowed is the Premier League image CDN |
+| `Strict-Transport-Security` | Two years, subdomains, preload — the browser refuses to try HTTP at all |
+| `X-Frame-Options: DENY` + `frame-ancestors 'none'` | No framing this under a fake "connect your team" overlay |
+| `X-Content-Type-Options: nosniff` | No MIME guessing |
+| `Referrer-Policy` | Origin only — a shared referrer never carries which league or player was being viewed |
+| `Permissions-Policy` | No camera, microphone or location; nothing here needs them |
+| `Cross-Origin-Resource-Policy` | No third-party site can read a proxy response |
+
+The CSP allows `'unsafe-inline'` for scripts. Next injects inline bootstrap
+scripts into every page, and the strict alternative — per-request nonces —
+requires middleware, which forces every page to render dynamically and trades
+the whole static-first architecture away. The measure mainly contains *injected*
+scripts, and there is nowhere here to inject one: no user-generated HTML, no
+`dangerouslySetInnerHTML`, no database to poison.
+
+### Dependencies
+
+`npm audit --audit-level=high` and `pip-audit --strict` run on every CI build,
+so a published advisory fails the build rather than waiting for someone to
+check. Both are currently clean.
+
+## Your team ID
+
+**Sharing a link does not share your team.** The team ID lives in
+`localStorage` and nowhere else — no page reads it from the URL, no query
+parameter carries it, and there is no server-side record of it. Someone opening
+a link you sent sees the connect prompt, not your squad.
+
+**But the ID itself is not a secret.** It is in the address bar of your own
+team on the official FPL site, and anyone who knows it can see your picks
+there — or through these routes. That is how the game works: FPL squads are
+public once a deadline passes. What is protected is that Hightz never puts your
+ID somewhere it can be picked up.
+
+Hightz never asks for an FPL email or password, and `/my-team/` — the one
+endpoint that needs a login, and the only one carrying pending transfers — is
+deliberately not proxied.
+
+## What does not apply, and why
+
+Checklists written for apps with accounts include a lot that has no equivalent
+here. Recorded so the absence is a decision rather than an oversight:
+
+| Item | Status |
+|---|---|
+| Hide API keys | The FPL API needs none; there are no keys, tokens or `.env` files in this project. Verified against the full git history. |
+| Public database key / row-level security | No hosted database. Data is a local SQLite file, gitignored, read only by the pipeline. |
+| Encrypt sensitive data | The only personal datum is a team ID, which is public on the FPL site. Encrypting it client-side would ship the key in the bundle — theatre, not security. |
+| Secure session cookies | No cookies and no sessions. Nothing is set. |
+| Hash passwords | No passwords. We never ask for FPL credentials. |
+| Rate limit login | No login. The equivalent surface is the proxy, which is rate limited above. |
+| Restrict file uploads | No uploads. No route accepts a request body. |
+| Purge git secrets | History scanned for keys, tokens, credentials and `.env` files: clean. Nothing to purge. |
+
+## If this goes public
+
+In rough order of value:
+
+1. Shared-state rate limiting, so the budget holds across serverless instances.
+2. A CSP nonce, if the static-first tradeoff ever stops being worth it.
+3. Alerting on upstream 429s, which is what abuse would look like from here.

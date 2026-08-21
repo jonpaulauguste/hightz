@@ -14,6 +14,7 @@ job safe to retry.
 from __future__ import annotations
 
 import logging
+import re
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -26,6 +27,35 @@ logger = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
+
+# SQLite cannot parameterise a table or column name, so those have to be
+# formatted into the statement. Every value still goes through a `?` binding —
+# the interpolation here is identifiers only, and this pattern is what keeps
+# it that way.
+#
+# Today every identifier is a literal in our own code. That is a fact about
+# the current callers, not a property of the function, and the day someone
+# passes a name through from a config file or a CLI flag it stops being true
+# silently. Checking makes it fail loudly instead.
+IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _identifier(name: str) -> str:
+    """Return `name` if it is a bare SQL identifier, else raise.
+
+    Args:
+        name: Table or column name destined for a statement.
+
+    Returns:
+        The name, unchanged.
+
+    Raises:
+        ValueError: if it is anything other than letters, digits and
+            underscores — which is everything an injection needs.
+    """
+    if not IDENTIFIER.match(name):
+        raise ValueError(f"Not a valid SQL identifier: {name!r}")
+    return name
 
 
 @contextmanager
@@ -88,7 +118,7 @@ def table_columns(conn: sqlite3.Connection, table: str) -> list[str]:
     Raises:
         ValueError: if the table does not exist.
     """
-    rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+    rows = conn.execute(f"PRAGMA table_info({_identifier(table)})").fetchall()
     if not rows:
         raise ValueError(f"Table {table!r} does not exist — was create_schema() called?")
     return [row[1] for row in rows]
@@ -121,10 +151,10 @@ def upsert(conn: sqlite3.Connection, table: str, df: pd.DataFrame) -> int:
     if unknown:
         raise ValueError(f"{table}: DataFrame has columns not in the table: {unknown}")
 
-    columns = list(df.columns)
+    columns = [_identifier(column) for column in df.columns]
     placeholders = ", ".join("?" for _ in columns)
     column_list = ", ".join(columns)
-    sql = f"INSERT OR REPLACE INTO {table} ({column_list}) VALUES ({placeholders})"
+    sql = f"INSERT OR REPLACE INTO {_identifier(table)} ({column_list}) VALUES ({placeholders})"
 
     # SQLite cannot bind numpy scalars or pandas NA. Converting to plain Python
     # objects first — and NaN/NaT to None so they land as SQL NULL.
@@ -154,4 +184,4 @@ def row_counts(conn: sqlite3.Connection) -> dict[str, int]:
             "WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
         )
     ]
-    return {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables}
+    return {t: conn.execute(f"SELECT COUNT(*) FROM {_identifier(t)}").fetchone()[0] for t in tables}

@@ -140,3 +140,36 @@ def test_double_gameweek_gives_two_rows(db, bootstrap, fixtures, element_summary
     )
 
     assert database.row_counts(db)["player_gameweeks"] == 2
+
+
+def test_a_hostile_table_name_is_refused(db):
+    """Identifiers are formatted into SQL, so they have to be checked.
+
+    Values are always bound with `?`. Table and column names cannot be, and
+    SQLite will happily execute whatever is spliced in — so the guard is what
+    stands between a future caller passing a name through from config and a
+    dropped table.
+    """
+    with pytest.raises(ValueError, match="valid SQL identifier"):
+        database.table_columns(db, "players; DROP TABLE players")
+
+
+def test_a_hostile_column_name_is_refused(db):
+    frame = pd.DataFrame({"id) VALUES (1); DROP TABLE teams; --": [1]})
+
+    with pytest.raises(ValueError):
+        database.upsert(db, "teams", frame)
+
+
+def test_values_are_bound_not_formatted(db):
+    """A quote in a value must be stored, not executed."""
+    hostile = "'); DROP TABLE teams; --"
+    database.upsert(
+        db,
+        "teams",
+        pd.DataFrame([{"id": 1, "name": hostile, "short_name": "XX"}]),
+    )
+
+    stored = db.execute("SELECT name FROM teams WHERE id = 1").fetchone()[0]
+    assert stored == hostile
+    assert db.execute("SELECT COUNT(*) FROM teams").fetchone()[0] == 1
