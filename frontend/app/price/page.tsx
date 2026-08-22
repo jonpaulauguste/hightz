@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
+import { PAGES } from "@/content/copy";
+import { PageHeader } from "@/components/page-header";
+
 import { longDate, time, ukZoneLabel } from "@/lib/format";
 import { getPriceWatch } from "@/lib/data";
 import type { Mover } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Price watch — Hightz",
-  description:
-    "Which Fantasy Premier League players are gaining and losing owners, sampled every three hours.",
+  title: PAGES.price.title,
+  description: PAGES.price.description,
 };
 
 export default function PricePage() {
@@ -27,25 +29,8 @@ export default function PricePage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <header className="max-w-3xl">
-        <div className="kicker">Price watch</div>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          Price Watch.
-        </h1>
-        <p className="mt-6 text-lg text-dim leading-relaxed">
-          FPL changes prices once a day, overnight, driven by how many managers are
-          buying and selling. The game never publishes the history of those numbers, so
-          Hightz samples them every three hours and keeps the record.
-        </p>
-      </header>
+      <PageHeader copy={PAGES.price} />
 
-      {/* Say plainly what this is and is not. An overconfident price predictor
-          is the fastest way to lose a reader's trust. */}
-      <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
-        <span className="text-chalk font-semibold">This is pressure, not a prediction.</span>{" "}
-        FPL has never published the thresholds that trigger a change, and they shift with
-        ownership. Treat a player near the top as at risk tonight, not certain to move.
-      </p>
 
       <div className="mt-10 rule pt-4 flex flex-wrap gap-x-10 gap-y-3">
         <Meta label="Samples" value={String(watch.snapshots)} />

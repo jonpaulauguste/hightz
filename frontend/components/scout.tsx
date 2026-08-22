@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { SCOUT_BANDS } from "@/content/copy";
 import { clubColours } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
 import { type Reason, reasons } from "@/lib/scout-reasons";
@@ -14,21 +15,9 @@ const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
 const PER_BAND = 6;
 
 const BANDS = [
-  {
-    key: "popular" as const,
-    title: "The obvious ones",
-    blurb: "Over 10% owned. Not having them is the risk.",
-  },
-  {
-    key: "spicy" as const,
-    title: "Spicy",
-    blurb: "Between 5% and 10%. Enough of a differential to matter, not enough to be lonely.",
-  },
-  {
-    key: "differential" as const,
-    title: "Under the radar",
-    blurb: "Under 5% owned. Nobody is watching these yet.",
-  },
+  { key: "popular" as const, ...SCOUT_BANDS.popular },
+  { key: "spicy" as const, ...SCOUT_BANDS.spicy },
+  { key: "differential" as const, ...SCOUT_BANDS.differential },
 ];
 
 const REASON_TONE: Record<Reason["kind"], string> = {

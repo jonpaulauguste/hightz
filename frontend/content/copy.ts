@@ -1,0 +1,275 @@
+/**
+ * Every word on the site that is prose rather than a label.
+ *
+ * This file exists so the writing can be edited without going near a
+ * component. Nothing here is code: it is strings, and changing one changes the
+ * page. The layout, type and spacing are handled by `components/page-header`
+ * and stay identical whatever you write, so a rewrite cannot break a design.
+ *
+ * Conventions:
+ *
+ * - `headline` — a newline is a deliberate line break in the big type. Two
+ *   short lines read better than one long one at that size; three is usually
+ *   too many.
+ * - `standfirst` — the paragraph under the headline. Two or three sentences.
+ * - `note` — the caveat with the lime rule down its left. Use it when a number
+ *   on the page would mislead without it, and not otherwise.
+ * - `footnote` — small print at the foot of the page.
+ * - `{braces}` — filled in at render time with a real value. The keys each
+ *   page supports are listed above it. Leave them in place.
+ *
+ * Labels, buttons and column headings live with their components; they are
+ * part of the interface rather than the writing.
+ */
+
+export interface Note {
+  /** The bold opening clause. Keep it to a few words. */
+  lead: string;
+  /** The rest of the caveat. */
+  body: string;
+}
+
+export interface PageCopy {
+  /** Browser tab and search results. */
+  title: string;
+  /** Search results and link previews. One sentence. */
+  description: string;
+  /** The small label above the headline. */
+  kicker: string;
+  /** The big type. Newlines are deliberate breaks. */
+  headline: string;
+  /** The paragraph under the headline. */
+  standfirst: string;
+  note?: Note;
+  footnote?: string;
+}
+
+export const PAGES = {
+  scout: {
+    title: "The Scout — Hightz",
+    description:
+      "Who is worth buying for the gameweeks ahead, from underlying numbers, team quality and the fixtures — with the reasoning shown.",
+    kicker: "The Scout",
+    headline: "Buy him\nbefore they do.",
+    // {horizon} — how many gameweeks ahead the projection runs.
+    standfirst:
+      "Expected points for the next {horizon} gameweeks, built from what players create, how good their team is at creating it, and who they have to play. Sorted into the ones everybody already owns and the ones nobody has noticed.",
+    note: {
+      lead: "One match in, most of this is last season.",
+      body: "A player's own numbers only start outweighing their history once they have played about six matches, so in August the projection leans on where they left off and who they face next. It will get sharper every week.",
+    },
+    footnote:
+      "Back-tested over four seasons: a twenty-player shortlist picked this way went on to average 4.67 points each per gameweek, against 4.40 for picking whoever had the most points so far and 4.13 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused.",
+  },
+
+  planner: {
+    title: "Planner — Hightz",
+    description:
+      "Build a Fantasy Premier League squad against the real budget and club limits, and see what it projects to score.",
+    kicker: "Planner",
+    headline: "The Planner.",
+    standfirst:
+      "Fifteen players, £100.0m, no more than three from any club — the same rules the game gives you. Pick a squad and see what it projects to score.",
+    note: {
+      lead: "Proj is arithmetic, not a model.",
+      body: "It takes last season's points per game, scales it by whether the player is fit and by fixture difficulty, and doubles the captain. It will flatter last season's performers and miss every breakout. The trained model replaces it once there are gameweeks to learn from.",
+    },
+  },
+
+  squad: {
+    title: "Your squad — Hightz",
+    description:
+      "Connect your Fantasy Premier League team by ID to see your season history, mini-leagues and squad value.",
+    kicker: "Your squad",
+    headline: "Your Squad.",
+    standfirst:
+      "Type in your team ID and Hightz will pull your history, your rank and the mini-leagues you are in. No sign-up, no password, nothing stored on a server.",
+  },
+
+  leagues: {
+    title: "Leagues — Hightz",
+    description:
+      "Live mini-league tables: everyone's score as it stands, including the bonus points the game has not applied yet.",
+    kicker: "Leagues",
+    headline: "Who's winning,\nright now.",
+    standfirst:
+      "Your mini-league, scored live while the games are on — bonus points included before the game gets round to awarding them, and a count of who still has players left to play.",
+  },
+
+  fixtures: {
+    title: "Fixtures & ticker — Hightz",
+    description:
+      "Every Premier League club's upcoming fixtures, colour-coded by difficulty, with the easiest runs first.",
+    kicker: "Fixtures",
+    headline: "The Fixtures.",
+    standfirst:
+      "Every club's next fixtures, coloured by difficulty and ordered so the easiest runs float to the top. This is the view worth checking before you plan two transfers ahead.",
+  },
+
+  players: {
+    title: "Players — Hightz",
+    description:
+      "Every Fantasy Premier League player, sortable on points, expected goals, assists, minutes, price and more.",
+    kicker: "Players",
+    // {count} — how many players are in the table.
+    headline: "The Players.",
+    standfirst:
+      "All {count} of them, sortable on any column. Expected goals and assists are the ones worth trusting over a short run — they describe the chances a player got, which repeats, rather than whether they went in, which does not.",
+    note: {
+      lead: "These are 2025/26 totals.",
+      body: "Until a ball is kicked, last season is all anyone has — old numbers, new prices. Read them as a form guide, not as this year's form.",
+    },
+  },
+
+  leaders: {
+    title: "Leaders — Hightz",
+    description: "Who tops the Premier League for goals, assists, bonus, clean sheets and value.",
+    kicker: "Leaders",
+    headline: "Top of\nthe lot.",
+    standfirst:
+      "Who leads what. Filter by position to find the best defender for clean sheets or the midfielder quietly racking up bonus, then go and see how they got there.",
+    note: {
+      lead: "This season only.",
+      body: "The boards update while the matches are on, so a scorer turns up here about a minute after the ball does. Early in August that makes for some very short lists.",
+    },
+  },
+
+  compare: {
+    title: "Compare — Hightz",
+    description:
+      "Compare Fantasy Premier League players side by side on a radar of expected goals, assists, threat, creativity and defensive work.",
+    kicker: "Compare",
+    headline: "Two players,\none shape.",
+    standfirst:
+      "Pick players of the same position and see what kind of footballer each one is. Every axis is a percentile against their positional peers, so the shape shows strengths rather than raw totals.",
+  },
+
+  explore: {
+    title: "Explore — Hightz",
+    description:
+      "Plot any two Fantasy Premier League metrics against each other to find players who are good at both.",
+    kicker: "Explore",
+    headline: "Find the\ncorner.",
+    standfirst:
+      "A sorted table shows you who leads one column. It cannot show you who is good at two things at once — and that is usually the player worth buying. Put any two metrics on the axes and look at the top right.",
+    note: {
+      lead: "Looking for shots or big chances?",
+      body: "Nobody gives those away for free. Threat is the closest stand-in — it is built from shot volume and where the shots came from — and Creativity does the same job for chances created.",
+    },
+  },
+
+  teams: {
+    title: "Teams — Hightz",
+    description:
+      "All twenty Premier League clubs, their attack and defence strength, and the fixtures ahead of them.",
+    kicker: "Teams",
+    headline: "The Teams.",
+    standfirst:
+      "FPL rates every club's attack and defence separately for home and away. Those numbers drive fixture difficulty, so they are worth seeing directly rather than only through the colours.",
+    footnote:
+      "Strength is the game's own rating of each side — higher is stronger, revised through the season, and the root of every difficulty colour on this site.",
+  },
+
+  price: {
+    title: "Price watch — Hightz",
+    description:
+      "Which Fantasy Premier League players are closest to a price rise or fall, from transfer pressure sampled every three hours.",
+    kicker: "Price watch",
+    headline: "Price Watch.",
+    standfirst:
+      "FPL changes prices once a day, overnight, driven by how many managers are buying and selling. The game never publishes the history of those numbers, so Hightz samples them every three hours and keeps the record.",
+    note: {
+      lead: "This is pressure, not a prediction.",
+      body: "FPL has never published the thresholds that trigger a change, and they shift with ownership. Treat a player near the top as at risk tonight, not certain to move.",
+    },
+  },
+
+  news: {
+    title: "News — Hightz",
+    description:
+      "Every knock, ban and departure across the Premier League, newest first, and how many managers it hurts.",
+    kicker: "News",
+    headline: "Bad news,\nmostly.",
+    // {count} — how many players currently carry a status note.
+    standfirst:
+      "{count} players have a note against their name right now — knocks, bans, and a fair few who quietly moved abroad. Newest first, or sort by ownership to see which of them is about to ruin the most teams.",
+    footnote:
+      "The wording is the game's own; the labels are ours. It lands when it lands, which is sometimes a beat after the manager already said it out loud.",
+  },
+} satisfies Record<string, PageCopy>;
+
+export type PageKey = keyof typeof PAGES;
+
+/**
+ * The teams page has a second version of its opening paragraph.
+ *
+ * FPL zeroes the separate attack and defence ratings between seasons, so
+ * before any matches are played there is nothing to show and the page says so
+ * rather than printing four columns of noughts.
+ */
+export const TEAMS_EARLY_STANDFIRST =
+  "FPL rates every club's strength at home and away, and those numbers drive fixture difficulty. The separate attack and defence ratings reset for the new season and return once matches have been played.";
+
+/** The front page, which is built from blocks rather than a standard header. */
+export const HOME = {
+  /** Sits above the countdown. {gameweek} is filled in with e.g. "Gameweek 2". */
+  deadlineKicker: "{gameweek} · Deadline",
+  /** Under the clock. {date}, {time} and {kickoff} are filled in. */
+  deadlineLine:
+    "{kickoff} kicks off first. After that your team is locked, so the arguing has to happen before then.",
+  /** The line used when no fixtures have been announced for that gameweek. */
+  deadlineNoFixtures: "Fixtures to be confirmed.",
+
+  about: {
+    heading: "Every number the game\ngives you, arranged\nso you can read it.",
+    body: [
+      "Hightz pulls the official Fantasy Premier League data every few hours and lays it out properly. Fixture runs you can scan in one look. Player numbers you can sort without exporting a spreadsheet. Price pressure as it builds, not after it has happened.",
+      "There are no tips here and nothing is trying to talk you into a transfer. The decision is more fun when it is yours — this just makes sure you are making it with everything on the table.",
+    ],
+  },
+
+  indexHeading: "Start here",
+
+  /** The box on the front page for things that are not built yet. */
+  comingSoon: {
+    heading: "Not here yet",
+    body: "Predicted points and your own squad are waiting on data that does not exist until the season starts. They will appear when the numbers behind them are real, not before.",
+  },
+};
+
+/** The three shelves on The Scout, in the order they appear. */
+export const SCOUT_BANDS = {
+  popular: {
+    title: "The obvious ones",
+    blurb: "Over 10% owned. Not having them is the risk.",
+  },
+  spicy: {
+    title: "Spicy",
+    blurb: "Between 5% and 10%. Enough of a differential to matter, not enough to be lonely.",
+  },
+  differential: {
+    title: "Under the radar",
+    blurb: "Under 5% owned. Nobody is watching these yet.",
+  },
+};
+
+/** The footer. */
+export const COLOPHON = {
+  blurb:
+    "Fantasy Premier League numbers, arranged so you can read them. No tips, no nudges — you make the call.",
+  disclaimer:
+    "Not affiliated with, endorsed by, or connected to the Premier League, the Football Association Premier League Limited, or the official Fantasy Premier League game. For information only — not betting, gambling, or financial advice.",
+};
+
+/**
+ * Fill `{placeholders}` in a string.
+ *
+ * A key with no value is left alone rather than replaced with "undefined", so
+ * a typo in the copy shows up as a visible brace instead of silently reading
+ * as though it were meant.
+ */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
+}

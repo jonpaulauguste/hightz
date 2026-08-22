@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
+import { PAGES } from "@/content/copy";
+import { PageHeader } from "@/components/page-header";
+
 import { FixtureTicker, type TickerRow } from "@/components/fixture-ticker";
 import { FixtureList } from "@/components/fixture-list";
 import { buildTicker, getFixtures, getGameweeks, getNextGameweek, getTeams } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Fixtures & ticker — Hightz",
-  description:
-    "Fixture difficulty for all 20 Premier League clubs, ranked by how kind the next run of gameweeks looks.",
+  title: PAGES.fixtures.title,
+  description: PAGES.fixtures.description,
 };
 
 export default function FixturesPage() {
@@ -44,17 +46,7 @@ export default function FixturesPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <header className="max-w-3xl">
-        <div className="kicker">Fixtures</div>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          The Fixtures.
-        </h1>
-        <p className="mt-6 text-lg text-dim leading-relaxed">
-          Every club&apos;s next fixtures, coloured by difficulty and ordered so the easiest
-          runs float to the top. This is the view worth checking before you plan two
-          transfers ahead.
-        </p>
-      </header>
+      <PageHeader copy={PAGES.fixtures} />
 
       <div className="mt-12">
         <FixtureTicker rows={rows} gameweeks={upcoming} />

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { PAGES, TEAMS_EARLY_STANDFIRST } from "@/content/copy";
+import { PageFootnote, PageHeader } from "@/components/page-header";
 import Link from "next/link";
 
 import { Badge } from "@/components/crest";
@@ -7,9 +10,8 @@ import { buildTicker, getFixtures, getGameweeks, getNextGameweek, getTeams } fro
 import type { Team } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Teams — Hightz",
-  description:
-    "All 20 Premier League clubs with strength ratings and their next five fixtures.",
+  title: PAGES.teams.title,
+  description: PAGES.teams.description,
 };
 
 export default function TeamsPage() {
@@ -52,17 +54,10 @@ export default function TeamsPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <header className="max-w-3xl">
-        <div className="kicker">Teams</div>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          The Teams.
-        </h1>
-        <p className="mt-6 text-lg text-dim leading-relaxed">
-          {hasDetailedStrength
-            ? "FPL rates every club's attack and defence separately for home and away. Those numbers drive fixture difficulty, so they are worth seeing directly rather than only through the colours."
-            : "FPL rates every club's strength at home and away, and those numbers drive fixture difficulty. The separate attack and defence ratings reset for the new season and return once matches have been played."}
-        </p>
-      </header>
+      <PageHeader
+        copy={PAGES.teams}
+        standfirst={hasDetailedStrength ? undefined : TEAMS_EARLY_STANDFIRST}
+      />
 
       {/* A table, not a logo grid. The ratings are the point, and a table is
           the only layout that lets you compare them down a column. */}
@@ -149,10 +144,7 @@ export default function TeamsPage() {
         </table>
       </div>
 
-      <p className="mt-4 text-xs text-faint max-w-2xl leading-relaxed">
-        Strength is the game&apos;s own rating of each side — higher is stronger, revised
-        through the season, and the root of every difficulty colour on this site.
-      </p>
+      <PageFootnote className="mt-4">{PAGES.teams.footnote}</PageFootnote>
     </div>
   );
 }

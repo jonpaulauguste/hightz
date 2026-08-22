@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { COLOPHON } from "@/content/copy";
+
 import { shortDate, time, ukZoneLabel } from "@/lib/format";
 
 /**
@@ -17,8 +19,7 @@ export function Colophon({ generatedAt }: { generatedAt: string }) {
               <span aria-hidden className="size-1.5 bg-lime" />
             </div>
             <p className="mt-3 max-w-md text-sm text-dim leading-relaxed">
-              Fantasy Premier League numbers, arranged so you can read them. No tips, no
-              nudges — you make the call.
+              {COLOPHON.blurb}
             </p>
           </div>
 
@@ -48,9 +49,7 @@ export function Colophon({ generatedAt }: { generatedAt: string }) {
         </div>
 
         <p className="rule mt-10 pt-6 text-xs text-faint leading-relaxed max-w-3xl">
-          Not affiliated with, endorsed by, or connected to the Premier League, the Football
-          Association Premier League Limited, or the official Fantasy Premier League game.
-          For information only — not betting, gambling, or financial advice.
+          {COLOPHON.disclaimer}
         </p>
       </div>
     </footer>

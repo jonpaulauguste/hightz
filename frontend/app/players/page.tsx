@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { PAGES } from "@/content/copy";
+import { PageHeader } from "@/components/page-header";
 import Link from "next/link";
 
 import { PlayerTable } from "@/components/player-table";
@@ -13,9 +16,8 @@ import {
 import type { TickerCell } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Players — Hightz",
-  description:
-    "Every Fantasy Premier League player with points, minutes, expected goals and ownership. Sortable on every column.",
+  title: PAGES.players.title,
+  description: PAGES.players.description,
 };
 
 export default function PlayersPage() {
@@ -43,25 +45,8 @@ export default function PlayersPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <header className="max-w-3xl">
-        <div className="kicker">Players</div>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          The Players.
-        </h1>
-        <p className="mt-6 text-lg text-dim leading-relaxed">
-          All {players.length} of them, sortable on any column. Expected goals and assists are the ones worth trusting over a
-          short run — they describe the chances a player got, which repeats, rather than
-          whether they went in, which does not.
-        </p>
-      </header>
+      <PageHeader copy={PAGES.players} values={{ count: players.length }} />
 
-      {/* Pre-season these are last season's totals, and pretending otherwise
-          would quietly mislead every number on this page. */}
-      <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
-        <span className="text-chalk font-semibold">These are 2025/26 totals.</span> Until a
-        ball is kicked, last season is all anyone has — old numbers, new prices. Read them as
-        a form guide, not as this year&apos;s form.
-      </p>
 
       <p className="mt-6">
         <Link href="/compare" className="link-rule text-sm text-dim">

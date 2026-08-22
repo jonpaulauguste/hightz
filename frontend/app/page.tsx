@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { HOME } from "@/content/copy";
+
 import { DeadlineHero, type FirstKickoff } from "@/components/deadline-hero";
 import { LiveFixtures } from "@/components/live-fixtures";
 import { getFixtures, getGameweeks, getPlayers, getTeams } from "@/lib/data";
@@ -37,24 +39,16 @@ export default function Home() {
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10">
           <div className="grid lg:grid-cols-[minmax(0,22rem)_1fr] gap-8 lg:gap-16">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] leading-[1.05]">
-              Every number the game
-              <br />
-              gives you, arranged
-              <br />
-              so you can read it.
+              {HOME.about.heading.split("\n").map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </h2>
             <div className="max-w-2xl space-y-4 text-dim leading-relaxed">
-              <p>
-                Hightz pulls the official Fantasy Premier League data every few hours and
-                lays it out properly. Fixture runs you can scan in one look. Player numbers
-                you can sort without exporting a spreadsheet. Price pressure as it builds,
-                not after it has happened.
-              </p>
-              <p>
-                There are no tips here and nothing is trying to talk you into a transfer.
-                The decision is more fun when it is yours — this just makes sure you are
-                making it with everything on the table.
-              </p>
+              {HOME.about.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </div>
@@ -74,7 +68,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h2 className="kicker">Start here</h2>
+              <h2 className="kicker">{HOME.indexHeading}</h2>
               <ul className="mt-4">
                 <IndexRow
                   href="/planner"
@@ -114,11 +108,9 @@ export default function Home() {
               </ul>
 
               <div className="mt-10 border border-line-bright p-4">
-                <div className="kicker">Not here yet</div>
+                <div className="kicker">{HOME.comingSoon.heading}</div>
                 <p className="mt-2 text-sm text-dim leading-relaxed">
-                  Predicted points and your own squad are waiting on data that does not
-                  exist until the season starts. They will appear when the numbers behind
-                  them are real, not before.
+                  {HOME.comingSoon.body}
                 </p>
               </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { CountdownHero, type Deadline, nextDeadline, useNowSeconds } from "@/components/countdown";
+import { HOME, fill } from "@/content/copy";
 import { longDate, time, ukZoneLabel } from "@/lib/format";
 
 /** The first match of a gameweek, for the line under the clock. */
@@ -30,7 +31,7 @@ export function DeadlineHero({
 
   return (
     <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
-      <div className="kicker">{gameweek?.name ?? "Season"} · Deadline</div>
+      <div className="kicker">{fill(HOME.deadlineKicker, { gameweek: gameweek?.name ?? "Season" })}</div>
 
       <div className="mt-4 sm:mt-6">
         {gameweeks.length > 0 ? (
@@ -50,9 +51,8 @@ export function DeadlineHero({
               {ukZoneLabel(gameweek.deadline_time)}.
             </span>{" "}
             {kickoff
-              ? `${kickoff.home} v ${kickoff.away} kicks off first.`
-              : "Fixtures to be confirmed."}{" "}
-            After that your team is locked, so the arguing has to happen before then.
+              ? fill(HOME.deadlineLine, { kickoff: `${kickoff.home} v ${kickoff.away}` })
+              : HOME.deadlineNoFixtures}
           </>
         )}
       </p>

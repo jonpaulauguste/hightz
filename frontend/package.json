@@ -10,7 +10,8 @@
     "predev": "node scripts/sync-data.mjs",
     "prebuild": "node scripts/sync-data.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "copy:doc": "node --experimental-strip-types --no-warnings scripts/copy-doc.mjs"
   },
   "dependencies": {
     "next": "16.3.1",
