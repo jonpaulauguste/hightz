@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
@@ -33,9 +34,12 @@ from typing import Any
 
 import pandas as pd
 
+logger = logging.getLogger(__name__)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 SNAPSHOT_DIR = PROJECT_ROOT / "data" / "snapshots"
+PRIORS_PATH = PROJECT_ROOT / "data" / "exports" / "priors.json"
 
 # How far back the price-watch window looks. FPL settles price changes once
 # a day at roughly 01:30 UK, so a day of samples is the natural unit.
@@ -302,6 +306,63 @@ def write_rules(bootstrap_path: Path | None = None) -> Path | None:
     return path
 
 
+# Stats carried forward from last season, prefixed `last_` on each player.
+LAST_SEASON_STATS = [
+    "minutes",
+    "starts",
+    "total_points",
+    "goals_scored",
+    "assists",
+    "expected_goals",
+    "expected_assists",
+    "defensive_contribution",
+    "saves",
+    "bonus",
+    "clean_sheets",
+    "influence",
+    "creativity",
+    "threat",
+]
+
+
+def add_last_season(df: pd.DataFrame) -> pd.DataFrame:
+    """Attach last season's totals to every player.
+
+    **Why this has to be here.** Season totals reset in August, so from the
+    first refresh of a new season the export describes a league where nobody
+    has done anything. Every page that needs a season of evidence — the
+    percentile radar, the scatter plot, any per-90 rate — then has nothing to
+    work with, and quietly shows an empty chart or a row of zeros. That is
+    exactly what happened: `players.json` went from 311 players with 450+
+    minutes to none, overnight, and three pages went blank.
+
+    Carrying the previous season alongside the current one means a page can
+    weigh the two instead of being handed only the emptier of them.
+
+    Args:
+        df: The players frame, holding this season's totals.
+
+    Returns:
+        The frame with a `last_` column per stat. Zeros for anyone who was not
+        in the league last season, which is the truth about them.
+    """
+    if not PRIORS_PATH.exists():
+        logger.warning("no priors at %s — last season will be missing", PRIORS_PATH)
+        return df
+
+    payload = json.loads(PRIORS_PATH.read_text(encoding="utf-8"))
+    priors = pd.DataFrame(payload.get("players", []))
+
+    if priors.empty:
+        return df
+
+    priors = priors.rename(columns={stat: f"last_{stat}" for stat in LAST_SEASON_STATS})
+    keep = ["id", *[f"last_{stat}" for stat in LAST_SEASON_STATS if f"last_{stat}" in priors]]
+
+    merged = df.merge(priors[keep], on="id", how="left")
+    return merged.fillna({column: 0 for column in keep if column != "id"})
+
+
 def write_exports(conn: sqlite3.Connection) -> list[Path]:
     """Write the derived tables the frontend consumes.
 
@@ -353,6 +414,7 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
         df = pd.read_sql(sql, conn)
         if name == "players":
             df = add_projection(df, conn)
+            df = add_last_season(df)
         path = EXPORT_DIR / f"{name}.json"
         # orient="records" gives a plain array of objects — the shape the
         # frontend expects, and readable back via pd.read_json.

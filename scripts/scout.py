@@ -24,7 +24,6 @@ from src.features.scout import (
     attach_context,
     blend_strength,
     load_current,
-    load_prior,
     player_rates,
     playing_time,
     upcoming_fixtures,
@@ -36,10 +35,14 @@ from src.models.scout_eval import backtest
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 EXPORT_PATH = PROJECT_ROOT / "data" / "exports" / "scout.json"
+PRIORS_PATH = PROJECT_ROOT / "data" / "exports" / "priors.json"
 
 # Gameweeks to look ahead. Far enough to reward a good run of fixtures, short
 # enough that the projection is not pretending to know about November.
 HORIZON = 5
+
+# Minutes that count as having started, matching the FPL scoring threshold.
+STARTER_MINUTES = 60
 
 # Ownership bands. A pick nobody has is only worth flagging if it is also good;
 # these split the shortlist rather than filter it.
@@ -94,6 +97,37 @@ def run_backtest(conn: sqlite3.Connection) -> int:
     return 0
 
 
+def load_priors() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Last season, from the committed file rather than the database.
+
+    Read from disk on purpose. The archive and the per-player season history
+    are built by one-off commands into a gitignored database, so a scheduled
+    run has neither — and a scout with no prior is not a worse scout, it is a
+    different and much stupider one. Committing the derived numbers is what
+    makes the scheduled export produce the same answer as a local run.
+
+    Returns:
+        (player totals, team strength), both keyed the way the features expect.
+
+    Raises:
+        SystemExit: if the file is missing. Failing loudly beats publishing a
+            shortlist built on nothing, which is exactly what happened before.
+    """
+    if not PRIORS_PATH.exists():
+        raise SystemExit(
+            f"No priors at {PRIORS_PATH}. The scout needs last season to say anything\n"
+            "useful before this one has been played. Generate it with:\n"
+            "  python -m scripts.export_priors"
+        )
+
+    payload = json.loads(PRIORS_PATH.read_text(encoding="utf-8"))
+
+    players = pd.DataFrame(payload["players"]).rename(columns={"id": "player_key"})
+    teams = pd.DataFrame(payload["teams"])
+
+    return players, teams
+
+
 def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]:
     """Project every player over the next `horizon` gameweeks.
 
@@ -101,12 +135,8 @@ def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]
         The per-player-per-fixture projection, and the team quality table.
     """
     current = load_current(conn)
-    prior_totals = load_prior(conn, PRIOR_SEASON_FPL)
+    prior_totals, prior_strength = load_priors()
 
-    archive = pd.read_sql(ARCHIVE_QUERY, conn)
-    prior_rows = archive[archive["season"] == PRIOR_SEASON]
-
-    prior_strength = team_strength(match_totals(prior_rows)).drop(columns=["season"])
     current_totals = match_totals(current) if not current.empty else pd.DataFrame()
     current_strength = (
         team_strength(current_totals).drop(columns=["season"])
@@ -140,7 +170,7 @@ def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]
 
     # League averages come from whichever season has enough matches to define
     # them, which in August is last season.
-    context = Context.from_totals(prior_strength.rename(columns={"xg": "xg", "xgc": "xgc"}))
+    context = Context.from_totals(prior_strength)
 
     return expected_points(frame, context), strength
 
@@ -179,6 +209,7 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
             xp_defensive=("xp_defensive", "sum"),
             xp_appearance=("xp_appearance", "sum"),
             p60=("p60", "first"),
+            team_matches=("team_matches", "first"),
             xg90=("xg90", "first"),
             xa90=("xa90", "first"),
             dc90=("dc90", "first"),
@@ -206,6 +237,16 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
         )
         .to_dict()
     )
+
+    current = load_current(conn)
+
+    # Did they start their club's most recent match? The single most useful
+    # fact about whether someone starts the next one, and the one a human
+    # reaches for first — "he played 90 last week" beats any rate.
+    started_last = {}
+    if not current.empty:
+        latest = current.sort_values(["round", "fixture"]).groupby("player_key").last()
+        started_last = (latest["minutes"] >= STARTER_MINUTES).to_dict()
 
     merged = totals.merge(players, on="player_key", how="inner")
     merged = merged[merged["status"] != "u"]  # gone from the league entirely
@@ -241,6 +282,8 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
                 },
                 "evidence": {
                     "p60": round(float(row["p60"]), 2),
+                    "startedLast": bool(started_last.get(row["player_key"], False)),
+                    "teamMatches": int(row["team_matches"]),
                     "xg90": round(float(row["xg90"]), 2),
                     "xa90": round(float(row["xa90"]), 2),
                     "dc90": round(float(row["dc90"]), 1),

@@ -11,59 +11,123 @@ render, and the build is unchanged. A fork with no `.env.local` still works.
 
 ## Setting it up
 
-About ten minutes, all on free tiers.
+Ten minutes, entirely on free tiers. Nothing here costs money, and nothing
+here ever will — see the note on Apple at the bottom.
 
-**1. Create the project.** [supabase.com](https://supabase.com) → New project.
-The free tier is enough; note the database password somewhere safe.
+### 1. Make the project
 
-**2. Copy the keys.** Project Settings → API. Copy them into `.env.local`:
+[supabase.com](https://supabase.com) → sign in → **New project**.
 
-```
-NEXT_PUBLIC_SUPABASE_URL=https://yourproject.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
-```
+- **Name:** hightz
+- **Database password:** click Generate, then save it in your password
+  manager. You will not need it for this, but you cannot see it again.
+- **Region:** whichever is closest to you.
 
-Both are public by design and ship to the browser. The anon key identifies the
-project; what a holder of it can read is decided by row-level security, not by
-keeping it secret. **The service role key bypasses those policies — it must
-never go in this file, the frontend, or Vercel's client-side env.**
+It takes a couple of minutes to provision. Wait for the dashboard.
 
-**3. Create the table.** Paste `supabase/migrations/0001_profiles.sql` into the
-SQL editor and run it, or `supabase db push` if you have the CLI. This creates
-`profiles` and — the important half — turns on row-level security with policies
-that let each person touch only their own row.
+### 2. Copy the two keys
 
-**4. Set the redirect URLs.** Authentication → URL Configuration:
+Left sidebar → the **cog** at the bottom (Project Settings) → **API keys**.
 
-- Site URL: `https://your-domain.vercel.app`
-- Redirect URLs: `https://your-domain.vercel.app/auth/callback` and
-  `http://localhost:3000/auth/callback`
+You want two values:
 
-Without the localhost entry, OAuth works in production and silently fails in
-development.
+| On the page | Goes in |
+|---|---|
+| **Project URL** (`https://abcdefg.supabase.co`) | `NEXT_PUBLIC_SUPABASE_URL` |
+| **anon** / **public** key (a long `eyJ…` string) | `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
 
-**5. Email and password** works immediately. Leave "Confirm email" on in
-Authentication → Providers unless you enjoy signup spam.
+There is a third key on that page called **service_role**, marked secret.
+**Do not copy that one anywhere.** It bypasses every access rule in the
+database. The anon key is the one meant to be public.
 
-**6. Google.** Create OAuth credentials in the Google Cloud console, set the
-authorised redirect URI to the one Supabase shows you on its Google provider
-page, and paste the client ID and secret back. Free.
+In the project, copy `frontend/.env.example` to `frontend/.env.local` and
+paste them in:
 
-**7. Apple — this one costs money.** Sign in with Apple needs a Services ID and
-a signing key, and both require the **Apple Developer Program at £79/$99 a
-year**. There is no free path; Apple does not offer one. The button is
-therefore hidden unless you opt in:
-
-```
-NEXT_PUBLIC_APPLE_SIGN_IN=true
+```bash
+cp frontend/.env.example frontend/.env.local
 ```
 
-Everything else on this list is free, so this is the only part of the project
-that would ever cost anything. It is entirely reasonable to skip it — most
-people signing in with Apple can sign in with Google or an email address.
+```
+NEXT_PUBLIC_SUPABASE_URL=https://abcdefg.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
+```
 
-**8. Vercel.** Add the same variables under Settings → Environment Variables.
-`NEXT_PUBLIC_` values are baked in at build time, so redeploy after adding them.
+`.env.local` is gitignored. Restart `npm run dev` — these are read at startup,
+so a running server will not pick them up.
+
+### 3. Create the table
+
+Left sidebar → **SQL Editor** → **New query**. Open
+`supabase/migrations/0001_profiles.sql` in this repo, paste the whole thing in,
+and press **Run**.
+
+You should see "Success. No rows returned". That is correct — it creates a
+table rather than reading one.
+
+To check it worked: **Table Editor** → you should see `profiles`, and a
+**RLS enabled** badge next to it. That badge is the important part. Without it
+the anon key could read every row in the table.
+
+### 4. Tell Supabase where to send people back to
+
+**Authentication** → **URL Configuration**.
+
+- **Site URL:** `https://your-project.vercel.app`
+- **Redirect URLs** → Add URL, twice:
+  - `https://your-project.vercel.app/auth/callback`
+  - `http://localhost:3000/auth/callback`
+
+Miss the localhost one and Google sign-in will work in production and fail
+silently on your own machine, which is a confusing hour to spend.
+
+### 5. Email and password — already working
+
+**Authentication** → **Sign In / Providers** → Email is on by default.
+
+Leave **Confirm email** on. With it off, anyone can sign up as anyone.
+
+Try it: `npm run dev`, go to `/account`, create an account, check your inbox.
+
+### 6. Google
+
+The fiddliest step, and free.
+
+**In Supabase:** Authentication → Sign In / Providers → **Google** → enable it.
+Copy the **Callback URL** it shows you — it looks like
+`https://abcdefg.supabase.co/auth/v1/callback`.
+
+**In Google:** [console.cloud.google.com](https://console.cloud.google.com) →
+create a project → **APIs & Services** → **OAuth consent screen**. Pick
+External, fill in an app name and your email, save.
+
+Then **Credentials** → **Create credentials** → **OAuth client ID** → **Web
+application**:
+
+- **Authorised JavaScript origins:** `https://abcdefg.supabase.co`
+- **Authorised redirect URIs:** the callback URL you copied from Supabase
+
+Create it, and copy the **Client ID** and **Client secret** back into the
+Supabase Google provider page. Save.
+
+While the consent screen is in Testing mode, only accounts you add under
+**Test users** can sign in. Publish it when you want anyone to.
+
+### 7. Vercel
+
+Settings → **Environment Variables**. Add the same two variables, for all
+environments.
+
+`NEXT_PUBLIC_` values are baked in at build time, so **redeploy** afterwards —
+adding them to an existing deployment changes nothing until it rebuilds.
+
+### If something does not work
+
+| What you see | Almost always |
+|---|---|
+| "Accounts are not switched on" | `.env.local` missing, or the dev server was not restarted |
+| Google sends you to a Supabase error page | The redirect URI in Google does not exactly match the callback URL Supabase showed you |
+| Signed in but the team ID does not save | Step 3 did not run — check `profiles` exists in Table Editor |
+| Works locally, not on Vercel | Variables added but not redeployed, or the Vercel URL is missing from Redirect URLs |
 
 ## How it works
 
@@ -94,6 +158,14 @@ provider at this scale rather than rolling it.
 An FPL team ID is not a secret; it is in the address bar of your own team on
 the official site. It is stored because it is *tedious to retype*, not because
 it is sensitive.
+
+## Why there is no Apple sign-in
+
+Sign in with Apple requires a Services ID and a signing key, and both need the
+**Apple Developer Program at £79 a year**. There is no free tier for it. Since
+nothing else in this project costs anything, it is left out rather than left
+in as a disabled button implying it is one setting away. Anyone who would have
+used it can use Google or an email address.
 
 ## Known limits
 

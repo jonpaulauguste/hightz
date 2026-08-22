@@ -78,6 +78,7 @@ python scripts/export_data.py full       # snapshot + frontend exports
 
 ```bash
 python -m scripts.import_history        # past-season history to train on (once)
+python -m scripts.export_priors         # freeze last season for the pipeline (once a season)
 python -m scripts.evaluate_model --history   # points baselines a model must beat
 python -m scripts.train_minutes              # minutes model, walk-forward
 python -m scripts.scout backtest             # does the scout pick better players?

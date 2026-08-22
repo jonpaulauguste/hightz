@@ -20,6 +20,10 @@ function pick(overrides: Partial<ScoutPick> = {}): ScoutPick {
     sources: { appearance: 8, goals: 6, assists: 3, cleanSheet: 1, defensive: 0 },
     evidence: {
       p60: 0.9,
+      startedLast: true,
+      // Enough of a season played that rotation is worth describing. The
+      // early-season case is covered explicitly below.
+      teamMatches: 10,
       xg90: 0.3,
       xa90: 0.2,
       dc90: 2,
@@ -44,6 +48,50 @@ describe("reasons", () => {
 
     expect(first.kind).toBe("warning");
     expect(first.text).toContain("40%");
+  });
+
+  it("does not quote a start probability two matches into a season", () => {
+    // The Ben White case. He played the full ninety last week because his
+    // competition for the shirt is injured — something no rate can know. A
+    // confident "38% chance of starting" reads as a finding when it is really
+    // last season's minutes wearing a percentage sign.
+    const early = pick({
+      evidence: { ...pick().evidence, p60: 0.38, startedLast: true, teamMatches: 1 },
+    });
+
+    const [first] = reasons(early);
+
+    expect(first.text).not.toMatch(/\d+%/);
+    expect(first.text).toContain("Started the last match");
+  });
+
+  it("says plainly when someone was left out", () => {
+    const unused = pick({
+      evidence: { ...pick().evidence, p60: 0.2, startedLast: false, teamMatches: 2 },
+    });
+
+    expect(reasons(unused)[0]).toMatchObject({ kind: "warning" });
+    expect(reasons(unused)[0].text).toContain("Left out");
+  });
+
+  it("does not blame a player for his club not having kicked off", () => {
+    // Half the league has played nothing in the first week of a season.
+    // "Has not started yet" reads as a warning about the player when the only
+    // fact available is about the calendar.
+    const notYet = pick({
+      evidence: { ...pick().evidence, startedLast: false, teamMatches: 0 },
+    });
+
+    expect(reasons(notYet)[0].kind).not.toBe("warning");
+    expect(reasons(notYet)[0].text).toContain("Club has not played");
+  });
+
+  it("starts quoting rotation once there is a season to judge it on", () => {
+    const settled = pick({
+      evidence: { ...pick().evidence, p60: 0.4, startedLast: false, teamMatches: 12 },
+    });
+
+    expect(reasons(settled)[0].text).toContain("40%");
   });
 
   it("says so when a player is nailed on", () => {

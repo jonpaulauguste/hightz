@@ -15,6 +15,7 @@
  * against each other and meaningless as absolute quantities.
  */
 
+import { blendedRate, evidenceMinutes } from "./blend";
 import type { Player, Position } from "./types";
 
 export interface Metric {
@@ -34,7 +35,16 @@ export interface Metric {
   positions?: Position[];
 }
 
-const per90 = (total: number, minutes: number) => (minutes > 0 ? (total / minutes) * 90 : 0);
+/**
+ * A per-90 rate that weighs this season against last.
+ *
+ * Used instead of a plain per-90 for every rate below. In August the current
+ * season is a handful of minutes and the honest estimate is mostly last
+ * year's; by the spring it is almost entirely this year's. See lib/blend.ts
+ * for why the alternative — picking one season — breaks a page every August.
+ */
+const rate = (player: Player, current: number, last: number) =>
+  blendedRate(current, player.minutes ?? 0, last, player.last_minutes ?? 0);
 
 const one = (v: number) => v.toFixed(1);
 const two = (v: number) => v.toFixed(2);
@@ -50,17 +60,17 @@ export const METRICS: Metric[] = [
   },
   {
     key: "points_per_game",
-    label: "Points / game",
-    short: "Pts/game",
-    hint: "Average FPL points per appearance",
-    get: (p) => p.points_per_game,
+    label: "Points / 90",
+    short: "Pts/90",
+    hint: "FPL points per ninety minutes, weighing this season against last",
+    get: (p) => rate(p, p.total_points ?? 0, p.last_total_points ?? 0),
     format: one,
   },
   {
     key: "minutes",
     label: "Minutes",
-    hint: "Total minutes played — the single best predictor of future points",
-    get: (p) => p.minutes,
+    hint: "Minutes of evidence: this season plus a discounted last season",
+    get: (p) => evidenceMinutes(p),
     format: int,
   },
   {
@@ -74,14 +84,14 @@ export const METRICS: Metric[] = [
     key: "goals_per_90",
     label: "Goals / 90",
     hint: "Goals per ninety minutes",
-    get: (p) => per90(p.goals_scored ?? 0, p.minutes),
+    get: (p) => rate(p, p.goals_scored ?? 0, p.last_goals_scored ?? 0),
     format: two,
   },
   {
     key: "assists_per_90",
     label: "Assists / 90",
     hint: "Assists per ninety minutes",
-    get: (p) => per90(p.assists ?? 0, p.minutes),
+    get: (p) => rate(p, p.assists ?? 0, p.last_assists ?? 0),
     format: two,
   },
   {
@@ -89,7 +99,7 @@ export const METRICS: Metric[] = [
     label: "xG / 90",
     short: "xG/90",
     hint: "Expected goals per ninety — the quality of chances taken, not whether they went in",
-    get: (p) => p.expected_goals_per_90,
+    get: (p) => rate(p, p.expected_goals ?? 0, p.last_expected_goals ?? 0),
     format: two,
   },
   {
@@ -97,7 +107,7 @@ export const METRICS: Metric[] = [
     label: "xA / 90",
     short: "xA/90",
     hint: "Expected assists per ninety — the quality of chances created",
-    get: (p) => p.expected_assists_per_90,
+    get: (p) => rate(p, p.expected_assists ?? 0, p.last_expected_assists ?? 0),
     format: two,
   },
   {
@@ -105,7 +115,9 @@ export const METRICS: Metric[] = [
     label: "xGI / 90",
     short: "xGI/90",
     hint: "Expected goals plus assists per ninety",
-    get: (p) => p.expected_goal_involvements_per_90,
+    get: (p) =>
+      rate(p, p.expected_goals ?? 0, p.last_expected_goals ?? 0) +
+      rate(p, p.expected_assists ?? 0, p.last_expected_assists ?? 0),
     format: two,
   },
   {
@@ -113,7 +125,7 @@ export const METRICS: Metric[] = [
     label: "Threat / 90",
     short: "Threat/90",
     hint: "Shooting index per ninety, built from shot volume and location. The closest stand-in for shots taken",
-    get: (p) => per90(p.threat ?? 0, p.minutes),
+    get: (p) => rate(p, p.threat ?? 0, p.last_threat ?? 0),
     format: one,
   },
   {
@@ -121,14 +133,14 @@ export const METRICS: Metric[] = [
     label: "Creativity / 90",
     short: "Creat/90",
     hint: "Chance-creation index per ninety. The closest stand-in for big chances created",
-    get: (p) => per90(p.creativity ?? 0, p.minutes),
+    get: (p) => rate(p, p.creativity ?? 0, p.last_creativity ?? 0),
     format: one,
   },
   {
     key: "influence_per_90",
     label: "Influence / 90",
     hint: "FPL's index for match-affecting actions per ninety",
-    get: (p) => per90(p.influence ?? 0, p.minutes),
+    get: (p) => rate(p, p.influence ?? 0, p.last_influence ?? 0),
     format: one,
   },
   {
@@ -143,7 +155,7 @@ export const METRICS: Metric[] = [
     label: "Def. actions / 90",
     short: "Def/90",
     hint: "Tackles, recoveries, clearances, blocks and interceptions per ninety. Scores FPL points for defenders and midfielders",
-    get: (p) => p.defensive_contribution_per_90,
+    get: (p) => rate(p, p.defensive_contribution ?? 0, p.last_defensive_contribution ?? 0),
     format: one,
     positions: ["DEF", "MID"],
   },
@@ -152,7 +164,7 @@ export const METRICS: Metric[] = [
     label: "Clean sheets / 90",
     short: "CS/90",
     hint: "Clean sheets per ninety minutes",
-    get: (p) => p.clean_sheets_per_90 ?? 0,
+    get: (p) => rate(p, p.clean_sheets ?? 0, p.last_clean_sheets ?? 0),
     format: two,
     positions: ["GKP", "DEF", "MID"],
   },
@@ -171,7 +183,7 @@ export const METRICS: Metric[] = [
     label: "Saves / 90",
     short: "Saves/90",
     hint: "Saves per ninety minutes",
-    get: (p) => p.saves_per_90 ?? 0,
+    get: (p) => rate(p, p.saves ?? 0, p.last_saves ?? 0),
     format: two,
     positions: ["GKP"],
   },
@@ -179,7 +191,7 @@ export const METRICS: Metric[] = [
     key: "bonus",
     label: "Bonus",
     hint: "Bonus points earned",
-    get: (p) => p.bonus ?? 0,
+    get: (p) => rate(p, p.bonus ?? 0, p.last_bonus ?? 0),
     format: int,
   },
   {
@@ -292,7 +304,7 @@ export function buildPopulation(
   position: Position,
 ): Map<string, number[]> {
   const peers = players.filter(
-    (p) => p.position === position && p.minutes >= MIN_MINUTES_FOR_RANKING,
+    (p) => p.position === position && evidenceMinutes(p) >= MIN_MINUTES_FOR_RANKING,
   );
 
   const population = new Map<string, number[]>();

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { FixtureStrip } from "@/components/fixture-strip";
 import { clubColours } from "@/lib/club-colours";
+import { evidenceMinutes } from "@/lib/blend";
 import {
   MIN_MINUTES_FOR_RANKING,
   METRICS_BY_KEY,
@@ -35,7 +36,7 @@ export function PlayerDetail({
   const axes = RADAR_AXES[player.position];
   const { primary } = clubColours(player.team);
 
-  const thin = player.minutes < MIN_MINUTES_FOR_RANKING;
+  const thin = evidenceMinutes(player) < MIN_MINUTES_FOR_RANKING;
 
   const raw: Array<[string, string]> = [
     ["Minutes", player.minutes.toLocaleString("en-GB")],

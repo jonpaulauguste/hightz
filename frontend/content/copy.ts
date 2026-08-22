@@ -91,7 +91,7 @@ export const PAGES = {
     description:
       "Live mini-league tables: everyone's score as it stands, including the bonus points the game has not applied yet.",
     kicker: "Leagues",
-    headline: "Who's winning,\nright now.",
+    headline: "Who's winning,\nfor now.",
     standfirst:
       "Your mini-league, scored live while the games are on — bonus points included before the game gets round to awarding them, and a count of who still has players left to play.",
   },
@@ -139,7 +139,7 @@ export const PAGES = {
     description:
       "Compare Fantasy Premier League players side by side on a radar of expected goals, assists, threat, creativity and defensive work.",
     kicker: "Compare",
-    headline: "Two players,\none shape.",
+    headline: "Head to Head.",
     standfirst:
       "Pick players of the same position and see what kind of footballer each one is. Every axis is a percentile against their positional peers, so the shape shows strengths rather than raw totals.",
   },
@@ -161,7 +161,7 @@ export const PAGES = {
   teams: {
     title: "Teams — Hightz",
     description:
-      "All twenty Premier League clubs, their attack and defence strength, and the fixtures ahead of them.",
+      "All twenty Premier League clubs, and the fixtures ahead of them.",
     kicker: "Teams",
     headline: "The Teams.",
     standfirst:
@@ -173,7 +173,7 @@ export const PAGES = {
   price: {
     title: "Price watch — Hightz",
     description:
-      "Which Fantasy Premier League players are closest to a price rise or fall, from transfer pressure sampled every three hours.",
+      "See how the market is moving.",
     kicker: "Price watch",
     headline: "Price Watch.",
     standfirst:
@@ -259,7 +259,7 @@ export const SCOUT_BANDS = {
   },
   differential: {
     title: "Under the radar",
-    blurb: "Under 5% owned. Nobody is watching these yet.",
+    blurb: "Under 5% owned. Now we're talking.",
   },
 };
 

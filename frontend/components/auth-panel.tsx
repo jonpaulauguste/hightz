@@ -10,13 +10,14 @@ import { useTeamId } from "@/lib/use-team-id";
 
 type Mode = "in" | "up";
 
-/** Providers we offer. Apple only appears when it has been set up — see docs. */
-const OAUTH = [
-  { id: "google" as const, label: "Continue with Google" },
-  { id: "apple" as const, label: "Continue with Apple" },
-];
-
-const APPLE_ENABLED = process.env.NEXT_PUBLIC_APPLE_SIGN_IN === "true";
+/**
+ * Providers we offer.
+ *
+ * Google only. Sign in with Apple needs the Apple Developer Program at £79 a
+ * year, and nothing in this project costs money — so it is not here, rather
+ * than sitting behind a flag pretending to be one setup step away.
+ */
+const OAUTH = [{ id: "google" as const, label: "Continue with Google" }];
 
 export function AuthPanel() {
   const { session, email } = useSession();
@@ -80,8 +81,6 @@ function SignInForm() {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const providers = OAUTH.filter((p) => p.id !== "apple" || APPLE_ENABLED);
-
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const client = supabase();
@@ -110,7 +109,7 @@ function SignInForm() {
     if (mode === "up") setNotice(AUTH.confirmEmail);
   }
 
-  async function oauth(provider: "google" | "apple") {
+  async function oauth(provider: "google") {
     const client = supabase();
     if (!client) return;
 
@@ -195,7 +194,7 @@ function SignInForm() {
       {error && <p className="mt-4 text-sm text-flare">{error}</p>}
       {notice && <p className="mt-4 text-sm text-lime">{notice}</p>}
 
-      {providers.length > 0 && (
+      {OAUTH.length > 0 && (
         <>
           <div className="mt-8 flex items-center gap-3">
             <span className="h-px flex-1 bg-line" />
@@ -204,7 +203,7 @@ function SignInForm() {
           </div>
 
           <div className="mt-4 space-y-2">
-            {providers.map((provider) => (
+            {OAUTH.map((provider) => (
               <button
                 key={provider.id}
                 type="button"

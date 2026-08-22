@@ -171,7 +171,7 @@ Leagues
 
 ```
 Who's winning,
-⏎ right now.
+⏎ for now.
 ```
 
 **standfirst**
@@ -324,8 +324,7 @@ Compare
 **headline**
 
 ```
-Two players,
-⏎ one shape.
+Head to Head.
 ```
 
 **standfirst**
@@ -390,7 +389,7 @@ Teams — Hightz
 **description**
 
 ```
-All twenty Premier League clubs, their attack and defence strength, and the fixtures ahead of them.
+All twenty Premier League clubs, and the fixtures ahead of them.
 ```
 
 **kicker**
@@ -434,7 +433,7 @@ Price watch — Hightz
 **description**
 
 ```
-Which Fantasy Premier League players are closest to a price rise or fall, from transfer pressure sampled every three hours.
+See how the market is moving.
 ```
 
 **kicker**
@@ -632,7 +631,7 @@ Under the radar
 **differential — blurb**
 
 ```
-Under 5% owned. Nobody is watching these yet.
+Under 5% owned. Now we're talking.
 ```
 
 ## Footer

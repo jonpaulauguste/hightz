@@ -189,10 +189,22 @@ def _position_means(observed: pd.DataFrame, totals: pd.DataFrame) -> dict[str, d
     return means
 
 
+# How quickly this season's minutes outweigh last season's, for playing time
+# only. Deliberately far shorter than the threshold used for scoring rates,
+# and the reason is not statistical but footballing: a scoring rate is a
+# property of the player and carries over, while a *role* is a property of
+# this squad in this month. A competitor gets injured, a signing arrives, a
+# manager changes his mind — and last August stops describing who starts.
+#
+# The value is chosen by sweeping it through the backtest, not by feel.
+PLAYING_TIME_MINUTES = 180
+
+
 def playing_time(
     rates: pd.DataFrame,
     team_matches: pd.Series | None = None,
     season_matches: int = 38,
+    threshold: int = PLAYING_TIME_MINUTES,
 ) -> pd.DataFrame:
     """Estimate the chance of starting, and of appearing at all.
 
@@ -217,6 +229,7 @@ def playing_time(
         team_matches: Matches played, indexed by team. Missing teams are
             treated as having played none.
         season_matches: Matches in a full season, for scaling the prior.
+        threshold: Minutes at which this season and last carry equal weight.
 
     Returns:
         The frame with `p60`, `p_play` and `team_matches`.
@@ -248,7 +261,7 @@ def playing_time(
     position_prior = frame["position"].map(prior.groupby(frame["position"]).mean()).astype(float)
     prior = prior.fillna(position_prior).fillna(0.3)
 
-    frame["p60"] = shrink(observed, frame["minutes"], prior, SHRINK_MINUTES).clip(0.02, 0.97)
+    frame["p60"] = shrink(observed, frame["minutes"], prior, threshold).clip(0.02, 0.97)
     frame["p_play"] = (frame["p60"] + 0.15).clip(0.03, 0.99)
 
     return frame

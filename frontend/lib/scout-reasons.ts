@@ -22,6 +22,14 @@ const STRONG_DEFENCE = 1.1;
 const ROTATION_RISK = 0.6;
 const NAILED = 0.85;
 
+/**
+ * Matches a club must have played before its rotation is worth describing.
+ *
+ * Under this, a start probability is mostly last season's minutes wearing a
+ * percentage sign, and reporting it as a finding would be overclaiming.
+ */
+const ENOUGH_MATCHES = 4;
+
 /** Fixture difficulty at or below this counts as a good run. */
 const EASY_FIXTURE = 2;
 
@@ -44,10 +52,32 @@ export function reasons(pick: ScoutPick): Reason[] {
 
   // Availability first. Everything else is conditional on being on the pitch,
   // which is the finding the whole project is built on.
-  if (e.p60 < ROTATION_RISK) {
+  //
+  // What it must *not* do is state a precise probability it has not earned.
+  // Two matches into a season the estimate is mostly last year's minutes, and
+  // last year cannot know that a player's competition for the shirt is
+  // injured. Printing "only a 38% chance of starting" for a defender who
+  // played the full ninety last week reads as a finding; it is a guess with a
+  // thin prior. So early on it reports the fact and leaves the judgement to
+  // the reader, and only calls something a rotation risk once there is enough
+  // of a season to have watched it happen.
+  const settled = (e.teamMatches ?? 0) >= ENOUGH_MATCHES;
+
+  if ((e.teamMatches ?? 0) === 0) {
+    // Their club has not kicked off. Calling that "has not started yet" reads
+    // as a warning about the player, when the only fact available is about
+    // the calendar.
+    out.push({ kind: "minutes", text: "Club has not played yet — this is last season's form" });
+  } else if (!settled) {
+    out.push(
+      e.startedLast
+        ? { kind: "minutes", text: "Started the last match — too early to read much past that" }
+        : { kind: "warning", text: "Left out of the last match" },
+    );
+  } else if (e.p60 < ROTATION_RISK) {
     out.push({
       kind: "warning",
-      text: `Only a ${Math.round(e.p60 * 100)}% chance of starting — the rest of this assumes he plays`,
+      text: `Started ${Math.round(e.p60 * 100)}% of the time — the rest of this assumes he plays`,
     });
   } else if (e.p60 >= NAILED) {
     out.push({ kind: "minutes", text: "Starts every week" });

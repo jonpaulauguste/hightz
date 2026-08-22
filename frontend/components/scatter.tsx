@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { clubColours } from "@/lib/club-colours";
 import { METRICS, METRICS_BY_KEY, MIN_MINUTES_FOR_RANKING, metricsFor } from "@/lib/metrics";
+import { evidenceMinutes } from "@/lib/blend";
 import type { Player, Position } from "@/lib/types";
 
 /**
@@ -38,7 +39,9 @@ export function Scatter({ players }: { players: Player[] }) {
   const points = useMemo(() => {
     return players
       .filter((p) => position === "ALL" || p.position === position)
-      .filter((p) => p.minutes >= minMinutes)
+      // Both seasons count toward the sample. Filtering on this season
+      // alone emptied the plot completely in August, when nobody has any.
+      .filter((p) => evidenceMinutes(p) >= minMinutes)
       .map((player) => ({
         player,
         x: xMetric.get(player),

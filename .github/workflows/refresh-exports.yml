@@ -56,6 +56,9 @@ jobs:
         run: python scripts/export_data.py full
 
       - name: Rebuild the scout
+        # priors.json is committed precisely because this runner has no
+        # database. scripts.scout fails loudly if it is missing rather than
+        # publishing a shortlist built on one afternoon of football.
         run: python -m scripts.scout export
 
       - name: Commit if changed

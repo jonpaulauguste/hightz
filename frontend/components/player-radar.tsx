@@ -1,6 +1,7 @@
 "use client";
 
 import { comparisonColours } from "@/lib/club-colours";
+import { evidenceMinutes } from "@/lib/blend";
 import {
   MIN_MINUTES_FOR_RANKING,
   METRICS_BY_KEY,
@@ -91,7 +92,7 @@ export function PlayerRadar({
   });
 
   // Flag players whose rates are being ranked off too few minutes to trust.
-  const thin = players.filter((p) => p.minutes < MIN_MINUTES_FOR_RANKING);
+  const thin = players.filter((p) => evidenceMinutes(p) < MIN_MINUTES_FOR_RANKING);
 
   return (
     <div>

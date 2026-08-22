@@ -59,6 +59,24 @@ export interface Player {
 
   /** Naive per-gameweek projection over the planning horizon. Not a model. */
   proj?: number[];
+
+  /* Last season's totals, carried alongside this season's.
+     Season totals reset in August, so without these every rate-based page
+     is empty until a few gameweeks have been played. See lib/blend.ts. */
+  last_minutes?: number;
+  last_starts?: number;
+  last_total_points?: number;
+  last_goals_scored?: number;
+  last_assists?: number;
+  last_expected_goals?: number;
+  last_expected_assists?: number;
+  last_defensive_contribution?: number;
+  last_saves?: number;
+  last_bonus?: number;
+  last_clean_sheets?: number;
+  last_influence?: number;
+  last_creativity?: number;
+  last_threat?: number;
 }
 
 export interface Team {
@@ -182,6 +200,10 @@ export interface ScoutPick {
   };
   evidence: {
     p60: number;
+    /** Did they start their club's most recent match? */
+    startedLast?: boolean;
+    /** Matches their club has played this season. */
+    teamMatches?: number;
     xg90: number;
     xa90: number;
     dc90: number;
