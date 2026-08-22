@@ -467,6 +467,39 @@ This is pressure, not a prediction.
 FPL has never published the thresholds that trigger a change, and they shift with ownership. Treat a player near the top as at risk tonight, not certain to move.
 ```
 
+## /account
+
+**title**
+
+```
+Account — Hightz
+```
+
+**description**
+
+```
+Sign in so your FPL team ID follows you between devices. Everything on the site works without an account.
+```
+
+**kicker**
+
+```
+Account
+```
+
+**headline**
+
+```
+Optional,
+⏎ by design.
+```
+
+**standfirst**
+
+```
+Nothing here is behind a login. Signing in saves your team ID to your account instead of just this browser, so you type it once rather than once per device.
+```
+
 ## /news
 
 **title**

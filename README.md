@@ -142,8 +142,12 @@ simply is not there. What remains is six read-only proxy routes and whatever a
 reader can put in their own browser storage, both of which are validated and
 rate limited. Sharing a link never shares your team.
 
-See [docs/security.md](docs/security.md) for the model, the known limits, and
-what deliberately does not apply.
+Accounts are optional and additive: nothing is behind a login, and a
+deployment with no Supabase project configured simply has no sign-in. All an
+account does is carry your FPL team ID between devices.
+
+See [docs/security.md](docs/security.md) for the threat model and
+[docs/auth.md](docs/auth.md) for the ten-minute setup.
 
 ## Docs
 

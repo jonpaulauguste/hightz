@@ -6,12 +6,17 @@ what is deliberately not here.
 ## The shape of the thing
 
 Most security advice assumes an app with accounts, a database and a session.
-Hightz has none of those, and that absence is the single biggest thing keeping
-it safe. There is no login, so there are no credentials to steal. There is no
-server-side store of anything belonging to a reader, so there is nothing to
-leak. There is no API key anywhere, because the FPL API does not use one.
+For most of this site there are none of those, and that absence is the single
+biggest thing keeping it safe.
 
-Two things run:
+Accounts are the one exception, and they are deliberately narrow: **optional,
+additive, and holding one field.** Nothing is behind a login, an unconfigured
+deployment has no auth at all, and the only thing stored against an account is
+an FPL team ID — which is public on the official site anyway. Passwords are
+handled by Supabase and never touch this codebase. See
+[auth.md](auth.md) for the setup and the known limits.
+
+Three things run:
 
 - **A static site.** Pages are built from JSON committed by a scheduled
   pipeline. No server executes anything per visitor.
@@ -19,6 +24,9 @@ Two things run:
   sends no CORS headers, so a browser cannot call it directly. They take a
   numeric id, fetch a public FPL endpoint, and return trimmed JSON. They accept
   no request body, write nothing, and store nothing.
+- **One auth callback** at `/auth/callback`, which trades an OAuth code for a
+  session and redirects. It refuses any redirect target outside this site — a
+  callback that honours `?next=https://elsewhere` is an open redirect.
 
 The attack surface is therefore: what a visitor can put in a URL, what they can
 put in their own browser storage, and what those routes will do on their behalf.
@@ -82,7 +90,7 @@ Set in `frontend/next.config.ts` for every path:
 
 | Header | Why |
 |---|---|
-| `Content-Security-Policy` | `default-src 'self'`; the only external origin allowed is the Premier League image CDN |
+| `Content-Security-Policy` | `default-src 'self'`; the only external origins allowed are the Premier League image CDN and, when accounts are switched on, the Supabase project |
 | `Strict-Transport-Security` | Two years, subdomains, preload — the browser refuses to try HTTP at all |
 | `X-Frame-Options: DENY` + `frame-ancestors 'none'` | No framing this under a fake "connect your team" overlay |
 | `X-Content-Type-Options: nosniff` | No MIME guessing |
@@ -105,10 +113,13 @@ check. Both are currently clean.
 
 ## Your team ID
 
-**Sharing a link does not share your team.** The team ID lives in
-`localStorage` and nowhere else — no page reads it from the URL, no query
-parameter carries it, and there is no server-side record of it. Someone opening
-a link you sent sees the connect prompt, not your squad.
+**Sharing a link does not share your team.** No page reads the team ID from
+the URL and no query parameter carries it, so someone opening a link you sent
+sees the connect prompt, not your squad.
+
+Signed out, the ID lives in `localStorage` and nowhere else. Signed in, it is
+also stored against your account — one row, readable only by you, enforced by
+row-level security in the database rather than by the client asking nicely.
 
 **But the ID itself is not a secret.** It is in the address bar of your own
 team on the official FPL site, and anyone who knows it can see your picks
@@ -127,12 +138,12 @@ here. Recorded so the absence is a decision rather than an oversight:
 
 | Item | Status |
 |---|---|
-| Hide API keys | The FPL API needs none; there are no keys, tokens or `.env` files in this project. Verified against the full git history. |
-| Public database key / row-level security | No hosted database. Data is a local SQLite file, gitignored, read only by the pipeline. |
+| Hide API keys | The FPL API needs none. The Supabase anon key is public by design — it identifies the project, and row-level security decides what it can read. The service role key is never used in this repository. No secrets have ever been committed; verified against the full git history. |
+| Public database key / row-level security | **Now applies.** `profiles` has RLS enabled with policies limiting every operation to `auth.uid() = id`, so the anon key cannot read anyone else's row. Enforced in the database, not the client. |
 | Encrypt sensitive data | The only personal datum is a team ID, which is public on the FPL site. Encrypting it client-side would ship the key in the bundle — theatre, not security. |
-| Secure session cookies | No cookies and no sessions. Nothing is set. |
-| Hash passwords | No passwords. We never ask for FPL credentials. |
-| Rate limit login | No login. The equivalent surface is the proxy, which is rate limited above. |
+| Secure session cookies | Sessions live in browser storage rather than an httpOnly cookie. The cookie version needs middleware on every request, which would end static rendering; the trade and its mitigations are set out in [auth.md](auth.md). |
+| Hash passwords | Supabase hashes them with bcrypt in tables the anon key cannot read. No password handling code exists here — which is the main reason to use a provider rather than roll it. |
+| Rate limit login | Supabase rate limits sign-up and password attempts per IP. Our own limiter covers the FPL proxy routes. |
 | Restrict file uploads | No uploads. No route accepts a request body. |
 | Purge git secrets | History scanned for keys, tokens, credentials and `.env` files: clean. Nothing to purge. |
 

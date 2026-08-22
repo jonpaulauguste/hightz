@@ -184,6 +184,16 @@ export const PAGES = {
     },
   },
 
+  account: {
+    title: "Account — Hightz",
+    description:
+      "Sign in so your FPL team ID follows you between devices. Everything on the site works without an account.",
+    kicker: "Account",
+    headline: "Optional,\nby design.",
+    standfirst:
+      "Nothing here is behind a login. Signing in saves your team ID to your account instead of just this browser, so you type it once rather than once per device.",
+  },
+
   news: {
     title: "News — Hightz",
     description:
@@ -251,6 +261,21 @@ export const SCOUT_BANDS = {
     title: "Under the radar",
     blurb: "Under 5% owned. Nobody is watching these yet.",
   },
+};
+
+/** The account page and the sign-in panel. */
+export const AUTH = {
+  /** Shown when no Supabase project is configured — see docs/auth.md. */
+  unconfigured:
+    "Accounts are not switched on for this deployment. Everything on the site works without one; signing in only exists so your team ID follows you between devices.",
+  signedInWithTeam:
+    "Your team ID is saved to this account, so it will be here on any device you sign in on.",
+  signedInNoTeam:
+    "Connect a team on the Squad page and it will be saved here, so you only have to type it once.",
+  confirmEmail: "Check your email for a confirmation link, then sign in.",
+  passwordHint: "At least 8 characters.",
+  privacy:
+    "Your email is used to sign you in and nothing else. The only thing stored against your account is your FPL team ID, which is not a secret — it is in the address bar of your own team on the official site.",
 };
 
 /** The footer. */
