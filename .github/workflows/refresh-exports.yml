@@ -48,8 +48,15 @@ jobs:
       - name: Pull current state from FPL API
         run: python -m src.ingestion.pull_data --no-archive
 
+      - name: Pull finished gameweeks
+        # One request per gameweek via /event/{gw}/live/, not one per player.
+        run: python -m src.ingestion.pull_data --gameweeks
+
       - name: Rebuild frontend exports
         run: python scripts/export_data.py full
+
+      - name: Rebuild the scout
+        run: python -m scripts.scout export
 
       - name: Commit if changed
         run: |

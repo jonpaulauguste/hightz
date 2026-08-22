@@ -1,0 +1,315 @@
+"""The Scout: who is worth buying for the gameweeks ahead.
+
+    python -m scripts.scout backtest    # does it actually pick better players?
+    python -m scripts.scout export      # write the frontend's scout.json
+
+Run as a module, not as a path: `src` is only importable from the project root.
+
+The backtest and the export share every line of feature building, so the thing
+being measured is the thing being shipped.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sqlite3
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from src.features.scout import (
+    attach_context,
+    blend_strength,
+    load_current,
+    load_prior,
+    player_rates,
+    playing_time,
+    upcoming_fixtures,
+)
+from src.features.teams import match_totals, team_strength
+from src.models.scout import Context, expected_points
+from src.models.scout_eval import backtest
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
+EXPORT_PATH = PROJECT_ROOT / "data" / "exports" / "scout.json"
+
+# Gameweeks to look ahead. Far enough to reward a good run of fixtures, short
+# enough that the projection is not pretending to know about November.
+HORIZON = 5
+
+# Ownership bands. A pick nobody has is only worth flagging if it is also good;
+# these split the shortlist rather than filter it.
+DIFFERENTIAL_MAX = 5.0
+SPICY_MAX = 10.0
+
+# How many players the export carries. A scout page is a shortlist, not a
+# database — the players table already exists for browsing everyone, and
+# shipping all 561 projections costs 670KB of payload nobody reads.
+EXPORT_LIMIT = 200
+
+# The archive season used as the prior for team quality and player rates.
+PRIOR_SEASON = "2025-26"
+PRIOR_SEASON_FPL = "2025/26"
+
+ARCHIVE_QUERY = """
+    SELECT season, element AS player_key, position, team, round, fixture, minutes,
+           was_home, expected_goals, expected_assists, defensive_contribution,
+           saves, bonus, goals_scored, total_points, selected
+    FROM player_gameweek_history
+    WHERE position IN ('GKP', 'DEF', 'MID', 'FWD')
+"""
+
+
+def run_backtest(conn: sqlite3.Connection) -> int:
+    """Score the scout against the alternatives, season by season."""
+    rows = pd.read_sql(ARCHIVE_QUERY, conn)
+    if rows.empty:
+        raise SystemExit("No archive to test against — run scripts.import_history first.")
+
+    heading = "The Scout, back-tested — mean points scored by a 20-player shortlist"
+    print(f"\n{'=' * 92}\n{heading}\n{'=' * 92}")
+
+    results = [backtest(rows, season) for season in sorted(rows["season"].unique())]
+    for result in results:
+        print(result.summary())
+
+    scored = [r for r in results if r.gameweeks]
+    if scored:
+        print(
+            f"\n{'mean':<18} scout {np.mean([r.picked for r in scored]):5.2f}  "
+            f"total-points {np.mean([r.by_total_points for r in scored]):5.2f}  "
+            f"ownership {np.mean([r.by_ownership for r in scored]):5.2f}  "
+            f"league {np.mean([r.everyone for r in scored]):5.2f}"
+        )
+
+    print(
+        "\nEvery pick who did not feature scores zero, so a shortlist full of rotation\n"
+        "risks is punished rather than quietly excused. 'league' is the mean over every\n"
+        "registered player, which is what picking at random would get you."
+    )
+    return 0
+
+
+def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]:
+    """Project every player over the next `horizon` gameweeks.
+
+    Returns:
+        The per-player-per-fixture projection, and the team quality table.
+    """
+    current = load_current(conn)
+    prior_totals = load_prior(conn, PRIOR_SEASON_FPL)
+
+    archive = pd.read_sql(ARCHIVE_QUERY, conn)
+    prior_rows = archive[archive["season"] == PRIOR_SEASON]
+
+    prior_strength = team_strength(match_totals(prior_rows)).drop(columns=["season"])
+    current_totals = match_totals(current) if not current.empty else pd.DataFrame()
+    current_strength = (
+        team_strength(current_totals).drop(columns=["season"])
+        if not current_totals.empty
+        else pd.DataFrame()
+    )
+
+    strength = blend_strength(current_strength, prior_strength)
+
+    roster = pd.read_sql(
+        """
+        SELECT p.id AS player_key, p.position, t.name AS team
+        FROM players p LEFT JOIN teams t ON t.id = p.team_id
+        WHERE p.position IN ('GKP', 'DEF', 'MID', 'FWD')
+        """,
+        conn,
+    )
+
+    rates = player_rates(current, prior=prior_totals, roster=roster)
+    # Matches each club has actually played, which in August differs by club.
+    team_matches = (
+        current.groupby("team")["fixture"].nunique() if not current.empty else pd.Series(dtype=int)
+    )
+    rates = playing_time(rates, team_matches)
+
+    fixtures = upcoming_fixtures(conn, horizon)
+    frame = attach_context(fixtures, rates, strength)
+
+    if frame.empty:
+        return frame, {}
+
+    # League averages come from whichever season has enough matches to define
+    # them, which in August is last season.
+    context = Context.from_totals(prior_strength.rename(columns={"xg": "xg", "xgc": "xgc"}))
+
+    return expected_points(frame, context), strength
+
+
+def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
+    """Assemble the payload the frontend reads."""
+    projection, strength = project(conn, horizon)
+    if projection.empty:
+        return {
+            "generated_at": pd.Timestamp.now("UTC").isoformat(),
+            "horizon": horizon,
+            "players": [],
+        }
+
+    players = pd.read_sql(
+        """
+        SELECT p.id AS player_key, p.web_name, p.code, p.position, p.price,
+               p.selected_by_percent, p.status, p.news, t.short_name AS team_short,
+               t.code AS team_code, t.name AS team
+        FROM players p LEFT JOIN teams t ON t.id = p.team_id
+        """,
+        conn,
+    )
+
+    # Opponents are stored by full name so they can be joined to team quality;
+    # the UI wants the three letters that fit in a fixture chip.
+    short_names = dict(conn.execute("SELECT name, short_name FROM teams").fetchall())
+
+    totals = (
+        projection.groupby("player_key")
+        .agg(
+            xp=("xp", "sum"),
+            xp_goals=("xp_goals", "sum"),
+            xp_assists=("xp_assists", "sum"),
+            xp_clean_sheet=("xp_clean_sheet", "sum"),
+            xp_defensive=("xp_defensive", "sum"),
+            xp_appearance=("xp_appearance", "sum"),
+            p60=("p60", "first"),
+            xg90=("xg90", "first"),
+            xa90=("xa90", "first"),
+            dc90=("dc90", "first"),
+            minutes=("minutes", "first"),
+            fixtures=("round", "count"),
+        )
+        .reset_index()
+    )
+
+    per_fixture = (
+        projection.sort_values(["player_key", "round"])
+        .groupby("player_key")
+        .apply(
+            lambda g: [
+                {
+                    "round": int(row["round"]),
+                    "opponent": short_names.get(row["opponent"], row["opponent"]),
+                    "isHome": bool(row["is_home"]),
+                    "difficulty": int(row["difficulty"]) if pd.notna(row["difficulty"]) else 3,
+                    "xp": round(float(row["xp"]), 2),
+                }
+                for _, row in g.iterrows()
+            ],
+            include_groups=False,
+        )
+        .to_dict()
+    )
+
+    merged = totals.merge(players, on="player_key", how="inner")
+    merged = merged[merged["status"] != "u"]  # gone from the league entirely
+    merged = merged.sort_values("xp", ascending=False).head(EXPORT_LIMIT)
+
+    quality = strength.set_index("team")
+    records = []
+
+    for _, row in merged.sort_values("xp", ascending=False).iterrows():
+        team_row = quality.loc[row["team"]] if row["team"] in quality.index else None
+        ownership = float(row["selected_by_percent"])
+
+        records.append(
+            {
+                "id": int(row["player_key"]),
+                "code": int(row["code"]),
+                "name": row["web_name"],
+                "team": row["team_short"],
+                "teamCode": int(row["team_code"]) if pd.notna(row["team_code"]) else None,
+                "position": row["position"],
+                "price": round(float(row["price"]), 1),
+                "ownership": round(ownership, 1),
+                "status": row["status"],
+                "news": row["news"] or "",
+                "xp": round(float(row["xp"]), 2),
+                "xpPerMatch": round(float(row["xp"]) / max(int(row["fixtures"]), 1), 2),
+                "sources": {
+                    "appearance": round(float(row["xp_appearance"]), 2),
+                    "goals": round(float(row["xp_goals"]), 2),
+                    "assists": round(float(row["xp_assists"]), 2),
+                    "cleanSheet": round(float(row["xp_clean_sheet"]), 2),
+                    "defensive": round(float(row["xp_defensive"]), 2),
+                },
+                "evidence": {
+                    "p60": round(float(row["p60"]), 2),
+                    "xg90": round(float(row["xg90"]), 2),
+                    "xa90": round(float(row["xa90"]), 2),
+                    "dc90": round(float(row["dc90"]), 1),
+                    "minutes": int(row["minutes"]),
+                    "teamXg": round(float(team_row["xg"]), 2) if team_row is not None else None,
+                    "teamXgc": round(float(team_row["xgc"]), 2) if team_row is not None else None,
+                    "unbeaten": int(team_row["unbeaten"]) if team_row is not None else 0,
+                    "winless": int(team_row["winless"]) if team_row is not None else 0,
+                },
+                "band": _band(ownership),
+                "fixtures": per_fixture.get(row["player_key"], []),
+            }
+        )
+
+    return {
+        "generated_at": pd.Timestamp.now("UTC").isoformat(),
+        "horizon": horizon,
+        "gameweeks": sorted({f["round"] for r in records for f in r["fixtures"]}),
+        "players": records,
+    }
+
+
+def _band(ownership: float) -> str:
+    """Which shelf a pick sits on: everyone's, few people's, or nobody's."""
+    if ownership < DIFFERENTIAL_MAX:
+        return "differential"
+    if ownership < SPICY_MAX:
+        return "spicy"
+    return "popular"
+
+
+def run_export(conn: sqlite3.Connection, horizon: int) -> int:
+    """Write scout.json for the frontend."""
+    payload = build_export(conn, horizon)
+    EXPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    EXPORT_PATH.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+
+    players = payload["players"]
+    print(f"\nscout: {len(players):,} players over GW{payload['gameweeks']}")
+    print(f"  -> {EXPORT_PATH.relative_to(PROJECT_ROOT)}")
+
+    if players:
+        print("\n  Top 8 by expected points")
+        for player in players[:8]:
+            print(
+                f"    {player['name']:<16} {player['team']:<4} {player['position']:<4}"
+                f" £{player['price']:>4.1f}m  {player['ownership']:>5.1f}%  xP {player['xp']:>5.2f}"
+            )
+
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the scout. Returns a process exit code."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["backtest", "export"])
+    parser.add_argument("--horizon", type=int, default=HORIZON, help="Gameweeks to look ahead.")
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
+
+    if not DB_PATH.exists():
+        raise SystemExit(f"No database at {DB_PATH} — run the ingestion pipeline first.")
+
+    with sqlite3.connect(DB_PATH) as conn:
+        if args.mode == "backtest":
+            return run_backtest(conn)
+        return run_export(conn, args.horizon)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

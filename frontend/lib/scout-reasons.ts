@@ -1,0 +1,115 @@
+/**
+ * Turning a projection back into an argument.
+ *
+ * A number on its own is not a recommendation. "Expected 24 points" tells you
+ * nothing about whether to trust it, and a scout page whose entire case is a
+ * figure it will not explain is asking to be believed rather than read.
+ *
+ * So every pick carries the two or three facts that actually moved its
+ * projection — the same quantities the model used, phrased the way a person
+ * would say them. If the reasons look thin, the pick probably is.
+ */
+
+import type { ScoutPick } from "./types";
+
+/** A team creating this much is worth mentioning. Roughly the top quarter. */
+const STRONG_ATTACK = 1.6;
+
+/** Conceding this little is worth mentioning. Roughly the best five defences. */
+const STRONG_DEFENCE = 1.1;
+
+/** Below this, a player's place in the side is the story. */
+const ROTATION_RISK = 0.6;
+const NAILED = 0.85;
+
+/** Fixture difficulty at or below this counts as a good run. */
+const EASY_FIXTURE = 2;
+
+export interface Reason {
+  /** Short label for the evidence type, used for the marker colour. */
+  kind: "attack" | "defence" | "minutes" | "fixtures" | "form" | "warning";
+  text: string;
+}
+
+/**
+ * The case for a pick, strongest evidence first.
+ *
+ * @param pick The projected player.
+ * @returns Between one and four short statements. Never empty — a player with
+ *   nothing to say for himself gets the honest version of that.
+ */
+export function reasons(pick: ScoutPick): Reason[] {
+  const out: Reason[] = [];
+  const { evidence: e, sources } = pick;
+
+  // Availability first. Everything else is conditional on being on the pitch,
+  // which is the finding the whole project is built on.
+  if (e.p60 < ROTATION_RISK) {
+    out.push({
+      kind: "warning",
+      text: `Only a ${Math.round(e.p60 * 100)}% chance of starting — the rest of this assumes he plays`,
+    });
+  } else if (e.p60 >= NAILED) {
+    out.push({ kind: "minutes", text: "Starts every week" });
+  }
+
+  if (e.teamXg !== null && e.teamXg >= STRONG_ATTACK) {
+    out.push({
+      kind: "attack",
+      text: `${pick.team} create ${e.teamXg.toFixed(2)} expected goals a game`,
+    });
+  }
+
+  // Which way the points are expected to come, so a defender bought for clean
+  // sheets is not confused with one bought for his set pieces.
+  const attacking = sources.goals + sources.assists;
+  if (attacking > sources.cleanSheet && e.xg90 + e.xa90 > 0.3) {
+    out.push({
+      kind: "attack",
+      text: `${(e.xg90 + e.xa90).toFixed(2)} expected goal involvements per 90`,
+    });
+  } else if (sources.cleanSheet > 1 && e.teamXgc !== null && e.teamXgc <= STRONG_DEFENCE) {
+    out.push({
+      kind: "defence",
+      text: `${pick.team} concede just ${e.teamXgc.toFixed(2)} expected goals a game`,
+    });
+  }
+
+  const easy = pick.fixtures.filter((f) => f.difficulty <= EASY_FIXTURE);
+  if (easy.length >= 2) {
+    out.push({
+      kind: "fixtures",
+      text: `${easy.length} of the next ${pick.fixtures.length} look kind`,
+    });
+  }
+
+  const soft = pick.fixtures.filter((f) => f.difficulty >= 4);
+  if (soft.length >= pick.fixtures.length - 1 && soft.length > 0) {
+    out.push({ kind: "warning", text: "A hard run of fixtures, though" });
+  }
+
+  if (e.unbeaten >= 3) {
+    out.push({ kind: "form", text: `${pick.team} unbeaten in ${e.unbeaten}` });
+  } else if (e.winless >= 3) {
+    out.push({ kind: "warning", text: `${pick.team} without a win in ${e.winless}` });
+  }
+
+  if (sources.defensive >= 2) {
+    out.push({
+      kind: "defence",
+      text: `${e.dc90.toFixed(1)} defensive actions per 90 — in range of the bonus`,
+    });
+  }
+
+  if (out.length === 0) {
+    out.push({ kind: "minutes", text: "Nothing standing out beyond the fixtures" });
+  }
+
+  return out.slice(0, 4);
+}
+
+/** How much of a pick's projection is attacking returns rather than showing up. */
+export function attackingShare(pick: ScoutPick): number {
+  const attacking = pick.sources.goals + pick.sources.assists;
+  return pick.xp > 0 ? attacking / pick.xp : 0;
+}

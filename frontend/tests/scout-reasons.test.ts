@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+
+import { attackingShare, reasons } from "@/lib/scout-reasons";
+import type { ScoutPick } from "@/lib/types";
+
+function pick(overrides: Partial<ScoutPick> = {}): ScoutPick {
+  return {
+    id: 1,
+    code: 1,
+    name: "Player",
+    team: "ARS",
+    teamCode: 3,
+    position: "MID",
+    price: 7,
+    ownership: 12,
+    status: "a",
+    news: "",
+    xp: 20,
+    xpPerMatch: 4,
+    sources: { appearance: 8, goals: 6, assists: 3, cleanSheet: 1, defensive: 0 },
+    evidence: {
+      p60: 0.9,
+      xg90: 0.3,
+      xa90: 0.2,
+      dc90: 2,
+      minutes: 900,
+      teamXg: 1.4,
+      teamXgc: 1.3,
+      unbeaten: 0,
+      winless: 0,
+    },
+    band: "popular",
+    fixtures: [
+      { round: 2, opponent: "COV", isHome: true, difficulty: 2, xp: 5 },
+      { round: 3, opponent: "MCI", isHome: false, difficulty: 4, xp: 3 },
+    ],
+    ...overrides,
+  };
+}
+
+describe("reasons", () => {
+  it("leads with a rotation risk, because everything else assumes he plays", () => {
+    const [first] = reasons(pick({ evidence: { ...pick().evidence, p60: 0.4 } }));
+
+    expect(first.kind).toBe("warning");
+    expect(first.text).toContain("40%");
+  });
+
+  it("says so when a player is nailed on", () => {
+    expect(reasons(pick())[0].text).toBe("Starts every week");
+  });
+
+  it("mentions a strong attack", () => {
+    const said = reasons(pick({ evidence: { ...pick().evidence, teamXg: 2.1 } }));
+
+    expect(said.some((r) => r.text.includes("2.10 expected goals"))).toBe(true);
+  });
+
+  it("argues a defender's case from clean sheets, not goals", () => {
+    const defender = pick({
+      position: "DEF",
+      sources: { appearance: 8, goals: 0.5, assists: 0.2, cleanSheet: 4, defensive: 0 },
+      evidence: { ...pick().evidence, xg90: 0.05, xa90: 0.05, teamXgc: 0.8 },
+    });
+
+    expect(reasons(defender).some((r) => r.text.includes("concede just"))).toBe(true);
+  });
+
+  it("flags a hard run of fixtures", () => {
+    const hard = pick({
+      fixtures: [
+        { round: 2, opponent: "MCI", isHome: false, difficulty: 5, xp: 2 },
+        { round: 3, opponent: "LIV", isHome: false, difficulty: 4, xp: 2 },
+      ],
+    });
+
+    expect(reasons(hard).some((r) => r.kind === "warning")).toBe(true);
+  });
+
+  it("mentions an unbeaten run", () => {
+    const inForm = pick({ evidence: { ...pick().evidence, unbeaten: 6 } });
+
+    expect(reasons(inForm).some((r) => r.text.includes("unbeaten in 6"))).toBe(true);
+  });
+
+  it("mentions a bad run rather than hiding it", () => {
+    const outOfForm = pick({ evidence: { ...pick().evidence, winless: 5 } });
+
+    expect(reasons(outOfForm).some((r) => r.text.includes("without a win in 5"))).toBe(true);
+  });
+
+  it("never returns nothing at all", () => {
+    const dull = pick({
+      sources: { appearance: 2, goals: 0, assists: 0, cleanSheet: 0, defensive: 0 },
+      evidence: {
+        p60: 0.7,
+        xg90: 0,
+        xa90: 0,
+        dc90: 0,
+        minutes: 100,
+        teamXg: 1.2,
+        teamXgc: 1.4,
+        unbeaten: 0,
+        winless: 0,
+      },
+      fixtures: [{ round: 2, opponent: "COV", isHome: true, difficulty: 3, xp: 2 }],
+    });
+
+    expect(reasons(dull).length).toBeGreaterThan(0);
+  });
+
+  it("keeps the case short enough to read", () => {
+    const loud = pick({
+      evidence: { ...pick().evidence, p60: 0.95, teamXg: 2.2, teamXgc: 0.7, unbeaten: 8, dc90: 14 },
+      sources: { appearance: 9, goals: 8, assists: 4, cleanSheet: 3, defensive: 2 },
+    });
+
+    expect(reasons(loud).length).toBeLessThanOrEqual(4);
+  });
+});
+
+describe("attackingShare", () => {
+  it("is most of a forward's projection", () => {
+    expect(attackingShare(pick({ xp: 20 }))).toBeCloseTo(0.45);
+  });
+
+  it("does not divide by zero", () => {
+    expect(attackingShare(pick({ xp: 0 }))).toBe(0);
+  });
+});

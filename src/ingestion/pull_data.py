@@ -170,6 +170,60 @@ def load_player_histories(
     return written
 
 
+def load_gameweeks_live(
+    conn: sqlite3.Connection, client: FPLClient, gameweeks: list[int] | None = None
+) -> int:
+    """Pull per-gameweek history for every player, one request per gameweek.
+
+    The cheap route to the same table `load_player_histories` fills. That one
+    asks each player in turn — 592 requests, ten minutes, and it has to be
+    repeated in full every week. This asks each *gameweek* instead, so keeping
+    up costs one request a week.
+
+    Args:
+        conn: Open database connection.
+        client: API client.
+        gameweeks: Gameweeks to pull. Defaults to every one that has started.
+
+    Returns:
+        Rows written.
+    """
+    if gameweeks is None:
+        gameweeks = [
+            row[0]
+            for row in conn.execute(
+                "SELECT DISTINCT event FROM fixtures WHERE started = 1 AND event IS NOT NULL"
+                " ORDER BY event"
+            )
+        ]
+
+    if not gameweeks:
+        logger.info("no gameweek has started yet — nothing to pull")
+        return 0
+
+    cursor = conn.execute("SELECT * FROM fixtures")
+    names = [column[0] for column in cursor.description]
+    fixtures = {row[names.index("id")]: dict(zip(names, row, strict=True)) for row in cursor}
+    teams = dict(conn.execute("SELECT id, team_id FROM players").fetchall())
+    columns = database.table_columns(conn, "player_gameweeks")
+
+    written = 0
+    for gameweek in gameweeks:
+        live = client.event_live(gameweek)
+
+        # The live payload does not name a player's club, and the transform
+        # needs it to work out who was at home.
+        for element in live.get("elements") or []:
+            element["team_id"] = teams.get(element.get("id"))
+
+        frame = transform.event_live_frame(gameweek, live, fixtures, columns)
+        written += database.upsert(conn, "player_gameweeks", frame)
+        conn.commit()
+        logger.info("  GW%d: %d rows", gameweek, len(frame))
+
+    return written
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the pipeline. Returns a process exit code."""
     parser = argparse.ArgumentParser(description="Pull FPL API data into SQLite.")
@@ -191,6 +245,12 @@ def main(argv: list[str] | None = None) -> int:
         help="path to the SQLite database",
     )
     parser.add_argument(
+        "--gameweeks",
+        action="store_true",
+        help="pull per-gameweek history via /event/{gw}/live/ — one request per "
+        "gameweek rather than one per player",
+    )
+    parser.add_argument(
         "--no-archive", action="store_true", help="skip writing raw JSON to data/raw/"
     )
     args = parser.parse_args(argv)
@@ -201,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
         database.create_schema(conn)
 
         load_snapshot(conn, client, archive=not args.no_archive)
+        if args.gameweeks:
+            load_gameweeks_live(conn, client)
         if args.full:
             load_player_histories(conn, client, limit=args.limit)
 
@@ -212,8 +274,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if counts.get("player_gameweeks", 0) == 0:
         print(
-            "\nNote: player_gameweeks is empty. The FPL API publishes no per-gameweek\n"
-            "history until the first gameweek finishes. Re-run with --full after GW1."
+            "\nNote: player_gameweeks is empty — no gameweek has kicked off yet.\n"
+            "Once one has, --gameweeks fills it in a single request per gameweek."
         )
     return 0
 

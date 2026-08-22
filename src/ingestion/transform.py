@@ -251,3 +251,152 @@ def player_seasons_frame(
     df["player_id"] = player_id
 
     return _select_known_columns(df, table_columns, "player_seasons")
+
+
+# Stats the live endpoint reports per gameweek rather than per fixture. In a
+# double gameweek they cover both matches, so they are split by minutes — see
+# event_live_frame.
+GAMEWEEK_TOTAL_FIELDS = [
+    "minutes",
+    "total_points",
+    "starts",
+    "goals_scored",
+    "assists",
+    "clean_sheets",
+    "goals_conceded",
+    "own_goals",
+    "penalties_saved",
+    "penalties_missed",
+    "yellow_cards",
+    "red_cards",
+    "saves",
+    "bonus",
+    "bps",
+    "influence",
+    "creativity",
+    "threat",
+    "ict_index",
+    "expected_goals",
+    "expected_assists",
+    "expected_goal_involvements",
+    "expected_goals_conceded",
+    "defensive_contribution",
+]
+
+
+def event_live_frame(
+    gameweek: int,
+    live: dict[str, Any],
+    fixtures: dict[int, dict[str, Any]],
+    table_columns: list[str],
+) -> pd.DataFrame:
+    """Build per-gameweek rows for every player from one /event/{gw}/live/ call.
+
+    Why this exists alongside player_gameweeks_frame: the element-summary route
+    needs one request per player, so a season costs 592 requests and ten
+    minutes. This endpoint carries the same numbers for everybody in a single
+    request, which makes a full season 38 requests instead of 22,000.
+
+    The one wrinkle is double gameweeks. `stats` is the player's total for the
+    *gameweek*, while `explain` lists a block per fixture. Minutes appear in
+    both, so the totals are apportioned by the share of minutes played in each
+    match — exact for the single-fixture case that covers almost every row, and
+    a defensible split for the rare double.
+
+    Args:
+        gameweek: The gameweek being loaded.
+        live: Decoded /event/{gw}/live/ response.
+        fixtures: Fixture rows by id, for home/away and opponent.
+        table_columns: Columns defined for `player_gameweeks` in schema.sql.
+
+    Returns:
+        One row per player per fixture. Empty before the first kick-off, which
+        is normal — the endpoint publishes nothing until a match starts.
+    """
+    rows: list[dict[str, Any]] = []
+
+    for element in live.get("elements") or []:
+        stats = element.get("stats") or {}
+        blocks = element.get("explain") or []
+
+        # Only fixtures that have actually kicked off. The endpoint lists a
+        # block for every scheduled match from the moment the gameweek opens,
+        # so without this filter all 600 players get a row of zeros before a
+        # ball is kicked — recording 569 blanks that never happened, which the
+        # rolling-form features would then treat as evidence of not playing.
+        fixture_ids = [
+            block["fixture"]
+            for block in blocks
+            if block.get("fixture") and fixtures.get(block["fixture"], {}).get("started")
+        ]
+        if not fixture_ids:
+            continue
+
+        shares = _minute_shares(blocks, stats.get("minutes") or 0)
+
+        for fixture_id, share in zip(fixture_ids, shares, strict=True):
+            fixture = fixtures.get(fixture_id, {})
+            was_home = fixture.get("team_h") is not None and _is_home(element, fixture, fixtures)
+
+            row: dict[str, Any] = {
+                "player_id": element.get("id"),
+                "fixture_id": fixture_id,
+                "round": gameweek,
+                "kickoff_time": fixture.get("kickoff_time"),
+            }
+
+            if fixture:
+                row["was_home"] = int(was_home)
+                row["opponent_team"] = fixture["team_a"] if was_home else fixture["team_h"]
+
+            for field in GAMEWEEK_TOTAL_FIELDS:
+                value = stats.get(field)
+                if value is None:
+                    continue
+                # Counts stay whole; rates and indices keep their precision.
+                scaled = float(value) * share
+                row[field] = round(scaled) if isinstance(value, int) else scaled
+
+            rows.append(row)
+
+    if not rows:
+        return pd.DataFrame(columns=table_columns)
+
+    return _select_known_columns(pd.DataFrame(rows), table_columns, "player_gameweeks")
+
+
+def _minute_shares(blocks: list[dict[str, Any]], total_minutes: float) -> list[float]:
+    """How to divide a gameweek's totals between the fixtures it spans.
+
+    Split by minutes played, falling back to an even split when nobody played —
+    which keeps the shares summing to one rather than silently dropping rows.
+    """
+    if len(blocks) == 1:
+        return [1.0]
+
+    per_fixture = [_explained_minutes(block) for block in blocks]
+    played = sum(per_fixture)
+
+    if played <= 0 or total_minutes <= 0:
+        return [1.0 / len(blocks)] * len(blocks)
+
+    return [minutes / played for minutes in per_fixture]
+
+
+def _explained_minutes(block: dict[str, Any]) -> float:
+    """Minutes recorded in one fixture's explain block."""
+    for stat in block.get("stats") or []:
+        if stat.get("identifier") == "minutes":
+            return float(stat.get("value") or 0)
+    return 0.0
+
+
+def _is_home(
+    element: dict[str, Any], fixture: dict[str, Any], fixtures: dict[int, dict[str, Any]]
+) -> bool:
+    """Whether this player's club was at home.
+
+    The live endpoint does not say which club a player belongs to, so this is
+    resolved by the caller passing a `team_id` onto the element beforehand.
+    """
+    return element.get("team_id") == fixture.get("team_h")

@@ -157,3 +157,54 @@ export interface Rules {
   max_free_transfers: number;
   chips: ChipRule[];
 }
+
+/** One player's case for selection, from scripts/scout.py. */
+export interface ScoutPick {
+  id: number;
+  code: number;
+  name: string;
+  team: string;
+  teamCode: number | null;
+  position: Position;
+  price: number;
+  ownership: number;
+  status: string;
+  news: string;
+  /** Expected points across the whole horizon. */
+  xp: number;
+  xpPerMatch: number;
+  sources: {
+    appearance: number;
+    goals: number;
+    assists: number;
+    cleanSheet: number;
+    defensive: number;
+  };
+  evidence: {
+    p60: number;
+    xg90: number;
+    xa90: number;
+    dc90: number;
+    minutes: number;
+    teamXg: number | null;
+    teamXgc: number | null;
+    unbeaten: number;
+    winless: number;
+  };
+  /** Ownership shelf: everyone's, a few people's, or nobody's. */
+  band: "popular" | "spicy" | "differential";
+  fixtures: Array<{
+    round: number;
+    opponent: string;
+    isHome: boolean;
+    difficulty: number;
+    xp: number;
+  }>;
+}
+
+export interface Scout {
+  generated_at: string;
+  horizon: number;
+  gameweeks: number[];
+  players: ScoutPick[];
+}

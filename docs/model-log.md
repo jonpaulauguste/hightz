@@ -79,3 +79,66 @@ points directly. The points baselines to beat, over the same four seasons and
 positional mean, which is worse overall but better among starters at 2.538.
 After that, an opponent-strength feature — the archive carries no fixture
 difficulty, so the model currently knows nothing about who a player is facing.
+
+
+### Experiment 2 — The Scout: expected points from the rulebook
+**Date:** 2026-08-22
+**Hypothesis:** With one gameweek played, a model that learns its own weights
+has nothing to learn from — but most of the structure of FPL scoring is not
+something that needs learning. A goal is worth six points to a defender and
+four to a forward; a clean sheet is four, one or nothing; an hour on the pitch
+is two. Encoding the rules and estimating only the rates should beat both of
+the things a manager would otherwise do.
+
+**What changed:**
+- Team quality from expected goals rather than fixture difficulty colours.
+  A team's xG is the sum of its players'; its xGC is the *opposition's* xG in
+  that fixture, because FPL reports expected goals conceded per player for the
+  time they were on the pitch, so summing it across a team counts the same
+  chances eleven times.
+- Player rates shrunk toward a prior with weight `minutes / (minutes + 500)`,
+  so a player's own numbers overtake last season's after roughly six starts.
+- Expected points assembled per scoring rule: appearance, goals, assists,
+  clean sheet (Poisson on opponent-adjusted xGC), goals conceded, saves,
+  defensive contributions (a *threshold*, so the value is the probability of
+  clearing it rather than the expected count), and bonus.
+- Current-season per-gameweek history now loads from `/event/{gw}/live/`:
+  one request per gameweek instead of 592 per season.
+
+**Results** — mean points scored by a 20-player shortlist, per gameweek:
+
+| Season | Scout | By total points | By ownership | League |
+|---|---|---|---|---|
+| 2022-23 | **4.95** | 4.69 | 4.32 | 1.27 |
+| 2023-24 | **4.69** | 4.47 | 4.14 | 1.08 |
+| 2024-25 | **4.56** | 4.27 | 4.18 | 1.16 |
+| 2025-26 | **4.50** | 4.18 | 3.88 | 1.16 |
+| **mean** | **4.67** | 4.40 | 4.13 | 1.16 |
+
+Ahead of both baselines in all four seasons. Rank correlation with actual
+points is 0.41.
+
+**What I learned:** Two bugs, both found by the backtest rather than by
+reading the code, and both of the kind that produce a plausible-looking page.
+
+The first: playing time was measured against the *league's* matches rather
+than each club's. In gameweek two one club has played and nineteen have not,
+so every player at those nineteen clubs scored as a two per cent chance of
+starting, and the entire shortlist came from the one team that kicked off on
+the Friday. The page looked fine. It was recommending eleven Arsenal players.
+
+The second: the live endpoint lists a fixture block for every scheduled match
+from the moment a gameweek opens, so loading it before kick-off wrote 569 rows
+of zeros — blanks that never happened, which a rolling form feature cannot
+distinguish from being dropped.
+
+Also worth recording: rank correlation *fell* from 0.62 to 0.41 when the
+playing-time bug was fixed, while shortlist quality rose. Correlation across
+the whole player pool is not the objective; what the top twenty actually score
+is.
+
+**Next step:** Wire in the trained minutes model from Experiment 1 in place of
+the shrinkage estimate, once enough of the season exists for its rolling
+features to be computable for most of the league — around gameweek four. It is
+validated at Brier 0.078 against a naive 0.104, and playing time is the term
+the whole projection is most sensitive to.

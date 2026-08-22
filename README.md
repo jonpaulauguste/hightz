@@ -80,6 +80,8 @@ python scripts/export_data.py full       # snapshot + frontend exports
 python -m scripts.import_history        # past-season history to train on (once)
 python -m scripts.evaluate_model --history   # points baselines a model must beat
 python -m scripts.train_minutes              # minutes model, walk-forward
+python -m scripts.scout backtest             # does the scout pick better players?
+python -m scripts.scout export               # write scout.json for the frontend
 ```
 
 The FPL API only serves per-gameweek history for the season in progress, so

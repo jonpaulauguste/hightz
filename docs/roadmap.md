@@ -37,7 +37,7 @@
 - [x] Train the minutes model (gradient-boosted, three-class)
 - [x] Evaluate with MAE/RMSE and calibration, compare to baselines
 - [x] Log experiments in model-log.md
-- [ ] Expected points, built on top of P(60+ minutes)
+- [x] Expected points, built on top of P(60+ minutes) — see The Scout
 
 ## Phase 4 — Model iteration (2-4 weeks)
 - [ ] Feature engineering: fixture difficulty, home/away, minutes reliability
