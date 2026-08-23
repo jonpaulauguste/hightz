@@ -26,7 +26,11 @@ Three things run:
   no request body, write nothing, and store nothing.
 - **One auth callback** at `/auth/callback`, which trades an OAuth code for a
   session and redirects. It refuses any redirect target outside this site — a
-  callback that honours `?next=https://elsewhere` is an open redirect.
+  callback that honours `?next=https://elsewhere` is an open redirect — is rate
+  limited like every other route, and verifies the result with `getUser()`
+  before trusting the cookie it has just written.
+- **`proxy.ts`**, which renews the session before a page renders. Next 16
+  renamed the `middleware` convention to `proxy`; this is that file.
 
 The attack surface is therefore: what a visitor can put in a URL, what they can
 put in their own browser storage, and what those routes will do on their behalf.
@@ -59,6 +63,18 @@ than a property of the function; the guard is what stops that changing quietly.
 
 There is no user-facing SQL surface at all. The database is a local file used
 by a batch pipeline, never by a request.
+
+### Verifying a session, rather than reading one
+
+`getSession()` decodes whatever cookie it is handed. `getUser()` asks the auth
+server whether that token is real. On a server the difference is the whole
+point, because a cookie is something the client sends — so both server-side
+touchpoints, `proxy.ts` and the auth callback, call `getUser()`.
+
+The one `getSession()` left is in `lib/use-session.ts`, in the browser, where
+its answer decides whether to draw a sign-in form. Someone who forges it gets
+a different button. Every real permission is decided by row-level security in
+Postgres, which checks a token the database verified itself.
 
 ### Escaping
 
@@ -105,6 +121,20 @@ the whole static-first architecture away. The measure mainly contains *injected*
 scripts, and there is nowhere here to inject one: no user-generated HTML, no
 `dangerouslySetInnerHTML`, no database to poison.
 
+### Row-level security
+
+`profiles` holds one row per person and has RLS enabled, with policies for
+select, insert and update all keyed on `auth.uid() = id`. Insert matters as
+much as the others: without it a first sign-in cannot create its own row, and
+the sync would fail silently for every new account. Upsert needs both insert
+and update, and has both.
+
+There is deliberately no delete policy — removing a profile happens by deleting
+the auth user, which cascades. `0002` revokes the privilege outright rather
+than leaving it to the absence of a policy, revokes everything from `anon`, and
+extends the `updated_at` trigger to inserts so the column cannot be backdated
+by a client.
+
 ### Dependencies
 
 `npm audit --audit-level=high` and `pip-audit --strict` run on every CI build,
@@ -141,7 +171,7 @@ here. Recorded so the absence is a decision rather than an oversight:
 | Hide API keys | The FPL API needs none. The Supabase anon key is public by design — it identifies the project, and row-level security decides what it can read. The service role key is never used in this repository. No secrets have ever been committed; verified against the full git history. |
 | Public database key / row-level security | **Now applies.** `profiles` has RLS enabled with policies limiting every operation to `auth.uid() = id`, so the anon key cannot read anyone else's row. Enforced in the database, not the client. |
 | Encrypt sensitive data | The only personal datum is a team ID, which is public on the FPL site. Encrypting it client-side would ship the key in the bundle — theatre, not security. |
-| Secure session cookies | Sessions live in browser storage rather than an httpOnly cookie. The cookie version needs middleware on every request, which would end static rendering; the trade and its mitigations are set out in [auth.md](auth.md). |
+| Secure session cookies | Sessions are held in cookies by `@supabase/ssr`'s browser client, and refreshed server-side by `proxy.ts` before every page render. They are not httpOnly — the client library has to be able to read them — so a strict CSP and the absence of any user-generated HTML remain the defence against XSS. |
 | Hash passwords | Supabase hashes them with bcrypt in tables the anon key cannot read. No password handling code exists here — which is the main reason to use a provider rather than roll it. |
 | Rate limit login | Supabase rate limits sign-up and password attempts per IP. Our own limiter covers the FPL proxy routes. |
 | Restrict file uploads | No uploads. No route accepts a request body. |

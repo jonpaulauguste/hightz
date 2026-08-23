@@ -31,6 +31,14 @@ export function useSession(): SessionState {
     const client = supabase();
     if (!client) return;
 
+    // getSession() rather than getUser() is correct *here* and wrong on a
+    // server. It reads the stored token without asking the auth server whether
+    // it is genuine, which is fine when the answer only decides whether to
+    // render a sign-in form — a visitor who forges one gains a different
+    // button, nothing more. Every actual permission is decided by row-level
+    // security in the database, and the two server-side touchpoints (the
+    // callback route and proxy.ts) both call getUser().
+    //
     // Every update lands in a callback rather than synchronously in the effect
     // body, which is what keeps this from cascading a second render on mount.
     client.auth.getSession().then(({ data }) => setSession(data.session));

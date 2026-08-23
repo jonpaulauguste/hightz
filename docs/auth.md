@@ -64,6 +64,10 @@ and press **Run**.
 You should see "Success. No rows returned". That is correct — it creates a
 table rather than reading one.
 
+Then run `supabase/migrations/0002_profiles_hardening.sql` the same way. It
+tightens the grants, extends the `updated_at` trigger to inserts, and states
+explicitly that nobody may delete a row.
+
 To check it worked: **Table Editor** → you should see `profiles`, and a
 **RLS enabled** badge next to it. That badge is the important part. Without it
 the anon key could read every row in the table.
@@ -140,10 +144,16 @@ adding them to an existing deployment changes nothing until it rebuilds.
   expressed a preference; someone who signed in on a new phone has not. So a
   local ID is pushed up, and a stored one is adopted only when there is nothing
   local to overwrite.
-- `app/auth/callback/route.ts` — the only non-static part of the flow. It
-  trades the one-time code for a session, and refuses to redirect anywhere
-  outside this site, because a callback that honours `?next=https://elsewhere`
-  is an open redirect and a convincing phishing hop.
+- `app/auth/callback/route.ts` — trades the one-time code for a session. It
+  refuses to redirect anywhere outside this site, because a callback that
+  honours `?next=https://elsewhere` is an open redirect and a convincing
+  phishing hop; it is rate limited like every other route; and it verifies the
+  result with `getUser()` before trusting the cookie it has just written.
+- `proxy.ts` — renews the session before each page renders, so a tab left open
+  overnight does not quietly lose its login. Next 16 renamed the `middleware`
+  convention to `proxy`; the behaviour is identical. It calls `getUser()`, not
+  `getSession()`, and returns immediately when no Supabase project is
+  configured.
 
 ## What is stored, and what is not
 
