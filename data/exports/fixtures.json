@@ -78,8 +78,8 @@
   "finished":0,
   "home":"BHA",
   "away":"AVL",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":4.0,
+  "team_a_score":0.0,
   "team_h_difficulty":3,
   "team_a_difficulty":3
  },
@@ -90,8 +90,8 @@
   "finished":0,
   "home":"MCI",
   "away":"BOU",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":2.0,
+  "team_a_score":1.0,
   "team_h_difficulty":3,
   "team_a_difficulty":5
  },
@@ -102,8 +102,8 @@
   "finished":0,
   "home":"NEW",
   "away":"LIV",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":2.0,
+  "team_a_score":2.0,
   "team_h_difficulty":4,
   "team_a_difficulty":3
  },
