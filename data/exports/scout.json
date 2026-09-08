@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-08T03:18:51.983514+00:00",
+ "generated_at": "2026-09-08T04:38:29.380141+00:00",
  "horizon": 5,
  "gameweeks": [
   4,
@@ -1241,7 +1241,7 @@
    "teamCode": 2,
    "position": "MID",
    "price": 6.0,
-   "ownership": 2.9,
+   "ownership": 2.8,
    "status": "a",
    "news": "",
    "xp": 20.35,
@@ -4985,7 +4985,7 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 4.4,
-   "ownership": 12.9,
+   "ownership": 13.0,
    "status": "a",
    "news": "",
    "xp": 14.72,
@@ -5993,7 +5993,7 @@
    "teamCode": 1,
    "position": "GKP",
    "price": 5.0,
-   "ownership": 12.6,
+   "ownership": 12.5,
    "status": "a",
    "news": "",
    "xp": 14.02,
@@ -6641,7 +6641,7 @@
    "teamCode": 94,
    "position": "DEF",
    "price": 4.5,
-   "ownership": 5.0,
+   "ownership": 4.9,
    "status": "a",
    "news": "",
    "xp": 13.58,
@@ -6666,7 +6666,7 @@
     "unbeaten": 2,
     "winless": 2
    },
-   "band": "spicy",
+   "band": "differential",
    "fixtures": [
     {
      "round": 4,
