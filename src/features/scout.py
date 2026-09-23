@@ -261,7 +261,13 @@ def playing_time(
     position_prior = frame["position"].map(prior.groupby(frame["position"]).mean()).astype(float)
     prior = prior.fillna(position_prior).fillna(0.3)
 
-    frame["p60"] = shrink(observed, frame["minutes"], prior, threshold).clip(0.02, 0.97)
+    # Weighted by the minutes that were *available* to them, not the minutes
+    # they played. A starting probability is a proportion, and its sample size
+    # is the opportunities: a player left out of four matches has four matches
+    # of evidence against him, not none. Weighting by minutes played meant a
+    # benched player never accumulated any, and kept last season's standing
+    # indefinitely.
+    frame["p60"] = shrink(observed, available.fillna(0), prior, threshold).clip(0.02, 0.97)
     frame["p_play"] = (frame["p60"] + 0.15).clip(0.03, 0.99)
 
     return frame
@@ -402,25 +408,49 @@ def upcoming_fixtures(conn: object, horizon: int) -> pd.DataFrame:
     gameweek that is halfway through still appears — a manager planning
     transfers cares about the matches that have not been played yet.
     """
-    fixtures = pd.read_sql(
-        """
+    fixtures = _load_fixtures(conn, "f.finished = 0")
+
+    if fixtures.empty:
+        return _team_fixtures(fixtures)
+
+    rounds = sorted(fixtures["round"].unique())[:horizon]
+    return _team_fixtures(fixtures[fixtures["round"].isin(rounds)])
+
+
+def gameweek_fixtures(conn: object, gameweek: int) -> pd.DataFrame:
+    """Every fixture in one gameweek, played or not, in upcoming_fixtures' shape.
+
+    Replaying the scout against a finished gameweek needs its fixtures exactly
+    as the scout would have seen them beforehand — who plays whom, and where —
+    without any of the results.
+    """
+    return _team_fixtures(_load_fixtures(conn, "f.event = ?", (gameweek,)))
+
+
+def _load_fixtures(conn: object, where: str, params: tuple = ()) -> pd.DataFrame:
+    """Fixtures with team names, filtered by a trusted WHERE clause."""
+    return pd.read_sql(
+        f"""
         SELECT f.event AS round, f.id AS fixture, f.kickoff_time,
                h.name AS home, a.name AS away,
                f.team_h_difficulty, f.team_a_difficulty, f.finished
         FROM fixtures f
         JOIN teams h ON h.id = f.team_h
         JOIN teams a ON a.id = f.team_a
-        WHERE f.event IS NOT NULL AND f.finished = 0
+        WHERE f.event IS NOT NULL AND {where}
         ORDER BY f.event, f.kickoff_time
         """,
         conn,
+        params=params,
     )
 
-    if fixtures.empty:
-        return pd.DataFrame(columns=["team", "opponent", "is_home", "round", "difficulty"])
 
-    rounds = sorted(fixtures["round"].unique())[:horizon]
-    fixtures = fixtures[fixtures["round"].isin(rounds)]
+def _team_fixtures(fixtures: pd.DataFrame) -> pd.DataFrame:
+    """One row per team per fixture — each match seen from both sides."""
+    columns = ["team", "opponent", "is_home", "round", "difficulty", "kickoff_time", "fixture"]
+
+    if fixtures.empty:
+        return pd.DataFrame(columns=columns)
 
     home = fixtures.rename(
         columns={"home": "team", "away": "opponent", "team_h_difficulty": "difficulty"}
@@ -429,7 +459,6 @@ def upcoming_fixtures(conn: object, horizon: int) -> pd.DataFrame:
         columns={"away": "team", "home": "opponent", "team_a_difficulty": "difficulty"}
     ).assign(is_home=0)
 
-    columns = ["team", "opponent", "is_home", "round", "difficulty", "kickoff_time", "fixture"]
     return pd.concat([home[columns], away[columns]], ignore_index=True).sort_values(
         ["round", "kickoff_time"]
     )

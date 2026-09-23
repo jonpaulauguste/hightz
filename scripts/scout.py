@@ -1,6 +1,7 @@
 """The Scout: who is worth buying for the gameweeks ahead.
 
     python -m scripts.scout backtest    # does it actually pick better players?
+    python -m scripts.scout live        # ...this season, as the site would have
     python -m scripts.scout export      # write the frontend's scout.json
 
 Run as a module, not as a path: `src` is only importable from the project root.
@@ -23,6 +24,7 @@ import pandas as pd
 from src.features.scout import (
     attach_context,
     blend_strength,
+    gameweek_fixtures,
     load_current,
     player_rates,
     playing_time,
@@ -30,7 +32,7 @@ from src.features.scout import (
 )
 from src.features.teams import match_totals, team_strength
 from src.models.scout import Context, expected_points
-from src.models.scout_eval import backtest
+from src.models.scout_eval import SHORTLIST, backtest, score_gameweek
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
@@ -97,6 +99,76 @@ def run_backtest(conn: sqlite3.Connection) -> int:
     return 0
 
 
+def run_live(conn: sqlite3.Connection) -> int:
+    """Replay the shipped scout over every finished gameweek of this season.
+
+    The backtest runs on past seasons and waits five gameweeks for team form,
+    so it cannot say how the scout is doing *now*. This asks the question that
+    matters: before each gameweek, with only what was known then plus last
+    season's priors, what would the site have recommended — and what did those
+    players go on to score?
+
+    One small leak, accepted: the roster is today's, so a player who changed
+    clubs on deadline day is projected at his new club for gameweeks he played
+    at his old one. It affects a handful of players, never the shortlist logic.
+    """
+    current = load_current(conn)
+    if current.empty:
+        raise SystemExit("No gameweeks this season yet — run src.ingestion.pull_data --gameweeks.")
+
+    roster = load_roster(conn)
+    prior_totals, prior_strength = load_priors()
+    last_season = prior_totals.set_index("player_key")["total_points"]
+
+    finished = [row[0] for row in conn.execute("SELECT id FROM gameweeks WHERE finished = 1")]
+
+    heading = f"The Scout, live — mean points of a {SHORTLIST}-player shortlist, this season"
+    print(f"\n{'=' * 84}\n{heading}\n{'=' * 84}")
+    print(
+        f"{'GW':>3}  {'scout':>6}  {'(xP)':>6}  {'pts so far':>10}  {'last season':>11}"
+        f"  {'league':>6}  {'rho':>5}"
+    )
+
+    results = []
+    for gameweek in sorted(finished):
+        played = current[current["round"] < gameweek]
+        projection, _ = build_projection(
+            played, roster, prior_totals, prior_strength, gameweek_fixtures(conn, gameweek)
+        )
+        if projection.empty:
+            continue
+
+        result = score_gameweek(
+            projection.groupby("player_key")["xp"].sum(),
+            current[current["round"] == gameweek].groupby("player_key")["total_points"].sum(),
+            {
+                "points so far": played.groupby("player_key")["total_points"].sum(),
+                "last season": last_season,
+            },
+        )
+        results.append(result)
+        print(
+            f"{gameweek:>3}  {result['scout']:6.2f}  {result['scout_xp']:6.2f}"
+            f"  {result['points so far']:10.2f}  {result['last season']:11.2f}"
+            f"  {result['league']:6.2f}  {result['rho']:5.2f}"
+        )
+
+    if results:
+        mean = pd.DataFrame(results).mean()
+        print(
+            f"{'all':>3}  {mean['scout']:6.2f}  {mean['scout_xp']:6.2f}"
+            f"  {mean['points so far']:10.2f}  {mean['last season']:11.2f}"
+            f"  {mean['league']:6.2f}  {mean['rho']:5.2f}"
+        )
+
+    print(
+        "\n(xP) is what the scout expected its shortlist to score. Far above 'scout'\n"
+        "means overconfident; the gap is the thing to watch as the season fills in.\n"
+        "'pts so far' is blank in gameweek one, when nobody has any."
+    )
+    return 0
+
+
 def load_priors() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Last season, from the committed file rather than the database.
 
@@ -128,15 +200,42 @@ def load_priors() -> tuple[pd.DataFrame, pd.DataFrame]:
     return players, teams
 
 
-def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]:
-    """Project every player over the next `horizon` gameweeks.
+def load_roster(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Every pickable footballer, with position and club as the API has them now."""
+    return pd.read_sql(
+        """
+        SELECT p.id AS player_key, p.position, t.name AS team
+        FROM players p LEFT JOIN teams t ON t.id = p.team_id
+        WHERE p.position IN ('GKP', 'DEF', 'MID', 'FWD')
+        """,
+        conn,
+    )
+
+
+def build_projection(
+    current: pd.DataFrame,
+    roster: pd.DataFrame,
+    prior_totals: pd.DataFrame,
+    prior_strength: pd.DataFrame,
+    fixtures: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Project `fixtures` from the matches in `current`. No I/O.
+
+    Split out of project() so the live replay can hand it this season's rows
+    up to any cutoff and get exactly the projection the site would have shown
+    then — the thing measured stays the thing shipped.
+
+    Args:
+        current: This season's per-player-per-match rows, already cut to
+            whatever is meant to be known.
+        roster: Every pickable player (see load_roster).
+        prior_totals: Last season's per-player totals.
+        prior_strength: Last season's team quality.
+        fixtures: The matches to project, in upcoming_fixtures' shape.
 
     Returns:
         The per-player-per-fixture projection, and the team quality table.
     """
-    current = load_current(conn)
-    prior_totals, prior_strength = load_priors()
-
     current_totals = match_totals(current) if not current.empty else pd.DataFrame()
     current_strength = (
         team_strength(current_totals).drop(columns=["season"])
@@ -146,15 +245,6 @@ def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]
 
     strength = blend_strength(current_strength, prior_strength)
 
-    roster = pd.read_sql(
-        """
-        SELECT p.id AS player_key, p.position, t.name AS team
-        FROM players p LEFT JOIN teams t ON t.id = p.team_id
-        WHERE p.position IN ('GKP', 'DEF', 'MID', 'FWD')
-        """,
-        conn,
-    )
-
     rates = player_rates(current, prior=prior_totals, roster=roster)
     # Matches each club has actually played, which in August differs by club.
     team_matches = (
@@ -162,17 +252,33 @@ def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, dict]
     )
     rates = playing_time(rates, team_matches)
 
-    fixtures = upcoming_fixtures(conn, horizon)
     frame = attach_context(fixtures, rates, strength)
 
     if frame.empty:
-        return frame, {}
+        return frame, strength
 
     # League averages come from whichever season has enough matches to define
     # them, which in August is last season.
     context = Context.from_totals(prior_strength)
 
     return expected_points(frame, context), strength
+
+
+def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Project every player over the next `horizon` gameweeks.
+
+    Returns:
+        The per-player-per-fixture projection, and the team quality table.
+    """
+    prior_totals, prior_strength = load_priors()
+
+    return build_projection(
+        load_current(conn),
+        load_roster(conn),
+        prior_totals,
+        prior_strength,
+        upcoming_fixtures(conn, horizon),
+    )
 
 
 def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
@@ -339,7 +445,7 @@ def run_export(conn: sqlite3.Connection, horizon: int) -> int:
 def main(argv: list[str] | None = None) -> int:
     """Run the scout. Returns a process exit code."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["backtest", "export"])
+    parser.add_argument("mode", choices=["backtest", "live", "export"])
     parser.add_argument("--horizon", type=int, default=HORIZON, help="Gameweeks to look ahead.")
     args = parser.parse_args(argv)
 
@@ -351,6 +457,8 @@ def main(argv: list[str] | None = None) -> int:
     with sqlite3.connect(DB_PATH) as conn:
         if args.mode == "backtest":
             return run_backtest(conn)
+        if args.mode == "live":
+            return run_live(conn)
         return run_export(conn, args.horizon)
 
 

@@ -209,6 +209,34 @@ class TestPlayingTime:
         # standing rather than being written off.
         assert result.loc[2, "p60"] > 0.5
 
+    def test_sitting_out_counts_as_evidence(self):
+        """The bug that kept a benched keeper on the shortlist for five weeks.
+
+        Playing time was shrunk by the minutes a player had *played*, so a
+        player who never plays never accumulates evidence and keeps last
+        season's standing forever. The sample for a starting probability is
+        the matches his club has played — the opportunities, not the successes.
+        """
+        played = played_rows(1, "Spurs", [90, 90, 90, 90])
+        roster = pd.DataFrame(
+            [
+                {"player_key": 1, "position": "GKP", "team": "Spurs"},
+                {"player_key": 2, "position": "GKP", "team": "Spurs"},
+            ]
+        )
+        # Both were ever-presents last season, at different clubs.
+        prior = pd.DataFrame(
+            [{"player_key": 1, "minutes": 3420}, {"player_key": 2, "minutes": 3420}]
+        )
+
+        rates = player_rates(played, prior=prior, roster=roster)
+        result = playing_time(rates, pd.Series({"Spurs": 4})).set_index("player_key")
+
+        assert result.loc[1, "p60"] > 0.9
+        # Four missed matches outweigh a season-old prior. How far they move
+        # it is the tuned threshold's business; that they move it is not.
+        assert result.loc[2, "p60"] < 0.5
+
     def test_a_player_who_has_not_played_still_gets_rated(self):
         roster = pd.DataFrame([{"player_key": 9, "position": "FWD", "team": "Leeds"}])
         rates = player_rates(pd.DataFrame(), prior=None, roster=roster)
