@@ -71,9 +71,77 @@ Instead the pipeline commits two kinds of small text files:
   `transfers_in_event`; the rate of change that drives price rises cannot be
   recovered after the fact. If the sampling stops, that data is gone.
 
-Together these are under 150KB and diff cleanly as text. A hosted Postgres
-(Supabase free tier) only becomes worth the complexity if the volume outgrows
-what git should hold — realistically a season or two away.
+These were under 150KB when this was written. Five gameweeks into 2026-27 they
+are about 4MB — `player_gameweeks.json` alone is 2.6MB and grows by roughly
+500KB a gameweek — which is still fine for git, but see the next section for
+what it does to deployments. A hosted Postgres (Supabase free tier) only becomes
+worth the complexity if the volume outgrows what git should hold.
+
+### Deploy cadence: collecting data is not publishing the site
+
+**Problem (found 2026-09-23).** Vercel deploys every commit to `main`, and the
+snapshot job commits every three hours. That was about 63 production deploys a
+week, 55 of them publishing only a CSV the site never reads plus a refreshed
+`price_watch.json`. Hobby keeps 10GB of deployment storage, and each deploy
+carries its own copy of every page with the data baked in, so a month of them
+was pressing against the cap. A second, misconfigured Vercel project was also
+building every commit and failing every time.
+
+**Decided: an ignored build step** (`frontend/scripts/ignore-build.sh`, wired in
+`frontend/vercel.json`). A build is skipped when everything changed since the
+last successful deploy is snapshot data. Code, the daily export and the weekly
+refresh all build, and pick up the accumulated snapshots when they do. The
+21:00 UTC snapshot is let through so the price page is fresh before FPL's
+overnight price changes. About two deploys a day instead of nine.
+
+Trade-off accepted: the price page can be up to about seven hours behind the
+latest snapshot during the day. Skipped builds still appear as canceled
+deployments and count toward the daily deployment limit, but carry no output.
+
+The snapshot *frequency* is deliberately unchanged. The problem was never how
+often data is collected — that data is irreplaceable — but that collecting it
+also meant republishing the site.
+
+### Proposed: move changing data out of the deployment
+
+Not built yet; recorded so the decision is made on purpose rather than drifted
+into.
+
+The ignored build step treats the symptom. The cause is that data lives
+*inside* each deployment, so fresher data means more deploys. Vercel's own
+storage guidance says not to package "changing data exports" into every
+deployment.
+
+The shape of the fix:
+
+1. The pipeline uploads `data/exports/*.json` to object storage — Supabase
+   Storage (already used for accounts) or Vercel Blob, both free-tier.
+2. Pages read it on the server with ISR (`export const revalidate = 3600`), or
+   the pipeline calls `revalidatePath` through a secret-protected route after
+   each upload.
+3. A copy is still bundled at build time as a fallback, so a storage outage
+   degrades freshness rather than taking pages down.
+
+| | Today (build-time data) | Proposed (runtime data + ISR) |
+|---|---|---|
+| Deploys for data updates | ~2/day | 0 — deploys only for code |
+| Price page freshness | up to ~7h behind | every snapshot, 3h |
+| Runtime dependencies | none | storage bucket (with fallback) |
+| Free-tier usage | build minutes, deploy storage | ISR writes, function invocations |
+| Local reasoning | "what you built is what you serve" | data and code version independently |
+
+Worth doing when any of these is true: a page needs fresher-than-daily data;
+deployment storage becomes a problem again; or the per-page payload work
+(below) is done anyway, since both touch every data-reading page.
+
+### Known issue: every page ships the whole player table
+
+`players.json` is about 1MB — 667 players with around 60 fields each — and
+eight pages pass all of it to a client component. React serialises it twice,
+once into the HTML and once as the hydration payload, so `/players` is 1.6MB of
+HTML (about 100KB gzipped over the network, but all 1.6MB parsed on the phone).
+The fix is a per-page projection: each page passes only the fields its
+component renders, with a narrower type than `Player`.
 
 ### Why SQLite first, Postgres later
 SQLite needs zero setup — no server, no credentials, just a file. For learning data
