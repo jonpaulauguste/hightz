@@ -181,3 +181,48 @@ def _spearman(projected: np.ndarray, actual: np.ndarray) -> float:
     ranked_actual = pd.Series(actual).rank().to_numpy()
 
     return float(np.corrcoef(ranked_projection, ranked_actual)[0, 1])
+
+
+def score_gameweek(
+    xp: pd.Series,
+    actual: pd.Series,
+    rankings: dict[str, pd.Series],
+    shortlist: int = SHORTLIST,
+) -> dict[str, float]:
+    """What each way of picking a shortlist actually scored in one gameweek.
+
+    Args:
+        xp: Projected points per player for the gameweek, indexed by player.
+            Defines the pool — every player the scout could have named.
+        actual: Points each player scored. Anyone in the pool but missing here
+            did not feature and scores zero, as a manager's pick would.
+        rankings: Alternative ways to pick, each a score per player where
+            higher means picked first. An empty ranking scores NaN rather than
+            pretending to be a baseline.
+        shortlist: How many players each method names.
+
+    Returns:
+        Mean actual points of the scout's shortlist (`scout`), of each ranking's
+        (by name), and of the whole pool (`league`); what the scout projected
+        its shortlist to score (`scout_xp`); and the rank correlation between
+        projection and outcome across the pool (`rho`).
+    """
+    outcome = actual.reindex(xp.index).fillna(0.0)
+    picked = xp.nlargest(shortlist).index
+
+    result = {
+        "scout": float(outcome.loc[picked].mean()),
+        "scout_xp": float(xp.loc[picked].mean()),
+        "league": float(outcome.mean()),
+        "rho": _spearman(xp.to_numpy(), outcome.to_numpy()),
+    }
+
+    for name, ranking in rankings.items():
+        in_pool = ranking.reindex(xp.index).dropna()
+        result[name] = (
+            float(outcome.loc[in_pool.nlargest(shortlist).index].mean())
+            if not in_pool.empty
+            else float("nan")
+        )
+
+    return result

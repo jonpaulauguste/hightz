@@ -142,3 +142,74 @@ the shrinkage estimate, once enough of the season exists for its rolling
 features to be computable for most of the league — around gameweek four. It is
 validated at Brier 0.078 against a naive 0.104, and playing time is the term
 the whole projection is most sensitive to.
+
+
+### Experiment 3 — First out-of-sample check on 2026-27
+**Date:** 2026-09-23
+**Hypothesis:** Both models were built before a ball was kicked this season, so
+five gameweeks of 2026-27 are the first data neither has seen in any form. If
+the backtests were honest, the live numbers should land near them.
+
+**What changed:**
+- `python -m scripts.scout live` — replays the *shipped* scout before every
+  finished gameweek, using only the matches before it plus last season's
+  priors, and scores its 20-player shortlist against two naive pickers. The
+  pure core of `project()` was split into `build_projection()` so the replay
+  runs the same code as the export; the refactor was checked to produce
+  identical projections (3,335 rows, max difference 0.0).
+- Minutes model: trained once on all four archive seasons, scored on every
+  2026-27 row with a full set of lagged features.
+
+**Results — minutes model** (2,549 rows, GW2-5):
+
+| | Brier(60+) | naive | improvement |
+|---|---|---|---|
+| backtest (Exp. 1) | 0.078 | 0.104 | 25% |
+| **2026-27, live** | **0.081** | 0.111 | **27%** |
+
+Calibration stayed close to the diagonal: predicted 0.15 → observed 0.12,
+0.55 → 0.56, 0.85 → 0.88, 0.95 → 0.93.
+
+**Results — the scout**, mean points of the shortlist:
+
+| GW | before fix | after fix | points so far | last season | league |
+|---|---|---|---|---|---|
+| 1 | 2.45 | 2.45 | — | 3.90 | 1.42 |
+| 2 | 3.70 | 5.05 | 4.15 | 5.90 | 1.34 |
+| 3 | 3.60 | 4.30 | 3.10 | 3.10 | 1.37 |
+| 4 | 5.40 | 5.85 | 5.40 | 5.35 | 1.38 |
+| 5 | 2.95 | 3.00 | 4.35 | 3.50 | 1.45 |
+| **mean** | 3.62 | **4.13** | 4.25 | 4.35 | 1.39 |
+| **GW2-5** | 3.91 | **4.55** | 4.25 | 4.46 | |
+
+Rank correlation 0.47 → 0.58. Zero-minute picks on the shortlist 15 → 5.
+
+**What I learned:** The minutes model generalised: it was as good on unseen
+data as the walk-forward said it would be, which is the whole point of
+walk-forward. The scout did not, and the replay found out why in one table:
+15 of its 100 picks played **zero minutes**, and one keeper was picked all
+five weeks at P(60+) = 0.92 while never leaving the bench.
+
+The cause was statistical, not footballing. Playing time was shrunk toward
+last season with a weight based on minutes *played*. A starting probability
+is a proportion, and the sample size of a proportion is the number of
+*opportunities* — the club's matches — not the number of successes. Weighting
+by minutes played meant a benched player never accumulated evidence, and kept
+last season's standing forever. Now weighted by minutes available.
+
+The threshold (180) was deliberately **not** re-tuned, even though 540 scored
+best on the live replay. The historical backtest was flat across every value
+tried (4.66-4.68 for 90 to 900), and the live differences (4.01-4.30) are
+within the noise of 100 picks — at a points SD around 3, the standard error of
+a 100-pick mean is about 0.3. Tuning to that is fitting noise.
+
+The shortlist is well calibrated when its picks play (xP 4.66 vs 4.57 among
+60-minute picks) and overconfident overall (4.62 vs 4.13), so the remaining
+error is still almost entirely playing time. Gameweek one cannot be helped by
+evidence — there isn't any — and is where most of the remaining gap sits.
+
+**Next step:** Replace the shrinkage estimate of P(60+) with the minutes model
+(Experiment 1), which has now proved itself out of sample and is exactly the
+term the scout's error is concentrated in. Also: the projection ignores FPL's
+injury flag (`chance_of_playing_next_round`); the live page should use it even
+though the replay cannot, since historical flags are not stored.
