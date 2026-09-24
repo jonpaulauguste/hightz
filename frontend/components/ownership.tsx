@@ -1,0 +1,311 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+import { Badge, PlayerPhoto } from "@/components/crest";
+import { fill, OWNERSHIP } from "@/content/copy";
+import { bandForRank, type Exposure, exposure, extremes } from "@/lib/eo";
+import type { Eo, EoBand, EoPlayerInfo, Position } from "@/lib/types";
+import { useTeamId } from "@/lib/use-team-id";
+
+const CHIP_NAMES: Record<string, string> = {
+  wildcard: "Wildcard",
+  freehit: "Free Hit",
+  bboost: "Bench Boost",
+  "3xc": "Triple Captain",
+};
+
+const ROWS = 30;
+const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
+
+interface LoadedTeam {
+  name: string;
+  rank: number;
+  picks: Array<{ element: number; multiplier: number }>;
+}
+
+export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[] }) {
+  const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
+  const [bandKey, setBandKey] = useState(eo.bands[0]?.key ?? "");
+  const [team, setTeam] = useState<LoadedTeam | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  const [input, setInput] = useState("");
+  const [rows, setRows] = useState(ROWS);
+  const storedId = useTeamId();
+
+  const band = eo.bands.find((b) => b.key === bandKey) ?? eo.bands[0];
+  const mine = useMemo(() => new Map(team?.picks.map((p) => [p.element, p.multiplier]) ?? []), [team]);
+  const split = useMemo(
+    () => (team && band ? extremes(exposure(team.picks, band), 6) : null),
+    [team, band],
+  );
+
+  if (!band) return null;
+
+  async function load() {
+    const id = (input || storedId || "").trim();
+    if (!/^\d{1,10}$/.test(id)) {
+      setStatus("Enter your FPL team ID — the number in your team's URL on the FPL site.");
+      return;
+    }
+    setStatus("Loading your team…");
+    try {
+      const entryResponse = await fetch(`/api/entry/${id}`);
+      const entry = await entryResponse.json();
+      if (!entryResponse.ok) throw new Error(entry.error ?? "Could not load that team.");
+      const picksResponse = await fetch(`/api/picks/${id}/${eo.gameweek}`);
+      const picks = await picksResponse.json();
+      if (!picksResponse.ok) throw new Error(picks.error ?? OWNERSHIP.noPicks);
+
+      const rank = Number(entry.entry.summary_overall_rank);
+      setTeam({ name: entry.entry.name, rank, picks: picks.picks });
+      const near = bandForRank(rank, eo.bands);
+      if (near) setBandKey(near.key);
+      setStatus(fill(OWNERSHIP.rankLine, { rank: rank.toLocaleString("en-GB"), band: near?.label ?? "" }));
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not load that team.");
+    }
+  }
+
+  const topCaptains = [...band.players].sort((a, b) => b.captain - a.captain).slice(0, 3);
+  const chips = Object.entries(band.chips).filter(([name]) => name in CHIP_NAMES);
+
+  return (
+    <section className="mt-10">
+      <div className="rule flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
+        <div className="flex flex-wrap">
+          {eo.bands.map((b) => (
+            <button
+              key={b.key}
+              type="button"
+              onClick={() => {
+                setBandKey(b.key);
+                setRows(ROWS);
+              }}
+              aria-pressed={b.key === band.key}
+              className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+                b.key === band.key ? "bg-lime text-ink border-lime" : "border-line-bright text-dim hover:text-chalk"
+              }`}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            inputMode="numeric"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={storedId ? `Team ${storedId}` : "FPL team ID"}
+            aria-label="FPL team ID"
+            className="w-32 border border-line-bright bg-ink px-2.5 py-1 font-mono text-sm placeholder:text-faint focus:border-lime focus:outline-none"
+          />
+          <button type="button" onClick={load} className="border border-lime bg-lime px-3 py-1 text-sm font-semibold text-ink hover:bg-lime-sunk">
+            Compare my team
+          </button>
+        </div>
+        <span className="ml-auto font-mono text-xs text-faint tabular-nums">
+          GW{eo.gameweek} · {band.sampled.toLocaleString("en-GB")} managers sampled
+        </span>
+      </div>
+
+      {status && <p className="mt-3 border-l-2 border-lime pl-3 text-sm text-dim">{status}</p>}
+
+      <div className="mt-8 grid gap-x-12 gap-y-4 sm:grid-cols-2 max-w-4xl">
+        <Facts
+          label="Most captained"
+          items={topCaptains.map((p) => [byId.get(p.id)?.name ?? `#${p.id}`, `${p.captain.toFixed(0)}%`])}
+        />
+        <Facts
+          label="Chips played"
+          items={chips.length ? chips.map(([name, share]) => [CHIP_NAMES[name], `${share.toFixed(0)}%`]) : [["None", "—"]]}
+        />
+      </div>
+
+      {team && split && (
+        <section className="mt-12">
+          <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.yourTeam}</h2>
+          <div className="mt-5 grid gap-8 lg:grid-cols-2">
+            <ExposureList title={OWNERSHIP.threats} blurb={OWNERSHIP.threatsBlurb} rows={split.threats} byId={byId} />
+            <ExposureList title={OWNERSHIP.differentials} blurb={OWNERSHIP.differentialsBlurb} rows={split.differentials} byId={byId} />
+          </div>
+        </section>
+      )}
+
+      <section className="mt-14">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.template}</h2>
+          <p className="text-sm text-dim">{OWNERSHIP.templateBlurb}</p>
+        </div>
+        <Template band={band} byId={byId} mine={mine} />
+      </section>
+
+      <section className="mt-14">
+        <h2 className="kicker">{OWNERSHIP.table}</h2>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[36rem] border-collapse">
+            <thead>
+              <tr>
+                <Th align="left">Player</Th>
+                <Th align="left">EO</Th>
+                <Th>Owned</Th>
+                <Th>Starting</Th>
+                <Th>Captain</Th>
+                {team && <Th>You</Th>}
+              </tr>
+            </thead>
+            <tbody>
+              {band.players.slice(0, rows).map((row) => {
+                const player = byId.get(row.id);
+                const you = mine.get(row.id);
+                return (
+                  <tr key={row.id} className="hover:bg-ink-raised transition-colors">
+                    <th scope="row" className="py-2 pr-4 border-b border-line text-left">
+                      <span className="flex items-center gap-2">
+                        <Badge teamCode={player?.teamCode} team={player?.team ?? ""} size={14} />
+                        <span className="font-display text-sm font-semibold tracking-tight">{player?.name ?? `#${row.id}`}</span>
+                        <span className="font-mono text-[0.625rem] text-faint">
+                          {player?.team} · {player?.position}
+                        </span>
+                      </span>
+                    </th>
+                    <td className="py-2 pr-4 border-b border-line w-[40%]">
+                      <span className="flex items-center gap-3">
+                        <span className="h-1.5 flex-1 bg-line">
+                          <span className="block h-full bg-lime" style={{ width: `${Math.min(row.eo / 2, 100)}%` }} />
+                        </span>
+                        <span className="w-12 text-right font-mono text-sm font-bold tabular-nums">{row.eo.toFixed(0)}%</span>
+                      </span>
+                    </td>
+                    <Td>{row.owned.toFixed(0)}%</Td>
+                    <Td>{row.starting.toFixed(0)}%</Td>
+                    <Td>{row.captain.toFixed(0)}%</Td>
+                    {team && (
+                      <Td strong={you !== undefined && you > 0}>
+                        {you === undefined ? "—" : you === 0 ? "Bench" : you >= 3 ? "TC" : you === 2 ? "C" : "✓"}
+                      </Td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {band.players.length > rows && (
+          <button
+            type="button"
+            onClick={() => setRows(rows + ROWS)}
+            className="mt-4 font-mono text-xs px-3 py-1.5 border border-line-bright text-dim hover:text-chalk hover:border-lime transition-colors"
+          >
+            Show {Math.min(ROWS, band.players.length - rows)} more
+          </button>
+        )}
+      </section>
+    </section>
+  );
+}
+
+function Facts({ label, items }: { label: string; items: Array<[string, string]> }) {
+  return (
+    <div>
+      <div className="kicker">{label}</div>
+      <ul className="mt-2 space-y-1">
+        {items.map(([name, value]) => (
+          <li key={name} className="flex justify-between gap-4 border-b border-line py-1 text-sm">
+            <span>{name}</span>
+            <span className="font-mono tabular-nums text-dim">{value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Template({ band, byId, mine }: { band: EoBand; byId: Map<number, EoPlayerInfo>; mine: Map<number, number> }) {
+  const stats = new Map(band.players.map((p) => [p.id, p]));
+  return (
+    <div className="mt-5 space-y-3">
+      {POSITIONS.map((position) => {
+        const ids = band.template.filter((id) => byId.get(id)?.position === position);
+        return (
+          <div key={position} className="flex flex-wrap items-stretch gap-2">
+            <span className="w-10 pt-3 font-mono text-[0.625rem] text-faint">{position}</span>
+            {ids.map((id) => {
+              const player = byId.get(id);
+              const owned = mine.has(id);
+              return (
+                <div
+                  key={id}
+                  className={`flex w-[7.5rem] items-center gap-2 border px-2 py-1.5 ${owned ? "border-lime/60 bg-ink-raised" : "border-line"}`}
+                  title={owned ? "In your team" : undefined}
+                >
+                  <PlayerPhoto playerCode={player?.code} name={player?.name ?? ""} size={28} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-semibold">{player?.name}</span>
+                    <span className="block font-mono text-[0.625rem] text-dim tabular-nums">
+                      {(stats.get(id)?.owned ?? 0).toFixed(0)}% own
+                    </span>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ExposureList({
+  title,
+  blurb,
+  rows,
+  byId,
+}: {
+  title: string;
+  blurb: string;
+  rows: Exposure[];
+  byId: Map<number, EoPlayerInfo>;
+}) {
+  return (
+    <div>
+      <h3 className="font-display text-lg font-bold tracking-tight">{title}</h3>
+      <p className="mt-1 text-sm text-dim">{blurb}</p>
+      <ul className="mt-3">
+        {rows.map((row) => {
+          const player = byId.get(row.id);
+          return (
+            <li key={row.id} className="flex items-baseline justify-between gap-3 border-b border-line py-2 text-sm">
+              <span className="min-w-0 truncate">
+                <span className="font-semibold">{player?.name ?? `#${row.id}`}</span>
+                <span className="ml-2 font-mono text-[0.625rem] text-faint">
+                  {player?.team} · you {row.mine.toFixed(0)}% · them {row.eo.toFixed(0)}%
+                </span>
+              </span>
+              <span className={`font-mono font-bold tabular-nums ${row.net < 0 ? "text-flare" : "text-lime"}`}>
+                {row.net > 0 ? "+" : "−"}
+                {Math.abs(row.net).toFixed(0)}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Th({ children, align = "right" }: { children: React.ReactNode; align?: "left" | "right" }) {
+  return (
+    <th scope="col" className={`${align === "left" ? "text-left" : "text-right"} py-2 px-2 first:pl-0 border-b border-line whitespace-nowrap`}>
+      <span className="kicker">{children}</span>
+    </th>
+  );
+}
+
+function Td({ children, strong = false }: { children: React.ReactNode; strong?: boolean }) {
+  return (
+    <td className={`text-right py-2 px-2 border-b border-line font-mono text-sm tabular-nums whitespace-nowrap ${strong ? "text-lime font-bold" : "text-dim"}`}>
+      {children}
+    </td>
+  );
+}

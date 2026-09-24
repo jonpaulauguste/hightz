@@ -11,6 +11,7 @@ import { join } from "node:path";
 
 import type {
   Captain,
+  Eo,
   Fixture,
   Gameweek,
   Luck,
@@ -39,6 +40,7 @@ export const getRules = (): Rules => read<Rules>("rules");
 export const getScout = (): Scout => read<Scout>("scout");
 export const getLuck = (): Luck => read<Luck>("luck");
 export const getCaptain = (): Captain => read<Captain>("captain");
+export const getEo = (): Eo => read<Eo>("eo");
 
 /** Finished gameweeks this season — 0 before a ball is kicked. */
 export function gameweeksPlayed(): number {

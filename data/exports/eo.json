@@ -1,0 +1,1652 @@
+{
+ "generated_at": "2026-09-24T02:59:42.353460+00:00",
+ "gameweek": 5,
+ "totalManagers": 10965578,
+ "scale": 0.02,
+ "bands": [
+  {
+   "key": "top10k",
+   "label": "Top 10k",
+   "first": 1,
+   "last": 10000,
+   "sampled": 20,
+   "chips": {
+    "3xc": 10.0,
+    "freehit": 5.0
+   },
+   "template": [
+    1,
+    109,
+    8,
+    31,
+    449,
+    115,
+    391,
+    124,
+    40,
+    154,
+    368,
+    453,
+    411,
+    165,
+    464
+   ],
+   "players": [
+    {
+     "id": 411,
+     "eo": 200.0,
+     "owned": 100.0,
+     "starting": 100.0,
+     "captain": 90.0
+    },
+    {
+     "id": 8,
+     "eo": 90.0,
+     "owned": 90.0,
+     "starting": 90.0,
+     "captain": 0.0
+    },
+    {
+     "id": 40,
+     "eo": 70.0,
+     "owned": 70.0,
+     "starting": 70.0,
+     "captain": 0.0
+    },
+    {
+     "id": 124,
+     "eo": 70.0,
+     "owned": 85.0,
+     "starting": 70.0,
+     "captain": 0.0
+    },
+    {
+     "id": 449,
+     "eo": 65.0,
+     "owned": 65.0,
+     "starting": 65.0,
+     "captain": 0.0
+    },
+    {
+     "id": 154,
+     "eo": 65.0,
+     "owned": 65.0,
+     "starting": 65.0,
+     "captain": 0.0
+    },
+    {
+     "id": 31,
+     "eo": 60.0,
+     "owned": 70.0,
+     "starting": 60.0,
+     "captain": 0.0
+    },
+    {
+     "id": 1,
+     "eo": 45.0,
+     "owned": 45.0,
+     "starting": 45.0,
+     "captain": 0.0
+    },
+    {
+     "id": 368,
+     "eo": 45.0,
+     "owned": 45.0,
+     "starting": 45.0,
+     "captain": 0.0
+    },
+    {
+     "id": 115,
+     "eo": 30.0,
+     "owned": 65.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 391,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 464,
+     "eo": 30.0,
+     "owned": 35.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 334,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 249,
+     "eo": 25.0,
+     "owned": 25.0,
+     "starting": 25.0,
+     "captain": 0.0
+    },
+    {
+     "id": 480,
+     "eo": 25.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 5.0
+    },
+    {
+     "id": 453,
+     "eo": 25.0,
+     "owned": 25.0,
+     "starting": 25.0,
+     "captain": 0.0
+    },
+    {
+     "id": 94,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 346,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 12,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 399,
+     "eo": 20.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 379,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 496,
+     "eo": 15.0,
+     "owned": 30.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 426,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 15,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 427,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 557,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 236,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 109,
+     "eo": 10.0,
+     "owned": 35.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 397,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 385,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 384,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 367,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 445,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 597,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 412,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 552,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 588,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 569,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 469,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 567,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 472,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 332,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 335,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 290,
+     "eo": 5.0,
+     "owned": 15.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 226,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 4,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 229,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 233,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 259,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 112,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 173,
+     "eo": 5.0,
+     "owned": 20.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 68,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 330,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    }
+   ]
+  },
+  {
+   "key": "top100k",
+   "label": "10k to 100k",
+   "first": 10001,
+   "last": 100000,
+   "sampled": 20,
+   "chips": {
+    "freehit": 5.0
+   },
+   "template": [
+    1,
+    496,
+    8,
+    31,
+    449,
+    391,
+    334,
+    40,
+    124,
+    154,
+    368,
+    480,
+    411,
+    165,
+    346
+   ],
+   "players": [
+    {
+     "id": 411,
+     "eo": 175.0,
+     "owned": 90.0,
+     "starting": 90.0,
+     "captain": 85.0
+    },
+    {
+     "id": 8,
+     "eo": 85.0,
+     "owned": 85.0,
+     "starting": 85.0,
+     "captain": 0.0
+    },
+    {
+     "id": 40,
+     "eo": 65.0,
+     "owned": 65.0,
+     "starting": 65.0,
+     "captain": 0.0
+    },
+    {
+     "id": 31,
+     "eo": 50.0,
+     "owned": 55.0,
+     "starting": 50.0,
+     "captain": 0.0
+    },
+    {
+     "id": 154,
+     "eo": 50.0,
+     "owned": 45.0,
+     "starting": 45.0,
+     "captain": 5.0
+    },
+    {
+     "id": 1,
+     "eo": 45.0,
+     "owned": 50.0,
+     "starting": 45.0,
+     "captain": 0.0
+    },
+    {
+     "id": 368,
+     "eo": 45.0,
+     "owned": 45.0,
+     "starting": 45.0,
+     "captain": 0.0
+    },
+    {
+     "id": 449,
+     "eo": 45.0,
+     "owned": 45.0,
+     "starting": 45.0,
+     "captain": 0.0
+    },
+    {
+     "id": 496,
+     "eo": 45.0,
+     "owned": 45.0,
+     "starting": 45.0,
+     "captain": 0.0
+    },
+    {
+     "id": 480,
+     "eo": 40.0,
+     "owned": 35.0,
+     "starting": 35.0,
+     "captain": 5.0
+    },
+    {
+     "id": 391,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 346,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 124,
+     "eo": 35.0,
+     "owned": 65.0,
+     "starting": 35.0,
+     "captain": 0.0
+    },
+    {
+     "id": 334,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 397,
+     "eo": 30.0,
+     "owned": 25.0,
+     "starting": 25.0,
+     "captain": 5.0
+    },
+    {
+     "id": 426,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 464,
+     "eo": 25.0,
+     "owned": 25.0,
+     "starting": 25.0,
+     "captain": 0.0
+    },
+    {
+     "id": 249,
+     "eo": 25.0,
+     "owned": 25.0,
+     "starting": 25.0,
+     "captain": 0.0
+    },
+    {
+     "id": 229,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 15,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 379,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 469,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 173,
+     "eo": 15.0,
+     "owned": 25.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 94,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 237,
+     "eo": 15.0,
+     "owned": 20.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 399,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 427,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 557,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 367,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 565,
+     "eo": 10.0,
+     "owned": 15.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 233,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 68,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 412,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 453,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 12,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 4,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 488,
+     "eo": 5.0,
+     "owned": 10.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 388,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 423,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 418,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 649,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 330,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 254,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 87,
+     "eo": 5.0,
+     "owned": 10.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 136,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 236,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 98,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    }
+   ]
+  },
+  {
+   "key": "top1m",
+   "label": "100k to 1M",
+   "first": 100001,
+   "last": 1000000,
+   "sampled": 20,
+   "chips": {
+    "wildcard": 20.0,
+    "3xc": 5.0
+   },
+   "template": [
+    496,
+    109,
+    8,
+    391,
+    259,
+    115,
+    173,
+    124,
+    40,
+    368,
+    15,
+    426,
+    411,
+    165,
+    346
+   ],
+   "players": [
+    {
+     "id": 411,
+     "eo": 190.0,
+     "owned": 100.0,
+     "starting": 100.0,
+     "captain": 80.0
+    },
+    {
+     "id": 8,
+     "eo": 80.0,
+     "owned": 80.0,
+     "starting": 80.0,
+     "captain": 0.0
+    },
+    {
+     "id": 124,
+     "eo": 65.0,
+     "owned": 65.0,
+     "starting": 65.0,
+     "captain": 0.0
+    },
+    {
+     "id": 40,
+     "eo": 60.0,
+     "owned": 55.0,
+     "starting": 55.0,
+     "captain": 0.0
+    },
+    {
+     "id": 346,
+     "eo": 55.0,
+     "owned": 55.0,
+     "starting": 55.0,
+     "captain": 0.0
+    },
+    {
+     "id": 368,
+     "eo": 50.0,
+     "owned": 50.0,
+     "starting": 50.0,
+     "captain": 0.0
+    },
+    {
+     "id": 391,
+     "eo": 50.0,
+     "owned": 50.0,
+     "starting": 50.0,
+     "captain": 0.0
+    },
+    {
+     "id": 15,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 426,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 1,
+     "eo": 35.0,
+     "owned": 35.0,
+     "starting": 35.0,
+     "captain": 0.0
+    },
+    {
+     "id": 480,
+     "eo": 35.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 5.0
+    },
+    {
+     "id": 154,
+     "eo": 35.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 5.0
+    },
+    {
+     "id": 427,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 496,
+     "eo": 25.0,
+     "owned": 45.0,
+     "starting": 25.0,
+     "captain": 0.0
+    },
+    {
+     "id": 4,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 334,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 418,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 259,
+     "eo": 15.0,
+     "owned": 30.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 109,
+     "eo": 15.0,
+     "owned": 45.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 388,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 115,
+     "eo": 15.0,
+     "owned": 30.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 399,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 31,
+     "eo": 15.0,
+     "owned": 15.0,
+     "starting": 15.0,
+     "captain": 0.0
+    },
+    {
+     "id": 279,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 233,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 229,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 12,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 173,
+     "eo": 10.0,
+     "owned": 25.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 165,
+     "eo": 10.0,
+     "owned": 85.0,
+     "starting": 10.0,
+     "captain": 5.0
+    },
+    {
+     "id": 68,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 330,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 112,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 87,
+     "eo": 10.0,
+     "owned": 15.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 469,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 449,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 94,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 503,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 367,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 572,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 356,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 362,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 464,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 565,
+     "eo": 5.0,
+     "owned": 15.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 491,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 379,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 385,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 447,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 423,
+     "eo": 5.0,
+     "owned": 10.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 557,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 277,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 605,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 230,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 88,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 28,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 127,
+     "eo": 5.0,
+     "owned": 10.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 167,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 26,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 82,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 226,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 201,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 5,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 238,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 249,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 268,
+     "eo": 5.0,
+     "owned": 5.0,
+     "starting": 5.0,
+     "captain": 0.0
+    },
+    {
+     "id": 305,
+     "eo": 5.0,
+     "owned": 10.0,
+     "starting": 5.0,
+     "captain": 0.0
+    }
+   ]
+  },
+  {
+   "key": "rest",
+   "label": "Below 1M",
+   "first": 1000001,
+   "last": 10965578,
+   "sampled": 10,
+   "chips": {
+    "freehit": 10.0
+   },
+   "template": [
+    384,
+    1,
+    8,
+    388,
+    391,
+    279,
+    4,
+    40,
+    368,
+    426,
+    154,
+    399,
+    411,
+    464,
+    165
+   ],
+   "players": [
+    {
+     "id": 411,
+     "eo": 110.0,
+     "owned": 60.0,
+     "starting": 60.0,
+     "captain": 50.0
+    },
+    {
+     "id": 426,
+     "eo": 60.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 20.0
+    },
+    {
+     "id": 8,
+     "eo": 60.0,
+     "owned": 60.0,
+     "starting": 60.0,
+     "captain": 0.0
+    },
+    {
+     "id": 40,
+     "eo": 60.0,
+     "owned": 60.0,
+     "starting": 60.0,
+     "captain": 0.0
+    },
+    {
+     "id": 368,
+     "eo": 50.0,
+     "owned": 50.0,
+     "starting": 50.0,
+     "captain": 0.0
+    },
+    {
+     "id": 464,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 379,
+     "eo": 40.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 20.0
+    },
+    {
+     "id": 388,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 391,
+     "eo": 40.0,
+     "owned": 40.0,
+     "starting": 40.0,
+     "captain": 0.0
+    },
+    {
+     "id": 154,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 384,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 399,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 1,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 12,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 15,
+     "eo": 30.0,
+     "owned": 30.0,
+     "starting": 30.0,
+     "captain": 0.0
+    },
+    {
+     "id": 26,
+     "eo": 30.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 10.0
+    },
+    {
+     "id": 4,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 356,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 572,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 569,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 350,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 346,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 279,
+     "eo": 20.0,
+     "owned": 30.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 94,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 427,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 449,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 330,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 200,
+     "eo": 20.0,
+     "owned": 20.0,
+     "starting": 20.0,
+     "captain": 0.0
+    },
+    {
+     "id": 367,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 358,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 480,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 605,
+     "eo": 10.0,
+     "owned": 20.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 469,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 397,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 565,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 503,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 499,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 387,
+     "eo": 10.0,
+     "owned": 20.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 286,
+     "eo": 10.0,
+     "owned": 20.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 115,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 229,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 88,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 79,
+     "eo": 10.0,
+     "owned": 20.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 136,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 69,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 41,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 98,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 13,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 33,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 236,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 242,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 249,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    },
+    {
+     "id": 112,
+     "eo": 10.0,
+     "owned": 10.0,
+     "starting": 10.0,
+     "captain": 0.0
+    }
+   ]
+  }
+ ]
+}

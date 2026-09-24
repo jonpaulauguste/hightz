@@ -391,3 +391,45 @@ export interface Captain {
   record: CaptainWeek[];
   evidence: CaptainEvidence;
 }
+
+/** One player's ownership inside a rank band, in percent of managers sampled. */
+export interface EoPlayer {
+  id: number;
+  /** Effective ownership: starts plus extra for captaincy. Can exceed 100. */
+  eo: number;
+  owned: number;
+  starting: number;
+  captain: number;
+}
+
+export interface EoBand {
+  key: string;
+  label: string;
+  first: number;
+  last: number;
+  sampled: number;
+  /** Share of managers playing each chip, by FPL chip name. */
+  chips: Record<string, number>;
+  /** The most-owned squad: keepers, defenders, midfielders, forwards. */
+  template: number[];
+  players: EoPlayer[];
+}
+
+export interface Eo {
+  generated_at: string;
+  gameweek: number;
+  totalManagers: number;
+  scale: number;
+  bands: EoBand[];
+}
+
+/** The little the ownership page needs to know about a player. */
+export interface EoPlayerInfo {
+  id: number;
+  name: string;
+  team: string;
+  teamCode: number | null;
+  position: Position;
+  price: number;
+  code: number;
+}

@@ -94,6 +94,24 @@ export const PAGES = {
       "Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.",
   },
 
+  ownership: {
+    title: "Ownership — Hightz",
+    description:
+      "Effective ownership among the top 10k and managers near your rank, and the template team the elite are running.",
+    kicker: "Ownership",
+    headline: "What the\nelite own.",
+    // {gameweek} — the gameweek the picks are from.
+    standfirst:
+      "Effective ownership for Gameweek {gameweek}: who managers at each level start, who they captain, and the template most of them are running. Put your team in and see exactly where you are exposed.",
+    note: {
+      lead: "Effective ownership is what a player's points are worth to them.",
+      body: "Starting him counts once, captaining him twice, a triple captain three times. At 150%, every point he scores gains the average manager in that band one and a half — and costs you the same if you do not have him.",
+    },
+    // {sampled} {margin} {bands} — sample size, 95% margin, and the bands.
+    footnote:
+      "Picks only become visible once a deadline passes, so this is always the gameweek just locked. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.",
+  },
+
   planner: {
     title: "Planner — Hightz",
     description:
@@ -385,6 +403,21 @@ export const PLANNER = {
     "The best single move for each player you own, judged over every gameweek left in the plan, not just this one.",
   // {count} — how many weeks the plan covers.
   horizon: "Next {count} gameweeks",
+};
+
+/** The ownership page, below its header. */
+export const OWNERSHIP = {
+  template: "The template",
+  templateBlurb: "The fifteen most-owned players in this band, by position.",
+  table: "Highest effective ownership",
+  yourTeam: "Your team against this band",
+  threats: "Theirs, not yours",
+  threatsBlurb: "Every point these score costs you ground on managers at this level.",
+  differentials: "Yours, not theirs",
+  differentialsBlurb: "Every point these score gains you ground.",
+  // {rank} {band}
+  rankLine: "Ranked {rank} — comparing you with {band}.",
+  noPicks: "No picks for that team this gameweek.",
 };
 
 /** The footer. */
