@@ -219,7 +219,7 @@ export function PlayerPanel(props: PanelProps) {
                             <span
                               aria-label="Flagged"
                               className={`size-1.5 shrink-0 rounded-full ${
-                                (player.chance_of_playing_next_round ?? 0) >= 50 ? "bg-fdr-4" : "bg-flare"
+                                (player.chance_of_playing_next_round ?? 0) >= 50 ? "bg-caution" : "bg-flare"
                               }`}
                             />
                           )}

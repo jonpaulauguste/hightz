@@ -44,14 +44,23 @@
   /* Alerts and price movement. */
   --color-flare: #ff5a36;
 
-  /* Fixture difficulty ramp, 1 (easiest) to 5 (hardest).
-     3 is deliberately dull grey so neutral fixtures recede and the
-     extremes are what your eye lands on. */
-  --color-fdr-1: #2fd97a;
-  --color-fdr-2: #93d64a;
-  --color-fdr-3: #40474d;
-  --color-fdr-4: #ff8a3d;
-  --color-fdr-5: #ff3b30;
+  /* Good news and caution, for price rises, returns, flags and rotation
+     risk. Their own tokens so the difficulty ramp can change without
+     repainting every "doubtful" in the app. */
+  --color-rise: #2fd97a;
+  --color-caution: #ff8a3d;
+
+  /* Fixture difficulty ramp, 1 (easiest) to 5 (hardest). Diverging: green
+     for easy, red for hard, grey in the middle. On a dark ground lightness
+     reads as loudness, so the ends are the most saturated and the inner
+     steps are muted towards the grey — the eye lands on a run of vivid green
+     or vivid red, not on every chip equally. Deliberately clear of the brand
+     lime, which the old step 2 sat right next to. */
+  --color-fdr-1: #1ed760;
+  --color-fdr-2: #5d9e72;
+  --color-fdr-3: #3d4449;
+  --color-fdr-4: #b04a5e;
+  --color-fdr-5: #ff2d55;
 
   /* The luck page's three series. Validated as a set against ink-raised
      with the dataviz palette checker (lightness band, chroma, colour-blind

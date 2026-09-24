@@ -4,12 +4,20 @@ import { PAGES } from "@/content/copy";
 import { PageHeader } from "@/components/page-header";
 
 import { LeagueLive } from "@/components/league-live";
-import { getGameweeks } from "@/lib/data";
+import type { RosterPlayer } from "@/components/team-breakdown";
+import { getGameweeks, getPlayers } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: PAGES.leagues.title,
   description: PAGES.leagues.description,
 };
+
+/** Just what a pitch card shows, keyed by id: a few KB instead of the full player table. */
+function roster(): Record<number, RosterPlayer> {
+  return Object.fromEntries(
+    getPlayers().map(({ id, web_name, code, team, position }) => [id, { web_name, code, team, position }]),
+  );
+}
 
 export default function LeaguesPage() {
   return (
@@ -17,7 +25,7 @@ export default function LeaguesPage() {
       <PageHeader copy={PAGES.leagues} />
 
       <div className="mt-10">
-        <LeagueLive gameweeks={getGameweeks()} />
+        <LeagueLive gameweeks={getGameweeks()} roster={roster()} />
       </div>
     </div>
   );

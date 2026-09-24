@@ -40,8 +40,8 @@ const TONES: Record<NewsKind, string> = {
   injury: "text-flare",
   suspension: "text-flare",
   transfer: "text-dim",
-  doubt: "text-fdr-4",
-  return: "text-fdr-1",
+  doubt: "text-caution",
+  return: "text-rise",
   other: "text-dim",
 };
 

@@ -137,7 +137,7 @@ function FixtureStrip({ fixtures, active }: { fixtures: Fixture[]; active: numbe
 function Legend() {
   const items = [
     ["ring-white/60", "Nailed, 80%+"],
-    ["ring-fdr-4", "Likely, 50–80%"],
+    ["ring-caution", "Likely, 50–80%"],
     ["ring-flare", "In doubt, under 50%"],
   ];
   return (
@@ -297,7 +297,7 @@ function News({ side }: { side: LineupSide }) {
           ))}
           {side.risks.length > 0 && (
             <li className="font-mono text-[0.6875rem] text-dim">
-              <span className="text-fdr-4">Rotation risk:</span>{" "}
+              <span className="text-caution">Rotation risk:</span>{" "}
               {side.risks.map((p) => `${p.name} ${pct(p.p)}`).join(", ")}
             </li>
           )}

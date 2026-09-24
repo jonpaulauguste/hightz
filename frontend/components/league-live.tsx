@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
+import { TeamBreakdown, type RosterPlayer } from "@/components/team-breakdown";
 import type { LiveFixture, LiveStanding } from "@/lib/live";
 import type { Gameweek } from "@/lib/types";
 import { setLeagueId, useLeagueId } from "@/lib/use-league-id";
@@ -44,7 +45,13 @@ function currentGameweek(gameweeks: Gameweek[]): Gameweek | null {
   return passed.length > 0 ? passed[passed.length - 1] : null;
 }
 
-export function LeagueLive({ gameweeks }: { gameweeks: Gameweek[] }) {
+export function LeagueLive({
+  gameweeks,
+  roster,
+}: {
+  gameweeks: Gameweek[];
+  roster: Record<number, RosterPlayer>;
+}) {
   const teamId = useTeamId();
   const leagueId = useLeagueId();
   const [leagues, setLeagues] = useState<Result<League[]> | null>(null);
@@ -170,6 +177,7 @@ export function LeagueLive({ gameweeks }: { gameweeks: Gameweek[] }) {
         <LiveTable
           payload={live.data}
           teamId={teamId}
+          roster={roster}
           onRefresh={() => setTick((n) => n + 1)}
           polling={Boolean(anyLive)}
         />
@@ -270,16 +278,19 @@ function LeaguePicker({
 function LiveTable({
   payload,
   teamId,
+  roster,
   onRefresh,
   polling,
 }: {
   payload: LivePayload;
   teamId: string | null;
+  roster: Record<number, RosterPlayer>;
   onRefresh: () => void;
   polling: boolean;
 }) {
   const you = payload.standings.find((row) => String(row.entry) === teamId) ?? null;
   const started = payload.fixtures.some((f) => f.started);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <div className="mt-10">
@@ -340,7 +351,21 @@ function LiveTable({
           </thead>
           <tbody>
             {payload.standings.map((row) => (
-              <Row key={row.entry} row={row} isYou={String(row.entry) === teamId} />
+              <Fragment key={row.entry}>
+                <Row
+                  row={row}
+                  isYou={String(row.entry) === teamId}
+                  open={open === row.entry}
+                  onToggle={() => setOpen(open === row.entry ? null : row.entry)}
+                />
+                {open === row.entry && (
+                  <tr className="border-b border-line">
+                    <td colSpan={5}>
+                      <TeamBreakdown entry={row.entry} gameweek={payload.gameweek} roster={roster} />
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
           </tbody>
         </table>
@@ -400,7 +425,17 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Row({ row, isYou }: { row: LiveStanding; isYou: boolean }) {
+function Row({
+  row,
+  isYou,
+  open,
+  onToggle,
+}: {
+  row: LiveStanding;
+  isYou: boolean;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const score = row.score;
 
   return (
@@ -413,9 +448,17 @@ function Row({ row, isYou }: { row: LiveStanding; isYou: boolean }) {
       </td>
 
       <td className="py-2.5 pr-3 min-w-0">
-        <div className={`font-display font-semibold tracking-tight truncate ${isYou ? "text-lime" : ""}`}>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className={`block max-w-full truncate text-left font-display font-semibold tracking-tight underline-offset-4 decoration-lime/70 hover:underline ${isYou ? "text-lime" : ""}`}
+        >
+          <span aria-hidden className="mr-1.5 inline-block font-mono text-[0.625rem] text-faint">
+            {open ? "▾" : "▸"}
+          </span>
           {row.entryName}
-        </div>
+        </button>
         <div className="font-mono text-[0.625rem] text-faint truncate">{row.playerName}</div>
       </td>
 
@@ -481,7 +524,7 @@ function Movement({ places }: { places: number }) {
 
   return (
     <span
-      className={`ml-1.5 text-[0.625rem] ${places > 0 ? "text-fdr-1" : "text-flare"}`}
+      className={`ml-1.5 text-[0.625rem] ${places > 0 ? "text-rise" : "text-flare"}`}
       title={places > 0 ? `Up ${places}` : `Down ${-places}`}
     >
       {places > 0 ? "▲" : "▼"}

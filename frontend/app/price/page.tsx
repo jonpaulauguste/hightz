@@ -111,7 +111,7 @@ function MoverTable({
   movers: Mover[];
   direction: "up" | "down";
 }) {
-  const accent = direction === "up" ? "text-fdr-1" : "text-flare";
+  const accent = direction === "up" ? "text-rise" : "text-flare";
 
   return (
     <section>

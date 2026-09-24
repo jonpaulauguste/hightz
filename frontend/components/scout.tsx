@@ -23,7 +23,7 @@ const BANDS = [
 
 const REASON_TONE: Record<Reason["kind"], string> = {
   attack: "text-lime",
-  defence: "text-fdr-1",
+  defence: "text-rise",
   minutes: "text-dim",
   fixtures: "text-fdr-2",
   form: "text-dim",

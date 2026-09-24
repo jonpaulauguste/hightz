@@ -42,6 +42,16 @@ export interface LivePlayerStat {
   bps: number;
   /** Bonus not yet reflected in `points`. Zero once the real figure lands. */
   provisionalBonus: number;
+  /** Where the points came from, summed over a double gameweek. Lines worth zero are left out. */
+  breakdown?: PointsLine[];
+}
+
+/** One line of a player's score: "Goals scored, 1, 5 pts". */
+export interface PointsLine {
+  /** FPL's identifier, such as "goals_scored" or "defensive_contribution". */
+  stat: string;
+  value: number;
+  points: number;
 }
 
 export interface LiveSnapshot {
