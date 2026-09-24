@@ -8,6 +8,7 @@ import { CountdownChip, type Deadline } from "./countdown";
 
 const NAV = [
   { href: "/scout", label: "Scout" },
+  { href: "/luck", label: "Luck" },
   { href: "/planner", label: "Planner" },
   { href: "/squad", label: "Squad" },
   { href: "/leagues", label: "Leagues" },

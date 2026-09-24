@@ -71,6 +71,57 @@ A player's own numbers only start outweighing their history once they have playe
 Back-tested over four seasons: a twenty-player shortlist picked this way went on to average 4.67 points each per gameweek, against 4.40 for picking whoever had the most points so far and 4.13 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused.
 ```
 
+## /luck
+
+**title**
+
+```
+Luck — Hightz
+```
+
+**description**
+
+```
+Who is scoring far beyond their chances, who is owed a return, and which defences are keeping clean sheets they have not earned.
+```
+
+**kicker**
+
+```
+Luck
+```
+
+**headline**
+
+```
+Hot streak,
+⏎ or hot air?
+```
+
+**standfirst**
+
+```
+Every goal and assist, set against the chances behind it. Some players are scoring far more than those chances are worth and some far less. Four seasons of history say the gap closes — almost all of it, and quickly.
+```
+
+**note — lead (shown bold)**
+
+```
+Early on, most of this is noise.
+```
+
+**note — body**
+
+```
+That is rather the point: noise is what fades. A name at the top of either list is a reason to look closer, not a sure thing.
+```
+
+**footnote**
+
+```
+Expected points are the goals and assists a player's chances were worth, scored with the real rules: a goal is 6 points to a defender, 5 to a midfielder and 4 to a forward, an assist 3. Keepers are left out — their points come from elsewhere. Players need {minMinutes} minutes to appear.
+```
+
 ## /planner
 
 **title**

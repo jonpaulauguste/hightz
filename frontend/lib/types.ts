@@ -230,3 +230,102 @@ export interface Scout {
   gameweeks: number[];
   players: ScoutPick[];
 }
+
+/** One player on the luck page: attacking returns against their chances. */
+export interface LuckPlayer {
+  id: number;
+  code: number;
+  name: string;
+  team: string;
+  teamCode: number | null;
+  position: Position;
+  price: number;
+  ownership: number;
+  minutes: number;
+  goals: number;
+  xg: number;
+  assists: number;
+  /** Expected assists as measured. */
+  xa: number;
+  /** xA scaled to how generously the game awards assists. */
+  xaFpl: number;
+  /** Points from goals and assists. */
+  points: number;
+  /** Points those chances were worth. */
+  xPoints: number;
+  gap: number;
+  /** Chance of doing at least this well (or this badly), given the chances. */
+  p: number;
+}
+
+/** One club's clean sheets against what the chances they conceded predict. */
+export interface LuckTeam {
+  team: string;
+  name: string;
+  code: number;
+  played: number;
+  cleanSheets: number;
+  xCleanSheets: number;
+  gap: number;
+  conceded: number;
+  xgc: number;
+  xgcPerMatch: number;
+  concededPerMatch: number;
+  /** 1 = conceded the fewest chances per match. */
+  rankXgc: number;
+  /** 1 = most clean sheets per match. */
+  rankCleanSheets: number;
+  rankConceded: number;
+  p: number;
+}
+
+export interface LuckWindow {
+  key: "season" | "recent";
+  from: number;
+  to: number;
+  gameweeks: number;
+  /** Players with enough minutes to be judged. */
+  qualifying: number;
+  unusualOver: number;
+  unusualUnder: number;
+  players: LuckPlayer[];
+  teams: LuckTeam[];
+}
+
+export interface LuckDecile {
+  decile: number;
+  gap90: number;
+  pts90: number;
+  xpts90: number;
+  pts90_next: number;
+  n: number;
+}
+
+/** The history test behind the page's claims. Keys as the pipeline writes them. */
+export interface LuckEvidence {
+  seasons: string[];
+  window: number;
+  pairs: number;
+  assist_ratio: number;
+  corr_actual: number;
+  corr_expected: number;
+  persistence: number;
+  carry_over: number;
+  xpts_coef: number;
+  gap_coef: number;
+  gap_se: number;
+  deciles: LuckDecile[];
+  team_pairs: number;
+  team_corr_actual: number;
+  team_corr_expected: number;
+  team_persistence: number;
+}
+
+export interface Luck {
+  generated_at: string;
+  minMinutes: number;
+  assistRatio: number;
+  recentWindow: number;
+  windows: LuckWindow[];
+  evidence: LuckEvidence;
+}

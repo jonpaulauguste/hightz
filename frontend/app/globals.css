@@ -48,6 +48,15 @@
   --color-fdr-4: #ff8a3d;
   --color-fdr-5: #ff3b30;
 
+  /* The luck page's three series. Validated as a set against ink-raised
+     with the dataviz palette checker (lightness band, chroma, colour-blind
+     separation, contrast) — the brand lime is too light to sit among them.
+     Scored is what happened, expected is what the chances were worth, next
+     is what followed. Keep the three together if you change one. */
+  --color-luck-scored: #e0603a;
+  --color-luck-expected: #6b8fd6;
+  --color-luck-next: #7d9f1f;
+
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 }
