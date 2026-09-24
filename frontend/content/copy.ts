@@ -112,6 +112,24 @@ export const PAGES = {
       "Picks only become visible once a deadline passes, so this is always the gameweek just locked. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.",
   },
 
+  lineups: {
+    title: "Predicted lineups — Hightz",
+    description:
+      "Predicted starting elevens for every fixture in the next gameweek, with injury news, rotation risks and who comes in for whom.",
+    kicker: "Lineups",
+    headline: "Who starts.",
+    // {gameweek}
+    standfirst:
+      "Both elevens for every Gameweek {gameweek} fixture, from who has been starting and who is fit. When a regular is out, the player who stood in for him last time is named — that is usually who does it again.",
+    note: {
+      lead: "Positions are the game's four, not the manager's.",
+      body: "A wing-back the game calls a midfielder is a midfielder here, so a back five can read as 3-6-1. The eleven is what matters; the shape is a rough guide.",
+    },
+    // {seasons} {xi} {deputy} {fallback} {cases}
+    footnote:
+      "Back-tested over {seasons}: the predicted eleven gets {xi} of starters right — exactly as good as assuming last week's team, which is the hard thing to beat without team news; the game's injury flags are added on top. When a regular misses out, the stand-in named here starts {deputy} of the time, against {fallback} for simply the next player in his position ({cases} cases).",
+  },
+
   planner: {
     title: "Planner — Hightz",
     description:
