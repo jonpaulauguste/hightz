@@ -274,3 +274,28 @@ def test_the_real_scout_runs_against_a_small_database(populated_db, bootstrap, f
 
     assert all(isinstance(proj, list) for proj in projected["proj"])
     assert all(value >= 0 for proj in projected["proj"] for value in proj)
+
+
+def test_projection_starts_at_the_next_deadline_during_a_live_gameweek(
+    populated_db, bootstrap, fixtures, scout_says
+):
+    """A gameweek under way is unfinished but past its deadline: skip it.
+
+    The planner labels proj[0] as the next deadline's gameweek, so a live
+    gameweek left in would shift every number one column early.
+    """
+    with sqlite3.connect(populated_db) as conn:
+        players = _load_schedule(conn, bootstrap, fixtures)
+        live, following = _upcoming(conn)[:2]
+        conn.execute("UPDATE gameweeks SET is_current = 0, is_next = 0")
+        conn.execute("UPDATE gameweeks SET is_current = 1 WHERE id = ?", (live,))
+        conn.execute("UPDATE gameweeks SET is_next = 1 WHERE id = ?", (following,))
+        scout_says(
+            [
+                {"player_key": 1, "round": live, "xp": 9.0},
+                {"player_key": 1, "round": following, "xp": 4.0},
+            ]
+        )
+        projected = export_data.add_projection(players, conn)
+
+    assert projected[projected["id"] == 1].iloc[0]["proj"][0] == pytest.approx(4.0)
