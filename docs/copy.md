@@ -122,6 +122,45 @@ That is rather the point: noise is what fades. A name at the top of either list 
 Expected points are the goals and assists a player's chances were worth, scored with the real rules: a goal is 6 points to a defender, 5 to a midfielder and 4 to a forward, an assist 3. Keepers are left out — their points come from elsewhere. Players need {minMinutes} minutes to appear.
 ```
 
+## /captain
+
+**title**
+
+```
+Captaincy — Hightz
+```
+
+**description**
+
+```
+The five best captain options for the next gameweek, with how often each one hauls and how often he blanks.
+```
+
+**kicker**
+
+```
+Captaincy
+```
+
+**headline**
+
+```
+Who gets
+⏎ the armband?
+```
+
+**standfirst**
+
+```
+The five best captains for Gameweek {gameweek}, ranked by expected points. Next to each: how often he hauls and how often he blanks — because two players with the same average can be very different bets, and the armband doubles whichever one you picked.
+```
+
+**footnote**
+
+```
+Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.
+```
+
 ## /planner
 
 **title**
@@ -133,7 +172,7 @@ Planner — Hightz
 **description**
 
 ```
-Build a Fantasy Premier League squad against the real budget and club limits, and see what it projects to score.
+Plan transfers, chips and captains across the next five Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.
 ```
 
 **kicker**
@@ -151,7 +190,7 @@ The Planner.
 **standfirst**
 
 ```
-Fifteen players, £100.0m, no more than three from any club — the same rules the game gives you. Pick a squad and see what it projects to score.
+Load your team, then plan the next five gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.
 ```
 
 **note — lead (shown bold)**

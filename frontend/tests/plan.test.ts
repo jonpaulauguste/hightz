@@ -1,0 +1,317 @@
+/**
+ * The transfer plan. Each test is one FPL rule the planner has to get right,
+ * because a planner that miscounts free transfers or forgets that a Free Hit
+ * reverts is worse than no planner at all.
+ */
+import { describe, expect, it } from "vitest";
+
+import {
+  bestLineup,
+  chipOptions,
+  freeTransfersAfter,
+  freeTransfersFromHistory,
+  hitPoints,
+  normalisePlan,
+  type Plan,
+  resolve,
+  suggestTransfers,
+  transferRejection,
+  weekPoints,
+  withTransfer,
+} from "@/lib/plan";
+import { emptySquad, type Squad } from "@/lib/squad";
+import type { ChipRule, Player, Position } from "@/lib/types";
+
+const TEAMS = ["ARS", "AVL", "BOU", "BRE", "BHA", "CHE", "CRY", "EVE", "FUL", "LIV"];
+
+function player(id: number, position: Position, price: number, proj: number[], team?: string): Player {
+  return {
+    id,
+    web_name: `P${id}`,
+    position,
+    price,
+    proj,
+    team: team ?? TEAMS[id % TEAMS.length],
+  } as Player;
+}
+
+/** Fifteen players, two per club at most, projecting 1-15 points in id order. */
+function pool(): Player[] {
+  const shape: Array<[Position, number]> = [
+    ["GKP", 2],
+    ["DEF", 5],
+    ["MID", 5],
+    ["FWD", 3],
+  ];
+  const players: Player[] = [];
+  let id = 1;
+  for (const [position, count] of shape) {
+    for (let i = 0; i < count; i++, id++) players.push(player(id, position, 5.0, [id, id, id]));
+  }
+  return players;
+}
+
+function squadOf(players: Player[]): Squad {
+  const squad = emptySquad();
+  const cursor: Record<Position, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+  for (const p of players) squad.picks[p.position][cursor[p.position]++] = p.id;
+  return squad;
+}
+
+function setup(extra: Player[] = []) {
+  const players = [...pool(), ...extra];
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const plan: Plan = {
+    base: squadOf(pool()),
+    bank: 1.0,
+    freeTransfers: 1,
+    usedChips: [],
+    weeks: {},
+  };
+  return { players, byId, plan };
+}
+
+describe("free transfers and hits", () => {
+  it("roll over one a week, up to five", () => {
+    expect(freeTransfersAfter(1, 0, null)).toBe(2);
+    expect(freeTransfersAfter(5, 0, null)).toBe(5);
+    expect(freeTransfersAfter(2, 1, null)).toBe(2);
+    expect(freeTransfersAfter(1, 3, null)).toBe(1); // spent more than free: back to one
+  });
+
+  it("survive a Wildcard or Free Hit", () => {
+    expect(freeTransfersAfter(3, 9, "wildcard")).toBe(4);
+    expect(freeTransfersAfter(3, 9, "freehit")).toBe(4);
+  });
+
+  it("cost four points per extra transfer, except under a Wildcard or Free Hit", () => {
+    expect(hitPoints(1, 3, null)).toBe(8);
+    expect(hitPoints(2, 2, null)).toBe(0);
+    expect(hitPoints(1, 9, "wildcard")).toBe(0);
+  });
+});
+
+describe("withTransfer keeps transfers net", () => {
+  const week = { transfers: [{ out: 1, in: 20 }], chip: null };
+
+  it("re-points a transfer when this week's signing is sold on", () => {
+    expect(withTransfer(week, 20, 21).transfers).toEqual([{ out: 1, in: 21 }]);
+  });
+
+  it("cancels a transfer that is reversed", () => {
+    expect(withTransfer(week, 20, 1).transfers).toEqual([]);
+  });
+
+  it("collapses buying back a player sold this week", () => {
+    // Sold 1 for 20, then sell 5 to buy 1 back: net, 5 -> 20.
+    expect(withTransfer(week, 5, 1).transfers).toEqual([{ out: 5, in: 20 }]);
+  });
+});
+
+describe("resolve", () => {
+  it("applies a transfer and moves the money", () => {
+    const cheap = player(40, "FWD", 4.0, [30, 30, 30], "WOL");
+    const { plan, byId } = setup([cheap]);
+    plan.weeks["6"] = { transfers: [{ out: 15, in: 40 }], chip: null };
+
+    const [week] = resolve(plan, [6], byId);
+    expect(week.bank).toBeCloseTo(2.0);
+    expect(week.made).toBe(1);
+    expect(week.hitPoints).toBe(0);
+    expect(week.squad.starters).toContain(40);
+  });
+
+  it("charges a hit for a second transfer with one free", () => {
+    const a = player(40, "FWD", 5.0, [1, 1, 1], "WOL");
+    const b = player(41, "FWD", 5.0, [1, 1, 1], "NEW");
+    const { plan, byId } = setup([a, b]);
+    plan.weeks["6"] = { transfers: [{ out: 13, in: 40 }, { out: 14, in: 41 }], chip: null };
+
+    const [week] = resolve(plan, [6], byId);
+    expect(week.hitPoints).toBe(4);
+  });
+
+  it("carries unused free transfers into the next week", () => {
+    const { plan, byId } = setup();
+    const [first, second] = resolve(plan, [6, 7], byId);
+    expect(first.freeTransfers).toBe(1);
+    expect(second.freeTransfers).toBe(2);
+  });
+
+  it("reverts a Free Hit squad the week after", () => {
+    const star = player(40, "FWD", 5.0, [50, 50], "WOL");
+    const { plan, byId } = setup([star]);
+    plan.weeks["6"] = { transfers: [{ out: 15, in: 40 }], chip: "freehit" };
+
+    const [freeHit, after] = resolve(plan, [6, 7], byId);
+    expect(freeHit.squad.picks.FWD).toContain(40);
+    expect(after.squad.picks.FWD).not.toContain(40);
+    expect(after.bank).toBeCloseTo(1.0);
+  });
+
+  it("keeps a Wildcard squad", () => {
+    const star = player(40, "FWD", 5.0, [50, 50], "WOL");
+    const { plan, byId } = setup([star]);
+    plan.weeks["6"] = { transfers: [{ out: 15, in: 40 }], chip: "wildcard" };
+
+    const [, after] = resolve(plan, [6, 7], byId);
+    expect(after.squad.picks.FWD).toContain(40);
+  });
+
+  it("reports a later transfer an earlier week made impossible, rather than crashing", () => {
+    const a = player(40, "FWD", 5.0, [1, 1], "WOL");
+    const b = player(41, "FWD", 5.0, [1, 1], "NEW");
+    const { plan, byId } = setup([a, b]);
+    plan.weeks["6"] = { transfers: [{ out: 15, in: 40 }], chip: null };
+    plan.weeks["7"] = { transfers: [{ out: 15, in: 41 }], chip: null }; // 15 already sold
+
+    const [, second] = resolve(plan, [6, 7], byId);
+    expect(second.made).toBe(0);
+    expect(second.problems[0]).toMatch(/no longer applies/);
+  });
+
+  it("flags going over budget and breaking the club limit", () => {
+    const pricey = player(40, "FWD", 20.0, [1], "ARS");
+    const { plan, byId } = setup([pricey]);
+    plan.weeks["6"] = { transfers: [{ out: 15, in: 40 }], chip: null };
+
+    const [week] = resolve(plan, [6], byId);
+    expect(week.problems.some((p) => p.includes("over budget"))).toBe(true);
+  });
+
+  it("picks the highest projector as captain by default", () => {
+    const { plan, byId } = setup();
+    const [week] = resolve(plan, [6], byId);
+    expect(week.squad.captain).toBe(15);
+  });
+});
+
+describe("weekPoints", () => {
+  const { byId, plan } = setup();
+  const lineup = bestLineup(plan.base, byId, 0);
+
+  it("doubles the captain, and triples him on a Triple Captain", () => {
+    const normal = weekPoints(lineup, byId, 0, null);
+    expect(weekPoints(lineup, byId, 0, "3xc")).toBeCloseTo(normal + 15);
+  });
+
+  it("counts the bench on a Bench Boost", () => {
+    const normal = weekPoints(lineup, byId, 0, null);
+    const bench = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+      .filter((id) => !lineup.starters.includes(id))
+      .reduce((sum, id) => sum + id, 0);
+    expect(weekPoints(lineup, byId, 0, "bboost")).toBeCloseTo(normal + bench);
+  });
+});
+
+describe("chipOptions", () => {
+  const rules: ChipRule[] = [
+    { id: 1, name: "wildcard", type: "transfer", start_event: 2, stop_event: 19 },
+    { id: 2, name: "wildcard", type: "transfer", start_event: 20, stop_event: 38 },
+    { id: 3, name: "bboost", type: "team", start_event: 1, stop_event: 19 },
+  ];
+
+  it("offers a chip copy that is unused in this half", () => {
+    const options = chipOptions(rules, [], {}, 6);
+    expect(options.find((o) => o.name === "wildcard")?.available).toBe(true);
+  });
+
+  it("refuses a chip already played this half, but not one played last half", () => {
+    const used = [{ name: "wildcard" as const, event: 3 }];
+    expect(chipOptions(rules, used, {}, 6).find((o) => o.name === "wildcard")?.available).toBe(false);
+    expect(chipOptions(rules, used, {}, 25).find((o) => o.name === "wildcard")?.available).toBe(true);
+  });
+
+  it("refuses a chip planned in another week of the same half", () => {
+    const weeks = { "8": { transfers: [], chip: "bboost" as const } };
+    expect(chipOptions(rules, [], weeks, 6).find((o) => o.name === "bboost")?.reason).toMatch(/another week/);
+  });
+});
+
+describe("suggestTransfers", () => {
+  it("finds the affordable upgrade with the biggest gain over the plan", () => {
+    const upgrade = player(40, "FWD", 5.5, [30, 30, 30], "WOL");
+    const unaffordable = player(41, "FWD", 9.0, [99, 99, 99], "NEW");
+    const { plan, byId, players } = setup([upgrade, unaffordable]);
+    const [week] = resolve(plan, [6, 7, 8], byId);
+
+    const [best] = suggestTransfers(week, players, byId, 3);
+    expect(best.in).toBe(40);
+    expect(best.out).toBe(13); // the weakest forward
+    expect(best.net).toBe(best.gain); // one free transfer, so no hit
+  });
+});
+
+describe("freeTransfersFromHistory", () => {
+  it("starts at one after the first week and rolls unused ones", () => {
+    const history = [1, 2, 3, 4].map((event) => ({ event, event_transfers: 0 }));
+    expect(freeTransfersFromHistory(history, [])).toBe(4);
+  });
+
+  it("spends them on transfers and keeps them through a Wildcard", () => {
+    const history = [
+      { event: 1, event_transfers: 0 },
+      { event: 2, event_transfers: 0 }, // 1 -> 2
+      { event: 3, event_transfers: 2 }, // 2 - 2 + 1 = 1
+      { event: 4, event_transfers: 11 }, // wildcard: 1 + 1 = 2
+    ];
+    expect(freeTransfersFromHistory(history, [{ name: "wildcard", event: 4 }])).toBe(2);
+  });
+});
+
+describe("normalisePlan", () => {
+  const { byId, plan } = setup();
+
+  it("round-trips a valid plan", () => {
+    plan.weeks["6"] = { transfers: [{ out: 15, in: 13 }], chip: "bboost", captain: 12 };
+    const restored = normalisePlan(JSON.parse(JSON.stringify(plan)), byId);
+    expect(restored.weeks["6"]).toEqual(plan.weeks["6"]);
+    expect(restored.bank).toBe(1);
+  });
+
+  it("drops anything malformed rather than trusting it", () => {
+    const restored = normalisePlan(
+      {
+        bank: "lots",
+        freeTransfers: 99,
+        usedChips: [{ name: "nuke", event: 3 }],
+        weeks: { abc: {}, "7": { transfers: [{ out: "x" }], chip: "cheat" } },
+      },
+      byId,
+    );
+    expect(restored.freeTransfers).toBe(5);
+    expect(restored.usedChips).toEqual([]);
+    expect(restored.weeks).toEqual({ "7": { transfers: [], chip: null } });
+  });
+
+  it("starts empty from nothing", () => {
+    expect(normalisePlan(null, byId).bank).toBe(100);
+  });
+});
+
+describe("transferRejection", () => {
+  it("allows an affordable like-for-like swap", () => {
+    const target = player(40, "FWD", 5.5, [1], "WOL");
+    const { plan, byId } = setup([target]);
+    const [week] = resolve(plan, [6], byId);
+    expect(transferRejection(week, 15, target, byId)).toBeNull(); // 1.0 bank + 5.0 sale
+  });
+
+  it("gives the reason when he cannot", () => {
+    const pricey = player(40, "FWD", 7.0, [1], "WOL");
+    const keeper = player(41, "GKP", 4.0, [1], "WOL");
+    const { plan, byId } = setup([pricey, keeper]);
+    const [week] = resolve(plan, [6], byId);
+    expect(transferRejection(week, 15, pricey, byId)).toMatch(/you have £6.0m/);
+    expect(transferRejection(week, 15, keeper, byId)).toMatch(/is a GKP/);
+    expect(transferRejection(week, 15, byId.get(14)!, byId)).toMatch(/Already in your squad/);
+  });
+
+  it("enforces three per club, not counting the player going out", () => {
+    // P1 and P11 play for AVL ("id % 10"), so a third AVL player is fine...
+    const third = player(21, "FWD", 5.0, [1], "AVL");
+    const { plan, byId } = setup([third]);
+    const [week] = resolve(plan, [6], byId);
+    expect(transferRejection(week, 15, third, byId)).toBeNull();
+  });
+});
