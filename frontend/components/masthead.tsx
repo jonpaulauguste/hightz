@@ -20,7 +20,6 @@ const NAV = [
   { href: "/teams", label: "Teams" },
   { href: "/price", label: "Price" },
   { href: "/news", label: "News" },
-  { href: "/account", label: "Account" },
 ];
 
 export function Masthead({ gameweeks }: { gameweeks: Deadline[] }) {

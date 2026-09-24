@@ -143,12 +143,10 @@ simply is not there. What remains is six read-only proxy routes and whatever a
 reader can put in their own browser storage, both of which are validated and
 rate limited. Sharing a link never shares your team.
 
-Accounts are optional and additive: nothing is behind a login, and a
-deployment with no Supabase project configured simply has no sign-in. All an
-account does is carry your FPL team ID between devices.
+There are no accounts. Your FPL team ID is kept in your own browser, and
+nothing about you is stored anywhere else.
 
-See [docs/security.md](docs/security.md) for the threat model and
-[docs/auth.md](docs/auth.md) for the ten-minute setup.
+See [docs/security.md](docs/security.md) for the threat model.
 
 ## Docs
 

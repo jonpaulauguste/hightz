@@ -2,17 +2,6 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// Accounts are optional, so the Supabase origin is only added to the policy
-// when there is one. An unconfigured deployment keeps the tighter CSP.
-const supabaseOrigin = (() => {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  try {
-    return url ? new URL(url).origin : "";
-  } catch {
-    return "";
-  }
-})();
-
 /**
  * Content Security Policy.
  *
@@ -38,9 +27,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://resources.premierleague.com",
   "font-src 'self'",
-  // Our own API routes, and Supabase when accounts are switched on. The FPL
-  // API is never called from the browser.
-  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""}${isDev ? " ws: wss:" : ""}`,
+  // Our own API routes only. The FPL API is never called from the browser.
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
