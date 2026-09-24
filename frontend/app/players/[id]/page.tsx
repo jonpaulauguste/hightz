@@ -220,7 +220,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
               <p className="mt-3 text-sm text-dim">
                 £{price.first.toFixed(1)}m → <span className="text-chalk">£{price.last.toFixed(1)}m</span>
                 {price.change !== 0 && (
-                  <span className={price.change > 0 ? "text-fdr-1" : "text-flare"}>
+                  <span className={price.change > 0 ? "text-rise" : "text-flare"}>
                     {" "}
                     ({price.change > 0 ? "+" : "−"}£{Math.abs(price.change).toFixed(1)}m)
                   </span>

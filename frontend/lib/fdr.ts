@@ -3,15 +3,15 @@
 /**
  * Flat colour per difficulty step, plus the text colour that sits on it.
  *
- * 3 is deliberately a dull grey rather than a yellow: a neutral fixture should
- * recede so the eye lands on the genuinely easy and genuinely hard runs. A
- * five-step rainbow would make every cell shout equally loudly.
+ * Diverging, with a grey middle: a neutral fixture should recede so the eye
+ * lands on the genuinely easy and genuinely hard runs. The inner steps are
+ * muted, so they carry light text; the vivid ends carry dark text.
  */
 export const FDR_STYLE: Record<number, string> = {
   1: "bg-fdr-1 text-ink",
-  2: "bg-fdr-2 text-ink",
+  2: "bg-fdr-2 text-chalk",
   3: "bg-fdr-3 text-chalk",
-  4: "bg-fdr-4 text-ink",
+  4: "bg-fdr-4 text-chalk",
   5: "bg-fdr-5 text-ink",
 };
 

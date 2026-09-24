@@ -66,7 +66,7 @@ function Half({ side, mirrored }: { side: LineupSide; mirrored: boolean }) {
 /** Nailed, likely, or in doubt: the ring colour, matching the legend. */
 function ring(p: number): string {
   if (p >= 0.8) return "ring-white/60";
-  if (p >= 0.5) return "ring-fdr-4";
+  if (p >= 0.5) return "ring-caution";
   return "ring-flare";
 }
 

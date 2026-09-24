@@ -1,0 +1,116 @@
+import type { ReactNode } from "react";
+
+import { PlayerPhoto } from "@/components/crest";
+import { clubColours } from "@/lib/club-colours";
+import { fdrStyle } from "@/lib/fdr";
+import type { TickerCell } from "@/lib/types";
+
+/** Card widths, shared with the empty slots that sit in the same rows. */
+export const CARD_SIZE = "w-[4.5rem] sm:w-[6.5rem]";
+
+/**
+ * One player on a pitch: the planner's cards and a manager's points breakdown.
+ *
+ * Presentational only — the caller decides what the card does (a button in
+ * the planner, a static tile in a league) and what goes in the footer (the
+ * projection, or the points scored). The photo sits on the club's colour,
+ * lifted towards white so dark kits still read on the green pitch.
+ */
+export function SquadCard({
+  name,
+  photoCode,
+  team,
+  marker,
+  corner,
+  flag,
+  fixtures,
+  footer,
+}: {
+  name: string;
+  photoCode: number;
+  team: string;
+  /** Top-left disc: "C", "V", "3" for a triple captain. */
+  marker?: string;
+  /** Top-right tag, such as "IN" for a player bought this week. */
+  corner?: string;
+  /** Injury or doubt dot; true for serious, "doubt" for 50% or better. */
+  flag?: "doubt" | "out";
+  /** Fixture chips, one slot per gameweek. */
+  fixtures?: TickerCell[][];
+  footer: ReactNode;
+}) {
+  const { primary } = clubColours(team);
+
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden rounded-md text-left shadow-[0_1px_0_rgb(0_0_0/0.25)]">
+      {marker && (
+        <span
+          className="absolute left-1 top-1 z-10 flex size-5 items-center justify-center rounded-full bg-ink font-mono text-[0.625rem] font-bold text-lime"
+          aria-label={marker === "C" ? "Captain" : marker === "V" ? "Vice captain" : "Triple captain"}
+        >
+          {marker}
+        </span>
+      )}
+      {corner && (
+        <span className="absolute right-1 top-1 z-10 rounded-sm bg-ink px-1 font-mono text-[0.5625rem] font-bold text-lime">
+          {corner}
+        </span>
+      )}
+      {flag && (
+        <span
+          aria-label={flag === "doubt" ? "Doubtful" : "Unlikely to play"}
+          className={`absolute right-1 top-7 z-10 size-2.5 rounded-full ring-2 ring-white ${
+            flag === "doubt" ? "bg-caution" : "bg-flare"
+          }`}
+        />
+      )}
+
+      <div
+        className="flex justify-center pt-2"
+        style={{
+          background: `linear-gradient(170deg, color-mix(in srgb, ${primary} 55%, white), color-mix(in srgb, ${primary} 85%, white))`,
+        }}
+      >
+        <PlayerPhoto playerCode={photoCode} name={name} size={52} className="!bg-transparent" />
+      </div>
+      <div className="truncate bg-white px-1 py-1 text-center text-[0.6875rem] font-semibold text-ink">
+        {name}
+      </div>
+      {fixtures && <FixtureChips fixtures={fixtures} />}
+      <div className="bg-[#eef0f2] px-1.5 py-1 font-mono text-[0.5625rem] tabular-nums text-ink">{footer}</div>
+    </div>
+  );
+}
+
+/**
+ * The next few gameweeks as coloured chips: upper case at home, lower case
+ * away, a grey dash for a blank. A double gameweek splits its slot in two.
+ */
+function FixtureChips({ fixtures }: { fixtures: TickerCell[][] }) {
+  return (
+    <div className="flex gap-px bg-white">
+      {fixtures.map((gameweek, i) => (
+        <div key={i} className="flex min-w-0 flex-1 gap-px">
+          {gameweek.length === 0 ? (
+            <span className="flex-1 bg-fdr-3 py-0.5 text-center font-mono text-[0.5rem] text-chalk/60">—</span>
+          ) : (
+            gameweek.map((f, j) => (
+              <span
+                key={j}
+                title={`${f.opponent} (${f.isHome ? "home" : "away"}), difficulty ${f.difficulty}`}
+                className={`min-w-0 flex-1 overflow-hidden py-0.5 text-center font-mono text-[0.5rem] font-bold leading-tight ${fdrStyle(f.difficulty)}`}
+              >
+                {label(f, gameweek.length > 1)}
+              </span>
+            ))
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function label(fixture: TickerCell, short: boolean): string {
+  const name = short ? fixture.opponent.slice(0, 2) : fixture.opponent;
+  return fixture.isHome ? name.toUpperCase() : name.toLowerCase();
+}

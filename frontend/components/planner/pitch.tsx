@@ -1,6 +1,6 @@
 "use client";
 
-import { PlayerPhoto } from "@/components/crest";
+import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { layout, POSITIONS, type Squad, type Tile } from "@/lib/squad";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
@@ -77,7 +77,7 @@ function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
         onClick={() => props.onSlot(tile.position, tile.index)}
         aria-pressed={selected}
         aria-label={`Empty ${tile.position} slot`}
-        className={`flex h-[7.25rem] w-[4.5rem] sm:h-[8rem] sm:w-[6.5rem] flex-col items-center justify-center gap-1 border border-dashed transition-colors ${
+        className={`flex h-[8.25rem] ${CARD_SIZE} sm:h-[8.75rem] flex-col items-center justify-center gap-1 rounded-md border border-dashed transition-colors ${
           selected ? "border-lime text-lime bg-ink/60" : "border-white/20 text-white/50 hover:border-lime hover:text-lime"
         }`}
       >
@@ -93,7 +93,6 @@ function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
 function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
   const selected = props.selection?.kind === "player" && props.selection.id === player.id;
   const captain = props.squad.captain === player.id;
-  const fixtures = props.fixturesByTeam[player.team]?.[props.index] ?? [];
   const xp = player.proj?.[props.index] ?? 0;
   const flagged = player.status !== "a";
   const near = props.near ? props.near.owned[player.id] : undefined;
@@ -101,58 +100,40 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
     props.near ? `, ${near === undefined ? "under 1%" : `${near.toFixed(0)}%`} of managers ranked ${props.near.label}` : ""
   }`;
 
+  const upcoming = props.fixturesByTeam[player.team] ?? [];
+
   return (
     <button
       type="button"
       onClick={() => props.onPlayer(player.id)}
       aria-pressed={selected}
       title={[flagged && player.news ? player.news : "", ownership].filter(Boolean).join(" · ")}
-      className={`relative flex w-[4.5rem] sm:w-[6.5rem] flex-col items-stretch overflow-hidden border text-left transition-colors ${
-        selected ? "border-lime ring-1 ring-lime" : "border-white/10 hover:border-white/40"
-      } bg-ink/80`}
+      className={`${CARD_SIZE} rounded-md transition-shadow ${
+        selected ? "ring-2 ring-lime" : "hover:ring-2 hover:ring-white/60"
+      }`}
     >
-      {captain && (
-        <span
-          className="absolute left-1 top-1 z-10 flex size-5 items-center justify-center rounded-full bg-lime font-mono text-[0.625rem] font-bold text-ink"
-          aria-label={props.tripleCaptain ? "Triple captain" : "Captain"}
-        >
-          {props.tripleCaptain ? "3" : "C"}
-        </span>
-      )}
-      {props.incoming.has(player.id) && (
-        <span className="absolute right-1 top-1 z-10 bg-lime px-1 font-mono text-[0.5625rem] font-bold text-ink">
-          IN
-        </span>
-      )}
-      {flagged && (
-        <span
-          aria-label="Flagged"
-          className={`absolute right-1 top-7 z-10 size-2 rounded-full ${
-            (player.chance_of_playing_next_round ?? 0) >= 50 ? "bg-fdr-4" : "bg-flare"
-          }`}
-        />
-      )}
-
-      <div className="flex justify-center pt-2">
-        <PlayerPhoto playerCode={player.code} name={player.web_name} size={52} />
-      </div>
-      <div className="truncate border-t border-white/10 bg-ink px-1 py-1 text-center text-[0.6875rem] font-semibold text-chalk">
-        {player.web_name}
-      </div>
-      <div className="flex items-center justify-between gap-1 bg-ink px-1.5 pb-0.5 font-mono text-[0.5625rem] tabular-nums">
-        <span className="truncate text-dim">
-          {fixtures.length === 0
-            ? "—"
-            : fixtures
-                .map((f) => (f.isHome ? f.opponent.toUpperCase() : f.opponent.toLowerCase()))
-                .join(" ")}
-        </span>
-        <span className="font-bold text-lime">{xp.toFixed(1)}</span>
-      </div>
-      <div className="truncate bg-ink px-1.5 pb-1 font-mono text-[0.5rem] tabular-nums text-faint">
-        {player.selected_by_percent.toFixed(0)}%
-        {props.near && <span className="text-dim"> · {near === undefined ? "<1" : near.toFixed(0)}% near</span>}
-      </div>
+      <SquadCard
+        name={player.web_name}
+        photoCode={player.code}
+        team={player.team}
+        marker={captain ? (props.tripleCaptain ? "3" : "C") : undefined}
+        corner={props.incoming.has(player.id) ? "IN" : undefined}
+        flag={flagged ? ((player.chance_of_playing_next_round ?? 0) >= 50 ? "doubt" : "out") : undefined}
+        fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
+        footer={
+          <>
+            <span className="flex items-center justify-between gap-1">
+              <span className="text-ink/60">{player.selected_by_percent.toFixed(0)}%</span>
+              <span className="font-bold">{xp.toFixed(1)}</span>
+            </span>
+            {props.near && (
+              <span className="block truncate text-[0.5rem] text-ink/60">
+                {near === undefined ? "<1" : near.toFixed(0)}% near you
+              </span>
+            )}
+          </>
+        }
+      />
     </button>
   );
 }

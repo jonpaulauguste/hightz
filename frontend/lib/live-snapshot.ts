@@ -13,12 +13,13 @@
 import { pendingBonus } from "@/lib/bonus";
 import { getPlayers, getTeams } from "@/lib/data";
 import { fetchUpstream, LIVE } from "@/lib/fpl-proxy";
-import type { LiveFixture, LiveSnapshot } from "@/lib/live";
+import type { LiveFixture, LiveSnapshot, PointsLine } from "@/lib/live";
 
 /** Shape of the fields we read from `event/{gw}/live/`. */
-interface UpstreamElement {
+export interface UpstreamElement {
   id: number;
   stats?: { minutes?: number; total_points?: number; bps?: number };
+  explain?: Array<{ stats?: Array<{ identifier: string; points: number; value: number }> }>;
 }
 
 interface UpstreamFixture {
@@ -75,6 +76,28 @@ function toFixture(fixture: UpstreamFixture): LiveFixture {
 }
 
 /**
+ * A player's score line by line, from the live feed's `explain`.
+ *
+ * @param element One entry of `event/{gw}/live/`.
+ * @returns One line per stat that earned or cost points, with a double
+ *   gameweek's two matches added together. Minutes come first, as FPL lists them.
+ */
+export function pointsLines(element: UpstreamElement): PointsLine[] {
+  const lines = new Map<string, PointsLine>();
+
+  for (const match of element.explain ?? []) {
+    for (const { identifier, points, value } of match.stats ?? []) {
+      const line = lines.get(identifier) ?? { stat: identifier, value: 0, points: 0 };
+      line.value += value;
+      line.points += points;
+      lines.set(identifier, line);
+    }
+  }
+
+  return [...lines.values()].filter((line) => line.points !== 0);
+}
+
+/**
  * Fetch and assemble the snapshot for one gameweek.
  *
  * @param gameweek Gameweek number, already validated.
@@ -116,6 +139,7 @@ export async function buildSnapshot(gameweek: number): Promise<LiveSnapshot | nu
       points,
       bps: stats.bps ?? 0,
       provisionalBonus: bonus,
+      breakdown: pointsLines(element),
     };
   }
 
