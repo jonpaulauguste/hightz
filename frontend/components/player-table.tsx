@@ -23,10 +23,10 @@ const COLUMNS: Column[] = [
   {
     key: "proj5",
     label: "Proj 5",
-    hint: "Projected points over the next five gameweeks. Arithmetic, not a model — points per game, scaled by availability and fixture difficulty.",
+    hint: "Expected points over the next five gameweeks, from the Scout's model, discounted for injury doubts.",
     format: (v) => v.toFixed(1),
   },
-  { key: "total_points", label: "Pts", hint: "Total points last season" },
+  { key: "total_points", label: "Pts", hint: "Total points this season" },
   { key: "points_per_game", label: "PPG", hint: "Points per game", format: (v) => v.toFixed(1) },
   { key: "minutes", label: "Mins", hint: "Minutes played", hideBelow: "sm" },
   { key: "starts", label: "Starts", hint: "Matches started", hideBelow: "lg" },

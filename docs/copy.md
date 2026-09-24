@@ -56,13 +56,13 @@ Expected points for the next {horizon} gameweeks, built from what players create
 **note — lead (shown bold)**
 
 ```
-One match in, most of this is last season.
+Early on, most of this is last season.
 ```
 
 **note — body**
 
 ```
-A player's own numbers only start outweighing their history once they have played about six matches, so in August the projection leans on where they left off and who they face next. It will get sharper every week.
+A player's own numbers only start outweighing their history once they have played about six matches, so until then the projection leans on where they left off and who they face next. It gets sharper every week.
 ```
 
 **footnote**
@@ -157,13 +157,13 @@ Fifteen players, £100.0m, no more than three from any club — the same rules t
 **note — lead (shown bold)**
 
 ```
-Proj is arithmetic, not a model.
+Proj is the Scout's expected points.
 ```
 
 **note — body**
 
 ```
-It takes last season's points per game, scales it by whether the player is fit and by fixture difficulty, and doubles the captain. It will flatter last season's performers and miss every breakout. The trained model replaces it once there are gameweeks to learn from.
+The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.
 ```
 
 ## /squad
@@ -298,7 +298,7 @@ All {count} of them, sortable on any column. Expected goals and assists are the 
 **note — lead (shown bold)**
 
 ```
-These are 2025/26 totals.
+These are last season's totals.
 ```
 
 **note — body**
@@ -349,7 +349,7 @@ This season only.
 **note — body**
 
 ```
-The boards update while the matches are on, so a scorer turns up here about a minute after the ball does. Early in August that makes for some very short lists.
+The boards update while the matches are on, so a scorer turns up here about a minute after the ball does.
 ```
 
 ## /compare
@@ -593,25 +593,13 @@ Hightz pulls the official Fantasy Premier League data every few hours and lays i
 **about — paragraph 2**
 
 ```
-There are no tips here and nothing is trying to talk you into a transfer. The decision is more fun when it is yours — this just makes sure you are making it with everything on the table.
+Where Hightz does have an opinion — who to buy, who is riding their luck — it shows its working, so you can disagree with it properly. The decision is more fun when it is yours; this just makes sure you are making it with everything on the table.
 ```
 
 **index heading**
 
 ```
 Start here
-```
-
-**coming soon — heading**
-
-```
-Not here yet
-```
-
-**coming soon — body**
-
-```
-Predicted points and your own squad are waiting on data that does not exist until the season starts. They will appear when the numbers behind them are real, not before.
 ```
 
 ## The Scout — the three shelves
@@ -652,12 +640,128 @@ Under the radar
 Under 5% owned. Now we're talking.
 ```
 
+## Luck — below the header
+
+**over — title**
+
+```
+Riding their luck
+```
+
+**over — blurb**
+
+```
+Scoring well beyond their chances. Enjoy it while it lasts.
+```
+
+**under — title**
+
+```
+Owed one
+```
+
+**under — blurb**
+
+```
+Getting the chances, not the returns. The returns tend to turn up.
+```
+
+**teams — title**
+
+```
+Clean sheets, earned and otherwise
+```
+
+**teams — blurb**
+
+```
+Clean sheets kept against the number their defending says they should have. Ranks are out of twenty, per match played.
+```
+
+**teams — standout line**
+
+```
+{team}: {cs} clean {sheets} from {xcs} expected — {rankCs} in the league for clean sheets, {rankXgc} for chances conceded.
+```
+
+**recent view unavailable**
+
+```
+The last {recent} gameweeks are the whole season until Gameweek {from}.
+```
+
+**empty state**
+
+```
+Nothing to weigh up yet. Once a few gameweeks have been played, this fills itself in.
+```
+
+**chart — title**
+
+```
+The next six gameweeks follow the chances, not the goals
+```
+
+**chart — caption**
+
+```
+Players grouped into tenths by how lucky their first six gameweeks were. Points per 90 minutes.
+```
+
+**how this works — title**
+
+```
+How this works
+```
+
+**how this works — What a chance is worth**
+
+```
+Every chance comes with an expected-goals value: the share of chances like it that go in. Add up a player's and you have the goals his chances were worth. Multiply by what a goal is worth in his position, do the same for assists, and you have the points he should have from them. The gap is what he actually got, minus that.
+```
+
+**how this works — Assists need one adjustment**
+
+```
+The game hands out assists more generously than expected assists measure them — deflections, rebounds and won penalties all count. It works out at {ratio} assists for every 1.0 xA, season after season, so xA is scaled up by that before the comparison. Skip it and nearly everyone looks lucky.
+```
+
+**how this works — What “1 in N” means**
+
+```
+Give a player exactly these chances again, let each go in at its expected rate, and count how often he does at least this well — or, on the other list, this badly. 1 in 3 is nothing. 1 in 50 is worth a raised eyebrow.
+```
+
+**how this works — Why nobody here is proven**
+
+```
+{unusual} of {qualifying} players are at 1 in 20 or rarer on the lucky side. Look at enough players and chance alone puts about {chance} there. So these lists show who has been lucky, not who is a great finisher — that takes far longer than a few weeks to show.
+```
+
+**how this works — Does it actually fade?**
+
+```
+Four seasons ({seasons}), cut into six-gameweek stretches, and each player's stretch set against his next one: {pairs} comparisons in all. The luckiest tenth scored {topPast} points per 90 when their chances were worth {topExpected} — then scored {topNext}. The unluckiest tenth scored {bottomPast}, were worth {bottomExpected}, then scored {bottomNext}.
+```
+
+**how this works — Put more formally**
+
+```
+Expected points predict a player's next six gameweeks better than his actual points do (a correlation of {corrExpected} against {corrActual}), and the gap between the two predicts nothing at all: {carry} of it carries over, give or take {margin}.
+```
+
+**how this works — Clean sheets**
+
+```
+A match's clean-sheet chance is e^−xGC: the chance of conceding nothing if goals arrive at the rate the chances say. Add those up and you have the clean sheets a defence earned. It is done match by match, never from the average, because one thrashing drags a team's average down without making its other matches any less likely to finish nil — which is how a side can rank last for chances conceded and still have been owed a clean sheet or two. Defensive luck hangs around a touch longer than scoring luck — the gap carries a little into the next six games ({teamPersistence}) — but expected clean sheets still predict the next stretch better than actual ones ({teamExpected} against {teamActual}).
+```
+
 ## Footer
 
 **blurb**
 
 ```
-Fantasy Premier League numbers, arranged so you can read them. No tips, no nudges — you make the call.
+Fantasy Premier League numbers, arranged so you can read them. The working is always shown — you make the call.
 ```
 
 **disclaimer**

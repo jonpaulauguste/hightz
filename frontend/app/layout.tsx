@@ -25,7 +25,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Hightz — Fantasy Premier League, arranged so you can read it",
   description:
-    "Fixture difficulty, player numbers and price movement for Fantasy Premier League. No tips, no noise — the data, arranged so you can make your own call.",
+    "Fixture difficulty, player numbers, expected points and price movement for Fantasy Premier League — with the working shown, so you can make your own call.",
 };
 
 export const viewport: Viewport = {

@@ -38,6 +38,11 @@ export const getRules = (): Rules => read<Rules>("rules");
 export const getScout = (): Scout => read<Scout>("scout");
 export const getLuck = (): Luck => read<Luck>("luck");
 
+/** Finished gameweeks this season — 0 before a ball is kicked. */
+export function gameweeksPlayed(): number {
+  return getGameweeks().filter((gw) => gw.finished === 1).length;
+}
+
 /** The gameweek whose deadline is next, or null once the season has ended. */
 export function getNextGameweek(): Gameweek | null {
   return getGameweeks().find((gw) => gw.is_next === 1) ?? null;

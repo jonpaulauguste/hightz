@@ -12,12 +12,15 @@ export function PageHeader({
   copy,
   values,
   standfirst,
+  showNote = true,
 }: {
   copy: PageCopy;
   /** Values for any `{placeholders}` in the standfirst. */
   values?: Record<string, string | number>;
   /** Overrides the standfirst, for a page that varies it by season state. */
   standfirst?: string;
+  /** For a caveat that is only true part of the season. */
+  showNote?: boolean;
 }) {
   const body = fill(standfirst ?? copy.standfirst, values ?? {});
 
@@ -36,7 +39,7 @@ export function PageHeader({
         <p className="mt-6 text-lg text-dim leading-relaxed">{body}</p>
       </header>
 
-      {copy.note && <PageNote note={copy.note} />}
+      {copy.note && showNote && <PageNote note={copy.note} />}
     </>
   );
 }
