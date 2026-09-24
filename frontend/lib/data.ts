@@ -12,6 +12,7 @@ import { join } from "node:path";
 import type {
   Fixture,
   Gameweek,
+  Luck,
   Manifest,
   Player,
   PriceWatch,
@@ -35,6 +36,7 @@ export const getManifest = (): Manifest => read<Manifest>("manifest");
 export const getPriceWatch = (): PriceWatch => read<PriceWatch>("price_watch");
 export const getRules = (): Rules => read<Rules>("rules");
 export const getScout = (): Scout => read<Scout>("scout");
+export const getLuck = (): Luck => read<Luck>("luck");
 
 /** The gameweek whose deadline is next, or null once the season has ended. */
 export function getNextGameweek(): Gameweek | null {

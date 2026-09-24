@@ -62,6 +62,23 @@ export const PAGES = {
       "Back-tested over four seasons: a twenty-player shortlist picked this way went on to average 4.67 points each per gameweek, against 4.40 for picking whoever had the most points so far and 4.13 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused.",
   },
 
+  luck: {
+    title: "Luck — Hightz",
+    description:
+      "Who is scoring far beyond their chances, who is owed a return, and which defences are keeping clean sheets they have not earned.",
+    kicker: "Luck",
+    headline: "Hot streak,\nor hot air?",
+    standfirst:
+      "Every goal and assist, set against the chances behind it. Some players are scoring far more than those chances are worth and some far less. Four seasons of history say the gap closes — almost all of it, and quickly.",
+    note: {
+      lead: "Early on, most of this is noise.",
+      body: "That is rather the point: noise is what fades. A name at the top of either list is a reason to look closer, not a sure thing.",
+    },
+    // {minMinutes} — minutes a player needs to appear.
+    footnote:
+      "Expected points are the goals and assists a player's chances were worth, scored with the real rules: a goal is 6 points to a defender, 5 to a midfielder and 4 to a forward, an assist 3. Keepers are left out — their points come from elsewhere. Players need {minMinutes} minutes to appear.",
+  },
+
   planner: {
     title: "Planner — Hightz",
     description:
@@ -260,6 +277,79 @@ export const SCOUT_BANDS = {
   differential: {
     title: "Under the radar",
     blurb: "Under 5% owned. Now we're talking.",
+  },
+};
+
+/**
+ * The luck page, below its header.
+ *
+ * `method` is the "how this works" panel, one entry per heading. Placeholders:
+ * {ratio} assists per xA · {qualifying} players judged · {unusual} of them at
+ * 1 in 20 or rarer on the lucky side · {chance} how many chance alone would put
+ * there · {pairs} history comparisons · {seasons} the seasons used ·
+ * {topPast} {topExpected} {topNext} the luckiest tenth, per 90 ·
+ * {bottomPast} {bottomExpected} {bottomNext} the unluckiest tenth ·
+ * {corrActual} {corrExpected} how well actual and expected points predict the
+ * next stretch · {carry} how much of the gap carries over · {margin} its margin
+ * of error · {teamActual} {teamExpected} {teamPersistence} the same for clean
+ * sheets.
+ */
+export const LUCK = {
+  over: {
+    title: "Riding their luck",
+    blurb: "Scoring well beyond their chances. Enjoy it while it lasts.",
+  },
+  under: {
+    title: "Owed one",
+    blurb: "Getting the chances, not the returns. The returns tend to turn up.",
+  },
+  teams: {
+    title: "Clean sheets, earned and otherwise",
+    blurb:
+      "Clean sheets kept against the number their defending says they should have. Ranks are out of twenty, per match played.",
+    // {team} {cs} {sheets} {xcs} {rankCs} {rankXgc} — one line for the club
+    // furthest above expectation and one for the club furthest below.
+    standout:
+      "{team}: {cs} clean {sheets} from {xcs} expected — {rankCs} in the league for clean sheets, {rankXgc} for chances conceded.",
+  },
+  recentUnavailable: "The last {recent} gameweeks are the whole season until Gameweek {from}.",
+  empty:
+    "Nothing to weigh up yet. Once a few gameweeks have been played, this fills itself in.",
+  methodTitle: "How this works",
+  method: [
+    {
+      heading: "What a chance is worth",
+      body: "Every chance comes with an expected-goals value: the share of chances like it that go in. Add up a player's and you have the goals his chances were worth. Multiply by what a goal is worth in his position, do the same for assists, and you have the points he should have from them. The gap is what he actually got, minus that.",
+    },
+    {
+      heading: "Assists need one adjustment",
+      body: "The game hands out assists more generously than expected assists measure them — deflections, rebounds and won penalties all count. It works out at {ratio} assists for every 1.0 xA, season after season, so xA is scaled up by that before the comparison. Skip it and nearly everyone looks lucky.",
+    },
+    {
+      heading: "What “1 in N” means",
+      body: "Give a player exactly these chances again, let each go in at its expected rate, and count how often he does at least this well — or, on the other list, this badly. 1 in 3 is nothing. 1 in 50 is worth a raised eyebrow.",
+    },
+    {
+      heading: "Why nobody here is proven",
+      body: "{unusual} of {qualifying} players are at 1 in 20 or rarer on the lucky side. Look at enough players and chance alone puts about {chance} there. So these lists show who has been lucky, not who is a great finisher — that takes far longer than a few weeks to show.",
+    },
+    {
+      heading: "Does it actually fade?",
+      body: "Four seasons ({seasons}), cut into six-gameweek stretches, and each player's stretch set against his next one: {pairs} comparisons in all. The luckiest tenth scored {topPast} points per 90 when their chances were worth {topExpected} — then scored {topNext}. The unluckiest tenth scored {bottomPast}, were worth {bottomExpected}, then scored {bottomNext}.",
+    },
+    {
+      heading: "Put more formally",
+      body: "Expected points predict a player's next six gameweeks better than his actual points do (a correlation of {corrExpected} against {corrActual}), and the gap between the two predicts nothing at all: {carry} of it carries over, give or take {margin}.",
+    },
+    {
+      heading: "Clean sheets",
+      body: "A match's clean-sheet chance is e^−xGC: the chance of conceding nothing if goals arrive at the rate the chances say. Add those up and you have the clean sheets a defence earned. It is done match by match, never from the average, because one thrashing drags a team's average down without making its other matches any less likely to finish nil — which is how a side can rank last for chances conceded and still have been owed a clean sheet or two. Defensive luck hangs around a touch longer than scoring luck — the gap carries a little into the next six games ({teamPersistence}) — but expected clean sheets still predict the next stretch better than actual ones ({teamExpected} against {teamActual}).",
+    },
+  ],
+  chart: {
+    title: "The next six gameweeks follow the chances, not the goals",
+    caption:
+      "Players grouped into tenths by how lucky their first six gameweeks were. Points per 90 minutes.",
   },
 };
 

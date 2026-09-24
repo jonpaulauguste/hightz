@@ -91,6 +91,11 @@ export default function Home() {
                   detail={`${players.length} players, sortable on every column`}
                 />
                 <IndexRow
+                  href="/luck"
+                  title="Luck"
+                  detail="Who is scoring beyond their chances, and who is owed"
+                />
+                <IndexRow
                   href="/compare"
                   title="Compare players"
                   detail="Up to four, side by side, on one scale"
