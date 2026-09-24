@@ -649,7 +649,7 @@ The Teams.
 **standfirst**
 
 ```
-FPL rates every club's attack and defence separately for home and away. Those numbers drive fixture difficulty, so they are worth seeing directly rather than only through the colours.
+All twenty clubs, with the game's own ratings of their attack and defence at home and away — the numbers behind every fixture difficulty colour. Search for one, or pick a badge.
 ```
 
 **footnote**

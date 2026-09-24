@@ -78,7 +78,7 @@ export default function Home() {
                 <IndexRow
                   href="/planner"
                   title="Squad planner"
-                  detail="Build 15 against the real budget and club limits"
+                  detail="Plan ten gameweeks of transfers, chips and captains"
                 />
                 <IndexRow
                   href="/squad"
@@ -108,7 +108,7 @@ export default function Home() {
                 <IndexRow
                   href="/teams"
                   title="Teams"
-                  detail={`${teams.length} clubs, strength and upcoming runs`}
+                  detail={`${teams.length} clubs, searchable, with their strength ratings`}
                 />
                 <IndexRow
                   href="/price"
