@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
-import { PlayerPhoto } from "@/components/crest";
-import { PlayerLink } from "@/components/player-link";
 import { PageFootnote, PageHeader } from "@/components/page-header";
+import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { fill, PAGES } from "@/content/copy";
 import { getEo, getPlayers } from "@/lib/data";
 import { marginOfError, templateXI } from "@/lib/eo";
@@ -37,7 +36,7 @@ export default function TemplatePage() {
 
       {band && starters.length === 11 ? (
         <div className="mt-10 max-w-3xl">
-          <div className="pitch rounded-sm px-2 py-6 sm:py-8">
+          <div className="pitch rounded-t-md px-2 py-6 sm:py-8">
             <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
             <div className="relative flex flex-col gap-4 sm:gap-6">
               {ROWS.map((position) => (
@@ -51,7 +50,7 @@ export default function TemplatePage() {
               ))}
             </div>
           </div>
-          <div className="border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
+          <div className="rounded-b-md border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
             <div className="kicker mb-2 text-center !text-[0.5625rem]">Bench</div>
             <div className="flex justify-center gap-1.5 sm:gap-3">
               {bench.map((id) => (
@@ -77,27 +76,27 @@ export default function TemplatePage() {
 function Card({ player, stat, captain }: { player: Player; stat: EoPlayer | undefined; captain: boolean }) {
   return (
     <div
-      className="relative flex w-[4.5rem] sm:w-[6.5rem] flex-col overflow-hidden border border-white/10 bg-ink/80"
+      className={CARD_SIZE}
       title={`Owned by ${stat?.owned.toFixed(0) ?? "?"}% of the top 10k, started by ${stat?.starting.toFixed(0) ?? "?"}%, captained by ${stat?.captain.toFixed(0) ?? "?"}%`}
     >
-      {captain && (
-        <span className="absolute left-1 top-1 z-10 flex size-5 items-center justify-center rounded-full bg-lime font-mono text-[0.625rem] font-bold text-ink">
-          C
-        </span>
-      )}
-      <div className="flex justify-center pt-2">
-        <PlayerPhoto playerCode={player.code} name={player.web_name} size={52} />
-      </div>
-      <div className="truncate border-t border-white/10 bg-ink px-1 py-1 text-center text-[0.6875rem] font-semibold text-chalk">
-        <PlayerLink id={player.id}>{player.web_name}</PlayerLink>
-      </div>
-      <div className="flex items-baseline justify-between gap-1 bg-ink px-1.5 pb-1 font-mono tabular-nums">
-        <span className="text-[0.5625rem] text-faint">EO</span>
-        <span className="text-sm font-bold text-lime">{stat ? `${stat.eo.toFixed(0)}%` : "—"}</span>
-      </div>
-      <div className="truncate bg-ink px-1.5 pb-1 font-mono text-[0.5rem] text-dim tabular-nums">
-        {stat ? `${stat.owned.toFixed(0)}% own · ${stat.captain.toFixed(0)}% C` : ""}
-      </div>
+      <SquadCard
+        name={player.web_name}
+        playerId={player.id}
+        photoCode={player.code}
+        team={player.team}
+        marker={captain ? "C" : undefined}
+        footer={
+          <>
+            <span className="flex items-baseline justify-between gap-1">
+              <span className="text-ink/60">EO</span>
+              <span className="text-[0.75rem] font-bold">{stat ? `${stat.eo.toFixed(0)}%` : "—"}</span>
+            </span>
+            <span className="block truncate text-[0.5rem] text-ink/60">
+              {stat ? `${stat.owned.toFixed(0)}% own · ${stat.captain.toFixed(0)}% C` : ""}
+            </span>
+          </>
+        }
+      />
     </div>
   );
 }

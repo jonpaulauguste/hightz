@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { PlayerPhoto } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import { clubColours } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
 import type { TickerCell } from "@/lib/types";
@@ -14,10 +15,12 @@ export const CARD_SIZE = "w-[4.5rem] sm:w-[6.5rem]";
  * Presentational only — the caller decides what the card does (a button in
  * the planner, a static tile in a league) and what goes in the footer (the
  * projection, or the points scored). The photo sits on the club's colour,
- * lifted towards white so dark kits still read on the green pitch.
+ * shaded from a touch lighter at the top to a touch darker at the foot, so
+ * it sits in a dark theme without dark kits disappearing on the pitch.
  */
 export function SquadCard({
   name,
+  playerId,
   photoCode,
   team,
   marker,
@@ -27,6 +30,8 @@ export function SquadCard({
   footer,
 }: {
   name: string;
+  /** Link the name to the player's page. Leave out when the card is itself a button. */
+  playerId?: number;
   photoCode: number;
   team: string;
   /** Top-left disc: "C", "V", "3" for a triple captain. */
@@ -68,16 +73,16 @@ export function SquadCard({
       <div
         className="flex justify-center pt-2"
         style={{
-          background: `linear-gradient(170deg, color-mix(in srgb, ${primary} 55%, white), color-mix(in srgb, ${primary} 85%, white))`,
+          background: `linear-gradient(170deg, color-mix(in srgb, ${primary} 88%, white), color-mix(in srgb, ${primary} 72%, black))`,
         }}
       >
         <PlayerPhoto playerCode={photoCode} name={name} size={52} className="!bg-transparent" />
       </div>
-      <div className="truncate bg-white px-1 py-1 text-center text-[0.6875rem] font-semibold text-ink">
-        {name}
+      <div className="truncate bg-[#dfe3e7] px-1 py-1 text-center text-[0.6875rem] font-semibold text-ink">
+        {playerId === undefined ? name : <PlayerLink id={playerId}>{name}</PlayerLink>}
       </div>
       {fixtures && <FixtureChips fixtures={fixtures} />}
-      <div className="bg-[#eef0f2] px-1.5 py-1 font-mono text-[0.5625rem] tabular-nums text-ink">{footer}</div>
+      <div className="flex-1 bg-[#c4cbd1] px-1.5 py-1 font-mono text-[0.5625rem] tabular-nums text-ink">{footer}</div>
     </div>
   );
 }
@@ -88,7 +93,7 @@ export function SquadCard({
  */
 function FixtureChips({ fixtures }: { fixtures: TickerCell[][] }) {
   return (
-    <div className="flex gap-px bg-white">
+    <div className="flex gap-px bg-[#dfe3e7]">
       {fixtures.map((gameweek, i) => (
         <div key={i} className="flex min-w-0 flex-1 gap-px">
           {gameweek.length === 0 ? (
