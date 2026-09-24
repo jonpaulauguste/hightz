@@ -133,11 +133,11 @@ export const PAGES = {
   planner: {
     title: "Planner — Hightz",
     description:
-      "Plan transfers, chips and captains across the next five Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.",
+      "Plan transfers, chips and captains across the next ten Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.",
     kicker: "Planner",
     headline: "The Planner.",
     standfirst:
-      "Load your team, then plan the next five gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.",
+      "Load your team, then plan the next ten gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.",
     note: {
       lead: "Proj is the Scout's expected points.",
       body: "The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.",

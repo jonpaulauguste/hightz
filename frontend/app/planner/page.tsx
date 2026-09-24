@@ -5,6 +5,7 @@ import { PageFootnote } from "@/components/page-header";
 import { PAGES } from "@/content/copy";
 import {
   buildTicker,
+  getEo,
   getFixtures,
   getGameweeks,
   getNextGameweek,
@@ -19,8 +20,12 @@ export const metadata: Metadata = {
   description: PAGES.planner.description,
 };
 
-/** Gameweeks the plan covers: the same five every projection is made for. */
-const HORIZON = 5;
+/**
+ * Gameweeks the plan covers: every projection is made ten ahead
+ * (PROJECTION_GAMEWEEKS in scripts/export_data.py). Five was too short to plan
+ * a Wildcard or a run of fixtures.
+ */
+const HORIZON = 10;
 
 export default function PlannerPage() {
   const teams = getTeams();
@@ -45,6 +50,14 @@ export default function PlannerPage() {
 
   const copy = PAGES.planner;
 
+  // Ownership per rank band for the cards: just player id -> percent owned.
+  const ownership = getEo().bands.map((band) => ({
+    label: band.label,
+    first: band.first,
+    last: band.last,
+    owned: Object.fromEntries(band.players.map((p) => [p.id, p.owned])),
+  }));
+
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-8 sm:py-10">
       {/* A tool, not an article: a compact header so the pitch starts near
@@ -57,6 +70,7 @@ export default function PlannerPage() {
 
       <Planner
         players={getPlayers()}
+        ownership={ownership}
         horizon={upcoming.map((gw) => ({ id: gw.id, deadline: gw.deadline_time }))}
         fixturesByTeam={fixturesByTeam}
         chipRules={getRules().chips}

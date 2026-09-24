@@ -46,15 +46,24 @@ const legacyStore = createLocalStore<unknown>("hightz.squad.v2", null);
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
 
+/** Ownership inside one rank band: player id to percent of managers owning him. */
+export interface BandOwnership {
+  label: string;
+  first: number;
+  last: number;
+  owned: Record<number, number>;
+}
+
 export interface PlannerProps {
   players: Player[];
+  ownership: BandOwnership[];
   horizon: Array<{ id: number; deadline: string }>;
   fixturesByTeam: Record<string, TickerCell[][]>;
   chipRules: ChipRule[];
   teams: string[];
 }
 
-export function Planner({ players, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
+export function Planner({ players, ownership, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const cheapest = useMemo(() => cheapestByPosition(players), [players]);
   const gameweeks = useMemo(() => horizon.map((h) => h.id), [horizon]);
@@ -78,6 +87,12 @@ export function Planner({ players, horizon, fixturesByTeam, chipRules, teams }: 
   const [teamInput, setTeamInput] = useState("");
 
   const state = states[active];
+  // The band around the rank the team was loaded at, if there is one.
+  const near = plan.rank
+    ? (ownership.find((band) => band.first <= plan.rank! && plan.rank! <= band.last) ??
+      ownership[ownership.length - 1] ??
+      null)
+    : null;
   const building = allIds(plan.base).length < 15;
   const key = String(gameweeks[active]);
   const week: WeekPlan = plan.weeks[key] ?? EMPTY_WEEK;
@@ -324,6 +339,7 @@ export function Planner({ players, horizon, fixturesByTeam, chipRules, teams }: 
           selection={selection}
           incoming={incoming}
           tripleCaptain={state.chip === "3xc"}
+          near={near}
           onPlayer={clickPlayer}
           onSlot={clickSlot}
         />

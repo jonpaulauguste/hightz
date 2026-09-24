@@ -4,13 +4,25 @@ import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PLANNER } from "@/content/copy";
-import { fdrStyle } from "@/lib/fdr";
 import type { Suggestion } from "@/lib/plan";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
 const PRICES = [15.5, 12, 10, 8.5, 7, 6, 5.5, 5, 4.5];
 const PAGE = 50;
+
+/**
+ * Fixture difficulty as a thin underline rather than a filled block: a column
+ * of lime, orange and red chips beside every row read as club colours and
+ * drowned out the players. Literal class names, so Tailwind keeps them.
+ */
+const DIFFICULTY_LINE: Record<number, string> = {
+  1: "border-fdr-1",
+  2: "border-fdr-2",
+  3: "border-fdr-3",
+  4: "border-fdr-4",
+  5: "border-fdr-5",
+};
 
 type SortKey = "xp" | "xp5" | "price" | "owned";
 const SORTS: Record<SortKey, string> = {
@@ -240,7 +252,8 @@ export function PlayerPanel(props: PanelProps) {
                             {cells.map((cell) => (
                               <span
                                 key={`${cell.opponent}-${cell.isHome}`}
-                                className={`py-0.5 text-center font-mono text-[0.5rem] ${fdrStyle(cell.difficulty)}`}
+                                className={`border-b-2 bg-ink py-0.5 text-center font-mono text-[0.5rem] text-dim ${DIFFICULTY_LINE[Math.round(cell.difficulty)] ?? DIFFICULTY_LINE[3]}`}
+                                title={`Difficulty ${cell.difficulty} of 5`}
                               >
                                 {cell.isHome ? cell.opponent.toUpperCase() : cell.opponent.toLowerCase()}
                               </span>

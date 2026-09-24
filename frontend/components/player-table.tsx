@@ -118,7 +118,8 @@ export function PlayerTable({
   // makes the table impossible to scan, which is the whole point of it.
   const [expanded, setExpanded] = useState<number | null>(null);
   const rows: Row[] = useMemo(
-    () => players.map((p) => ({ ...p, proj5: (p.proj ?? []).reduce((a, b) => a + b, 0) })),
+    // proj runs ten gameweeks ahead for the planner; this column is the next five.
+    () => players.map((p) => ({ ...p, proj5: (p.proj ?? []).slice(0, 5).reduce((a, b) => a + b, 0) })),
     [players],
   );
 
