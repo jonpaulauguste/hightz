@@ -72,6 +72,10 @@ jobs:
         # needs the archive. The live record and this week's options do not.
         run: python -m scripts.captain export
 
+      - name: Rebuild predicted lineups
+        # lineups_evidence.json is committed: the back-test needs the archive.
+        run: python -m scripts.lineups export
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

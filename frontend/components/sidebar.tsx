@@ -9,6 +9,7 @@ import {
   Crown,
   Dices,
   House,
+  ListOrdered,
   type LucideIcon,
   Medal,
   Menu,
@@ -74,6 +75,7 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     title: "The league",
     items: [
       { href: "/fixtures", label: "Fixtures", icon: CalendarDays },
+      { href: "/lineups", label: "Lineups", icon: ListOrdered },
       { href: "/teams", label: "Teams", icon: Shield },
       { href: "/price", label: "Price watch", icon: TrendingUp },
       { href: "/news", label: "News", icon: Newspaper },

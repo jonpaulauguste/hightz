@@ -433,3 +433,41 @@ export interface EoPlayerInfo {
   price: number;
   code: number;
 }
+
+/** One player in a predicted lineup. */
+export interface LineupPlayer {
+  id: number;
+  name: string;
+  code: number;
+  position: Position;
+  /** Chance he starts: recent starts times availability. */
+  p: number;
+  flag: boolean;
+  news: string;
+}
+
+export interface LineupSide {
+  team: string;
+  name: string;
+  code: number;
+  /** DEF-MID-FWD in FPL's position classes, e.g. "4-5-1". */
+  shape: string;
+  xi: LineupPlayer[];
+  changes: Array<{ out: LineupPlayer; reason: string; in: LineupPlayer | null; why: string }>;
+  risks: LineupPlayer[];
+  pushing: LineupPlayer[];
+}
+
+export interface Lineups {
+  generated_at: string;
+  gameweek: number | null;
+  evidence: {
+    seasons?: string[];
+    xi?: number;
+    xiLastMatch?: number;
+    deputy?: number;
+    fallback?: number;
+    cases?: number;
+  };
+  fixtures: Array<{ id: number; kickoff: string | null; home: LineupSide; away: LineupSide }>;
+}
