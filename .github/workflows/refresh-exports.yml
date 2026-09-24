@@ -61,6 +61,12 @@ jobs:
         # publishing a shortlist built on one afternoon of football.
         run: python -m scripts.scout export
 
+      - name: Rebuild the luck page
+        # luck_evidence.json is committed for the same reason as priors.json:
+        # the history test and the assist calibration need the archive, which
+        # this runner does not have. scripts.luck fails loudly without it.
+        run: python -m scripts.luck export
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

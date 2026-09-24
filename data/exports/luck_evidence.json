@@ -1,0 +1,104 @@
+{
+ "seasons": [
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26"
+ ],
+ "window": 6,
+ "pairs": 1952,
+ "assist_ratio": 1.387,
+ "corr_actual": 0.353,
+ "corr_expected": 0.393,
+ "persistence": 0.029,
+ "carry_over": 0.001,
+ "xpts_coef": 0.475,
+ "gap_coef": 0.001,
+ "gap_se": 0.047,
+ "deciles": [
+  {
+   "decile": 0,
+   "gap90": -1.222,
+   "pts90": 3.248,
+   "xpts90": 4.47,
+   "pts90_next": 4.179,
+   "n": 196
+  },
+  {
+   "decile": 1,
+   "gap90": -0.647,
+   "pts90": 2.994,
+   "xpts90": 3.641,
+   "pts90_next": 3.81,
+   "n": 195
+  },
+  {
+   "decile": 2,
+   "gap90": -0.407,
+   "pts90": 3.1,
+   "xpts90": 3.507,
+   "pts90_next": 3.425,
+   "n": 195
+  },
+  {
+   "decile": 3,
+   "gap90": -0.24,
+   "pts90": 2.956,
+   "xpts90": 3.196,
+   "pts90_next": 3.327,
+   "n": 195
+  },
+  {
+   "decile": 4,
+   "gap90": -0.095,
+   "pts90": 3.121,
+   "xpts90": 3.216,
+   "pts90_next": 3.26,
+   "n": 200
+  },
+  {
+   "decile": 5,
+   "gap90": -0.004,
+   "pts90": 3.445,
+   "xpts90": 3.449,
+   "pts90_next": 3.377,
+   "n": 244
+  },
+  {
+   "decile": 6,
+   "gap90": 0.131,
+   "pts90": 4.133,
+   "xpts90": 4.002,
+   "pts90_next": 4.014,
+   "n": 141
+  },
+  {
+   "decile": 7,
+   "gap90": 0.363,
+   "pts90": 4.174,
+   "xpts90": 3.811,
+   "pts90_next": 3.758,
+   "n": 195
+  },
+  {
+   "decile": 8,
+   "gap90": 0.701,
+   "pts90": 4.81,
+   "xpts90": 4.11,
+   "pts90_next": 4.016,
+   "n": 195
+  },
+  {
+   "decile": 9,
+   "gap90": 1.52,
+   "pts90": 6.313,
+   "xpts90": 4.793,
+   "pts90_next": 4.232,
+   "n": 196
+  }
+ ],
+ "team_pairs": 340,
+ "team_corr_actual": 0.221,
+ "team_corr_expected": 0.293,
+ "team_persistence": 0.124
+}
