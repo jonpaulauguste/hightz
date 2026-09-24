@@ -18,8 +18,8 @@ Two different problems, two different exports:
    from the API at any point, so they are a convenience rather than a record.
 
 Run with:
-    python scripts/export_data.py snapshot   # cheap, frequent
-    python scripts/export_data.py full       # after a gameweek finishes
+    python -m scripts.export_data snapshot   # cheap, frequent
+    python -m scripts.export_data full       # after a gameweek finishes
 """
 
 from __future__ import annotations
@@ -33,6 +33,8 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+
+from scripts import scout
 
 logger = logging.getLogger(__name__)
 
@@ -98,83 +100,47 @@ def write_snapshot(conn: sqlite3.Connection) -> Path:
     return path
 
 
-# How a fixture's difficulty scales a player's baseline output. Deliberately
-# gentle: fixture difficulty moves FPL returns, but far less than managers
-# assume, and an aggressive curve would make the projection look authoritative
-# when it is not.
-DIFFICULTY_MULTIPLIER = {1: 1.25, 2: 1.12, 3: 1.0, 4: 0.88, 5: 0.75}
-
 # How many gameweeks ahead to project.
 PROJECTION_GAMEWEEKS = 5
 
-# Minutes in a full season, used to turn appearances into a playing-time rate.
-SEASON_MINUTES = 38 * 90
 
-# Shrinkage strength, in games. A player needs roughly this many appearances
-# before their own points-per-game outweighs the positional average. Ten is
-# about a quarter of a season: enough to mean something, short enough that a
-# genuine breakout is not suppressed all year.
-SHRINKAGE_GAMES = 10
+def availability(player: pd.Series) -> float:
+    """Probability the player features, from FPL's status flag and injury percentage.
 
-# Only players with at least this many minutes inform the positional prior.
-# Including everyone would drag the baseline down with players who never play.
-PRIOR_MIN_MINUTES = 900
-
-
-def positional_priors(players: pd.DataFrame) -> dict[str, float]:
-    """Median points per game by position, among players who actually played.
-
-    Derived from the data rather than hardcoded, so it tracks rule changes --
-    the 2025/26 defensive-contribution points, for instance, moved defender
-    scoring materially.
-
-    Args:
-        players: Frame with `position`, `points_per_game` and `minutes`.
-
-    Returns:
-        position -> median points per game. Falls back to 3.0 for a position
-        with no qualifying players, which only happens on tiny test fixtures.
+    An explicit percentage beats the status flag; a flagged player with no
+    percentage is treated as not playing.
     """
-    regulars = players[players["minutes"] >= PRIOR_MIN_MINUTES]
-    priors: dict[str, float] = {}
-
-    for position in ("GKP", "DEF", "MID", "FWD"):
-        group = regulars[regulars["position"] == position]["points_per_game"]
-        priors[position] = float(group.median()) if len(group) else 3.0
-
-    return priors
+    if player.get("status") == "a":
+        return 1.0
+    chance = player.get("chance_of_playing_next_round")
+    return float(chance) / 100 if pd.notna(chance) else 0.0
 
 
 def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFrame:
-    """Attach a naive per-gameweek points projection to each player.
+    """Attach each player's expected points for each of the next few gameweeks.
 
-    **This is not a model.** It is transparent arithmetic, published so the site
-    has a forward-looking column before the trained model exists. Three terms:
+    The numbers are the scout's (scripts/scout.py): expected points per fixture
+    from shrunk xG/xA rates, playing time, team quality and the opponent — the
+    model back-tested in model-log Experiments 2 and 3. This column used to be
+    separate arithmetic (points per game x a share of a full season's minutes x
+    fixture difficulty), written before a ball was kicked. It broke the moment
+    the season started: it divided *this* season's minutes by a whole season's,
+    so after five gameweeks an ever-present starter counted as playing 13% of
+    the time, and Haaland projected 3.0 points over five gameweeks against the
+    scout's 24.2. One model now feeds the scout, the players table and the
+    planner, so they cannot disagree.
 
-        rate      points per game, shrunk toward the positional median so a
-                  player with one good appearance is not rated as elite
-        minutes   share of available minutes played last season, because
-                  availability dominates FPL returns far more than talent
-        fixture   FPL's own difficulty rating, mapped to a gentle multiplier
-
-        projection = rate x minutes_share x availability x fixture_multiplier
-
-    The shrinkage and minutes terms exist because of a specific finding in the
-    EDA (docs/eda-findings.md): season-over-season correlation drops from 0.59
-    to 0.37 once you look only at regular starters, meaning most apparent
-    predictability is just "did they play at all". Without those terms a backup
-    goalkeeper with one 7-point cameo out-projects Haaland.
-
-    Everything it leans on is backward-looking, so it will over-rate last
-    season's performers and miss every breakout. The UI labels it "Proj" rather
-    than "xP" so it is never confused with the real model.
+    The one thing added here is availability: the scout ignores FPL's injury
+    flag, and the planner should not pick a player who is not going to play.
 
     Args:
-        players: The players export frame, including `team` and `position`.
-        conn: Open connection, for fixtures and gameweeks.
+        players: The players export frame, with `id`, `status` and
+            `chance_of_playing_next_round`.
+        conn: Open connection, for the season so far and the fixtures.
 
     Returns:
-        The frame with a `proj` column: a list of PROJECTION_GAMEWEEKS floats.
+        The frame with a `proj` column: one float per upcoming gameweek, in
+        gameweek order — a double gameweek summed, a blank gameweek zero.
     """
     upcoming = [
         row[0]
@@ -184,70 +150,22 @@ def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFr
         )
     ]
 
-    fixtures = pd.read_sql(
-        """
-        SELECT f.event, h.short_name AS home, a.short_name AS away,
-               f.team_h_difficulty, f.team_a_difficulty
-        FROM fixtures f
-        LEFT JOIN teams h ON h.id = f.team_h
-        LEFT JOIN teams a ON a.id = f.team_a
-        WHERE f.event IS NOT NULL
-        """,
-        conn,
+    projection, _ = scout.project(conn, PROJECTION_GAMEWEEKS)
+    per_round = (
+        projection.groupby(["player_key", "round"])["xp"].sum()
+        if not projection.empty
+        else pd.Series(dtype=float)
     )
 
-    # team -> event -> list of difficulties. Built once rather than per player.
-    by_team: dict[str, dict[int, list[int]]] = {}
-    for _, fixture in fixtures.iterrows():
-        event = int(fixture["event"])
-        if event not in upcoming:
-            continue
-        for side, difficulty in (
-            (fixture["home"], fixture["team_h_difficulty"]),
-            (fixture["away"], fixture["team_a_difficulty"]),
-        ):
-            if pd.isna(side) or pd.isna(difficulty):
-                continue
-            by_team.setdefault(side, {}).setdefault(event, []).append(int(difficulty))
-
-    priors = positional_priors(players)
-
-    def availability_of(player: pd.Series) -> float:
-        """Probability the player features, from status and injury percentage."""
-        if player.get("status") == "a":
-            return 1.0
-        # An explicit percentage beats the status flag; a flagged player with
-        # no percentage is treated as not playing.
-        chance = player.get("chance_of_playing_next_round")
-        return float(chance) / 100 if pd.notna(chance) else 0.0
-
-    def rate_of(player: pd.Series) -> float:
-        """Points per game, shrunk toward the positional median."""
-        observed = float(player.get("points_per_game") or 0)
-        minutes = float(player.get("minutes") or 0)
-        prior = priors.get(player.get("position"), 3.0)
-
-        games = minutes / 90
-        weight = games / (games + SHRINKAGE_GAMES)
-        return observed * weight + prior * (1 - weight)
-
-    def project(player: pd.Series) -> list[float]:
-        minutes = float(player.get("minutes") or 0)
-        minutes_share = min(minutes / SEASON_MINUTES, 1.0)
-
-        expected = rate_of(player) * minutes_share * availability_of(player)
-        schedule = by_team.get(player.get("team"), {})
-
+    def expected(player: pd.Series) -> list[float]:
+        share = availability(player)
         return [
-            round(
-                sum(expected * DIFFICULTY_MULTIPLIER.get(d, 1.0) for d in schedule.get(event, [])),
-                2,
-            )
+            round(float(per_round.get((int(player["id"]), event), 0.0)) * share, 2)
             for event in upcoming
         ]
 
     result = players.copy()
-    result["proj"] = result.apply(project, axis=1)
+    result["proj"] = result.apply(expected, axis=1)
     return result
 
 

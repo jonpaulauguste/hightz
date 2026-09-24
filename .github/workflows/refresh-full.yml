@@ -52,7 +52,7 @@ jobs:
           fi
 
       - name: Export data for the frontend
-        run: python scripts/export_data.py full
+        run: python -m scripts.export_data full
 
       - name: Rebuild the scout
         run: python -m scripts.scout export

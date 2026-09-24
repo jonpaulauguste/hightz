@@ -175,179 +175,102 @@ def test_price_watch_detects_ownership_movement(populated_db, tmp_path, monkeypa
     assert mover["ownership_delta"] == pytest.approx(4.0, abs=0.01)
 
 
-def test_projection_scales_with_fixture_difficulty(populated_db, bootstrap, fixtures):
-    """An easy fixture must project higher than a hard one for the same player."""
-    with sqlite3.connect(populated_db) as conn:
-        database.create_schema(conn)
-        database.upsert(
-            conn,
-            "gameweeks",
-            transform.gameweeks_frame(bootstrap, database.table_columns(conn, "gameweeks")),
-        )
-        database.upsert(
-            conn,
-            "fixtures",
-            transform.fixtures_frame(fixtures, database.table_columns(conn, "fixtures")),
-        )
-        players = pd.read_sql(
-            "SELECT p.*, t.short_name AS team FROM players p LEFT JOIN teams t ON t.id = p.team_id",
-            conn,
-        )
-        projected = export_data.add_projection(players, conn)
-
-    haaland = projected[projected["id"] == 1].iloc[0]
-    # Fixture 1: MCI away, difficulty 3 -> multiplier 1.0
-    # Fixture 2: MCI home, difficulty 3 -> multiplier 1.0
-    assert len(haaland["proj"]) == 2
-    assert all(value > 0 for value in haaland["proj"])
-
-
-def test_projection_is_zero_for_unavailable_players(populated_db, bootstrap, fixtures):
-    """A flagged player with no chance percentage should project nothing."""
-    with sqlite3.connect(populated_db) as conn:
-        database.create_schema(conn)
-        database.upsert(
-            conn,
-            "gameweeks",
-            transform.gameweeks_frame(bootstrap, database.table_columns(conn, "gameweeks")),
-        )
-        database.upsert(
-            conn,
-            "fixtures",
-            transform.fixtures_frame(fixtures, database.table_columns(conn, "fixtures")),
-        )
-        conn.execute(
-            "UPDATE players SET status = 'i', chance_of_playing_next_round = NULL WHERE id = 1"
-        )
-        conn.commit()
-        players = pd.read_sql(
-            "SELECT p.*, t.short_name AS team FROM players p LEFT JOIN teams t ON t.id = p.team_id",
-            conn,
-        )
-        projected = export_data.add_projection(players, conn)
-
-    haaland = projected[projected["id"] == 1].iloc[0]
-    assert sum(haaland["proj"]) == 0
-
-
-def test_projection_halves_for_a_fifty_percent_doubt(populated_db, bootstrap, fixtures):
-    with sqlite3.connect(populated_db) as conn:
-        database.create_schema(conn)
-        database.upsert(
-            conn,
-            "gameweeks",
-            transform.gameweeks_frame(bootstrap, database.table_columns(conn, "gameweeks")),
-        )
-        database.upsert(
-            conn,
-            "fixtures",
-            transform.fixtures_frame(fixtures, database.table_columns(conn, "fixtures")),
-        )
-        players = pd.read_sql(
-            "SELECT p.*, t.short_name AS team FROM players p LEFT JOIN teams t ON t.id = p.team_id",
-            conn,
-        )
-        full = export_data.add_projection(players, conn)
-
-        conn.execute(
-            "UPDATE players SET status = 'd', chance_of_playing_next_round = 50 WHERE id = 1"
-        )
-        conn.commit()
-        players = pd.read_sql(
-            "SELECT p.*, t.short_name AS team FROM players p LEFT JOIN teams t ON t.id = p.team_id",
-            conn,
-        )
-        doubtful = export_data.add_projection(players, conn)
-
-    before = sum(full[full["id"] == 1].iloc[0]["proj"])
-    after = sum(doubtful[doubtful["id"] == 1].iloc[0]["proj"])
-    assert after == pytest.approx(before / 2, abs=0.05)
-
-
-def _project(conn: sqlite3.Connection) -> pd.DataFrame:
-    """Run the projection over the current players table."""
-    players = pd.read_sql(
+def _load_schedule(conn, bootstrap, fixtures) -> pd.DataFrame:
+    """Gameweeks and fixtures into the test database; returns the players frame."""
+    database.create_schema(conn)
+    database.upsert(
+        conn,
+        "gameweeks",
+        transform.gameweeks_frame(bootstrap, database.table_columns(conn, "gameweeks")),
+    )
+    database.upsert(
+        conn,
+        "fixtures",
+        transform.fixtures_frame(fixtures, database.table_columns(conn, "fixtures")),
+    )
+    return pd.read_sql(
         "SELECT p.*, t.short_name AS team FROM players p LEFT JOIN teams t ON t.id = p.team_id",
         conn,
     )
-    return export_data.add_projection(players, conn)
 
 
-def test_a_one_game_cameo_does_not_outrank_a_season_starter(populated_db, bootstrap, fixtures):
-    """The regression this projection was rewritten for.
+@pytest.fixture
+def scout_says(monkeypatch):
+    """Stand in for the scout's projection with known per-fixture numbers.
 
-    A backup keeper with a single 7-point appearance has a points-per-game of
-    7.0 — higher than any genuine starter. Before shrinkage and the minutes
-    term, that ranked him above Haaland at the top of the site.
+    The scout's own model is tested in test_scout.py; what add_projection owns
+    is mapping its fixtures onto gameweeks and applying availability.
     """
+
+    def install(rows: list[dict]) -> None:
+        frame = pd.DataFrame(rows, columns=["player_key", "round", "xp"])
+        monkeypatch.setattr("scripts.scout.project", lambda conn, horizon: (frame, pd.DataFrame()))
+
+    return install
+
+
+def _upcoming(conn) -> list[int]:
+    return [r[0] for r in conn.execute("SELECT id FROM gameweeks WHERE finished = 0 ORDER BY id")]
+
+
+def test_projection_is_the_scouts_expected_points(populated_db, bootstrap, fixtures, scout_says):
     with sqlite3.connect(populated_db) as conn:
-        database.create_schema(conn)
-        database.upsert(
-            conn,
-            "gameweeks",
-            transform.gameweeks_frame(bootstrap, database.table_columns(conn, "gameweeks")),
-        )
-        database.upsert(
-            conn,
-            "fixtures",
-            transform.fixtures_frame(fixtures, database.table_columns(conn, "fixtures")),
-        )
-        # Player 1 is the season-long starter; player 2 becomes the cameo.
-        conn.execute("UPDATE players SET minutes = 2953, points_per_game = 6.8 WHERE id = 1")
-        conn.execute("UPDATE players SET minutes = 90, points_per_game = 7.0 WHERE id = 2")
-        conn.commit()
+        players = _load_schedule(conn, bootstrap, fixtures)
+        upcoming = _upcoming(conn)
+        scout_says([{"player_key": 1, "round": upcoming[0], "xp": 6.4}])
+        projected = export_data.add_projection(players, conn)
 
-        projected = _project(conn)
-
-    starter = sum(projected[projected["id"] == 1].iloc[0]["proj"])
-    cameo = sum(projected[projected["id"] == 2].iloc[0]["proj"])
-
-    assert starter > cameo, "a season starter must out-project a one-game cameo"
-    assert cameo < 1.0, "90 minutes of football should project close to nothing"
+    haaland = projected[projected["id"] == 1].iloc[0]
+    assert len(haaland["proj"]) == len(upcoming)
+    assert haaland["proj"][0] == pytest.approx(6.4)
 
 
-def test_projection_scales_with_minutes_played(populated_db, bootstrap, fixtures):
-    """Same points per game, half the minutes, roughly half the projection."""
+def test_a_double_gameweek_is_summed_and_a_blank_is_zero(
+    populated_db, bootstrap, fixtures, scout_says
+):
     with sqlite3.connect(populated_db) as conn:
-        database.create_schema(conn)
-        database.upsert(
-            conn,
-            "gameweeks",
-            transform.gameweeks_frame(bootstrap, database.table_columns(conn, "gameweeks")),
+        players = _load_schedule(conn, bootstrap, fixtures)
+        upcoming = _upcoming(conn)
+        assert len(upcoming) >= 2, "fixture data needs two upcoming gameweeks"
+        scout_says(
+            [
+                {"player_key": 1, "round": upcoming[0], "xp": 3.0},
+                {"player_key": 1, "round": upcoming[0], "xp": 2.5},
+            ]
         )
-        database.upsert(
-            conn,
-            "fixtures",
-            transform.fixtures_frame(fixtures, database.table_columns(conn, "fixtures")),
-        )
-        conn.execute("UPDATE players SET minutes = 3000, points_per_game = 5.0 WHERE id = 1")
-        conn.execute("UPDATE players SET minutes = 1500, points_per_game = 5.0 WHERE id = 2")
-        conn.commit()
+        projected = export_data.add_projection(players, conn)
 
-        projected = _project(conn)
-
-    full = sum(projected[projected["id"] == 1].iloc[0]["proj"])
-    half = sum(projected[projected["id"] == 2].iloc[0]["proj"])
-
-    assert full > half
-    # Not exactly half: shrinkage pulls the lower-minutes player toward the
-    # positional prior as well, so the gap is slightly wider than 2x.
-    assert half < full * 0.6
+    haaland = projected[projected["id"] == 1].iloc[0]
+    assert haaland["proj"][0] == pytest.approx(5.5)
+    assert haaland["proj"][1] == 0
 
 
-def test_positional_priors_ignore_players_who_barely_played():
-    """The prior describes a regular starter, not the squad-filler average."""
-    players = pd.DataFrame(
-        [
-            {"position": "MID", "points_per_game": 5.0, "minutes": 3000},
-            {"position": "MID", "points_per_game": 4.0, "minutes": 2000},
-            # Should be excluded: below PRIOR_MIN_MINUTES.
-            {"position": "MID", "points_per_game": 0.0, "minutes": 10},
-            {"position": "MID", "points_per_game": 0.0, "minutes": 0},
-        ]
-    )
+def test_projection_is_zero_for_unavailable_players(populated_db, bootstrap, fixtures, scout_says):
+    """A flagged player with no chance percentage should project nothing."""
+    with sqlite3.connect(populated_db) as conn:
+        players = _load_schedule(conn, bootstrap, fixtures)
+        scout_says([{"player_key": 1, "round": _upcoming(conn)[0], "xp": 6.4}])
+        players.loc[players["id"] == 1, ["status", "chance_of_playing_next_round"]] = ["i", None]
+        projected = export_data.add_projection(players, conn)
 
-    priors = export_data.positional_priors(players)
-    assert priors["MID"] == pytest.approx(4.5)
-    # A position with nobody qualifying falls back rather than producing NaN.
-    assert priors["GKP"] == 3.0
+    assert sum(projected[projected["id"] == 1].iloc[0]["proj"]) == 0
+
+
+def test_projection_halves_for_a_fifty_percent_doubt(populated_db, bootstrap, fixtures, scout_says):
+    with sqlite3.connect(populated_db) as conn:
+        players = _load_schedule(conn, bootstrap, fixtures)
+        scout_says([{"player_key": 1, "round": _upcoming(conn)[0], "xp": 6.4}])
+        players.loc[players["id"] == 1, ["status", "chance_of_playing_next_round"]] = ["d", 50]
+        projected = export_data.add_projection(players, conn)
+
+    assert projected[projected["id"] == 1].iloc[0]["proj"][0] == pytest.approx(3.2)
+
+
+def test_the_real_scout_runs_against_a_small_database(populated_db, bootstrap, fixtures):
+    """No stub: the export must survive the real model on thin data."""
+    with sqlite3.connect(populated_db) as conn:
+        players = _load_schedule(conn, bootstrap, fixtures)
+        projected = export_data.add_projection(players, conn)
+
+    assert all(isinstance(proj, list) for proj in projected["proj"])
+    assert all(value >= 0 for proj in projected["proj"] for value in proj)
