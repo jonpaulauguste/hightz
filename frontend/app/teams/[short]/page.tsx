@@ -154,7 +154,7 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
 
         <div>
           <section>
-            <h2 className="kicker">Top scorers last season</h2>
+            <h2 className="kicker">Top scorers</h2>
             <ol className="mt-4">
               {topScorers.map((player, i) => (
                 <li

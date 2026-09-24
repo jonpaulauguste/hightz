@@ -54,9 +54,10 @@ export const PAGES = {
     // {horizon} — how many gameweeks ahead the projection runs.
     standfirst:
       "Expected points for the next {horizon} gameweeks, built from what players create, how good their team is at creating it, and who they have to play. Sorted into the ones everybody already owns and the ones nobody has noticed.",
+    // Shown for the first few gameweeks only (see app/scout/page.tsx).
     note: {
-      lead: "One match in, most of this is last season.",
-      body: "A player's own numbers only start outweighing their history once they have played about six matches, so in August the projection leans on where they left off and who they face next. It will get sharper every week.",
+      lead: "Early on, most of this is last season.",
+      body: "A player's own numbers only start outweighing their history once they have played about six matches, so until then the projection leans on where they left off and who they face next. It gets sharper every week.",
     },
     footnote:
       "Back-tested over four seasons: a twenty-player shortlist picked this way went on to average 4.67 points each per gameweek, against 4.40 for picking whoever had the most points so far and 4.13 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused.",
@@ -88,8 +89,8 @@ export const PAGES = {
     standfirst:
       "Fifteen players, £100.0m, no more than three from any club — the same rules the game gives you. Pick a squad and see what it projects to score.",
     note: {
-      lead: "Proj is arithmetic, not a model.",
-      body: "It takes last season's points per game, scales it by whether the player is fit and by fixture difficulty, and doubles the captain. It will flatter last season's performers and miss every breakout. The trained model replaces it once there are gameweeks to learn from.",
+      lead: "Proj is the Scout's expected points.",
+      body: "The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.",
     },
   },
 
@@ -132,8 +133,9 @@ export const PAGES = {
     headline: "The Players.",
     standfirst:
       "All {count} of them, sortable on any column. Expected goals and assists are the ones worth trusting over a short run — they describe the chances a player got, which repeats, rather than whether they went in, which does not.",
+    // Shown before the first gameweek finishes only (see app/players/page.tsx).
     note: {
-      lead: "These are 2025/26 totals.",
+      lead: "These are last season's totals.",
       body: "Until a ball is kicked, last season is all anyone has — old numbers, new prices. Read them as a form guide, not as this year's form.",
     },
   },
@@ -147,7 +149,7 @@ export const PAGES = {
       "Who leads what. Filter by position to find the best defender for clean sheets or the midfielder quietly racking up bonus, then go and see how they got there.",
     note: {
       lead: "This season only.",
-      body: "The boards update while the matches are on, so a scorer turns up here about a minute after the ball does. Early in August that makes for some very short lists.",
+      body: "The boards update while the matches are on, so a scorer turns up here about a minute after the ball does.",
     },
   },
 
@@ -241,17 +243,12 @@ export const HOME = {
     heading: "Every number the game\ngives you, arranged\nso you can read it.",
     body: [
       "Hightz pulls the official Fantasy Premier League data every few hours and lays it out properly. Fixture runs you can scan in one look. Player numbers you can sort without exporting a spreadsheet. Price pressure as it builds, not after it has happened.",
-      "There are no tips here and nothing is trying to talk you into a transfer. The decision is more fun when it is yours — this just makes sure you are making it with everything on the table.",
+      "Where Hightz does have an opinion — who to buy, who is riding their luck — it shows its working, so you can disagree with it properly. The decision is more fun when it is yours; this just makes sure you are making it with everything on the table.",
     ],
   },
 
   indexHeading: "Start here",
 
-  /** The box on the front page for things that are not built yet. */
-  comingSoon: {
-    heading: "Not here yet",
-    body: "Predicted points and your own squad are waiting on data that does not exist until the season starts. They will appear when the numbers behind them are real, not before.",
-  },
 };
 
 /** The three shelves on The Scout, in the order they appear. */
@@ -346,7 +343,7 @@ export const LUCK = {
 /** The footer. */
 export const COLOPHON = {
   blurb:
-    "Fantasy Premier League numbers, arranged so you can read them. No tips, no nudges — you make the call.",
+    "Fantasy Premier League numbers, arranged so you can read them. The working is always shown — you make the call.",
   disclaimer:
     "Not affiliated with, endorsed by, or connected to the Premier League, the Football Association Premier League Limited, or the official Fantasy Premier League game. For information only — not betting, gambling, or financial advice.",
 };

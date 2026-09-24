@@ -8,6 +8,7 @@ import { PlayerTable } from "@/components/player-table";
 import {
   buildTicker,
   getFixtures,
+  gameweeksPlayed,
   getGameweeks,
   getNextGameweek,
   getPlayers,
@@ -45,7 +46,13 @@ export default function PlayersPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <PageHeader copy={PAGES.players} values={{ count: players.length }} />
+      {/* Before a ball is kicked the export still holds last season's totals,
+          and the page says so. After that the caveat would be false. */}
+      <PageHeader
+        copy={PAGES.players}
+        values={{ count: players.length }}
+        showNote={gameweeksPlayed() === 0}
+      />
 
 
       <p className="mt-6">

@@ -71,6 +71,11 @@ export default function Home() {
               <h2 className="kicker">{HOME.indexHeading}</h2>
               <ul className="mt-4">
                 <IndexRow
+                  href="/scout"
+                  title="The Scout"
+                  detail="Who to buy for the next five gameweeks, and why"
+                />
+                <IndexRow
                   href="/planner"
                   title="Squad planner"
                   detail="Build 15 against the real budget and club limits"
@@ -112,12 +117,6 @@ export default function Home() {
                 />
               </ul>
 
-              <div className="mt-10 border border-line-bright p-4">
-                <div className="kicker">{HOME.comingSoon.heading}</div>
-                <p className="mt-2 text-sm text-dim leading-relaxed">
-                  {HOME.comingSoon.body}
-                </p>
-              </div>
             </div>
           </div>
         </div>

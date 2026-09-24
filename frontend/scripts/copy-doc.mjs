@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { PAGES, HOME, SCOUT_BANDS, COLOPHON, TEAMS_EARLY_STANDFIRST } = await import(
+const { PAGES, HOME, SCOUT_BANDS, LUCK, COLOPHON, TEAMS_EARLY_STANDFIRST } = await import(
   join(here, "..", "content", "copy.ts")
 );
 
@@ -83,8 +83,6 @@ field("line when fixtures are unannounced", HOME.deadlineNoFixtures);
 field("about — heading", HOME.about.heading);
 HOME.about.body.forEach((paragraph, index) => field(`about — paragraph ${index + 1}`, paragraph));
 field("index heading", HOME.indexHeading);
-field("coming soon — heading", HOME.comingSoon.heading);
-field("coming soon — body", HOME.comingSoon.body);
 
 out.push("## The Scout — the three shelves");
 out.push("");
@@ -92,6 +90,20 @@ for (const [key, band] of Object.entries(SCOUT_BANDS)) {
   field(`${key} — title`, band.title);
   field(`${key} — blurb`, band.blurb);
 }
+
+out.push("## Luck — below the header");
+out.push("");
+for (const key of ["over", "under", "teams"]) {
+  field(`${key} — title`, LUCK[key].title);
+  field(`${key} — blurb`, LUCK[key].blurb);
+}
+field("teams — standout line", LUCK.teams.standout);
+field("recent view unavailable", LUCK.recentUnavailable);
+field("empty state", LUCK.empty);
+field("chart — title", LUCK.chart.title);
+field("chart — caption", LUCK.chart.caption);
+field("how this works — title", LUCK.methodTitle);
+for (const section of LUCK.method) field(`how this works — ${section.heading}`, section.body);
 
 out.push("## Footer");
 out.push("");

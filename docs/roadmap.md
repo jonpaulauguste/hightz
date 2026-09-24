@@ -58,7 +58,7 @@
 
 ## Phase 6 — Web app (3-4 weeks)
 - [x] Next.js project setup with TypeScript
-- [x] Player database table (sortable, filterable) — predictions column pending a model
+- [x] Player database table (sortable, filterable) — predictions column from the Scout
 - [x] Connect your team by ID + mini-league list
 - [x] Price watch (ownership/transfer pressure)
 - [ ] Squad planner with drag-and-drop
@@ -69,7 +69,7 @@
 
 ## Phase 7 — Polish and deploy (1-2 weeks)
 - [x] Schedule the data refresh with GitHub Actions (free)
-- [ ] Deploy frontend to Vercel Hobby (free)
+- [x] Deploy frontend to Vercel Hobby (free) — https://hightz-rgde-xi.vercel.app
 - [ ] Only if a live API is needed: FastAPI on Render free tier + Supabase Postgres
 - [ ] Write comprehensive README
 - [ ] Write project write-up for portfolio
