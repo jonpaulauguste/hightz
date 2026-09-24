@@ -71,6 +71,14 @@ const nextConfig: NextConfig = {
   // to advertise which release to look up known issues for.
   poweredByHeader: false,
 
+  // Player pages outside the prerendered few render on first visit, in a
+  // function that reads the exported JSON from disk (lib/data.ts). Name the
+  // files so the trace always ships them, rather than trusting it to follow
+  // a path built at runtime.
+  outputFileTracingIncludes: {
+    "/players/\\[id\\]": ["./data/**/*.json"],
+  },
+
   headers() {
     return Promise.resolve([{ source: "/:path*", headers: securityHeaders }]);
   },

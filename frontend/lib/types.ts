@@ -534,3 +534,46 @@ export interface TeamForm {
   /** Keyed by club short name. */
   teams: Record<string, ClubForm>;
 }
+
+/** One player's one match this season, as the pipeline exports it. */
+export interface PlayerGameweek {
+  player_id: number;
+  fixture_id: number;
+  round: number;
+  /** Opponent's team id (not short name). */
+  opponent_team: number;
+  was_home: number;
+  kickoff_time: string;
+  minutes: number;
+  total_points: number;
+  starts: number;
+  goals_scored: number;
+  assists: number;
+  clean_sheets: number;
+  goals_conceded: number;
+  bonus: number;
+  bps: number;
+  expected_goals: number;
+  expected_assists: number;
+  defensive_contribution: number;
+}
+
+/** Daily price (£m) and ownership (%) per player, aligned with `days`. */
+export interface PriceHistory {
+  days: string[];
+  players: Record<string, { price: Array<number | null>; own: Array<number | null> }>;
+}
+
+/** One player's attacking returns against the chances behind them. */
+export interface PlayerLuck {
+  minutes: number;
+  goals: number;
+  xg: number;
+  assists: number;
+  xa: number;
+  xaFpl: number;
+  points: number;
+  xPoints: number;
+  gap: number;
+  p: number;
+}

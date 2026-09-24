@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { MatchPitch } from "@/components/match/match-pitch";
+import { PlayerLink } from "@/components/player-link";
 import { PageFootnote } from "@/components/page-header";
 import { TeamForm } from "@/components/team-form";
 import { fill, LINEUPS, PAGES } from "@/content/copy";
@@ -251,7 +252,9 @@ function Picks({ side }: { side: LineupSide }) {
         {side.picks.map((pick) => (
           <li key={pick.id} className="flex items-center gap-2 text-sm">
             <PlayerPhoto playerCode={pick.code} name={pick.name} size={22} />
-            <span className="flex-1 truncate">{pick.name}</span>
+            <PlayerLink id={pick.id} className="flex-1 truncate">
+              {pick.name}
+            </PlayerLink>
             <span className="font-mono text-[0.625rem] text-faint">{pick.position}</span>
             <span className="w-10 text-right font-mono font-bold tabular-nums text-lime">{pick.xp.toFixed(1)}</span>
           </li>
@@ -275,12 +278,18 @@ function News({ side }: { side: LineupSide }) {
         <ul className="mt-1.5 space-y-1 text-sm leading-snug">
           {side.changes.map((change) => (
             <li key={change.out.id}>
-              <span className="text-flare">Out:</span> <span className="font-semibold">{change.out.name}</span>
+              <span className="text-flare">Out:</span>{" "}
+              <PlayerLink id={change.out.id} className="font-semibold">
+                {change.out.name}
+              </PlayerLink>
               <span className="text-faint"> — {change.reason}</span>
               {change.in && (
                 <>
                   <span className="text-faint"> → </span>
-                  <span className="text-lime">In:</span> <span className="font-semibold">{change.in.name}</span>
+                  <span className="text-lime">In:</span>{" "}
+                  <PlayerLink id={change.in.id} className="font-semibold">
+                    {change.in.name}
+                  </PlayerLink>
                   {change.why && <span className="text-faint"> ({change.why})</span>}
                 </>
               )}

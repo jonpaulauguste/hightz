@@ -14,7 +14,7 @@
  * hydrate, and they carry almost no JavaScript.
  *
  * URL patterns verified against the live CDN on 2026-08-18:
- *   badges  /premierleague/badges/70/t{team.code}.png
+ *   badges  /premierleague/badges/{70,100}/t{team.code}.png (100 checked 2026-09-24)
  *   photos  /premierleague/photos/players/110x140/p{player.code}.png
  * Note both key off `code`, not `id`. Using `id` returns 403.
  */
@@ -39,7 +39,8 @@ export function Badge({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`${CDN}/badges/70/t${teamCode}.png`}
+      // 70px covers every small badge on a 2x screen; bigger ones take 100px.
+      src={`${CDN}/badges/${size > 35 ? 100 : 70}/t${teamCode}.png`}
       alt=""
       aria-hidden
       width={size}

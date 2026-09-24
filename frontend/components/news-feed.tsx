@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import { clubColours } from "@/lib/club-colours";
 import { longDate, time, ukZoneLabel } from "@/lib/format";
 import { type NewsItem, type NewsKind, buildFeed, groupByDay, newsLabel, newsTone } from "@/lib/news";
@@ -60,7 +61,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
             <h3 className="font-display font-semibold tracking-tight truncate">
-              {player.web_name}
+              <PlayerLink id={player.id}>{player.web_name}</PlayerLink>
             </h3>
             <span
               className={`shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.12em] ${newsTone(item.kind)}`}

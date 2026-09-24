@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Badge } from "@/components/crest";
 import { FixtureList } from "@/components/fixture-list";
+import { PlayerLink } from "@/components/player-link";
 import { TeamForm } from "@/components/team-form";
 import { fdrStyle } from "@/lib/fdr";
 import {
@@ -84,11 +86,14 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
         <span aria-hidden>←</span> All teams
       </Link>
 
-      <header className="mt-8 max-w-3xl">
-        <div className="kicker">{team.short_name}</div>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
-          {team.name}
-        </h1>
+      <header className="mt-8 flex max-w-3xl items-center gap-5 sm:gap-7">
+        <Badge teamCode={team.code} team={team.short_name} size={80} />
+        <div className="min-w-0">
+          <div className="kicker">{team.short_name}</div>
+          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95]">
+            {team.name}
+          </h1>
+        </div>
       </header>
 
       <div className="mt-10 rule pt-4 flex flex-wrap gap-x-10 gap-y-4">
@@ -224,9 +229,9 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
                   className="flex items-baseline gap-3 py-2.5 border-b border-line"
                 >
                   <span className="font-mono text-xs text-faint tabular-nums w-4">{i + 1}</span>
-                  <span className="font-display font-semibold text-sm tracking-tight flex-1">
+                  <PlayerLink id={player.id} className="font-display font-semibold text-sm tracking-tight flex-1">
                     {player.web_name}
-                  </span>
+                  </PlayerLink>
                   <span className="font-mono text-xs text-faint">{player.position}</span>
                   <span className="font-mono text-sm font-bold tabular-nums">
                     {player.total_points}
@@ -263,7 +268,7 @@ function PlayerRow({ player }: { player: Player }) {
   return (
     <li className="grid grid-cols-[1fr_auto_auto_auto] items-baseline gap-4 py-2 border-b border-line last:border-0 hover:bg-ink-raised transition-colors">
       <span className="font-display font-semibold text-sm tracking-tight truncate">
-        {player.web_name}
+        <PlayerLink id={player.id}>{player.web_name}</PlayerLink>
         {player.status !== "a" && (
           <span
             title={player.news || "Unavailable"}

@@ -13,6 +13,9 @@ import type {
   Captain,
   Eo,
   Lineups,
+  PlayerGameweek,
+  PlayerLuck,
+  PriceHistory,
   TeamForm,
   Fixture,
   Gameweek,
@@ -45,6 +48,9 @@ export const getCaptain = (): Captain => read<Captain>("captain");
 export const getEo = (): Eo => read<Eo>("eo");
 export const getLineups = (): Lineups => read<Lineups>("lineups");
 export const getTeamForm = (): TeamForm => read<TeamForm>("team_form");
+export const getPlayerGameweeks = (): PlayerGameweek[] => read<PlayerGameweek[]>("player_gameweeks");
+export const getPriceHistory = (): PriceHistory => read<PriceHistory>("price_history");
+export const getPlayerLuck = (): Record<string, PlayerLuck> => read<Record<string, PlayerLuck>>("player_luck");
 
 /** Finished gameweeks this season — 0 before a ball is kicked. */
 export function gameweeksPlayed(): number {

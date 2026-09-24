@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import { fill, OWNERSHIP } from "@/content/copy";
 import { bandForRank, type Exposure, exposure, extremes } from "@/lib/eo";
 import type { Eo, EoPlayerInfo } from "@/lib/types";
@@ -154,7 +155,9 @@ export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[
                     <th scope="row" className="py-2 pr-4 border-b border-line text-left">
                       <span className="flex items-center gap-2">
                         <Badge teamCode={player?.teamCode} team={player?.team ?? ""} size={14} />
-                        <span className="font-display text-sm font-semibold tracking-tight">{player?.name ?? `#${row.id}`}</span>
+                        <PlayerLink id={row.id} className="font-display text-sm font-semibold tracking-tight">
+                          {player?.name ?? `#${row.id}`}
+                        </PlayerLink>
                         <span className="font-mono text-[0.625rem] text-faint">
                           {player?.team} · {player?.position}
                         </span>
@@ -233,7 +236,9 @@ function ExposureList({
           return (
             <li key={row.id} className="flex items-baseline justify-between gap-3 border-b border-line py-2 text-sm">
               <span className="min-w-0 truncate">
-                <span className="font-semibold">{player?.name ?? `#${row.id}`}</span>
+                <PlayerLink id={row.id} className="font-semibold">
+                  {player?.name ?? `#${row.id}`}
+                </PlayerLink>
                 <span className="ml-2 font-mono text-[0.625rem] text-faint">
                   {player?.team} · you {row.mine.toFixed(0)}% · them {row.eo.toFixed(0)}%
                 </span>

@@ -1,4 +1,5 @@
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import type { LineupPlayer, LineupSide, Position } from "@/lib/types";
 
 const LINES: Position[] = ["GKP", "DEF", "MID", "FWD"];
@@ -71,8 +72,10 @@ function ring(p: number): string {
 
 function Marker({ player }: { player: LineupPlayer }) {
   return (
-    <div
-      className="flex w-[3.6rem] flex-col items-center md:w-[5.5rem]"
+    <PlayerLink
+      id={player.id}
+      plain
+      className="group flex w-[3.6rem] flex-col items-center md:w-[5.5rem]"
       title={player.news || `${Math.round(player.p * 100)}% likely to start`}
     >
       <span className={`relative block size-9 overflow-hidden rounded-full bg-ink ring-2 md:size-11 ${ring(player.p)}`}>
@@ -81,10 +84,10 @@ function Marker({ player }: { player: LineupPlayer }) {
           <span aria-label="Flagged" className="absolute right-0.5 top-0.5 size-2 rounded-full bg-flare ring-1 ring-ink" />
         )}
       </span>
-      <span className="mt-1 max-w-full truncate rounded-sm bg-ink/80 px-1 text-[0.625rem] font-semibold md:text-xs">
+      <span className="mt-1 max-w-full truncate rounded-sm bg-ink/80 px-1 text-[0.625rem] font-semibold decoration-lime/70 underline-offset-2 group-hover:underline md:text-xs">
         {player.name}
       </span>
       <span className="font-mono text-[0.5625rem] tabular-nums text-white/70">{Math.round(player.p * 100)}%</span>
-    </div>
+    </PlayerLink>
   );
 }

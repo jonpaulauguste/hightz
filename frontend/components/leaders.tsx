@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import { applySeasonTotals } from "@/lib/season";
 import type { Player, Position } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
@@ -168,9 +169,9 @@ export function Leaders({ players }: { players: Player[] }) {
                   <PlayerPhoto playerCode={player.code} name={player.web_name} size={26} />
 
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display font-semibold text-sm tracking-tight truncate">
+                    <PlayerLink id={player.id} className="block font-display font-semibold text-sm tracking-tight truncate">
                       {player.web_name}
-                    </span>
+                    </PlayerLink>
                     <span className="flex items-center gap-1 font-mono text-[0.625rem] text-faint">
                       <Badge teamCode={player.team_code} team={player.team} size={11} />
                       {player.team} · {player.position}

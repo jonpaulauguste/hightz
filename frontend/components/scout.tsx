@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import { SCOUT_BANDS } from "@/content/copy";
 import { clubColours } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
@@ -134,7 +135,9 @@ function PickCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
         <PlayerPhoto playerCode={pick.code} name={pick.name} size={40} />
 
         <div className="min-w-0 flex-1">
-          <h3 className="font-display font-semibold tracking-tight truncate">{pick.name}</h3>
+          <h3 className="font-display font-semibold tracking-tight truncate">
+            <PlayerLink id={pick.id}>{pick.name}</PlayerLink>
+          </h3>
           <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
             <Badge teamCode={pick.teamCode} team={pick.team} size={12} />
             {pick.team} · {pick.position} · £{pick.price.toFixed(1)}m · {pick.ownership.toFixed(1)}%

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PAGES } from "@/content/copy";
 import { PageHeader } from "@/components/page-header";
+import { PlayerLink } from "@/components/player-link";
 
 import { longDate, time, ukZoneLabel } from "@/lib/format";
 import { getPriceWatch } from "@/lib/data";
@@ -136,9 +137,9 @@ function MoverTable({
           {movers.map((m) => (
             <tr key={m.id} className="hover:bg-ink-raised transition-colors">
               <th scope="row" className="text-left py-2 border-b border-line">
-                <span className="font-display font-semibold text-sm tracking-tight">
+                <PlayerLink id={m.id} className="font-display font-semibold text-sm tracking-tight">
                   {m.web_name}
-                </span>
+                </PlayerLink>
                 <span className="ml-2 font-mono text-[0.625rem] text-faint">
                   {m.team} · {m.position} · £{m.price.toFixed(1)}
                 </span>

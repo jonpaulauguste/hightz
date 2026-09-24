@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/crest";
 import { LuckChart } from "@/components/luck-chart";
+import { PlayerLink } from "@/components/player-link";
 import { fill, LUCK } from "@/content/copy";
 import {
   breakdown,
@@ -224,7 +225,9 @@ function PlayerRow({
 
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display font-semibold tracking-tight truncate">{player.name}</h3>
+          <h3 className="font-display font-semibold tracking-tight truncate">
+            <PlayerLink id={player.id}>{player.name}</PlayerLink>
+          </h3>
           <span className="font-mono text-lg font-bold tabular-nums text-chalk leading-none">
             {signed(player.gap)}
             <span className="ml-1 text-[0.625rem] font-normal text-faint">pts</span>
