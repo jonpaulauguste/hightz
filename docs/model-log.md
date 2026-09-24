@@ -210,6 +210,78 @@ evidence — there isn't any — and is where most of the remaining gap sits.
 
 **Next step:** Replace the shrinkage estimate of P(60+) with the minutes model
 (Experiment 1), which has now proved itself out of sample and is exactly the
-term the scout's error is concentrated in. Also: the projection ignores FPL's
-injury flag (`chance_of_playing_next_round`); the live page should use it even
-though the replay cannot, since historical flags are not stored.
+term the scout's error is concentrated in. Note the replay is harsher than the
+live page: the page already hides any player not flagged available, and the
+replay cannot, because historical injury flags are not stored — some of the
+zero-minute picks would never have been shown.
+
+
+### Experiment 4 — Does luck run out?
+**Date:** 2026-09-23
+**Hypothesis:** A player scoring far more attacking points than his chances
+were worth (goals against xG, assists against xA, priced with the real
+scoring rules) is mostly lucky, and the gap will not persist. If that is true,
+his *expected* points should predict his next stretch better than his actual
+points, and the gap itself should predict nothing. The luck page makes this
+claim, so it has to survive a test first.
+
+**What changed:**
+- `src/features/luck.py`: per-player attacking gap, an exact tail probability
+  for "this many points from these chances" (goals ~ Poisson(xG), assists ~
+  Poisson(xA) independently, convolved on the points grid), and team clean
+  sheets against Σ e^−xGC per match, with the Poisson-binomial tail.
+- `src/models/luck_evidence.py`: consecutive six-gameweek windows within each
+  archive season, each player's first window beside his next (360+ minutes in
+  both), plus the same for teams.
+- Assists are rescaled before comparison. FPL gives **1.387 assists per 1.0 xA**
+  (1.36-1.42 in every season), against a goals-to-xG ratio of about 1.0, so raw
+  xA makes nearly every player look lucky.
+
+**Results** (1,952 player window pairs, 340 team pairs, 2022-23 to 2025-26):
+
+| | correlation with next window's points/90 |
+|---|---|
+| actual points/90 | 0.353 |
+| **expected points/90** | **0.393** |
+| gap/90 → next gap/90 | **0.029** |
+
+Least squares, next points/90 on xPoints/90 and gap/90: xPoints 0.475, gap
+**+0.001 ± 0.047**. The gap carries over at 0% of the weight of genuine
+chances, with a 95% interval of about ±19%.
+
+By tenth of luck: the luckiest scored 6.31/90 with chances worth 4.79, then
+scored 4.23. The unluckiest scored 3.25 with chances worth 4.47, then scored
+4.18. Both ends land back on their expected points — and slightly below, which
+is ordinary regression to the mean acting on everything.
+
+Teams: expected clean sheets predict the next window's clean-sheet rate better
+than actual ones (0.293 against 0.221); the clean-sheet gap persists weakly
+(0.124).
+
+**What I learned:** The first run of this test said about 60% of the gap fades
+and 40% persists. That was wrong, and the reason is worth remembering: the
+first 14 gameweeks of 2022-23 have **no xG or xA at all** — the columns exist
+and hold zero. Every goal in those weeks read as a goal from nothing, the
+luckiest finishing in history, and because the same players scored in
+consecutive windows it looked like persistent luck. Measured the same way
+(attacking returns only), dropping gameweeks where the whole league's xG sums
+to zero takes the persistence from 0.194 to 0.029 — the first run's 0.285 also
+counted clean sheets, which are now measured per team. A zero that means
+"missing" is the most dangerous value in a dataset.
+
+Also: at five gameweeks into 2026-27, 9 of 175 qualifying players are at 1 in
+20 or rarer on the lucky side — almost exactly the 9 that chance alone would
+produce. The page says so rather than presenting nine proven finishers.
+
+And one piece of applied maths that shows up in the data: Ipswich rank 20th
+for expected goals conceded per match but were still "owed" 1.7 clean sheets,
+because one 5.15-xGC thrashing inflates the average while their other four
+matches were each close to a coin flip. e^−x is convex, so the average of the
+probabilities is not the probability of the average (Jensen's inequality) —
+which is why expected clean sheets are summed match by match.
+
+**Next step:** The tail probability treats each player's run of matches as
+one Poisson; per-shot data would make it a Poisson-binomial and slightly
+narrower. And the same window-pair design would test whether *team* attacking
+luck (goals against xG) regresses — likely, and it would feed the scout's team
+strength directly.

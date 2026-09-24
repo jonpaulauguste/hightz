@@ -186,3 +186,21 @@ the second. Keying on the fixture keeps both rows, which is correct.
 and friends are usually better model features than raw season totals, because a
 total punishes a player for having played fewer minutes rather than for playing
 worse. Use them alongside a minutes-reliability feature, not instead of one.
+
+## Export: `luck.json`
+
+Written by `python -m scripts.luck export`; read by the luck page. Two views,
+`season` and `recent` (the last six finished gameweeks). Outfield players with
+270+ minutes only, and only the ten furthest above and below expectation per
+position — the page never needs the rest.
+
+| Field | Meaning |
+|---|---|
+| `points` | Points from goals and assists only, with positional goal values |
+| `xPoints` | The same, from xG and rescaled xA |
+| `xa` / `xaFpl` | Expected assists as published / scaled by `assistRatio` (FPL assists per xA, measured on the archive) |
+| `gap` | `points − xPoints` |
+| `p` | Tail probability in the direction of the gap: the chance of doing at least this well (or badly) from these chances |
+| `teams[].xCleanSheets` | Σ e^−xGC over matches — computed per match, never from the average |
+| `teams[].rank*` | League ranks per match played, 1 = best; ties share the lower rank |
+| `evidence` | Copied from `luck_evidence.json`, the committed history test (see model-log Experiment 4) |
