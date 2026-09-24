@@ -102,6 +102,35 @@ The snapshot *frequency* is deliberately unchanged. The problem was never how
 often data is collected — that data is irreplaceable — but that collecting it
 also meant republishing the site.
 
+### Player pages: build the few, render the rest on demand
+
+**Decided 2026-09-24.** There is a page per player, 667 of them. Prerendered,
+each cost about 330KB of output (the HTML, the React payload for client
+navigation, and the router's per-segment prefetch files), which came to 219MB
+a deploy. At two deploys a day that alone would fill the 10GB above within
+weeks.
+
+So `generateStaticParams` returns only the thirty most-owned players, and the
+rest use the documented "subset of paths at build time" pattern: rendered by a
+function on the first visit, then served from the cache. Nothing needs
+revalidating because the data only changes with a new deploy, which starts a
+fresh cache. The function reads the exported JSON from disk, so
+`next.config.ts` names those files in `outputFileTracingIncludes` rather than
+trusting the tracer to follow a path built at runtime.
+
+| | All 667 prerendered | 30 prerendered, rest on demand |
+|---|---|---|
+| Output per deploy | 219MB | 7.3MB |
+| Build time (local) | 30s | 7s |
+| First visit to a rare player | instant | ~150ms render, then cached |
+| Free-tier usage | deploy storage | a function call per rare player per deploy |
+
+Player names across the site link to these pages through `PlayerLink`, which
+prefetches on hover, focus or touch instead of on sight. A club squad puts 34
+names on screen, and viewport prefetching would fetch 34 pages nobody asked
+for; hover gives the fetch a head start of a few hundred milliseconds, and a
+click lands in under 100ms.
+
 ### Proposed: move changing data out of the deployment
 
 Not built yet; recorded so the decision is made on purpose rather than drifted

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PlayerLink } from "@/components/player-link";
 import { CAPTAIN, fill, PAGES } from "@/content/copy";
 import { evidenceValues, outcomes, pct, recordTotals } from "@/lib/captain";
 import { clubColours } from "@/lib/club-colours";
@@ -68,9 +69,9 @@ export default function CaptainPage() {
                     {more.map((option) => (
                       <tr key={option.id} className="hover:bg-ink-raised transition-colors">
                         <th scope="row" className="text-left py-2 pr-4 border-b border-line">
-                          <span className="font-display font-semibold text-sm tracking-tight">
+                          <PlayerLink id={option.id} className="font-display font-semibold text-sm tracking-tight">
                             {option.name}
-                          </span>
+                          </PlayerLink>
                           <span className="ml-2 font-mono text-[0.625rem] text-faint">
                             {option.team} · {option.position}
                           </span>
@@ -151,7 +152,9 @@ function OptionCard({ option, rank, haul }: { option: CaptainOption; rank: numbe
         </span>
         <PlayerPhoto playerCode={option.code} name={option.name} size={44} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-lg font-semibold tracking-tight truncate">{option.name}</h3>
+          <h3 className="font-display text-lg font-semibold tracking-tight truncate">
+            <PlayerLink id={option.id}>{option.name}</PlayerLink>
+          </h3>
           <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
             <Badge teamCode={option.teamCode} team={option.team} size={12} />
             {option.team} · {option.position} · £{option.price.toFixed(1)}m · {option.ownership.toFixed(1)}%

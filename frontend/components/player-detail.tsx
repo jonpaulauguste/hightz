@@ -97,12 +97,14 @@ export function PlayerDetail({
             </div>
           )}
 
-          <Link
-            href={`/compare?position=${player.position}`}
-            className="link-rule mt-5 inline-flex text-xs text-dim"
-          >
-            Compare with someone <span aria-hidden>→</span>
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            <Link href={`/players/${player.id}`} className="link-rule text-xs text-chalk">
+              Full profile <span aria-hidden>→</span>
+            </Link>
+            <Link href={`/compare?position=${player.position}`} className="link-rule text-xs text-dim">
+              Compare with someone <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
 
         {/* Percentile bars — the part a table cannot show. */}

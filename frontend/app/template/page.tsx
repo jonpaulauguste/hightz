@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PlayerPhoto } from "@/components/crest";
+import { PlayerLink } from "@/components/player-link";
 import { PageFootnote, PageHeader } from "@/components/page-header";
 import { fill, PAGES } from "@/content/copy";
 import { getEo, getPlayers } from "@/lib/data";
@@ -88,7 +89,7 @@ function Card({ player, stat, captain }: { player: Player; stat: EoPlayer | unde
         <PlayerPhoto playerCode={player.code} name={player.web_name} size={52} />
       </div>
       <div className="truncate border-t border-white/10 bg-ink px-1 py-1 text-center text-[0.6875rem] font-semibold text-chalk">
-        {player.web_name}
+        <PlayerLink id={player.id}>{player.web_name}</PlayerLink>
       </div>
       <div className="flex items-baseline justify-between gap-1 bg-ink px-1.5 pb-1 font-mono tabular-nums">
         <span className="text-[0.5625rem] text-faint">EO</span>

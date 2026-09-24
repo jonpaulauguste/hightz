@@ -1,6 +1,7 @@
 "use client";
 
 import { comparisonColours } from "@/lib/club-colours";
+import { PlayerLink } from "@/components/player-link";
 import { evidenceMinutes } from "@/lib/blend";
 import {
   MIN_MINUTES_FOR_RANKING,
@@ -196,9 +197,9 @@ export function PlayerRadar({
                           strokeDasharray={DASHES[seriesIndex % DASHES.length]}
                         />
                       </svg>
-                      <span className="font-display font-semibold text-sm tracking-tight">
+                      <PlayerLink id={player.id} className="font-display font-semibold text-sm tracking-tight">
                         {player.web_name}
-                      </span>
+                      </PlayerLink>
                     </span>
                   </th>
                 ))}

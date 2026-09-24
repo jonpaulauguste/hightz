@@ -464,6 +464,21 @@ export const LINEUPS = {
   empty: "No fixtures to predict yet. They appear once the next gameweek is scheduled.",
 };
 
+/** Player pages. Labels live with the page; this is the prose. */
+export const PLAYER = {
+  next: "The Scout's expected points for each of his next ten gameweeks.",
+  season: "Every match this season.",
+  luck: "Points from his goals and assists, against what his chances were worth.",
+  // {oneIn} — how rarely chance alone would produce his returns.
+  luckUnusual: "Returns like these from chances like his come about 1 time in {oneIn}.",
+  luckOrdinary: "Nothing unusual: returns like these come along often from chances like his.",
+  percentiles:
+    "Against other {position}s with 450+ minutes. The bar is the percentile; the number is the real value.",
+  ownership: "Effective ownership counts a start once and a captaincy twice.",
+  price: "One point a day, from the price snapshots taken every three hours.",
+  empty: "No minutes this season yet.",
+};
+
 /** The footer. */
 export const COLOPHON = {
   blurb:
