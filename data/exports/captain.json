@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-24T13:18:51.210627+00:00",
+ "generated_at": "2026-09-24T13:53:13.025193+00:00",
  "gameweek": 6,
  "haulLine": 10,
  "options": [
@@ -12,17 +12,17 @@
    "position": "FWD",
    "price": 15.6,
    "ownership": 73.7,
-   "xp": 6.71,
-   "pHaul": 0.208,
-   "pBlank": 0.327,
+   "xp": 6.28,
+   "pHaul": 0.168,
+   "pBlank": 0.352,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "LIV",
      "isHome": false,
      "difficulty": 4,
-     "teamGoals": 2.0,
-     "cleanSheet": 0.2
+     "teamGoals": 1.73,
+     "cleanSheet": 0.21
     }
    ],
    "p60": 0.96,
@@ -38,17 +38,17 @@
    "position": "MID",
    "price": 9.5,
    "ownership": 13.6,
-   "xp": 6.09,
-   "pHaul": 0.195,
-   "pBlank": 0.29,
+   "xp": 5.78,
+   "pHaul": 0.178,
+   "pBlank": 0.329,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "LEE",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 1.87,
-     "cleanSheet": 0.44
+     "teamGoals": 1.73,
+     "cleanSheet": 0.35
     }
    ],
    "p60": 0.88,
@@ -64,17 +64,17 @@
    "position": "MID",
    "price": 11.9,
    "ownership": 38.6,
-   "xp": 5.71,
-   "pHaul": 0.177,
-   "pBlank": 0.268,
+   "xp": 5.67,
+   "pHaul": 0.17,
+   "pBlank": 0.28,
    "p90": 12.0,
    "fixtures": [
     {
      "opponent": "TOT",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.56,
-     "cleanSheet": 0.38
+     "teamGoals": 1.57,
+     "cleanSheet": 0.33
     }
    ],
    "p60": 0.97,
@@ -90,21 +90,73 @@
    "position": "MID",
    "price": 6.1,
    "ownership": 6.7,
-   "xp": 5.56,
-   "pHaul": 0.181,
-   "pBlank": 0.307,
+   "xp": 5.37,
+   "pHaul": 0.178,
+   "pBlank": 0.323,
    "p90": 11.0,
    "fixtures": [
     {
      "opponent": "CHE",
      "isHome": false,
      "difficulty": 4,
-     "teamGoals": 1.65,
-     "cleanSheet": 0.29
+     "teamGoals": 1.52,
+     "cleanSheet": 0.26
     }
    ],
    "p60": 0.93,
    "xg90": 0.33,
+   "xa90": 0.17
+  },
+  {
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "MID",
+   "price": 8.0,
+   "ownership": 15.7,
+   "xp": 5.19,
+   "pHaul": 0.126,
+   "pBlank": 0.37,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.6,
+     "cleanSheet": 0.23
+    }
+   ],
+   "p60": 0.97,
+   "xg90": 0.31,
+   "xa90": 0.18
+  },
+  {
+   "id": 427,
+   "code": 446008,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 7.9,
+   "ownership": 20.7,
+   "xp": 5.1,
+   "pHaul": 0.105,
+   "pBlank": 0.37,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "TOT",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.57,
+     "cleanSheet": 0.33
+    }
+   ],
+   "p60": 0.93,
+   "xg90": 0.51,
    "xa90": 0.17
   },
   {
@@ -116,48 +168,22 @@
    "position": "DEF",
    "price": 8.0,
    "ownership": 22.8,
-   "xp": 5.5,
-   "pHaul": 0.115,
-   "pBlank": 0.276,
+   "xp": 5.04,
+   "pHaul": 0.104,
+   "pBlank": 0.32,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "LEE",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 1.87,
-     "cleanSheet": 0.44
+     "teamGoals": 1.73,
+     "cleanSheet": 0.35
     }
    ],
    "p60": 0.94,
    "xg90": 0.1,
    "xa90": 0.05
-  },
-  {
-   "id": 480,
-   "code": 222531,
-   "name": "Gibbs-White",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "MID",
-   "price": 8.0,
-   "ownership": 15.7,
-   "xp": 5.44,
-   "pHaul": 0.14,
-   "pBlank": 0.356,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.77,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.97,
-   "xg90": 0.31,
-   "xa90": 0.18
   },
   {
    "id": 229,
@@ -168,17 +194,17 @@
    "position": "DEF",
    "price": 6.1,
    "ownership": 16.0,
-   "xp": 5.16,
-   "pHaul": 0.06,
-   "pBlank": 0.218,
+   "xp": 4.92,
+   "pHaul": 0.057,
+   "pBlank": 0.24,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.36,
-     "cleanSheet": 0.32
+     "teamGoals": 1.35,
+     "cleanSheet": 0.27
     }
    ],
    "p60": 0.97,
@@ -186,89 +212,63 @@
    "xa90": 0.03
   },
   {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
+   "id": 542,
+   "code": 484420,
+   "name": "E.Le F\u00e9e",
+   "team": "SUN",
+   "teamCode": 56,
    "position": "MID",
-   "price": 7.9,
-   "ownership": 20.7,
-   "xp": 5.13,
-   "pHaul": 0.107,
-   "pBlank": 0.35,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "TOT",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.56,
-     "cleanSheet": 0.38
-    }
-   ],
-   "p60": 0.93,
-   "xg90": 0.51,
-   "xa90": 0.17
-  },
-  {
-   "id": 106,
-   "code": 502500,
-   "name": "Thiago",
-   "team": "BRE",
-   "teamCode": 94,
-   "position": "FWD",
-   "price": 7.8,
-   "ownership": 9.0,
-   "xp": 4.88,
-   "pHaul": 0.141,
-   "pBlank": 0.488,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "AVL",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.82,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.97,
-   "xg90": 0.6,
-   "xa90": 0.04
-  },
-  {
-   "id": 94,
-   "code": 513418,
-   "name": "Schade",
-   "team": "BRE",
-   "teamCode": 94,
-   "position": "MID",
-   "price": 6.2,
-   "ownership": 11.0,
-   "xp": 4.8,
-   "pHaul": 0.1,
-   "pBlank": 0.431,
+   "price": 5.7,
+   "ownership": 3.4,
+   "xp": 4.68,
+   "pHaul": 0.093,
+   "pBlank": 0.43,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "AVL",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.82,
-     "cleanSheet": 0.23
+     "opponent": "BHA",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.61,
+     "cleanSheet": 0.18
     }
    ],
-   "p60": 0.94,
-   "xg90": 0.35,
-   "xa90": 0.07
+   "p60": 0.95,
+   "xg90": 0.28,
+   "xa90": 0.23
+  },
+  {
+   "id": 69,
+   "code": 503139,
+   "name": "Scott",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "MID",
+   "price": 6.1,
+   "ownership": 5.7,
+   "xp": 4.67,
+   "pHaul": 0.094,
+   "pBlank": 0.229,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": false,
+     "difficulty": 4,
+     "teamGoals": 1.52,
+     "cleanSheet": 0.26
+    }
+   ],
+   "p60": 0.95,
+   "xg90": 0.12,
+   "xa90": 0.09
   }
  ],
  "record": [
   {
    "round": 1,
-   "pick": "Senesi",
-   "pickPoints": 3,
+   "pick": "Haaland",
+   "pickPoints": 2,
    "crowd": "Haaland",
    "crowdPoints": 2,
    "best": "De Cuyper",
@@ -294,8 +294,8 @@
   },
   {
    "round": 4,
-   "pick": "Haaland",
-   "pickPoints": 9,
+   "pick": "B.Fernandes",
+   "pickPoints": 2,
    "crowd": "Haaland",
    "crowdPoints": 9,
    "best": "Gro\u00df",
@@ -320,50 +320,50 @@
   ],
   "gameweeks": 117,
   "mean": {
-   "scout": 6.96,
+   "scout": 6.89,
    "most_owned": 6.32,
    "top_scorer": 6.71,
    "best": 17.95
   },
-  "edge_over_most_owned": 0.63,
-  "edge_se": 0.51,
-  "scout_beats_most_owned": 0.308,
-  "most_owned_beats_scout": 0.214,
+  "edge_over_most_owned": 0.56,
+  "edge_se": 0.53,
+  "scout_beats_most_owned": 0.291,
+  "most_owned_beats_scout": 0.197,
   "calibration": [
    {
-    "predicted": 0.018,
-    "observed": 0.078,
-    "n": 204
+    "predicted": 0.028,
+    "observed": 0.087,
+    "n": 150
    },
    {
-    "predicted": 0.078,
-    "observed": 0.097,
-    "n": 546
+    "predicted": 0.077,
+    "observed": 0.107,
+    "n": 737
    },
    {
     "predicted": 0.121,
-    "observed": 0.153,
-    "n": 450
+    "observed": 0.173,
+    "n": 439
    },
    {
-    "predicted": 0.171,
-    "observed": 0.223,
-    "n": 220
+    "predicted": 0.173,
+    "observed": 0.207,
+    "n": 174
    },
    {
-    "predicted": 0.226,
-    "observed": 0.198,
-    "n": 111
+    "predicted": 0.222,
+    "observed": 0.2,
+    "n": 105
    },
    {
-    "predicted": 0.273,
-    "observed": 0.269,
-    "n": 78
+    "predicted": 0.272,
+    "observed": 0.288,
+    "n": 52
    },
    {
-    "predicted": 0.387,
-    "observed": 0.336,
-    "n": 146
+    "predicted": 0.382,
+    "observed": 0.398,
+    "n": 98
    }
   ]
  }
