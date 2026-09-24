@@ -50,17 +50,17 @@
   --color-rise: #2fd97a;
   --color-caution: #ff8a3d;
 
-  /* Fixture difficulty ramp, 1 (easiest) to 5 (hardest). Diverging: green
-     for easy, red for hard, grey in the middle. On a dark ground lightness
-     reads as loudness, so the ends are the most saturated and the inner
-     steps are muted towards the grey — the eye lands on a run of vivid green
-     or vivid red, not on every chip equally. Deliberately clear of the brand
-     lime, which the old step 2 sat right next to. */
+  /* Fixture difficulty ramp, 1 (easiest) to 5 (hardest). Green for easy,
+     grey in the middle, red for hard. The easiest is the most vivid green;
+     the hard end goes bright red, then a deep blood red for the hardest,
+     so a very hard fixture reads as heavier, not just louder. Kept clear of
+     pinks, which read as a different colour rather than a harder red, and
+     of the brand lime. */
   --color-fdr-1: #1ed760;
   --color-fdr-2: #5d9e72;
   --color-fdr-3: #3d4449;
-  --color-fdr-4: #b04a5e;
-  --color-fdr-5: #ff2d55;
+  --color-fdr-4: #e8261c;
+  --color-fdr-5: #8e0b16;
 
   /* The luck page's three series. Validated as a set against ink-raised
      with the dataviz palette checker (lightness band, chroma, colour-blind
