@@ -285,3 +285,80 @@ one Poisson; per-shot data would make it a Poisson-binomial and slightly
 narrower. And the same window-pair design would test whether *team* attacking
 luck (goals against xG) regresses — likely, and it would feed the scout's team
 strength directly.
+
+
+### Experiment 5 — Captaincy, and three bugs it found in the Scout
+**Date:** 2026-09-24
+**Hypothesis:** A captain should be chosen by expected points (doubling the
+highest mean maximises the expected return), but the page should also show
+each option's *shape* — how often he hauls, how often he blanks — which needs
+a points distribution, not a mean. Simulating each gameweek from the Scout's
+own ingredients should give one, and its average should reproduce the Scout.
+
+**What changed:**
+- `src/models/captain.py`: 20,000 simulated gameweeks per option. Clean sheet
+  and goals conceded share one draw of opposition goals; bonus follows goals
+  and assists and is scaled to the Scout's bonus rate; doubles are summed.
+- `scripts/captain.py`: back-test on four archive seasons, a calibration check
+  of haul chances, and a live record of this season's pick against FPL's
+  most-captained player.
+
+**The simulation found three bugs in the Scout.** Its mean disagreed with the
+Scout's xP by +7% for defenders, −3% for keepers and up to +8% for some
+midfielders, and each gap was a scoring rule applied to an average instead of
+an outcome:
+- Goals conceded cost a point per *complete* two: E[⌊G/2⌋], not E[G]/2.
+- Saves pay per complete three, likewise.
+- The defensive-contribution bar is cleared while playing:
+  P(60) × P(clear | plays), not P(clear) at a rate diluted by P(60).
+
+After the fixes the simulated mean matches the Scout within ~1% for every
+position — now a unit test. Historical backtest 4.67 → 4.65, within noise.
+
+**And a fourth, bigger one** — found because the captaincy page ranked Haaland
+outside the top five with P(60+) of 0.61 after starting every match.
+`load_current` labelled each match with the player's *current* club, so a
+summer signing's matches for his old side were filed under his new one. Man
+City appeared to have played nine matches in five gameweeks; every City
+regular looked to have missed four. The club now comes from the fixture.
+
+| live replay, 2026-27 | shortlist pts/pick | GW2-5 |
+|---|---|---|
+| before the club fix | 4.07 | 4.55 |
+| **after** | **4.39** | **4.89** |
+| points so far (naive) | 4.25 | 4.25 |
+| last season (naive) | 4.35 | 4.46 |
+
+**Results — captaincy back-test** (117 gameweeks, 2022-23 to 2025-26, points
+before the armband):
+
+| pick | mean |
+|---|---|
+| **Scout's top xP** | **6.96** |
+| season's top scorer so far | 6.71 |
+| most-owned player | 6.32 |
+| hindsight (best possible) | 17.95 |
+
+Paired edge over the most-owned player: **+0.63 ± 0.51** (1.2 SE) — a real
+but uncertain advantage, and the page says so.
+
+Haul calibration (10+ points): honest in the middle (predicted 8% / 12% / 17%
+→ observed 10% / 15% / 22%), overconfident on favourites (39% → 34%) and
+dismissive of long shots (2% → 8%). The simulation's tails are too thin: it
+has no penalties, no hat-trick bonus correlation beyond the rule, and treats
+rates as known rather than estimated.
+
+Live this season: the Scout's captain scored 33 across GW1-5 against 39 for
+the most-captained player. Three of the five weeks it picked the same player
+(Haaland); the gap is GW1 (prior-only, picked a defender) and GW3.
+
+**What I learned:** Building a second model on top of the first is one of the
+best tests of the first. The simulation had to agree with the Scout on the
+mean, and every place it did not was a rule the Scout had approximated. The
+club-labelling bug was older and worse, and the captaincy page surfaced it in
+one line because a ranking with Haaland missing looks wrong to any FPL player
+— domain sense is a test suite too.
+
+**Next step:** Recalibrate haul chances (isotonic regression, fitted
+leave-one-season-out on the back-test), and wire the minutes model into the
+Scout's P(60).

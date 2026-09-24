@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChartScatter,
   ClipboardList,
+  Crown,
   Dices,
   House,
   type LucideIcon,
@@ -51,6 +52,7 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     title: "Your team",
     items: [
       { href: "/scout", label: "Scout", icon: Telescope },
+      { href: "/captain", label: "Captain", icon: Crown },
       { href: "/planner", label: "Planner", icon: ClipboardList },
       { href: "/squad", label: "Squad", icon: Shirt },
       { href: "/leagues", label: "Leagues", icon: Trophy },
