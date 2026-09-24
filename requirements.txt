@@ -15,7 +15,9 @@ pydantic>=2.9.0
 jupyter>=1.0.0
 ipykernel>=6.29.0
 pytest>=8.3.0
-ruff>=0.6.0
+# Pinned exactly: formatting changes between ruff releases, and an unpinned
+# version let CI (0.16.8) and a laptop (0.16.3) disagree about the same file.
+ruff==0.16.8
 
 # Database
 # sqlite3 is built into Python — no install needed

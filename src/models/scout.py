@@ -197,9 +197,9 @@ def expected_points(players: pd.DataFrame, context: Context) -> pd.DataFrame:
     opponent_xg = regressed(frame["opponent_xg"], context.mean_team_xg)
     opponent_xgc = regressed(frame["opponent_xgc"], context.mean_team_xgc)
 
-    team_goals = (
-        team_xg * (opponent_xgc / context.mean_team_xgc).clip(0.4, 2.0) * home
-    ).clip(0.1, 5.0)
+    team_goals = (team_xg * (opponent_xgc / context.mean_team_xgc).clip(0.4, 2.0) * home).clip(
+        0.1, 5.0
+    )
     opponent_goals = (
         opponent_xg * (team_xgc / context.mean_team_xgc).clip(0.4, 2.0) * (1 / home)
     ).clip(0.1, 5.0)
