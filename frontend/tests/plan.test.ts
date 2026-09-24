@@ -284,6 +284,11 @@ describe("normalisePlan", () => {
     expect(restored.weeks).toEqual({ "7": { transfers: [], chip: null } });
   });
 
+  it("keeps a valid rank and drops a bad one", () => {
+    expect(normalisePlan({ ...plan, rank: 123456 }, byId).rank).toBe(123456);
+    expect(normalisePlan({ ...plan, rank: -5 }, byId).rank).toBeUndefined();
+  });
+
   it("starts empty from nothing", () => {
     expect(normalisePlan(null, byId).bank).toBe(100);
   });

@@ -25,7 +25,7 @@ export interface PicksResponse {
 }
 
 export interface EntryResponse {
-  entry: { name?: string; player_first_name?: string };
+  entry: { name?: string; summary_overall_rank?: number | null };
   history: {
     current: Array<HistoryWeek & { bank: number }>;
     chips: Array<{ name: string; event: number }>;
@@ -111,6 +111,7 @@ export async function importTeam(teamId: string, byId: Map<number, Player>): Pro
       freeTransfers: freeTransfersFromHistory(history.current, history.chips),
       usedChips: playedChips(history),
       weeks: {},
+      ...(entry.summary_overall_rank ? { rank: entry.summary_overall_rank } : {}),
     },
   };
 }

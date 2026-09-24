@@ -1,6 +1,6 @@
 "use client";
 
-import { shortDate } from "@/lib/format";
+import { dayMonth } from "@/lib/format";
 import { CHIP_LABELS, type WeekState } from "@/lib/plan";
 
 /**
@@ -32,7 +32,7 @@ export function Timeline({
             type="button"
             onClick={() => onSelect(index)}
             aria-pressed={selected}
-            className={`min-w-[5.25rem] flex-1 border px-2.5 py-2.5 text-left transition-colors ${
+            className={`min-w-[4.5rem] flex-1 border px-2 py-2 text-left transition-colors ${
               selected ? "border-lime bg-ink-raised" : "border-line hover:border-line-bright"
             }`}
           >
@@ -44,7 +44,7 @@ export function Timeline({
                 <span className="size-1.5 rounded-full bg-flare" aria-label="This week has a problem" />
               )}
             </div>
-            <div className="mt-1 font-mono text-xl font-bold tabular-nums leading-none">
+            <div className="mt-1 font-mono text-lg font-bold tabular-nums leading-none">
               {state.xp.toFixed(1)}
             </div>
             <div className="mt-1.5 font-mono text-[0.625rem] text-faint tabular-nums">
@@ -55,15 +55,15 @@ export function Timeline({
               {state.chip ? (
                 <span className="text-lime">{CHIP_LABELS[state.chip]}</span>
               ) : (
-                <span className="text-faint">{deadlines[index] ? shortDate(deadlines[index]) : ""}</span>
+                <span className="text-faint">{deadlines[index] ? dayMonth(deadlines[index]) : ""}</span>
               )}
             </div>
           </button>
         );
       })}
-      <div className="min-w-[4.75rem] border border-dashed border-line px-2.5 py-2.5">
+      <div className="min-w-[4.5rem] border border-dashed border-line px-2 py-2">
         <div className="font-mono text-xs text-faint">Total</div>
-        <div className="mt-1 font-mono text-xl font-bold tabular-nums leading-none text-lime">
+        <div className="mt-1 font-mono text-lg font-bold tabular-nums leading-none text-lime">
           {total.toFixed(1)}
         </div>
         <div className="mt-1.5 font-mono text-[0.625rem] text-faint">after hits</div>

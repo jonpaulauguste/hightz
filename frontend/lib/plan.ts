@@ -69,6 +69,8 @@ export interface Plan {
   usedChips: Array<{ name: ChipName; event: number }>;
   /** Keyed by gameweek id. */
   weeks: Record<string, WeekPlan>;
+  /** Overall rank when the team was loaded, for ownership near you. */
+  rank?: number;
 }
 
 export interface WeekState {
@@ -513,5 +515,7 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
     }
   }
 
-  return { base, bank, freeTransfers, usedChips, weeks };
+  const rank = isId(input.rank) ? input.rank : undefined;
+
+  return { base, bank, freeTransfers, usedChips, weeks, ...(rank ? { rank } : {}) };
 }

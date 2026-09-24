@@ -26,6 +26,11 @@ export function shortDate(iso: string): string {
   });
 }
 
+/** "21 Aug" — for columns too narrow for the weekday. */
+export function dayMonth(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { timeZone: UK, day: "numeric", month: "short" });
+}
+
 /** "Friday 21 August" */
 export function longDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-GB", {

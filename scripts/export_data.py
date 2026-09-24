@@ -100,8 +100,10 @@ def write_snapshot(conn: sqlite3.Connection) -> Path:
     return path
 
 
-# How many gameweeks ahead to project.
-PROJECTION_GAMEWEEKS = 5
+# How many gameweeks ahead to project. Ten, because a planner that sees five
+# weeks cannot plan a Wildcard or a run of fixtures, which is what it is for.
+# The players table sums only the first five.
+PROJECTION_GAMEWEEKS = 10
 
 
 def availability(player: pd.Series) -> float:
