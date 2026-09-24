@@ -9,6 +9,7 @@ import {
   Crown,
   Dices,
   House,
+  LayoutTemplate,
   ListOrdered,
   type LucideIcon,
   Medal,
@@ -65,6 +66,7 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     items: [
       { href: "/players", label: "Players", icon: Users },
       { href: "/luck", label: "Luck", icon: Dices },
+      { href: "/template", label: "Elite template", icon: LayoutTemplate },
       { href: "/ownership", label: "Ownership", icon: ChartPie },
       { href: "/compare", label: "Compare", icon: ArrowLeftRight },
       { href: "/explore", label: "Explore", icon: ChartScatter },

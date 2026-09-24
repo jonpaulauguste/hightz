@@ -17,7 +17,7 @@ export default function OwnershipPage() {
 
   // Only the players the page can show, and only what it shows of them —
   // not the whole player file, which every other page used to ship.
-  const wanted = new Set(eo.bands.flatMap((band) => [...band.template, ...band.players.map((p) => p.id)]));
+  const wanted = new Set(eo.bands.flatMap((band) => band.players.map((p) => p.id)));
   const info: EoPlayerInfo[] = getPlayers()
     .filter((player) => wanted.has(player.id))
     .map((player) => ({

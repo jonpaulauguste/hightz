@@ -3,7 +3,8 @@
  * is, and where a team's exposure differs from the managers around it.
  */
 
-import type { EoBand } from "./types";
+import { LEGAL_FORMATIONS } from "./squad";
+import type { EoBand, Position } from "./types";
 
 /** The band containing a rank, or the lowest band for anyone off the end. */
 export function bandForRank(rank: number, bands: EoBand[]): EoBand | undefined {
@@ -56,4 +57,38 @@ export function extremes(rows: Exposure[], limit: number): { threats: Exposure[]
     threats: rows.filter((r) => r.net < 0).sort((a, b) => a.net - b.net).slice(0, limit),
     differentials: rows.filter((r) => r.net > 0).sort((a, b) => b.net - a.net).slice(0, limit),
   };
+}
+
+/**
+ * The template's eleven: the most-started players in the template squad that
+ * fit a legal formation, the way an elite manager's own eleven is picked.
+ *
+ * @returns starters and bench, each as player ids.
+ */
+export function templateXI(
+  squad: number[],
+  positions: Map<number, Position>,
+  starting: Map<number, number>,
+): { starters: number[]; bench: number[] } {
+  const byPosition: Record<Position, number[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
+  for (const id of squad) {
+    const position = positions.get(id);
+    if (position) byPosition[position].push(id);
+  }
+  const score = (id: number) => starting.get(id) ?? 0;
+  for (const ids of Object.values(byPosition)) ids.sort((a, b) => score(b) - score(a));
+
+  let best: number[] = [];
+  let top = -1;
+  for (const shape of LEGAL_FORMATIONS) {
+    if ((Object.keys(shape) as Position[]).some((p) => byPosition[p].length < shape[p])) continue;
+    const ids = (Object.keys(shape) as Position[]).flatMap((p) => byPosition[p].slice(0, shape[p]));
+    const total = ids.reduce((sum, id) => sum + score(id), 0);
+    if (total > top) {
+      top = total;
+      best = ids;
+    }
+  }
+  const chosen = new Set(best);
+  return { starters: best, bench: squad.filter((id) => !chosen.has(id)) };
 }
