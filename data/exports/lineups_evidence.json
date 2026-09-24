@@ -1,4 +1,41 @@
 {
+ "odds": {
+  "matches": 991,
+  "brier": 0.6039,
+  "brierBaseline": 0.6481,
+  "skill": 0.0682,
+  "drawPredicted": 0.2357,
+  "drawObserved": 0.2432,
+  "cleanSheetPredicted": 0.2447,
+  "cleanSheetObserved": 0.2291,
+  "cleanSheetCalibration": [
+   {
+    "predicted": 0.152,
+    "observed": 0.133,
+    "n": 623
+   },
+   {
+    "predicted": 0.247,
+    "observed": 0.231,
+    "n": 858
+   },
+   {
+    "predicted": 0.338,
+    "observed": 0.33,
+    "n": 409
+   },
+   {
+    "predicted": 0.432,
+    "observed": 0.424,
+    "n": 85
+   },
+   {
+    "predicted": 0.521,
+    "observed": 0.286,
+    "n": 7
+   }
+  ]
+ },
  "seasons": [
   "2023-24",
   "2024-25",

@@ -362,3 +362,59 @@ one line because a ranking with Haaland missing looks wrong to any FPL player
 **Next step:** Recalibrate haul chances (isotonic regression, fitted
 leave-one-season-out on the back-test), and wire the minutes model into the
 Scout's P(60).
+
+
+### Experiment 6 — Match odds, and regressing team ratings to the mean
+**Date:** 2026-09-24
+**Hypothesis:** The scout already estimates each side's expected goals for
+every fixture. Treating goals as independent Poissons turns that pair into
+win/draw/loss, clean-sheet, both-teams-to-score and scoreline probabilities —
+the insights the lineups page needs — provided they are honest.
+
+**What changed:**
+- `src/models/match.py`: the scoreline grid (15 goals a side; at 10 the
+  truncation moved clean-sheet odds by 3e-5) and the odds read off it.
+- `scripts.lineups evidence`: every fixture of 2023-24 to 2025-26 predicted
+  from the matches before it, scored by Brier score against the naive
+  forecast (the same matches' home/draw/away rates), plus clean-sheet
+  calibration.
+- `TEAM_WEIGHT` in `src/models/scout.py`: each team's attack and defence
+  rating is pulled toward the league average before the two are multiplied.
+
+**Results** (991 matches):
+
+| TEAM_WEIGHT | Brier | skill vs naive | clean-sheet calibration error | scout shortlist (4 seasons) |
+|---|---|---|---|---|
+| 1.0 (before) | 0.6099 | 5.9% | 0.051 | 4.654 |
+| 0.8 | 0.6043 | 6.8% | 0.026 | 4.665 |
+| **0.6** | **0.6039** | **6.8%** | **0.016** | **4.695** |
+| 0.5 | 0.6062 | 6.5% | 0.017 | 4.662 |
+| 0.3 | 0.6167 | 4.8% | 0.022 | 4.561 |
+
+At 1.0 the odds were badly overconfident about strong defences: a predicted
+58% clean sheet came off 39% of the time. At 0.6 draws are 23.6% predicted
+against 24.3% observed (independent Poissons under-count draws slightly; the
+gap is small here), clean sheets 24.5% against 22.9%.
+
+Knock-on effects, all re-run: live shortlist this season 4.39 -> **4.67**
+(naive pickers 4.25 and 4.35); captain back-test 6.96 -> 6.89 points (within
+noise; edge over the most-owned player +0.56 ± 0.53); captain haul
+calibration's top bin 39% -> 34% observed became 38% -> 40%.
+
+**What I learned:** A six-match average of anything is an estimate, and an
+estimate should be shrunk toward what is typical before it is used —
+regression to the mean. Multiplying two unshrunk estimates (one team's attack
+by the other's defence) compounds their noise, which is exactly why the
+extremes were the worst-calibrated. One parameter fixed the match odds, the
+clean-sheet points in every defender's projection, and the captaincy odds,
+because they all run through the same number. The best value was the same on
+three different measures, which is the reassurance that it is not a fit to
+one of them.
+
+Also worth remembering: 6.8% Brier skill is modest. The model knows team
+quality from expected goals and nothing else — no injuries to key players,
+no motivation, no market. The page presents the odds as the model's, not as
+a bookmaker's.
+
+**Next step:** A Dixon-Coles correction for the draw shortfall, and a
+leave-one-season-out check of TEAM_WEIGHT.

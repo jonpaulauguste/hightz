@@ -65,6 +65,17 @@ SHRINK_MINUTES = 500
 HOME_ATTACK = 1.06
 AWAY_ATTACK = 0.94
 
+# How far to trust a team's recent attack and defence ratings over the league
+# average, before they are combined; 1.0 trusts them fully. Six-match ratings
+# are noisy, and multiplying one side's attack by the other's defence
+# compounds two extremes: at 1.0 a predicted 58% clean sheet came off 39% of
+# the time. Swept over 991 matches (2023-24 to 2025-26) — 0.6 was best on all
+# three measures at once: match-odds Brier 0.610 -> 0.604, clean-sheet
+# calibration error 0.051 -> 0.016, and the scout's own shortlist back-test
+# 4.654 -> 4.695. Anything from 0.5 to 0.8 is close, so this is not a
+# knife-edge fit. See model-log Experiment 6.
+TEAM_WEIGHT = 0.6
+
 
 @dataclass
 class Context:
@@ -176,13 +187,21 @@ def expected_points(players: pd.DataFrame, context: Context) -> pd.DataFrame:
     # the same quantity, so they are combined multiplicatively around the
     # league average rather than one being picked over the other.
     home = np.where(frame["is_home"].astype(bool), HOME_ATTACK, AWAY_ATTACK)
+
+    def regressed(rating: pd.Series, mean: float) -> pd.Series:
+        """A team rating pulled toward the league average by TEAM_WEIGHT."""
+        return mean + TEAM_WEIGHT * (rating - mean)
+
+    team_xg = regressed(frame["team_xg"], context.mean_team_xg)
+    team_xgc = regressed(frame["team_xgc"], context.mean_team_xgc)
+    opponent_xg = regressed(frame["opponent_xg"], context.mean_team_xg)
+    opponent_xgc = regressed(frame["opponent_xgc"], context.mean_team_xgc)
+
     team_goals = (
-        frame["team_xg"] * (frame["opponent_xgc"] / context.mean_team_xgc).clip(0.4, 2.0) * home
+        team_xg * (opponent_xgc / context.mean_team_xgc).clip(0.4, 2.0) * home
     ).clip(0.1, 5.0)
     opponent_goals = (
-        frame["opponent_xg"]
-        * (frame["team_xgc"] / context.mean_team_xgc).clip(0.4, 2.0)
-        * (1 / home)
+        opponent_xg * (team_xgc / context.mean_team_xgc).clip(0.4, 2.0) * (1 / home)
     ).clip(0.1, 5.0)
 
     frame["team_goals"] = team_goals
