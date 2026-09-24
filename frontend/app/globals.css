@@ -18,6 +18,11 @@
    No gradients anywhere. Every fill is flat.
    ========================================================================= */
 
+/* The desktop sidebar collapsed to an icon rail. The attribute is set on
+   <html> before first paint (app/layout.tsx), so styles keyed on it apply from
+   the first frame. Used as md:collapsed:* in components/sidebar.tsx. */
+@custom-variant collapsed (:where([data-sidebar="collapsed"]) &);
+
 @theme {
   /* Surfaces. Near-black with a cold cast, so the lime reads as light. */
   --color-ink: #08090a;

@@ -11,7 +11,8 @@ const isDev = process.env.NODE_ENV === "development";
  * dynamically. That would trade the entire static-first architecture for a
  * hardening measure whose main job is containing injected scripts, and this
  * app has no place to inject one: there is no user-generated HTML, no
- * `dangerouslySetInnerHTML`, and no database to poison. Everything else is
+ * `dangerouslySetInnerHTML` beyond one constant pre-paint script with no data
+ * in it (app/layout.tsx), and no database to poison. Everything else is
  * locked down properly.
  *
  * `img-src` names the Premier League asset host because badges and player
