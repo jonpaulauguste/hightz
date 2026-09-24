@@ -71,14 +71,24 @@ def sample_band(
     """Picks for a random sample of managers ranked inside one band."""
     picks: list[dict] = []
 
+    # Several thousand requests will meet the odd dropped connection. One
+    # failure skips one page or one manager; it must never cost the hour of
+    # sampling around it — the first full run died that way at ~90%.
     for page in sample_pages(band, total, rng):
-        standings = client.get(f"leagues-classic/{OVERALL_LEAGUE}/standings/?page_standings={page}")
+        try:
+            standings = client.get(
+                f"leagues-classic/{OVERALL_LEAGUE}/standings/?page_standings={page}"
+            )
+        except requests.RequestException as error:
+            logger.warning("skipping standings page %s: %s", page, error)
+            continue
         rows = standings["standings"]["results"]
         for entry in managers_from_page(rows, band, total, rng):
             try:
                 picks.append(client.get(f"entry/{entry}/event/{gameweek}/picks/"))
-            except requests.HTTPError as error:
-                # A manager who joined after this deadline has no picks for it.
+            except requests.RequestException as error:
+                # A manager who joined after this deadline has no picks for it;
+                # a timeout is just a timeout. Either way, one fewer in the sample.
                 logger.info("skipping entry %s: %s", entry, error)
 
     logger.info("%s: %d managers sampled", band.label, len(picks))
