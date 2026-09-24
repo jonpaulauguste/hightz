@@ -63,6 +63,11 @@ jobs:
         # this runner does not have. scripts.luck fails loudly without it.
         run: python -m scripts.luck export
 
+      - name: Rebuild the captaincy page
+        # captain_evidence.json is committed like priors.json: the back-test
+        # needs the archive. The live record and this week's options do not.
+        run: python -m scripts.captain export
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type {
+  Captain,
   Fixture,
   Gameweek,
   Luck,
@@ -37,6 +38,7 @@ export const getPriceWatch = (): PriceWatch => read<PriceWatch>("price_watch");
 export const getRules = (): Rules => read<Rules>("rules");
 export const getScout = (): Scout => read<Scout>("scout");
 export const getLuck = (): Luck => read<Luck>("luck");
+export const getCaptain = (): Captain => read<Captain>("captain");
 
 /** Finished gameweeks this season — 0 before a ball is kicked. */
 export function gameweeksPlayed(): number {

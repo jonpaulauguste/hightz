@@ -80,6 +80,20 @@ export const PAGES = {
       "Expected points are the goals and assists a player's chances were worth, scored with the real rules: a goal is 6 points to a defender, 5 to a midfielder and 4 to a forward, an assist 3. Keepers are left out — their points come from elsewhere. Players need {minMinutes} minutes to appear.",
   },
 
+  captain: {
+    title: "Captaincy — Hightz",
+    description:
+      "The five best captain options for the next gameweek, with how often each one hauls and how often he blanks.",
+    kicker: "Captaincy",
+    headline: "Who gets\nthe armband?",
+    // {gameweek} — the gameweek the options are for.
+    standfirst:
+      "The five best captains for Gameweek {gameweek}, ranked by expected points. Next to each: how often he hauls and how often he blanks — because two players with the same average can be very different bets, and the armband doubles whichever one you picked.",
+    // {gameweeks} {seasons} {scout} {owned} {topScorer} {edge} {se}
+    footnote:
+      "Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.",
+  },
+
   planner: {
     title: "Planner — Hightz",
     description:
@@ -338,6 +352,25 @@ export const LUCK = {
     caption:
       "Players grouped into tenths by how lucky their first six gameweeks were. Points per 90 minutes.",
   },
+};
+
+/** The captaincy page, below its header. */
+export const CAPTAIN = {
+  top: "The shortlist",
+  topBlurb: "Ranked by expected points. The bar shows how the week tends to go.",
+  more: "Also worth a thought",
+  record: "This season so far",
+  recordBlurb:
+    "The top pick here against the crowd's most-captained player, gameweek by gameweek, before the armband.",
+  empty: "No fixtures to weigh up yet. Options appear once the next gameweek is scheduled.",
+  methodTitle: "How the odds are made",
+  method: [
+    "Each option's gameweek is simulated 20,000 times from the same model as the Scout: his chance of playing, his goal and assist rates scaled to this opponent, and his team's chance of a clean sheet. Clean sheets and goals conceded come from the same simulated scoreline, so they never contradict each other, and bonus follows his goals and assists.",
+    "A haul is {haul} points or more before the armband; a blank is two or fewer. Averaged over the simulations, the points match the expected points the page ranks by — which is how you know the odds and the ranking describe the same game.",
+    // {topPredicted} {topObserved} {lowPredicted} {lowObserved} — the highest and
+    // lowest calibration bins from the back-test.
+    "Checked against four past seasons, the haul chances are honest in the middle of the range. At the edges they are too sure of themselves: when it said {topPredicted}, a haul came {topObserved} of the time, and when it said {lowPredicted}, it was really {lowObserved}. Long shots land more often than the model thinks.",
+  ],
 };
 
 /** The footer. */

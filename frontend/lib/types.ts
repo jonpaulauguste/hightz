@@ -329,3 +329,65 @@ export interface Luck {
   windows: LuckWindow[];
   evidence: LuckEvidence;
 }
+
+/** One armband option for the next gameweek. */
+export interface CaptainOption {
+  id: number;
+  code: number;
+  name: string;
+  team: string;
+  teamCode: number | null;
+  position: Position;
+  price: number;
+  ownership: number;
+  /** Expected points for the gameweek, before the armband. */
+  xp: number;
+  /** Chance of double figures before the armband. */
+  pHaul: number;
+  /** Chance of two points or fewer. */
+  pBlank: number;
+  /** A good week: the 90th percentile of simulated points. */
+  p90: number;
+  fixtures: Array<{
+    opponent: string;
+    isHome: boolean;
+    difficulty: number;
+    /** Goals his team is expected to score in this match. */
+    teamGoals: number;
+    cleanSheet: number;
+  }>;
+  p60: number;
+  xg90: number;
+  xa90: number;
+}
+
+/** The Scout's captain against the crowd's, for one finished gameweek. */
+export interface CaptainWeek {
+  round: number;
+  pick: string;
+  pickPoints: number;
+  crowd: string | null;
+  crowdPoints: number | null;
+  best: string | null;
+  bestPoints: number | null;
+}
+
+export interface CaptainEvidence {
+  seasons: string[];
+  gameweeks: number;
+  mean: { scout: number; most_owned: number; top_scorer: number; best: number };
+  edge_over_most_owned: number;
+  edge_se: number;
+  scout_beats_most_owned: number;
+  most_owned_beats_scout: number;
+  calibration: Array<{ predicted: number; observed: number; n: number }>;
+}
+
+export interface Captain {
+  generated_at: string;
+  gameweek: number | null;
+  haulLine: number;
+  options: CaptainOption[];
+  record: CaptainWeek[];
+  evidence: CaptainEvidence;
+}
