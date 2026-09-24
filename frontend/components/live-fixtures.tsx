@@ -2,6 +2,8 @@
 
 import { FixtureList } from "@/components/fixture-list";
 import type { Fixture, Gameweek } from "@/lib/types";
+import { useState } from "react";
+
 import { useNow } from "@/lib/use-now";
 
 const REFRESH_MS = 60_000;
@@ -68,7 +70,13 @@ export function LiveFixtures({
 }) {
   const now = useNow(REFRESH_MS);
 
-  const gameweek = displayGameweek(gameweeks, now?.currentEvent ?? null);
+  // The default is the gameweek worth showing now; the arrows step away from
+  // it, so "back to now" is just an offset of zero.
+  const home = displayGameweek(gameweeks, now?.currentEvent ?? null);
+  const [offset, setOffset] = useState(0);
+  const homeIndex = home ? gameweeks.findIndex((gw) => gw.id === home.id) : -1;
+  const index = homeIndex < 0 ? -1 : Math.min(Math.max(homeIndex + offset, 0), gameweeks.length - 1);
+  const gameweek = index >= 0 ? gameweeks[index] : home;
   const rows = gameweek ? fixtures.filter((fixture) => fixture.event === gameweek.id) : [];
   const withScores = applyScores(rows, now?.fixtures ?? []);
 
@@ -83,7 +91,32 @@ export function LiveFixtures({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="kicker">{gameweek?.name ?? "Next gameweek"} fixtures</h2>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOffset(offset - 1)}
+            disabled={index <= 0}
+            aria-label="Previous gameweek"
+            className="px-1.5 font-mono text-dim hover:text-lime disabled:opacity-30"
+          >
+            ←
+          </button>
+          <h2 className="kicker min-w-[9rem] text-center">{gameweek?.name ?? "Next gameweek"} fixtures</h2>
+          <button
+            type="button"
+            onClick={() => setOffset(offset + 1)}
+            disabled={index < 0 || index >= gameweeks.length - 1}
+            aria-label="Next gameweek"
+            className="px-1.5 font-mono text-dim hover:text-lime disabled:opacity-30"
+          >
+            →
+          </button>
+          {offset !== 0 && (
+            <button type="button" onClick={() => setOffset(0)} className="ml-1 font-mono text-[0.625rem] text-faint hover:text-chalk">
+              Back to now
+            </button>
+          )}
+        </div>
         {inPlay && (
           <span className="flex items-center gap-1.5 font-mono text-[0.625rem] text-lime">
             <span className="h-1.5 w-1.5 bg-lime animate-pulse" aria-hidden />
