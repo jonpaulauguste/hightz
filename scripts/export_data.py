@@ -35,6 +35,7 @@ from typing import Any
 import pandas as pd
 
 from scripts import scout
+from src.features.price_history import daily_history
 from src.features.scout import load_current
 from src.features.team_form import match_rows, summarise
 from src.features.teams import match_totals
@@ -307,6 +308,22 @@ def add_last_season(df: pd.DataFrame) -> pd.DataFrame:
 
     merged = df.merge(priors[keep], on="id", how="left")
     return merged.fillna({column: 0 for column in keep if column != "id"})
+
+
+def write_price_history() -> Path:
+    """Each player's price and ownership, one point a day, for player pages.
+
+    Written compact: it is the largest export (every player, every day) and
+    only ever read at build time, one player per page.
+    """
+    path = EXPORT_DIR / "price_history.json"
+    history = daily_history(load_snapshots())
+    path.write_text(json.dumps(history, separators=(",", ":")), encoding="utf-8")
+    print(
+        f"export: price history, {len(history['players'])} players x {len(history['days'])} days"
+        f" -> {path.relative_to(PROJECT_ROOT)}"
+    )
+    return path
 
 
 def write_team_form(conn: sqlite3.Connection) -> Path:
@@ -583,6 +600,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.mode == "full":
             write_exports(conn)
             write_team_form(conn)
+            write_price_history()
     return 0
 
 
