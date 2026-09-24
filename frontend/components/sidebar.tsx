@@ -2,6 +2,7 @@
 
 import {
   ArrowLeftRight,
+  ChartPie,
   CalendarDays,
   ChartScatter,
   ClipboardList,
@@ -63,6 +64,7 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     items: [
       { href: "/players", label: "Players", icon: Users },
       { href: "/luck", label: "Luck", icon: Dices },
+      { href: "/ownership", label: "Ownership", icon: ChartPie },
       { href: "/compare", label: "Compare", icon: ArrowLeftRight },
       { href: "/explore", label: "Explore", icon: ChartScatter },
       { href: "/leaders", label: "Leaders", icon: Medal },
