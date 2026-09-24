@@ -96,6 +96,9 @@ function NewsCard({ item }: { item: NewsItem }) {
   );
 }
 
+/** Cards drawn at a time; the rest are one click away. */
+const PAGE = 48;
+
 export function NewsFeed({ players, teams }: { players: Player[]; teams: string[] }) {
   const [kind, setKind] = useState<NewsKind | "all">("all");
   const [team, setTeam] = useState("ALL");
@@ -115,7 +118,13 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
       : rows;
   }, [feed, kind, team, sort]);
 
-  const days = sort === "newest" ? groupByDay(filtered) : [];
+  // Remembered per filter combination, so changing one starts from the top.
+  const view = `${kind}|${team}|${sort}`;
+  const [paging, setPaging] = useState({ view, items: PAGE });
+  const limit = paging.view === view ? paging.items : PAGE;
+  const shown = filtered.slice(0, limit);
+
+  const days = sort === "newest" ? groupByDay(shown) : [];
 
   return (
     <section>
@@ -188,7 +197,7 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
         <p className="py-12 text-center text-dim text-sm">Nothing matches those filters.</p>
       ) : sort === "owned" ? (
         <div className="grid gap-3 pt-6 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((item) => (
+          {shown.map((item) => (
             <NewsCard key={item.player.id} item={item} />
           ))}
         </div>
@@ -211,6 +220,21 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
             </div>
           </div>
         ))
+      )}
+
+      {filtered.length > limit && (
+        <div className="mt-6 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setPaging({ view, items: limit + PAGE })}
+            className="font-mono text-xs px-3 py-1.5 border border-line-bright text-dim hover:text-chalk hover:border-lime transition-colors"
+          >
+            Show {Math.min(PAGE, filtered.length - limit)} more
+          </button>
+          <span className="font-mono text-xs text-faint tabular-nums">
+            {limit} of {filtered.length}
+          </span>
+        </div>
       )}
     </section>
   );

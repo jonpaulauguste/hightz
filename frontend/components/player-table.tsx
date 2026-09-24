@@ -97,6 +97,13 @@ function statusMark(player: Row) {
 /** Players with the projection flattened to a sortable scalar. */
 type Row = Player & { proj5: number };
 
+/**
+ * Rows drawn at a time. Each row is ~30 cells, so all 250 the table used to
+ * draw came to 8,000 DOM nodes and half a second of layout on every visit —
+ * for a table almost everyone reads the top of. More are one click away.
+ */
+const PAGE = 50;
+
 export function PlayerTable({
   players,
   teams,
@@ -120,6 +127,12 @@ export function PlayerTable({
   const [team, setTeam] = useState("ALL");
   const [sortKey, setSortKey] = useState<keyof Row>("proj5");
   const [ascending, setAscending] = useState(false);
+
+  // How many rows to draw, remembered per filter-and-sort combination: change
+  // either and the table starts again from the top of the new order.
+  const view = `${query}|${position}|${team}|${String(sortKey)}|${ascending}`;
+  const [paging, setPaging] = useState({ view, rows: PAGE });
+  const limit = paging.view === view ? paging.rows : PAGE;
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -242,7 +255,7 @@ export function PlayerTable({
             </tr>
           </thead>
           <tbody>
-            {visible.slice(0, 250).map((player) => (
+            {visible.slice(0, limit).map((player) => (
               <Fragment key={player.id}>
               <tr
                 onClick={() => setExpanded(expanded === player.id ? null : player.id)}
@@ -313,10 +326,19 @@ export function PlayerTable({
           Nothing matches that. Try a different spelling or clear the filters.
         </p>
       )}
-      {visible.length > 250 && (
-        <p className="mt-4 font-mono text-xs text-faint">
-          Showing the first 250. Narrow the filters to see further down.
-        </p>
+      {visible.length > limit && (
+        <div className="mt-4 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setPaging({ view, rows: limit + PAGE })}
+            className="font-mono text-xs px-3 py-1.5 border border-line-bright text-dim hover:text-chalk hover:border-lime transition-colors"
+          >
+            Show {Math.min(PAGE, visible.length - limit)} more
+          </button>
+          <span className="font-mono text-xs text-faint tabular-nums">
+            {limit} of {visible.length}
+          </span>
+        </div>
       )}
     </section>
   );

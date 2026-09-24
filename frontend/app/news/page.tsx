@@ -24,7 +24,12 @@ export default function NewsPage() {
       <PageFootnote className="mt-6">{PAGES.news.footnote}</PageFootnote>
 
       <div className="mt-10">
-        <NewsFeed players={players} teams={teams} />
+        {/* Only players with a note ever reach the feed, so only they are sent
+            to the browser: about a third of the league instead of all of it. */}
+        <NewsFeed
+          players={players.filter((player) => (player.news ?? "").trim().length > 0)}
+          teams={teams}
+        />
       </div>
     </div>
   );
