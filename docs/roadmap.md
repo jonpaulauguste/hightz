@@ -61,7 +61,7 @@
 - [x] Player database table (sortable, filterable) — predictions column from the Scout
 - [x] Connect your team by ID + mini-league list
 - [x] Price watch (ownership/transfer pressure)
-- [ ] Squad planner with drag-and-drop
+- [x] Squad planner: multi-gameweek transfers, bank, free transfers, hits, chips, suggestions
 - [x] Fixture difficulty ticker
 - [ ] Transfer suggestions view
 - [x] Responsive/mobile-first design

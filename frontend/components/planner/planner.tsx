@@ -1,0 +1,435 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+import { PLANNER } from "@/content/copy";
+import { importTeam } from "@/lib/import-team";
+import { createLocalStore } from "@/lib/local-store";
+import {
+  bestLineup,
+  CHIP_LABELS,
+  chipOptions,
+  EMPTY_WEEK,
+  emptyPlan,
+  MAX_FREE_TRANSFERS,
+  normalisePlan,
+  type Plan,
+  resolve,
+  suggestTransfers,
+  transferRejection,
+  type WeekPlan,
+  withoutTransfer,
+  withTransfer,
+} from "@/lib/plan";
+import {
+  allIds,
+  BUDGET,
+  cheapestByPosition,
+  normalise,
+  rejectionReason,
+  substitute,
+  summarise,
+  withoutPlayer,
+  withPlayer,
+} from "@/lib/squad";
+import type { ChipRule, Player, Position, TickerCell } from "@/lib/types";
+import { useTeamId } from "@/lib/use-team-id";
+
+import { Pitch, type Selection } from "./pitch";
+import { type PanelContext, PlayerPanel } from "./player-panel";
+import { Timeline } from "./timeline";
+
+const planStore = createLocalStore<unknown>("hightz.plan.v3", null);
+// The previous planner kept one squad under this key. Adopted once as the
+// base of a new plan, so nobody loses the team they built.
+const legacyStore = createLocalStore<unknown>("hightz.squad.v2", null);
+
+const round1 = (value: number) => Math.round(value * 10) / 10;
+
+export interface PlannerProps {
+  players: Player[];
+  horizon: Array<{ id: number; deadline: string }>;
+  fixturesByTeam: Record<string, TickerCell[][]>;
+  chipRules: ChipRule[];
+  teams: string[];
+}
+
+export function Planner({ players, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
+  const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
+  const cheapest = useMemo(() => cheapestByPosition(players), [players]);
+  const gameweeks = useMemo(() => horizon.map((h) => h.id), [horizon]);
+
+  const stored = planStore.use();
+  const legacy = legacyStore.use();
+  const plan: Plan = useMemo(() => {
+    if (stored) return normalisePlan(stored, byId);
+    if (legacy) {
+      const base = normalise(legacy, byId);
+      return { ...emptyPlan(), base, bank: round1(BUDGET - summarise(base, byId).cost) };
+    }
+    return emptyPlan();
+  }, [stored, legacy, byId]);
+
+  const states = useMemo(() => resolve(plan, gameweeks, byId), [plan, gameweeks, byId]);
+  const [active, setActive] = useState(0);
+  const [selection, setSelection] = useState<Selection>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const teamId = useTeamId();
+  const [teamInput, setTeamInput] = useState("");
+
+  const state = states[active];
+  const building = allIds(plan.base).length < 15;
+  const key = String(gameweeks[active]);
+  const week: WeekPlan = plan.weeks[key] ?? EMPTY_WEEK;
+
+  const save = (next: Plan) => planStore.set(next);
+  const saveWeek = (next: WeekPlan) => save({ ...plan, weeks: { ...plan.weeks, [key]: next } });
+
+  const suggestions = useMemo(
+    () => (building || !state ? [] : suggestTransfers(state, players, byId, gameweeks.length)),
+    [building, state, players, byId, gameweeks.length],
+  );
+
+  if (!state) return null;
+
+  const selectedPlayer = selection?.kind === "player" ? byId.get(selection.id) : undefined;
+  const incoming = new Set(state.transfers.map((t) => t.in));
+
+  // --- What the market is choosing for, and who it will refuse. -------------
+  const context: PanelContext = (() => {
+    if (building) {
+      const slot = selection?.kind === "slot" ? selection : null;
+      return {
+        position: slot?.position ?? null,
+        headline: slot
+          ? `Filling a ${slot.position} slot · £${plan.bank.toFixed(1)}m left`
+          : null,
+        reject: (player) => {
+          const target = slot ?? firstEmptySlot(plan, player.position);
+          return target
+            ? rejectionReason(player, target.position, target.index, plan.base, byId, cheapest)
+            : `No ${player.position} slot left`;
+        },
+      };
+    }
+    if (selectedPlayer) {
+      return {
+        position: selectedPlayer.position,
+        headline: `Replacing ${selectedPlayer.web_name} · £${round1(state.bank + selectedPlayer.price).toFixed(1)}m to spend`,
+        reject: (player) => transferRejection(state, selectedPlayer.id, player, byId),
+      };
+    }
+    return { position: null, headline: null, reject: () => null };
+  })();
+
+  // --- Actions. ---------------------------------------------------------------
+  function choose(player: Player) {
+    const reason = context.reject(player);
+    if (reason) {
+      setNotice(reason);
+      return;
+    }
+    setNotice(null);
+
+    if (building) {
+      const slot = (selection?.kind === "slot" ? selection : null) ?? firstEmptySlot(plan, player.position);
+      if (!slot) return;
+      const base = withPlayer(plan.base, slot.position, slot.index, player, byId, true);
+      save({ ...plan, base, bank: round1(BUDGET - summarise(base, byId).cost) });
+      setSelection(null);
+      return;
+    }
+    if (!selectedPlayer) {
+      setNotice(PLANNER.selectToReplace);
+      return;
+    }
+    saveWeek(withTransfer(week, selectedPlayer.id, player.id));
+    setSelection(null);
+  }
+
+  function clickPlayer(id: number) {
+    setNotice(null);
+    if (selection?.kind === "player" && selection.id !== id) {
+      // A second player picked: try a substitution in this week's eleven.
+      const swapped =
+        substitute(state.squad, selection.id, id, byId) ?? substitute(state.squad, id, selection.id, byId);
+      if (swapped) {
+        saveWeek({ ...week, starters: swapped.starters, captain: swapped.captain ?? state.squad.captain });
+        setSelection(null);
+        return;
+      }
+    }
+    setSelection(selection?.kind === "player" && selection.id === id ? null : { kind: "player", id });
+  }
+
+  function clickSlot(position: Position, index: number) {
+    setNotice(null);
+    setSelection({ kind: "slot", position, index });
+  }
+
+  function removeFromSquad(id: number) {
+    const position = byId.get(id)?.position;
+    if (!position) return;
+    const index = plan.base.picks[position].indexOf(id);
+    const base = withoutPlayer(plan.base, position, index);
+    save({ ...plan, base, bank: round1(BUDGET - summarise(base, byId).cost) });
+    setSelection(null);
+  }
+
+  async function load() {
+    const id = (teamInput || teamId || "").trim();
+    if (!/^\d{1,10}$/.test(id)) {
+      setNotice("Enter your FPL team ID — the number in your team's URL on the FPL site.");
+      return;
+    }
+    setNotice("Loading your team…");
+    try {
+      const imported = await importTeam(id, byId);
+      save(imported.plan);
+      setActive(0);
+      setSelection(null);
+      setNotice(
+        imported.revertedFreeHit
+          ? `Loaded ${imported.name}: your Gameweek ${imported.gameweek} Free Hit has reverted, so this is the squad and bank from before it.`
+          : `Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`,
+      );
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not load that team.");
+    }
+  }
+
+  const chips = chipOptions(chipRules, plan.usedChips, plan.weeks, state.gameweek);
+
+  return (
+    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+      <div className="min-w-0 space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            inputMode="numeric"
+            value={teamInput}
+            onChange={(e) => setTeamInput(e.target.value)}
+            placeholder={teamId ? `Team ${teamId}` : "FPL team ID"}
+            aria-label="FPL team ID"
+            className="w-36 border border-line-bright bg-ink px-2.5 py-1.5 font-mono text-sm placeholder:text-faint focus:border-lime focus:outline-none"
+          />
+          <button type="button" onClick={load} className="border border-lime bg-lime px-3 py-1.5 text-sm font-semibold text-ink hover:bg-lime-sunk">
+            Load my team
+          </button>
+          <span className="flex-1" />
+          <button
+            type="button"
+            onClick={() => {
+              saveWeek(EMPTY_WEEK);
+              setSelection(null);
+            }}
+            className="font-mono text-xs text-faint hover:text-chalk"
+          >
+            Reset GW{state.gameweek}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm("Start again? This clears the whole plan.")) {
+                save(emptyPlan());
+                setSelection(null);
+              }
+            }}
+            className="font-mono text-xs text-faint hover:text-flare"
+          >
+            Clear plan
+          </button>
+        </div>
+
+        {notice && <p className="border-l-2 border-lime pl-3 text-sm text-dim">{notice}</p>}
+        {building && <p className="text-sm text-dim max-w-2xl">{PLANNER.building}</p>}
+
+        <Timeline
+          states={states}
+          deadlines={horizon.map((h) => h.deadline)}
+          active={active}
+          onSelect={(index) => {
+            setActive(index);
+            setSelection(null);
+          }}
+        />
+
+        <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+          <Figure label="Bank" value={`£${state.bank.toFixed(1)}m`} tone={state.bank < 0 ? "bad" : undefined} />
+          <div className="bg-ink px-3 py-2">
+            <div className="kicker !text-[0.5625rem]">Free transfers</div>
+            {active === 0 && !building ? (
+              <select
+                aria-label="Free transfers this gameweek"
+                value={plan.freeTransfers}
+                onChange={(e) => save({ ...plan, freeTransfers: Number(e.target.value) })}
+                className="select-flat mt-0.5 bg-transparent font-mono text-lg font-bold tabular-nums focus:outline-none"
+              >
+                {Array.from({ length: MAX_FREE_TRANSFERS + 1 }, (_, n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <div className="mt-0.5 font-mono text-lg font-bold tabular-nums">{state.freeTransfers}</div>
+            )}
+          </div>
+          <Figure
+            label="Hits"
+            value={state.hitPoints > 0 ? `−${state.hitPoints}` : "0"}
+            tone={state.hitPoints > 0 ? "bad" : undefined}
+          />
+          <Figure label={`GW${state.gameweek} xP`} value={state.xp.toFixed(1)} tone="good" />
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {chips.map((chip) => {
+            const on = state.chip === chip.name;
+            return (
+              <button
+                key={chip.name}
+                type="button"
+                disabled={!chip.available && !on}
+                title={chip.reason}
+                onClick={() => saveWeek({ ...week, chip: on ? null : chip.name })}
+                aria-pressed={on}
+                className={`px-3 py-1.5 text-xs font-medium border transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${
+                  on ? "bg-lime text-ink border-lime" : "border-line-bright text-dim hover:text-chalk"
+                }`}
+              >
+                {CHIP_LABELS[chip.name]}
+              </button>
+            );
+          })}
+          <span className="flex-1" />
+          {!building && (
+            <button
+              type="button"
+              onClick={() => {
+                const lineup = bestLineup(state.squad, byId, state.index);
+                saveWeek({ ...week, starters: lineup.starters, captain: lineup.captain });
+              }}
+              className="px-3 py-1.5 text-xs font-medium border border-line-bright text-dim hover:text-chalk"
+            >
+              Best XI &amp; captain
+            </button>
+          )}
+        </div>
+
+        <Pitch
+          squad={state.squad}
+          byId={byId}
+          index={state.index}
+          fixturesByTeam={fixturesByTeam}
+          selection={selection}
+          incoming={incoming}
+          tripleCaptain={state.chip === "3xc"}
+          onPlayer={clickPlayer}
+          onSlot={clickSlot}
+        />
+
+        {selectedPlayer && (
+          <div className="flex flex-wrap items-center gap-2 border border-line bg-ink-raised px-3 py-2 text-sm">
+            <span className="font-semibold">{selectedPlayer.web_name}</span>
+            <span className="text-faint text-xs">
+              {building ? "pick a player to swap with, or" : "choose a replacement from the list, tap a teammate to swap, or"}
+            </span>
+            {!building && state.squad.starters.includes(selectedPlayer.id) && (
+              <button
+                type="button"
+                onClick={() => {
+                  saveWeek({ ...week, captain: selectedPlayer.id });
+                  setSelection(null);
+                }}
+                className="font-mono text-xs border border-line-bright px-2 py-1 text-dim hover:text-chalk"
+              >
+                Make captain
+              </button>
+            )}
+            {building && (
+              <button
+                type="button"
+                onClick={() => removeFromSquad(selectedPlayer.id)}
+                className="font-mono text-xs border border-line-bright px-2 py-1 text-dim hover:text-flare"
+              >
+                Remove
+              </button>
+            )}
+          </div>
+        )}
+
+        {state.transfers.length > 0 && (
+          <div>
+            <h2 className="kicker">GW{state.gameweek} transfers</h2>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {state.transfers.map((transfer) => (
+                <li
+                  key={`${transfer.out}-${transfer.in}`}
+                  className="flex items-center gap-2 border border-line bg-ink-raised px-2.5 py-1.5 text-sm"
+                >
+                  <span className="text-dim line-through decoration-flare/70">{byId.get(transfer.out)?.web_name}</span>
+                  <span className="text-faint" aria-hidden>
+                    →
+                  </span>
+                  <span className="font-semibold">{byId.get(transfer.in)?.web_name}</span>
+                  <button
+                    type="button"
+                    // Applied transfers are the saved objects themselves, so
+                    // their position in the saved list is found by identity.
+                    onClick={() => saveWeek(withoutTransfer(week, week.transfers.indexOf(transfer)))}
+                    aria-label="Undo this transfer"
+                    className="ml-1 text-faint hover:text-flare"
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {state.problems.length > 0 && (
+          <ul className="space-y-1 border-l-2 border-flare pl-3 text-sm text-dim">
+            {state.problems.map((problem) => (
+              <li key={problem}>{problem}</li>
+            ))}
+          </ul>
+        )}
+
+        <p className="text-xs text-faint max-w-2xl leading-relaxed">{PLANNER.saleValue}</p>
+      </div>
+
+      <div className="min-w-0 xl:sticky xl:top-4 xl:self-start">
+        <PlayerPanel
+          players={players}
+          teams={teams}
+          index={state.index}
+          horizonLength={gameweeks.length}
+          fixturesByTeam={fixturesByTeam}
+          context={context}
+          suggestions={suggestions}
+          byId={byId}
+          onChoose={choose}
+          onApply={(s) => saveWeek(withTransfer(week, s.out, s.in))}
+          onCancel={() => setSelection(null)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function Figure({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" }) {
+  const colour = tone === "good" ? "text-lime" : tone === "bad" ? "text-flare" : "text-chalk";
+  return (
+    <div className="bg-ink px-3 py-2">
+      <div className="kicker !text-[0.5625rem]">{label}</div>
+      <div className={`mt-0.5 font-mono text-lg font-bold tabular-nums ${colour}`}>{value}</div>
+    </div>
+  );
+}
+
+/** The first empty slot for a position in the base squad, if any. */
+function firstEmptySlot(plan: Plan, position: Position): { position: Position; index: number } | null {
+  const index = plan.base.picks[position].findIndex((id) => id === undefined);
+  return index >= 0 ? { position, index } : null;
+}

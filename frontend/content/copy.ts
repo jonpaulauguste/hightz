@@ -97,11 +97,11 @@ export const PAGES = {
   planner: {
     title: "Planner — Hightz",
     description:
-      "Build a Fantasy Premier League squad against the real budget and club limits, and see what it projects to score.",
+      "Plan transfers, chips and captains across the next five Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.",
     kicker: "Planner",
     headline: "The Planner.",
     standfirst:
-      "Fifteen players, £100.0m, no more than three from any club — the same rules the game gives you. Pick a squad and see what it projects to score.",
+      "Load your team, then plan the next five gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.",
     note: {
       lead: "Proj is the Scout's expected points.",
       body: "The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.",
@@ -371,6 +371,20 @@ export const CAPTAIN = {
     // lowest calibration bins from the back-test.
     "Checked against four past seasons, the haul chances are honest in the middle of the range. At the edges they are too sure of themselves: when it said {topPredicted}, a haul came {topObserved} of the time, and when it said {lowPredicted}, it was really {lowObserved}. Long shots land more often than the model thinks.",
   ],
+};
+
+/** The planner, below its header. Labels live with the components. */
+export const PLANNER = {
+  building:
+    "Build a squad from scratch, or load your own. Once all fifteen are in, every change is a transfer — counted, costed and carried into the weeks after.",
+  selectToReplace: "Pick a player on the pitch to replace, or ask for suggestions.",
+  saleValue:
+    "Sale values assume today's prices: the game only shows what you paid to you. Free transfers are worked out from your season so far — adjust them if you have made moves since.",
+  suggestionsEmpty: "Nothing on the market beats what you have over the weeks left. That is a good sign.",
+  suggestionsBlurb:
+    "The best single move for each player you own, judged over every gameweek left in the plan, not just this one.",
+  // {count} — how many weeks the plan covers.
+  horizon: "Next {count} gameweeks",
 };
 
 /** The footer. */
