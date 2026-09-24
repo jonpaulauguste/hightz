@@ -61,6 +61,17 @@
   --color-luck-scored: #e0603a;
   --color-luck-expected: #6b8fd6;
   --color-luck-next: #7d9f1f;
+  /* The luck chart's "next six" line. The chart draws all three lines
+     together, so every pair must differ, not just neighbours — and green
+     beside orange is nearly invisible to deuteranopes (dE 0.8). Checked with
+     the palette validator's --pairs all: this grey clears both. */
+  --color-luck-next-line: #c3c8cd;
+
+  /* Expected goals for and against, side by side in the form tables.
+     Blue and orange: a pair that stays apart under every colour-blindness
+     check (green and orange do not). */
+  --color-xg-for: #6b8fd6;
+  --color-xg-against: #e0603a;
 
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
@@ -229,6 +240,65 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-top: 0;
     pointer-events: none;
+  }
+
+  /* Both teams on one pitch, facing each other. On a phone the pitch runs
+     top to bottom (home at the top); from md up it turns on its side, home
+     on the left — the layout people know from match apps. Same markings as
+     .pitch, redrawn for each orientation. */
+  .match-pitch {
+    background-color: #10391f;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(
+        to bottom,
+        transparent calc(50% - 1px),
+        rgba(255, 255, 255, 0.14) calc(50% - 1px),
+        rgba(255, 255, 255, 0.14) calc(50% + 1px),
+        transparent calc(50% + 1px)
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        transparent 3.9rem,
+        rgba(255, 255, 255, 0.14) 3.9rem,
+        rgba(255, 255, 255, 0.14) calc(3.9rem + 2px),
+        transparent calc(3.9rem + 2px)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0,
+        rgba(255, 255, 255, 0.03) 6.25%,
+        transparent 6.25%,
+        transparent 12.5%
+      );
+  }
+
+  @media (min-width: 768px) {
+    .match-pitch {
+      background-image:
+        linear-gradient(
+          to right,
+          transparent calc(50% - 1px),
+          rgba(255, 255, 255, 0.14) calc(50% - 1px),
+          rgba(255, 255, 255, 0.14) calc(50% + 1px),
+          transparent calc(50% + 1px)
+        ),
+        radial-gradient(
+          circle at 50% 50%,
+          transparent 4.5rem,
+          rgba(255, 255, 255, 0.14) 4.5rem,
+          rgba(255, 255, 255, 0.14) calc(4.5rem + 2px),
+          transparent calc(4.5rem + 2px)
+        ),
+        repeating-linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.03) 0,
+          rgba(255, 255, 255, 0.03) 6.25%,
+          transparent 6.25%,
+          transparent 12.5%
+        );
+    }
   }
 
   /* Text link with a rule under it, editorial rather than a pill button. */

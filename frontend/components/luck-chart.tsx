@@ -33,7 +33,9 @@ const SERIES = [
     long: "Chances were worth",
     colour: "var(--color-luck-expected)",
   },
-  { key: "pts90_next", label: "Next six", long: "Scored, next six", colour: "var(--color-luck-next)" },
+  // Its own token, not --color-luck-next: this chart needs every pair of
+  // lines distinguishable, and green beside orange is not (see globals.css).
+  { key: "pts90_next", label: "Next six", long: "Scored, next six", colour: "var(--color-luck-next-line)" },
 ] as const;
 
 type SeriesKey = (typeof SERIES)[number]["key"];

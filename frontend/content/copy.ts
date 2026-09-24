@@ -132,19 +132,19 @@ export const PAGES = {
   lineups: {
     title: "Predicted lineups — Hightz",
     description:
-      "Predicted starting elevens for every fixture in the next gameweek, with injury news, rotation risks and who comes in for whom.",
+      "Predicted lineups for every fixture in the next gameweek, with the odds, each side's form in expected goals, team news and the best FPL picks from the match.",
     kicker: "Lineups",
     headline: "Who starts.",
     // {gameweek}
     standfirst:
-      "Both elevens for every Gameweek {gameweek} fixture, from who has been starting and who is fit. When a regular is out, the player who stood in for him last time is named — that is usually who does it again.",
+      "Pick a Gameweek {gameweek} fixture: both predicted elevens, the odds from each side's expected goals, how both teams have really been playing, and who to pick from the match.",
     note: {
       lead: "Positions are the game's four, not the manager's.",
       body: "A wing-back the game calls a midfielder is a midfielder here, so a back five can read as 3-6-1. The eleven is what matters; the shape is a rough guide.",
     },
-    // {seasons} {xi} {deputy} {fallback} {cases}
+    // {seasons} {xi} {deputy} {fallback} {cases} {matches} {skill}
     footnote:
-      "Back-tested over {seasons}: the predicted eleven gets {xi} of starters right — exactly as good as assuming last week's team, which is the hard thing to beat without team news; the game's injury flags are added on top. When a regular misses out, the stand-in named here starts {deputy} of the time, against {fallback} for simply the next player in his position ({cases} cases).",
+      "Back-tested over {seasons}. The predicted eleven gets {xi} of starters right — as good as assuming last week's team, which is hard to beat without team news; the game's injury flags are added on top. When a regular misses out, the stand-in named here starts {deputy} of the time, against {fallback} for the next player in his position. The odds, over {matches} matches, are {skill} better than knowing only how often home sides win, draw and lose: a real edge, and a modest one. A bookmaker knows more.",
   },
 
   planner: {
@@ -451,6 +451,17 @@ export const OWNERSHIP = {
   // {rank} {band}
   rankLine: "Ranked {rank} — comparing you with {band}.",
   noPicks: "No picks for that team this gameweek.",
+};
+
+/** The lineups page, below its header. Labels live with the components. */
+export const LINEUPS = {
+  odds: "The odds",
+  // {attack} {xg} {rank} {defence} {xgc} {rankc}
+  matchup: "{attack} create {xg} xG a game ({rank}); {defence} allow {xgc} ({rankc}).",
+  picks: "Best picks from this match",
+  news: "Team news",
+  form: "How they have been playing",
+  empty: "No fixtures to predict yet. They appear once the next gameweek is scheduled.",
 };
 
 /** The footer. */

@@ -8,6 +8,7 @@ import {
   ordinal,
   rankLabel,
   signed,
+  sortTeams,
   standouts,
 } from "@/lib/luck";
 import type { LuckEvidence, LuckPlayer, LuckTeam } from "@/lib/types";
@@ -115,5 +116,27 @@ describe("breakdown", () => {
   it("prices a defender's goal at six", () => {
     const defender = { position: "DEF", goals: 1, xg: 0.5, assists: 0, xaFpl: 0 } as LuckPlayer;
     expect(breakdown(defender).goals).toBeCloseTo(3);
+  });
+});
+
+describe("sortTeams", () => {
+  const teams = [
+    { name: "Hull City", rankXgc: 10, gap: 1.8 },
+    { name: "Arsenal", rankXgc: 1, gap: 0.4 },
+    { name: "Ipswich Town", rankXgc: 20, gap: -1.7 },
+    { name: "Brentford", rankXgc: 10, gap: 0.4 },
+  ] as LuckTeam[];
+
+  it("puts the best defences first on xGC rank, and reverses", () => {
+    expect(sortTeams(teams, "rankXgc", "asc").map((t) => t.name)).toEqual([
+      "Arsenal", "Brentford", "Hull City", "Ipswich Town",
+    ]);
+    expect(sortTeams(teams, "rankXgc", "desc")[0].name).toBe("Ipswich Town");
+  });
+
+  it("breaks ties by name so the order is stable", () => {
+    expect(sortTeams(teams, "gap", "desc").map((t) => t.name)).toEqual([
+      "Hull City", "Arsenal", "Brentford", "Ipswich Town",
+    ]);
   });
 });
