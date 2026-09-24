@@ -121,6 +121,28 @@ def availability(player: pd.Series) -> float:
     return float(chance) / 100 if pd.notna(chance) else 0.0
 
 
+def upcoming_gameweeks(conn: sqlite3.Connection, count: int) -> list[int]:
+    """The next `count` gameweeks a manager can still pick a team for.
+
+    Starts at the next deadline, the same gameweeks the planner and player
+    pages label, so `proj[0]` always means "the next deadline". A gameweek
+    under way is not finished, but its deadline has passed and no transfer
+    can touch it; counting it shifted every projection one column early for
+    about half of each week. With no next deadline (the season is over) it
+    falls back to whatever is unfinished.
+    """
+    rows = conn.execute(
+        """
+        SELECT id FROM gameweeks
+        WHERE finished = 0
+          AND id >= COALESCE((SELECT id FROM gameweeks WHERE is_next = 1), 0)
+        ORDER BY id LIMIT ?
+        """,
+        (count,),
+    )
+    return [row[0] for row in rows]
+
+
 def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFrame:
     """Attach each player's expected points for each of the next few gameweeks.
 
@@ -145,17 +167,18 @@ def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFr
 
     Returns:
         The frame with a `proj` column: one float per upcoming gameweek, in
-        gameweek order — a double gameweek summed, a blank gameweek zero.
+        gameweek order from the next deadline (see upcoming_gameweeks) — a
+        double gameweek summed, a blank gameweek zero.
     """
-    upcoming = [
-        row[0]
-        for row in conn.execute(
-            "SELECT id FROM gameweeks WHERE finished = 0 ORDER BY id LIMIT ?",
-            (PROJECTION_GAMEWEEKS,),
-        )
-    ]
+    upcoming = upcoming_gameweeks(conn, PROJECTION_GAMEWEEKS)
 
-    projection, _ = scout.project(conn, PROJECTION_GAMEWEEKS)
+    # The scout counts rounds from the earliest unplayed fixture, which during
+    # a live gameweek is that gameweek: ask for enough rounds to reach the last.
+    rounds = conn.execute(
+        "SELECT COUNT(DISTINCT event) FROM fixtures WHERE finished = 0 AND event <= ?",
+        (upcoming[-1] if upcoming else 0,),
+    ).fetchone()[0]
+    projection, _ = scout.project(conn, max(rounds, PROJECTION_GAMEWEEKS))
     per_round = (
         projection.groupby(["player_key", "round"])["xp"].sum()
         if not projection.empty
