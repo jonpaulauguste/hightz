@@ -58,8 +58,10 @@ by a batch pipeline, never by a request.
 
 ### Escaping
 
-React escapes text nodes, and nothing in the codebase uses
-`dangerouslySetInnerHTML`, `eval` or `new Function`. This matters more than it
+React escapes text nodes, and nothing in the codebase uses `eval` or
+`new Function`. `dangerouslySetInnerHTML` appears exactly once, for the
+sidebar's pre-paint script in `app/layout.tsx`: a constant string built at
+compile time, with nothing from a request, URL or storage written into it. This matters more than it
 looks: mini-league tables render **other people's** team and manager names,
 which are user-generated content from strangers.
 
@@ -99,7 +101,8 @@ scripts into every page, and the strict alternative — per-request nonces —
 requires middleware, which forces every page to render dynamically and trades
 the whole static-first architecture away. The measure mainly contains *injected*
 scripts, and there is nowhere here to inject one: no user-generated HTML, no
-`dangerouslySetInnerHTML`, no database to poison.
+`dangerouslySetInnerHTML` except one constant string (the sidebar's pre-paint
+script in `app/layout.tsx`, which contains no data), no database to poison.
 
 ### Dependencies
 

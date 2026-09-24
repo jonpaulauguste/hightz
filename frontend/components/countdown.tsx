@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 /* ---------------------------------------------------------------------------
    A single shared clock.
 
-   Both countdowns on the page (masthead chip and home hero) subscribe to one
+   Both countdowns on the page (sidebar chip and home hero) subscribe to one
    interval rather than starting their own, and the interval only runs while
    something is actually listening.
 
@@ -123,7 +123,7 @@ function useNextDeadline(gameweeks: Deadline[]): {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Compact countdown for the masthead. */
+/** Compact countdown for the sidebar and the phone header. */
 export function CountdownChip({ gameweeks }: { gameweeks: Deadline[] }) {
   const { gameweek, remaining } = useNextDeadline(gameweeks);
 
