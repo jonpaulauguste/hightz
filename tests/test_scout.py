@@ -7,11 +7,15 @@ that turned a shortlist of eleven Arsenal players back into a shortlist, and
 two clubs who kicked off first appears at all.
 """
 
+import math
+import sqlite3
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from src.features.scout import player_rates, playing_time
+from src.features.scout import load_current, player_rates, playing_time
+from src.ingestion import database
 from src.models.scout import (
     CLEAN_SHEET_POINTS,
     GOAL_POINTS,
@@ -100,6 +104,39 @@ class TestScoringRules:
         benched = expected_points(fixture_row(p60=0.02, p_play=0.05), CONTEXT)
 
         assert benched["xp"].iloc[0] < 0.5
+
+    def test_conceding_one_goal_costs_nothing(self):
+        """The penalty is a point per *complete* two goals, so it is floored.
+
+        Charging half a point per expected goal conceded — E[G]/2 instead of
+        E[floor(G/2)] — over-penalised every defender by about 7%.
+        """
+        row = fixture_row(position="DEF", p60=1.0, p_play=1.0)
+        frame = expected_points(row, CONTEXT)
+        rate = frame["opponent_goals"].iloc[0]
+        pmf = [math.exp(-rate) * rate**k / math.factorial(k) for k in range(40)]
+        floored = sum((k // 2) * pk for k, pk in enumerate(pmf))
+
+        assert frame["xp_conceded"].iloc[0] == pytest.approx(-floored, rel=1e-6)
+
+    def test_saves_are_paid_per_complete_three(self):
+        frame = expected_points(fixture_row(position="GKP", saves90=3.0, p60=1.0), CONTEXT)
+        pmf = [math.exp(-3.0) * 3.0**k / math.factorial(k) for k in range(40)]
+
+        assert frame["xp_saves"].iloc[0] == pytest.approx(
+            sum((k // 3) * pk for k, pk in enumerate(pmf)), rel=1e-6
+        )
+
+    def test_the_defensive_bar_is_cleared_while_playing_not_on_average(self):
+        """P(60) times P(clear the bar | plays), not P(clear the bar) at a diluted rate.
+
+        A threshold is not linear, so blending the chance of playing into the
+        rate before applying it gives a different — wrong — number.
+        """
+        frame = expected_points(fixture_row(position="DEF", dc90=11.0, p60=0.5), CONTEXT)
+        expected = 0.5 * poisson_at_least(np.array([11.0]), 10)[0] * 2
+
+        assert frame["xp_defensive"].iloc[0] == pytest.approx(expected, rel=1e-6)
 
     def test_only_keepers_are_paid_for_saves(self):
         keeper = expected_points(fixture_row(position="GKP", saves90=3.0), CONTEXT)
@@ -259,3 +296,39 @@ class TestPlayingTime:
 
         assert 0 <= result["p60"].iloc[0] <= 1
         assert result["p_play"].iloc[0] >= result["p60"].iloc[0]
+
+
+class TestLoadCurrent:
+    """Which club a match row belongs to."""
+
+    def test_a_summer_signing_s_old_matches_stay_with_his_old_club(self):
+        """The bug that halved Haaland's chance of starting.
+
+        Rows were labelled with the club a player is at *now*. Semenyo's
+        Bournemouth matches were filed as Man City's, so City appeared to have
+        played nine matches in five gameweeks and every regular starter there
+        looked like he had missed four of them.
+        """
+        conn = sqlite3.connect(":memory:")
+        database.create_schema(conn)
+        conn.executemany(
+            "INSERT INTO teams (id, code, name, short_name) VALUES (?, ?, ?, ?)",
+            [(1, 91, "Bournemouth", "BOU"), (2, 43, "Man City", "MCI"), (3, 1, "Leeds", "LEE")],
+        )
+        # He plays for Man City now...
+        conn.execute(
+            "INSERT INTO players (id, code, web_name, team_id, position, snapshot_at) "
+            "VALUES (7, 7, 'Semenyo', 2, 'MID', '2026-09-24T00:00:00Z')"
+        )
+        # ...but this match was Bournemouth at home to Leeds.
+        conn.execute(
+            "INSERT INTO fixtures (id, event, team_h, team_a, finished) VALUES (1, 1, 1, 3, 1)"
+        )
+        conn.execute(
+            "INSERT INTO player_gameweeks (player_id, fixture_id, round, was_home, minutes) "
+            "VALUES (7, 1, 1, 1, 90)"
+        )
+
+        rows = load_current(conn)
+
+        assert rows["team"].tolist() == ["Bournemouth"]

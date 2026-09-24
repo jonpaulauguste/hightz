@@ -320,7 +320,16 @@ TEAM_BLEND_MATCHES = 6
 
 
 def load_current(conn: object) -> pd.DataFrame:
-    """Per-player-per-match rows for the season in progress."""
+    """Per-player-per-match rows for the season in progress.
+
+    `team` is the club the player played for *in that match*, read from the
+    fixture — not the club he is at now. Labelling rows with the current club
+    filed a summer signing's matches for his old side under his new one: Man
+    City appeared to have played nine matches in five gameweeks, so every
+    regular starter there looked like he had missed four, and fixtures with
+    rows under three clubs dropped out of team strength entirely. Anything
+    wanting the club a player will play for next reads the roster instead.
+    """
     return pd.read_sql(
         """
         SELECT 'current' AS season,
@@ -331,7 +340,9 @@ def load_current(conn: object) -> pd.DataFrame:
                g.saves, g.bonus, g.goals_scored, g.total_points
         FROM player_gameweeks g
         JOIN players p ON p.id = g.player_id
-        LEFT JOIN teams t ON t.id = p.team_id
+        JOIN fixtures f ON f.id = g.fixture_id
+        LEFT JOIN teams t
+          ON t.id = CASE WHEN g.was_home = 1 THEN f.team_h ELSE f.team_a END
         """,
         conn,
     )

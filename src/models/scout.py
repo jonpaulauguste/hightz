@@ -135,6 +135,24 @@ def poisson_at_least(rate: np.ndarray, threshold: int) -> np.ndarray:
     return np.clip(1.0 - below, 0.0, 1.0)
 
 
+def poisson_floor_mean(rate: pd.Series | np.ndarray, per: int) -> np.ndarray:
+    """E[floor(X / per)] for X ~ Poisson(rate): points paid per *complete* `per`.
+
+    FPL pays a keeper a point per three saves and docks a defender a point per
+    two goals conceded — whole units only. Taking E[X] / per instead charges a
+    defender half a point for conceding once, which the game never does; over
+    a gameweek that over-penalised every defender by about 7%.
+    """
+    rate = np.clip(np.asarray(rate, dtype=float), 0, None)
+    total = np.zeros_like(rate)
+    term = np.exp(-rate)  # P(X = 0)
+    # Rates here are a handful of goals or saves; 60 terms leaves no tail.
+    for k in range(1, 60):
+        term = term * rate / k
+        total += (k // per) * term
+    return total
+
+
 def expected_points(players: pd.DataFrame, context: Context) -> pd.DataFrame:
     """Expected FPL points for each player in one upcoming fixture.
 
@@ -196,29 +214,31 @@ def expected_points(players: pd.DataFrame, context: Context) -> pd.DataFrame:
     # while on the pitch, so it scales with the chance of playing the hour.
     defensive = frame["position"].isin(["GKP", "DEF"])
     frame["xp_conceded"] = np.where(
-        defensive, -(opponent_goals / CONCEDED_PENALTY_PER) * frame["p60"], 0.0
+        defensive,
+        -poisson_floor_mean(opponent_goals, CONCEDED_PENALTY_PER) * frame["p60"],
+        0.0,
     )
 
     frame["xp_saves"] = np.where(
         frame["position"] == "GKP",
-        (frame["saves90"].fillna(0) / SAVES_PER_POINT) * minutes_share,
+        poisson_floor_mean(frame["saves90"].fillna(0), SAVES_PER_POINT) * minutes_share,
         0.0,
     )
 
-    # Defensive contributions are a threshold, not a rate: ten actions scores
-    # nothing, ten and one scores two. So the value is the probability of
-    # clearing the bar, not the expected number of actions.
+    # Defensive contributions are a threshold, not a rate: nine actions score
+    # nothing, ten score two. So the value is the probability of clearing the
+    # bar — *while playing*, times the chance of playing. Blending the chance
+    # of playing into the rate first gives a different number, because a
+    # threshold is not linear (Jensen's inequality).
     threshold = frame["position"].map(DEFCON_THRESHOLD).to_numpy()
-    expected_actions = frame["dc90"].fillna(0).to_numpy() * minutes_share.to_numpy()
-    frame["xp_defensive"] = (
-        np.array(
-            [
-                poisson_at_least(np.array([rate]), int(bar))[0]
-                for rate, bar in zip(expected_actions, threshold, strict=True)
-            ]
-        )
-        * DEFCON_POINTS
+    per_match = frame["dc90"].fillna(0).to_numpy()
+    clears = np.array(
+        [
+            poisson_at_least(np.array([rate]), int(bar))[0]
+            for rate, bar in zip(per_match, threshold, strict=True)
+        ]
     )
+    frame["xp_defensive"] = clears * minutes_share.to_numpy() * DEFCON_POINTS
 
     frame["xp_bonus"] = frame["bonus_rate"].fillna(0) * minutes_share
 
