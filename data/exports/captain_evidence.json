@@ -7,50 +7,50 @@
  ],
  "gameweeks": 117,
  "mean": {
-  "scout": 6.96,
+  "scout": 6.89,
   "most_owned": 6.32,
   "top_scorer": 6.71,
   "best": 17.95
  },
- "edge_over_most_owned": 0.63,
- "edge_se": 0.51,
- "scout_beats_most_owned": 0.308,
- "most_owned_beats_scout": 0.214,
+ "edge_over_most_owned": 0.56,
+ "edge_se": 0.53,
+ "scout_beats_most_owned": 0.291,
+ "most_owned_beats_scout": 0.197,
  "calibration": [
   {
-   "predicted": 0.018,
-   "observed": 0.078,
-   "n": 204
+   "predicted": 0.028,
+   "observed": 0.087,
+   "n": 150
   },
   {
-   "predicted": 0.078,
-   "observed": 0.097,
-   "n": 546
+   "predicted": 0.077,
+   "observed": 0.107,
+   "n": 737
   },
   {
    "predicted": 0.121,
-   "observed": 0.153,
-   "n": 450
+   "observed": 0.173,
+   "n": 439
   },
   {
-   "predicted": 0.171,
-   "observed": 0.223,
-   "n": 220
+   "predicted": 0.173,
+   "observed": 0.207,
+   "n": 174
   },
   {
-   "predicted": 0.226,
-   "observed": 0.198,
-   "n": 111
+   "predicted": 0.222,
+   "observed": 0.2,
+   "n": 105
   },
   {
-   "predicted": 0.273,
-   "observed": 0.269,
-   "n": 78
+   "predicted": 0.272,
+   "observed": 0.288,
+   "n": 52
   },
   {
-   "predicted": 0.387,
-   "observed": 0.336,
-   "n": 146
+   "predicted": 0.382,
+   "observed": 0.398,
+   "n": 98
   }
  ]
 }

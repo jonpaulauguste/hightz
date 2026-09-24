@@ -35,6 +35,9 @@ from typing import Any
 import pandas as pd
 
 from scripts import scout
+from src.features.scout import load_current
+from src.features.team_form import match_rows, summarise
+from src.features.teams import match_totals
 
 logger = logging.getLogger(__name__)
 
@@ -283,6 +286,40 @@ def add_last_season(df: pd.DataFrame) -> pd.DataFrame:
     return merged.fillna({column: 0 for column in keep if column != "id"})
 
 
+def write_team_form(conn: sqlite3.Connection) -> Path:
+    """Each club's recent record, season averages and league ranks.
+
+    Read by the lineups page (both sides of a fixture) and each club's page.
+    Keyed by short name, which is how the frontend refers to clubs.
+    """
+    path = EXPORT_DIR / "team_form.json"
+    current = load_current(conn)
+    teams = pd.read_sql("SELECT name, short_name FROM teams", conn)
+    short = dict(zip(teams["name"], teams["short_name"], strict=True))
+
+    fixtures = pd.read_sql(
+        """
+        SELECT f.id AS fixture, f.kickoff_time, h.name AS home, a.name AS away,
+               h.short_name AS home_short, a.short_name AS away_short,
+               f.team_h_score AS home_score, f.team_a_score AS away_score
+        FROM fixtures f
+        JOIN teams h ON h.id = f.team_h
+        JOIN teams a ON a.id = f.team_a
+        WHERE f.finished = 1 AND f.team_h_score IS NOT NULL
+        """,
+        conn,
+    )
+    summary = summarise(match_rows(match_totals(current), fixtures)) if not current.empty else {}
+
+    payload = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "teams": {short.get(name, name): form for name, form in summary.items()},
+    }
+    path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    print(f"export: team form for {len(summary)} clubs -> {path.relative_to(PROJECT_ROOT)}")
+    return path
+
+
 def write_exports(conn: sqlite3.Connection) -> list[Path]:
     """Write the derived tables the frontend consumes.
 
@@ -522,6 +559,7 @@ def main(argv: list[str] | None = None) -> int:
         write_price_watch(conn)
         if args.mode == "full":
             write_exports(conn)
+            write_team_form(conn)
     return 0
 
 

@@ -19,8 +19,11 @@ import logging
 import sqlite3
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
+from scripts.scout import project
+from src.features.luck import recorded, team_matches
 from src.models.lineups import (
     DEFAULT_WEIGHTS,
     POSITIONS,
@@ -32,6 +35,8 @@ from src.models.lineups import (
     start_matrix,
     start_probability,
 )
+from src.models.match import match_odds
+from src.models.scout_eval import MIN_HISTORY, project_gameweek
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
@@ -49,6 +54,21 @@ PUSHING = 0.35
 
 # A doubtful player with no percentage from FPL.
 DOUBTFUL = 0.5
+
+# FPL picks shown per side of a fixture.
+PICKS = 3
+
+# Everything the scout's projection needs, plus goals conceded for results.
+ODDS_QUERY = """
+    SELECT season, element AS player_key, position, team, round, fixture, minutes,
+           was_home, expected_goals, expected_assists, defensive_contribution,
+           saves, bonus, goals_scored, goals_conceded, total_points, selected
+    FROM player_gameweek_history
+    WHERE season IN ({seasons}) AND position IN ('GKP', 'DEF', 'MID', 'FWD')
+"""
+
+# Clean-sheet calibration bins.
+CS_BINS = [0.0, 0.2, 0.3, 0.4, 0.5, 1.0]
 
 # The match-time club comes from the fixture, never from where a player is now
 # (see load_current in src/features/scout.py for why that matters).
@@ -88,7 +108,12 @@ def run_evidence(conn: sqlite3.Connection) -> int:
     if rows.empty:
         raise SystemExit("No archive to test against — run scripts.import_history first.")
 
+    history = recorded(
+        pd.read_sql(ODDS_QUERY.format(seasons=placeholders), conn, params=EVIDENCE_SEASONS)
+    )
+
     evidence = {
+        "odds": odds_evidence(history),
         "seasons": list(EVIDENCE_SEASONS),
         "xi": round(evaluate(rows, DEFAULT_WEIGHTS), 4),
         "xiLastMatch": round(evaluate(rows, (1.0,)), 4),
@@ -100,6 +125,90 @@ def run_evidence(conn: sqlite3.Connection) -> int:
     EVIDENCE_PATH.write_text(json.dumps(evidence, indent=1), encoding="utf-8")
     print(json.dumps(evidence, indent=1))
     return 0
+
+
+def odds_evidence(history: pd.DataFrame) -> dict:
+    """Back-test the match odds: each fixture predicted from the matches before it.
+
+    Scored with the Brier score (the mean squared error of the three outcome
+    probabilities) against the naive forecast — the home, draw and away rates
+    of the same matches — and with how often predicted clean sheets came off.
+    """
+    rows: list[dict] = []
+    for _season, season_rows in history.groupby("season"):
+        conceded = team_matches(season_rows).set_index(["fixture", "team"])["conceded"]
+        sides = season_rows.drop_duplicates(["fixture", "team"])
+        home_of = sides[sides["was_home"] == 1].set_index("fixture")["team"]
+        away_of = sides[sides["was_home"] == 0].set_index("fixture")["team"]
+        result = {}
+        for fixture, home in home_of.items():
+            away = away_of.get(fixture)
+            if away is None or (fixture, home) not in conceded or (fixture, away) not in conceded:
+                continue
+            round_ = int(season_rows.loc[season_rows["fixture"] == fixture, "round"].iloc[0])
+            # Home goals are what the away side conceded, own goals included.
+            result[(round_, home, away)] = (conceded[(fixture, away)], conceded[(fixture, home)])
+
+        for gameweek in sorted(season_rows["round"].unique()):
+            played = season_rows[season_rows["round"] < gameweek]
+            if played["round"].nunique() < MIN_HISTORY:
+                continue
+            projection = project_gameweek(played, season_rows[season_rows["round"] == gameweek])
+            if projection.empty:
+                continue
+            homes = projection[projection["is_home"] == 1].drop_duplicates(["team", "opponent"])
+            for match in homes.itertuples():
+                goals = result.get((int(gameweek), match.team, match.opponent))
+                if goals is None:
+                    continue
+                odds = match_odds(float(match.team_goals), float(match.opponent_goals))
+                home_goals, away_goals = goals
+                rows.append(
+                    {
+                        "p": (odds["home_win"], odds["draw"], odds["away_win"]),
+                        "o": (
+                            float(home_goals > away_goals),
+                            float(home_goals == away_goals),
+                            float(home_goals < away_goals),
+                        ),
+                        "cs": (odds["home_clean_sheet"], odds["away_clean_sheet"]),
+                        "cs_o": (float(away_goals == 0), float(home_goals == 0)),
+                    }
+                )
+
+    p = np.array([r["p"] for r in rows])
+    o = np.array([r["o"] for r in rows])
+    base = np.tile(o.mean(axis=0), (len(o), 1))
+    brier = float(((p - o) ** 2).sum(axis=1).mean())
+    brier_base = float(((base - o) ** 2).sum(axis=1).mean())
+
+    cs_p = np.array([r["cs"] for r in rows]).ravel()
+    cs_o = np.array([r["cs_o"] for r in rows]).ravel()
+    bins = pd.cut(pd.Series(cs_p), CS_BINS, include_lowest=True)
+    calibration = (
+        pd.DataFrame({"p": cs_p, "o": cs_o, "bin": bins})
+        .groupby("bin", observed=True)
+        .agg(predicted=("p", "mean"), observed=("o", "mean"), n=("o", "size"))
+    )
+
+    return {
+        "matches": len(rows),
+        "brier": round(brier, 4),
+        "brierBaseline": round(brier_base, 4),
+        "skill": round(1 - brier / brier_base, 4),
+        "drawPredicted": round(float(p[:, 1].mean()), 4),
+        "drawObserved": round(float(o[:, 1].mean()), 4),
+        "cleanSheetPredicted": round(float(cs_p.mean()), 4),
+        "cleanSheetObserved": round(float(cs_o.mean()), 4),
+        "cleanSheetCalibration": [
+            {
+                "predicted": round(float(r.predicted), 3),
+                "observed": round(float(r.observed), 3),
+                "n": int(r.n),
+            }
+            for r in calibration.itertuples()
+        ],
+    }
 
 
 def side(team_id: int, rows: pd.DataFrame, players: pd.DataFrame, teams: pd.DataFrame) -> dict:
@@ -213,17 +322,61 @@ def build_export(conn: sqlite3.Connection) -> dict:
         conn,
         params=(next_gw[0],),
     )
+    projection, _ = project(conn, 1)
 
-    payload["fixtures"] = [
-        {
-            "id": int(f.id),
-            "kickoff": f.kickoff_time,
-            "home": side(int(f.team_h), rows, players, teams),
-            "away": side(int(f.team_a), rows, players, teams),
-        }
-        for f in fixtures.itertuples()
-    ]
+    payload["fixtures"] = []
+    for f in fixtures.itertuples():
+        home = side(int(f.team_h), rows, players, teams)
+        away = side(int(f.team_a), rows, players, teams)
+        in_match = projection[projection["fixture"] == f.id]
+        home["picks"] = picks(in_match, teams.loc[int(f.team_h), "name"], players)
+        away["picks"] = picks(in_match, teams.loc[int(f.team_a), "name"], players)
+        payload["fixtures"].append(
+            {
+                "id": int(f.id),
+                "kickoff": f.kickoff_time,
+                "home": home,
+                "away": away,
+                "odds": fixture_odds(in_match, teams.loc[int(f.team_h), "name"]),
+            }
+        )
     return payload
+
+
+def fixture_odds(in_match: pd.DataFrame, home_name: str) -> dict | None:
+    """Odds for one fixture from the scout's expected goals for each side."""
+    home_rows = in_match[in_match["team"] == home_name]
+    if home_rows.empty:
+        return None
+    first = home_rows.iloc[0]
+    home_goals, away_goals = float(first["team_goals"]), float(first["opponent_goals"])
+    odds = match_odds(home_goals, away_goals)
+    return {
+        "homeGoals": round(home_goals, 2),
+        "awayGoals": round(away_goals, 2),
+        "homeWin": round(odds["home_win"], 3),
+        "draw": round(odds["draw"], 3),
+        "awayWin": round(odds["away_win"], 3),
+        "homeCleanSheet": round(odds["home_clean_sheet"], 3),
+        "awayCleanSheet": round(odds["away_clean_sheet"], 3),
+        "btts": round(odds["btts"], 3),
+        "scores": [{"home": h, "away": a, "p": round(p, 3)} for h, a, p in odds["scores"]],
+    }
+
+
+def picks(in_match: pd.DataFrame, team_name: str, players: pd.DataFrame) -> list[dict]:
+    """The side's best FPL picks for this match, by the scout's expected points."""
+    side_rows = in_match[in_match["team"] == team_name].nlargest(PICKS, "xp")
+    return [
+        {
+            "id": int(r.player_key),
+            "name": players.loc[r.player_key, "web_name"] if r.player_key in players.index else "",
+            "code": int(players.loc[r.player_key, "code"]) if r.player_key in players.index else 0,
+            "position": r.position,
+            "xp": round(float(r.xp), 1),
+        }
+        for r in side_rows.itertuples()
+    ]
 
 
 def run_export(conn: sqlite3.Connection) -> int:
