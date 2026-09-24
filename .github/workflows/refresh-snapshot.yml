@@ -45,7 +45,7 @@ jobs:
         run: python -m src.ingestion.pull_data --no-archive
 
       - name: Export snapshot and recompute price watch
-        run: python scripts/export_data.py snapshot
+        run: python -m scripts.export_data snapshot
 
       - name: Commit if changed
         run: |

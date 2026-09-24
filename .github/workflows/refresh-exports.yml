@@ -53,7 +53,7 @@ jobs:
         run: python -m src.ingestion.pull_data --gameweeks
 
       - name: Rebuild frontend exports
-        run: python scripts/export_data.py full
+        run: python -m scripts.export_data full
 
       - name: Rebuild the scout
         # priors.json is committed precisely because this runner has no

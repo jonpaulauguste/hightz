@@ -31,7 +31,10 @@ All data comes from the [official FPL API](https://fantasy.premierleague.com/api
 
 ## Project status
 
-Currently in active development. See [docs/roadmap.md](docs/roadmap.md) for the full build plan.
+Live at **https://hightz-rgde-xi.vercel.app**, refreshed automatically through
+the season. In active development; see [docs/roadmap.md](docs/roadmap.md) for
+the build plan and [docs/model-log.md](docs/model-log.md) for how the models are
+doing.
 
 ## Getting started
 
@@ -70,8 +73,8 @@ python -m src.ingestion.pull_data --full --limit 20   # same, but only 20 player
 
 ```bash
 python scripts/run_eda.py            # Phase 2 analysis, charts to outputs/eda/
-python scripts/export_data.py snapshot   # price/transfer state (committed)
-python scripts/export_data.py full       # snapshot + frontend exports
+python -m scripts.export_data snapshot   # price/transfer state (committed)
+python -m scripts.export_data full       # snapshot + frontend exports
 ```
 
 ### Modelling
