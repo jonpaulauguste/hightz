@@ -456,6 +456,21 @@ export interface LineupSide {
   changes: Array<{ out: LineupPlayer; reason: string; in: LineupPlayer | null; why: string }>;
   risks: LineupPlayer[];
   pushing: LineupPlayer[];
+  /** The side's best FPL picks for this match, by the Scout's expected points. */
+  picks?: Array<{ id: number; name: string; code: number; position: Position; xp: number }>;
+}
+
+/** The model's odds for one match, from each side's expected goals. */
+export interface MatchOdds {
+  homeGoals: number;
+  awayGoals: number;
+  homeWin: number;
+  draw: number;
+  awayWin: number;
+  homeCleanSheet: number;
+  awayCleanSheet: number;
+  btts: number;
+  scores: Array<{ home: number; away: number; p: number }>;
 }
 
 export interface Lineups {
@@ -468,6 +483,54 @@ export interface Lineups {
     deputy?: number;
     fallback?: number;
     cases?: number;
+    odds?: {
+      matches: number;
+      brier: number;
+      brierBaseline: number;
+      skill: number;
+      cleanSheetPredicted: number;
+      cleanSheetObserved: number;
+    };
   };
-  fixtures: Array<{ id: number; kickoff: string | null; home: LineupSide; away: LineupSide }>;
+  fixtures: Array<{
+    id: number;
+    kickoff: string | null;
+    home: LineupSide;
+    away: LineupSide;
+    odds: MatchOdds | null;
+  }>;
+}
+
+/** One match in a club's recent record. */
+export interface FormMatch {
+  round: number;
+  opponent: string;
+  isHome: boolean;
+  xg: number;
+  xgc: number;
+  goals: number;
+  conceded: number;
+}
+
+export interface ClubForm {
+  recent: FormMatch[];
+  season: {
+    played: number;
+    xg: number;
+    xgc: number;
+    goals: number;
+    conceded: number;
+    cleanSheets: number;
+    /** 1 = created the most per match. */
+    rankXg: number;
+    /** 1 = allowed the fewest per match. */
+    rankXgc: number;
+  };
+  window: { matches: number; xg: number; xgc: number };
+}
+
+export interface TeamForm {
+  generated_at: string;
+  /** Keyed by club short name. */
+  teams: Record<string, ClubForm>;
 }

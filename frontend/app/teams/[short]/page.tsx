@@ -3,15 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FixtureList } from "@/components/fixture-list";
+import { TeamForm } from "@/components/team-form";
 import { fdrStyle } from "@/lib/fdr";
 import {
   buildTicker,
   getFixtures,
   getGameweeks,
   getNextGameweek,
+  getLineups,
   getPlayers,
+  getTeamForm,
   getTeams,
 } from "@/lib/data";
+import { outcomeShares, pct } from "@/lib/match";
 import type { Player, Position } from "@/lib/types";
 
 const POSITION_ORDER: Position[] = ["GKP", "DEF", "MID", "FWD"];
@@ -66,6 +70,14 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
 
   const topScorers = [...squad].sort((a, b) => b.total_points - a.total_points).slice(0, 5);
 
+  const form = getTeamForm().teams[team.short_name];
+  // The next match, if the lineups page has predicted it.
+  const next = getLineups().fixtures.find(
+    (f) => f.home.team === team.short_name || f.away.team === team.short_name,
+  );
+  const atHome = next?.home.team === team.short_name;
+  const shares = next?.odds ? outcomeShares(next.odds) : null;
+
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       <Link href="/teams" className="link-rule text-sm text-dim">
@@ -80,12 +92,62 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
       </header>
 
       <div className="mt-10 rule pt-4 flex flex-wrap gap-x-10 gap-y-4">
-        <Stat label="Attack H" value={team.strength_attack_home} />
-        <Stat label="Attack A" value={team.strength_attack_away} />
-        <Stat label="Defence H" value={team.strength_defence_home} />
-        <Stat label="Defence A" value={team.strength_defence_away} />
+        {/* FPL zeroes the separate attack and defence ratings between
+            seasons and republishes them late; until then, the overall
+            home and away ratings, as on the teams page. */}
+        {team.strength_attack_home > 0 || team.strength_defence_home > 0 ? (
+          <>
+            <Stat label="Attack H" value={team.strength_attack_home} />
+            <Stat label="Attack A" value={team.strength_attack_away} />
+            <Stat label="Defence H" value={team.strength_defence_home} />
+            <Stat label="Defence A" value={team.strength_defence_away} />
+          </>
+        ) : (
+          <>
+            <Stat label="Strength H" value={team.strength_overall_home} />
+            <Stat label="Strength A" value={team.strength_overall_away} />
+          </>
+        )}
         <Stat label="Squad" value={squad.length} />
       </div>
+
+      {(form || next) && (
+        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          {form && (
+            <section>
+              <h2 className="kicker">Form</h2>
+              <div className="mt-3">
+                <TeamForm form={form} name={team.name} short={team.short_name} code={team.code} showHeader={false} />
+              </div>
+            </section>
+          )}
+          {next && next.odds && shares && (
+            <section>
+              <h2 className="kicker">Next match</h2>
+              <p className="mt-3 font-display text-lg font-bold tracking-tight">
+                {atHome ? `v ${next.away.name} (H)` : `v ${next.home.name} (A)`}
+              </p>
+              <dl className="mt-3 grid grid-cols-3 gap-2 font-mono text-xs tabular-nums">
+                <NextStat label="Win" value={`${atHome ? shares[0] : shares[2]}%`} />
+                <NextStat label="Draw" value={`${shares[1]}%`} />
+                <NextStat label="Lose" value={`${atHome ? shares[2] : shares[0]}%`} />
+                <NextStat
+                  label="Expected goals"
+                  value={(atHome ? next.odds.homeGoals : next.odds.awayGoals).toFixed(2)}
+                />
+                <NextStat
+                  label="Clean sheet"
+                  value={pct(atHome ? next.odds.homeCleanSheet : next.odds.awayCleanSheet)}
+                />
+                <NextStat label="Both score" value={pct(next.odds.btts)} />
+              </dl>
+              <Link href={`/lineups/${next.id}`} className="mt-4 inline-flex link-rule text-sm text-dim">
+                Predicted lineups <span aria-hidden>→</span>
+              </Link>
+            </section>
+          )}
+        </div>
+      )}
 
       {/* Next eight, as a single strip. Reading a club's run in one line is
           the whole reason to be on this page. */}
@@ -220,5 +282,14 @@ function PlayerRow({ player }: { player: Player }) {
         {player.total_points}
       </span>
     </li>
+  );
+}
+
+function NextStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border border-line px-2 py-1.5">
+      <dt className="text-[0.5625rem] text-faint">{label}</dt>
+      <dd className="mt-0.5 text-sm text-chalk">{value}</dd>
+    </div>
   );
 }

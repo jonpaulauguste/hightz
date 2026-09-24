@@ -137,3 +137,40 @@ export function breakdown(player: LuckPlayer): { goals: number; assists: number 
     assists: (player.assists - player.xaFpl) * ASSIST_POINTS,
   };
 }
+
+/** Columns of the clean-sheet table that can be sorted, and which way first. */
+export const TEAM_SORTS = {
+  name: { label: "Team", first: "asc" },
+  played: { label: "P", first: "desc" },
+  cleanSheets: { label: "CS", first: "desc" },
+  xCleanSheets: { label: "Expected", first: "desc" },
+  gap: { label: "±", first: "desc" },
+  rankCleanSheets: { label: "CS rank", first: "asc" },
+  xgcPerMatch: { label: "xGC / match", first: "asc" },
+  rankXgc: { label: "xGC rank", first: "asc" },
+  conceded: { label: "Conceded", first: "asc" },
+  p: { label: "Odds", first: "asc" },
+} as const satisfies Record<string, { label: string; first: "asc" | "desc" }>;
+
+export type TeamSortKey = keyof typeof TEAM_SORTS;
+
+/**
+ * The clean-sheet table in any column's order.
+ *
+ * Each column's first click goes the way that column is read: ranks and
+ * chances conceded from best to worst, counts from most to fewest, odds from
+ * the least likely (most remarkable) up. Ties fall back to the club name so
+ * the order never jitters between renders.
+ */
+export function sortTeams(teams: LuckTeam[], key: TeamSortKey, direction: "asc" | "desc"): LuckTeam[] {
+  const sign = direction === "asc" ? 1 : -1;
+  return [...teams].sort((a, b) => {
+    const left = a[key];
+    const right = b[key];
+    const order =
+      typeof left === "string" && typeof right === "string"
+        ? left.localeCompare(right)
+        : (left as number) - (right as number);
+    return order !== 0 ? order * sign : a.name.localeCompare(b.name);
+  });
+}

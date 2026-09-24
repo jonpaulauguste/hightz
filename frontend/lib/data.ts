@@ -13,6 +13,7 @@ import type {
   Captain,
   Eo,
   Lineups,
+  TeamForm,
   Fixture,
   Gameweek,
   Luck,
@@ -43,6 +44,7 @@ export const getLuck = (): Luck => read<Luck>("luck");
 export const getCaptain = (): Captain => read<Captain>("captain");
 export const getEo = (): Eo => read<Eo>("eo");
 export const getLineups = (): Lineups => read<Lineups>("lineups");
+export const getTeamForm = (): TeamForm => read<TeamForm>("team_form");
 
 /** Finished gameweeks this season — 0 before a ball is kicked. */
 export function gameweeksPlayed(): number {

@@ -12,7 +12,10 @@ import {
   oneIn,
   rankLabel,
   signed,
+  sortTeams,
   standouts,
+  TEAM_SORTS,
+  type TeamSortKey,
   UNUSUAL,
 } from "@/lib/luck";
 import type { Luck, LuckPlayer, LuckTeam, LuckWindow, Position } from "@/lib/types";
@@ -317,6 +320,20 @@ function Dumbbell({ scored, expected, scale }: { scored: number; expected: numbe
 
 function TeamSection({ teams }: { teams: LuckTeam[] }) {
   const ends = standouts(teams);
+  const [sort, setSort] = useState<{ key: TeamSortKey; direction: "asc" | "desc" }>({
+    key: "gap",
+    direction: "desc",
+  });
+  const sorted = sortTeams(teams, sort.key, sort.direction);
+
+  // First click on a column goes its natural way; a second click reverses.
+  function sortBy(key: TeamSortKey) {
+    setSort((current) =>
+      current.key === key
+        ? { key, direction: current.direction === "asc" ? "desc" : "asc" }
+        : { key, direction: TEAM_SORTS[key].first },
+    );
+  }
   const xgcRanks = teams.map((t) => t.rankXgc);
   const csRanks = teams.map((t) => t.rankCleanSheets);
 
@@ -354,20 +371,20 @@ function TeamSection({ teams }: { teams: LuckTeam[] }) {
         <table className="w-full min-w-[40rem] border-collapse">
           <thead>
             <tr>
-              <Th align="left">Team</Th>
-              <Th>P</Th>
-              <Th>CS</Th>
-              <Th>Expected</Th>
-              <Th>±</Th>
-              <Th>CS rank</Th>
-              <Th>xGC / match</Th>
-              <Th>xGC rank</Th>
-              <Th>Conceded</Th>
-              <Th>Odds</Th>
+              {(Object.keys(TEAM_SORTS) as TeamSortKey[]).map((key) => (
+                <SortTh
+                  key={key}
+                  label={TEAM_SORTS[key].label}
+                  active={sort.key === key}
+                  direction={sort.direction}
+                  align={key === "name" ? "left" : "right"}
+                  onClick={() => sortBy(key)}
+                />
+              ))}
             </tr>
           </thead>
           <tbody>
-            {teams.map((team) => {
+            {sorted.map((team) => {
               const odds = oneIn(team.p);
               return (
                 <tr key={team.team} className="hover:bg-ink-raised transition-colors">
@@ -398,13 +415,35 @@ function TeamSection({ teams }: { teams: LuckTeam[] }) {
   );
 }
 
-function Th({ children, align = "right" }: { children: React.ReactNode; align?: "left" | "right" }) {
+function SortTh({
+  label,
+  active,
+  direction,
+  align,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  direction: "asc" | "desc";
+  align: "left" | "right";
+  onClick: () => void;
+}) {
   return (
     <th
       scope="col"
+      aria-sort={active ? (direction === "asc" ? "ascending" : "descending") : "none"}
       className={`${align === "left" ? "text-left" : "text-right"} py-2 px-2 first:pl-0 border-b border-line whitespace-nowrap`}
     >
-      <span className="kicker">{children}</span>
+      <button
+        type="button"
+        onClick={onClick}
+        className={`kicker inline-flex items-center gap-1 transition-colors hover:text-chalk ${active ? "!text-lime" : ""}`}
+      >
+        {label}
+        <span aria-hidden className="text-[0.5rem]">
+          {active ? (direction === "asc" ? "▲" : "▼") : ""}
+        </span>
+      </button>
     </th>
   );
 }
