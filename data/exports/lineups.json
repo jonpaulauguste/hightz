@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-24T13:04:54.211855+00:00",
+ "generated_at": "2026-09-24T13:18:52.299407+00:00",
  "gameweek": 6,
  "evidence": {
   "seasons": [
@@ -2340,15 +2340,6 @@
       "news": ""
      },
      {
-      "id": 397,
-      "name": "Semenyo",
-      "code": 437730,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 399,
       "name": "Cherki",
       "code": 466052,
@@ -2374,6 +2365,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 397,
+      "name": "Semenyo",
+      "code": 437730,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 237,
