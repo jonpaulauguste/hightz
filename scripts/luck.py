@@ -36,6 +36,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 EXPORT_PATH = PROJECT_ROOT / "data" / "exports" / "luck.json"
 EVIDENCE_PATH = PROJECT_ROOT / "data" / "exports" / "luck_evidence.json"
+# Every outfield player's numbers, for player pages. luck.json carries only
+# the lists the luck page shows, and that page ships it to the browser.
+PLAYERS_PATH = PROJECT_ROOT / "data" / "exports" / "player_luck.json"
 
 # Players per position on each side of the ledger. The page's "all positions"
 # view is always a subset of these, so nothing else needs shipping.
@@ -192,6 +195,28 @@ def build_window(
     }
 
 
+def all_players(rows: pd.DataFrame, ratio: float) -> dict[int, dict]:
+    """Season-to-date attacking returns against chances, for every outfield player."""
+    returns = player_returns(rows, ratio)
+    returns = returns[returns["position"].isin(OUTFIELD)]
+    return {
+        int(r.player_key): {
+            "minutes": int(r.minutes),
+            "goals": int(r.goals),
+            "xg": round(float(r.xg), 2),
+            "assists": int(r.assists),
+            "xa": round(float(r.xa), 2),
+            "xaFpl": round(float(r.xa_fpl), 2),
+            "points": int(r.points),
+            "xPoints": round(float(r.x_points), 1),
+            "gap": round(float(r.gap), 1),
+            # The tail in the direction he has actually gone.
+            "p": round(float(r.p_over if r.gap > 0 else r.p_under), 4),
+        }
+        for r in returns.itertuples()
+    }
+
+
 def build_export(conn: sqlite3.Connection) -> dict:
     """Assemble the payload the frontend reads."""
     evidence = load_evidence()
@@ -232,6 +257,12 @@ def run_export(conn: sqlite3.Connection) -> int:
     """Write luck.json for the frontend."""
     payload = build_export(conn)
     EXPORT_PATH.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+
+    teams = pd.read_sql("SELECT id AS team_id, name AS team FROM teams", conn)
+    rows = pd.read_sql(CURRENT_QUERY, conn).merge(teams, on="team_id")
+    everyone = all_players(rows, float(payload["assistRatio"])) if not rows.empty else {}
+    PLAYERS_PATH.write_text(json.dumps(everyone, separators=(",", ":")), encoding="utf-8")
+    print(f"luck: {len(everyone)} players -> {PLAYERS_PATH.relative_to(PROJECT_ROOT)}")
 
     print(f"\nluck: {len(payload['windows'])} window(s) -> {EXPORT_PATH.relative_to(PROJECT_ROOT)}")
     for window in payload["windows"]:
