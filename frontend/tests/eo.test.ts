@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { bandForRank, exposure, extremes, marginOfError } from "@/lib/eo";
-import type { EoBand } from "@/lib/types";
+import { bandForRank, exposure, extremes, marginOfError, templateXI } from "@/lib/eo";
+import type { EoBand, Position } from "@/lib/types";
 
 const band = (key: string, first: number, last: number, players: EoBand["players"] = []): EoBand =>
   ({ key, label: key, first, last, sampled: 1000, chips: {}, template: [], players }) as EoBand;
@@ -54,5 +54,24 @@ describe("exposure", () => {
     );
     expect(threats.map((t) => t.id)).toEqual([1, 2]);
     expect(differentials.map((d) => d.id)).toEqual([3]);
+  });
+});
+
+describe("templateXI", () => {
+  it("starts the most-started players in a legal shape", () => {
+    // 2 GK, 5 DEF, 5 MID, 3 FWD; ids 1..15 in that order.
+    const classes: Position[] = ["GKP", "GKP", "DEF", "DEF", "DEF", "DEF", "DEF", "MID", "MID", "MID", "MID", "MID", "FWD", "FWD", "FWD"];
+    const squad = classes.map((_, i) => i + 1);
+    const positions = new Map(classes.map((p, i) => [i + 1, p]));
+    // Everyone starts 90% except the backup keeper, one defender and one forward.
+    const starting = new Map(squad.map((id) => [id, [2, 7, 15].includes(id) ? 5 : 90]));
+
+    const { starters, bench } = templateXI(squad, positions, starting);
+    expect(starters).toHaveLength(11);
+    // The three rarely-started players are benched; the fourth bench place is
+    // whichever of the tied regulars the shape leaves over.
+    expect(bench).toHaveLength(4);
+    expect(bench).toEqual(expect.arrayContaining([2, 7, 15]));
+    expect(starters.filter((id) => positions.get(id) === "GKP")).toEqual([1]);
   });
 });

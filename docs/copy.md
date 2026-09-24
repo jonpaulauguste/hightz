@@ -161,18 +161,69 @@ The five best captains for Gameweek {gameweek}, ranked by expected points. Next 
 Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.
 ```
 
-## /ownership
+## /template
 
 **title**
 
 ```
-Ownership — Hightz
+Elite template — Hightz
 ```
 
 **description**
 
 ```
-Effective ownership among the top 10k and managers near your rank, and the template team the elite are running.
+The team the top 10k are running: their most-owned players, as an eleven, with effective ownership.
+```
+
+**kicker**
+
+```
+Elite template
+```
+
+**headline**
+
+```
+The top 10k,
+⏎ in one team.
+```
+
+**standfirst**
+
+```
+The fifteen players the top 10k own most going into Gameweek {gameweek}, the eleven they start most, and their most-captained player. Every card shows effective ownership: what that player's points are worth to them.
+```
+
+**note — lead (shown bold)**
+
+```
+Not enough of the sample yet.
+```
+
+**note — body**
+
+```
+The template appears once this gameweek's sample of the top 10k is in.
+```
+
+**footnote**
+
+```
+From a random sample of {sampled} managers in the top 10k, taken after the deadline; every percentage is within about ±{margin} points of the true figure, 19 times out of 20. Effective ownership counts a start once, a captaincy twice and a triple captain three times.
+```
+
+## /ownership
+
+**title**
+
+```
+Ownership near you — Hightz
+```
+
+**description**
+
+```
+Effective ownership among managers at your level, and exactly where your team is exposed to them.
 ```
 
 **kicker**
@@ -184,14 +235,14 @@ Ownership
 **headline**
 
 ```
-What the
-⏎ elite own.
+Ownership,
+⏎ near you.
 ```
 
 **standfirst**
 
 ```
-Effective ownership for Gameweek {gameweek}: who managers at each level start, who they captain, and the template most of them are running. Put your team in and see exactly where you are exposed.
+Effective ownership for Gameweek {gameweek} at every level of the game, from the top 10k down. Put your team in to see the managers ranked around you — who they start, who they captain, and where you differ.
 ```
 
 **note — lead (shown bold)**
@@ -273,7 +324,7 @@ Planner — Hightz
 **description**
 
 ```
-Plan transfers, chips and captains across the next five Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.
+Plan transfers, chips and captains across the next ten Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.
 ```
 
 **kicker**
@@ -291,7 +342,7 @@ The Planner.
 **standfirst**
 
 ```
-Load your team, then plan the next five gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.
+Load your team, then plan the next ten gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.
 ```
 
 **note — lead (shown bold)**

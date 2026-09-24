@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 
-import { Badge, PlayerPhoto } from "@/components/crest";
+import { Badge } from "@/components/crest";
 import { fill, OWNERSHIP } from "@/content/copy";
 import { bandForRank, type Exposure, exposure, extremes } from "@/lib/eo";
-import type { Eo, EoBand, EoPlayerInfo, Position } from "@/lib/types";
+import type { Eo, EoPlayerInfo } from "@/lib/types";
 import { useTeamId } from "@/lib/use-team-id";
 
 const CHIP_NAMES: Record<string, string> = {
@@ -16,7 +16,6 @@ const CHIP_NAMES: Record<string, string> = {
 };
 
 const ROWS = 30;
-const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 
 interface LoadedTeam {
   name: string;
@@ -133,14 +132,6 @@ export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[
       )}
 
       <section className="mt-14">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.template}</h2>
-          <p className="text-sm text-dim">{OWNERSHIP.templateBlurb}</p>
-        </div>
-        <Template band={band} byId={byId} mine={mine} />
-      </section>
-
-      <section className="mt-14">
         <h2 className="kicker">{OWNERSHIP.table}</h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse">
@@ -217,41 +208,6 @@ function Facts({ label, items }: { label: string; items: Array<[string, string]>
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-function Template({ band, byId, mine }: { band: EoBand; byId: Map<number, EoPlayerInfo>; mine: Map<number, number> }) {
-  const stats = new Map(band.players.map((p) => [p.id, p]));
-  return (
-    <div className="mt-5 space-y-3">
-      {POSITIONS.map((position) => {
-        const ids = band.template.filter((id) => byId.get(id)?.position === position);
-        return (
-          <div key={position} className="flex flex-wrap items-stretch gap-2">
-            <span className="w-10 pt-3 font-mono text-[0.625rem] text-faint">{position}</span>
-            {ids.map((id) => {
-              const player = byId.get(id);
-              const owned = mine.has(id);
-              return (
-                <div
-                  key={id}
-                  className={`flex w-[7.5rem] items-center gap-2 border px-2 py-1.5 ${owned ? "border-lime/60 bg-ink-raised" : "border-line"}`}
-                  title={owned ? "In your team" : undefined}
-                >
-                  <PlayerPhoto playerCode={player?.code} name={player?.name ?? ""} size={28} />
-                  <span className="min-w-0">
-                    <span className="block truncate text-xs font-semibold">{player?.name}</span>
-                    <span className="block font-mono text-[0.625rem] text-dim tabular-nums">
-                      {(stats.get(id)?.owned ?? 0).toFixed(0)}% own
-                    </span>
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        );
-      })}
     </div>
   );
 }
