@@ -30,10 +30,9 @@ from src.models.scout import (
     CLEAN_SHEET_POINTS,
     CONCEDED_PENALTY_PER,
     DEFCON_POINTS,
-    DEFCON_THRESHOLD,
     GOAL_POINTS,
     SAVES_PER_POINT,
-    poisson_at_least,
+    defcon_clear_probability,
 )
 
 # Double figures before the armband: the conventional line for a haul.
@@ -95,8 +94,9 @@ def simulate(fixtures: pd.DataFrame, draws: int = DRAWS, seed: int = 0) -> np.nd
             saves = rng.poisson(max(np.nan_to_num(row.saves90), 0), draws)
             points = points + full * (saves // SAVES_PER_POINT)
 
-        bar = DEFCON_THRESHOLD[position]
-        p_defcon = poisson_at_least(np.array([max(np.nan_to_num(row.dc90), 0)]), int(bar))[0]
+        p_defcon = defcon_clear_probability(np.array([max(np.nan_to_num(row.dc90), 0)]), position)[
+            0
+        ]
         points = points + full * (rng.random(draws) < p_defcon) * DEFCON_POINTS
 
         points = points + _bonus(goals, assists, full, float(np.nan_to_num(row.bonus_rate)), rng)

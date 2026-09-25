@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from src.models.minutes import FULL_MINUTES
-from src.models.scout import POSITIONS, SHRINK_MINUTES, shrink
+from src.models.scout import POSITIONS, SHRINK_PERSONAL, SHRINK_POSITIONAL, shrink
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +31,11 @@ RATE_COLUMNS = {
     "saves90": "saves",
     "bonus_rate": "bonus",
 }
+
+# A regular, for the positional mean: at least this share of the minutes the
+# busiest player has had so far. Validated alongside the per-stat shrinkage in
+# model-log Experiment 7.
+REGULAR_SHARE = 0.6
 
 # A player needs to have been on the pitch this long before their own rate is
 # worth computing at all. Below it the denominator makes anything explode.
@@ -128,18 +133,22 @@ def _shrink_rates(totals: pd.DataFrame, prior: pd.DataFrame | None) -> pd.DataFr
     """Blend each player's observed rates toward their prior."""
     observed = _per_90(totals)
     prior_rates = _prior_rates(prior)
-    position_means = _position_means(observed, totals)
+    position_means = _position_means(observed, totals, prior_rates)
 
     for rate in RATE_COLUMNS:
         fallback = totals["position"].map(position_means[rate]).astype(float)
+        threshold = pd.Series(float(SHRINK_POSITIONAL[rate]), index=totals.index)
 
         # A prior that carries only some of the columns is still useful for
-        # those it has; the rest fall through to the positional mean.
+        # those it has; the rest fall through to the positional mean. A
+        # player's own record is a better prior than his position's, so it
+        # takes longer for this season to outweigh it.
         if prior_rates is not None and rate in prior_rates:
             from_prior = totals["player_key"].map(prior_rates[rate])
+            threshold = threshold.where(from_prior.isna(), float(SHRINK_PERSONAL[rate]))
             fallback = from_prior.fillna(fallback)
 
-        totals[rate] = shrink(observed[rate], totals["minutes"], fallback, SHRINK_MINUTES)
+        totals[rate] = shrink(observed[rate], totals["minutes"], fallback, threshold)
 
     if prior is not None and not prior.empty:
         totals["prior_minutes"] = totals["player_key"].map(prior.set_index("player_key")["minutes"])
@@ -169,20 +178,37 @@ def _prior_rates(prior: pd.DataFrame | None) -> dict[str, pd.Series] | None:
     }
 
 
-def _position_means(observed: pd.DataFrame, totals: pd.DataFrame) -> dict[str, dict[str, float]]:
+def _position_means(
+    observed: pd.DataFrame,
+    totals: pd.DataFrame,
+    prior_rates: dict[str, pd.Series] | None = None,
+) -> dict[str, dict[str, float]]:
     """The last-resort prior: what a typical player in this position does.
 
-    Weighted by minutes, so a striker who played twice does not drag the
-    forward average around.
+    Used for anyone without a previous Premier League season — a new signing,
+    or most of a promoted squad. Averaged over this season's regulars: players
+    with at least REGULAR_SHARE of the minutes the busiest player has had, so
+    it is defined from the first gameweek on. (It used to require 500 minutes,
+    which nobody has before Gameweek 6, so for five weeks every new player's
+    rates were pulled toward zero.) Before a ball is kicked there are no
+    regulars, and the mean of last season's rates for players in the same
+    position stands in.
     """
     means: dict[str, dict[str, float]] = {}
-    heavy = totals["minutes"] >= SHRINK_MINUTES
+    busiest = float(totals["minutes"].max()) if len(totals) else 0.0
+    regular = (totals["minutes"] > 0) & (totals["minutes"] >= REGULAR_SHARE * busiest)
 
     for rate in RATE_COLUMNS:
+        last_season = None
+        if prior_rates is not None and rate in prior_rates:
+            last_season = totals["player_key"].map(prior_rates[rate])
+
         by_position = {}
         for position in POSITIONS:
-            mask = (totals["position"] == position) & heavy
-            values = observed.loc[mask, rate].dropna()
+            in_position = totals["position"] == position
+            values = observed.loc[in_position & regular, rate].dropna()
+            if values.empty and last_season is not None:
+                values = last_season[in_position].dropna()
             by_position[position] = float(values.mean()) if len(values) else 0.0
         means[rate] = by_position
 

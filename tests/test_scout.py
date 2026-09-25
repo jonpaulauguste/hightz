@@ -19,7 +19,10 @@ from src.ingestion import database
 from src.models.scout import (
     CLEAN_SHEET_POINTS,
     GOAL_POINTS,
+    SHRINK_PERSONAL,
+    SHRINK_POSITIONAL,
     Context,
+    defcon_clear_probability,
     expected_points,
     poisson_at_least,
     poisson_zero,
@@ -134,7 +137,7 @@ class TestScoringRules:
         rate before applying it gives a different — wrong — number.
         """
         frame = expected_points(fixture_row(position="DEF", dc90=11.0, p60=0.5), CONTEXT)
-        expected = 0.5 * poisson_at_least(np.array([11.0]), 10)[0] * 2
+        expected = 0.5 * defcon_clear_probability(np.array([11.0]), "DEF")[0] * 2
 
         assert frame["xp_defensive"].iloc[0] == pytest.approx(expected, rel=1e-6)
 
@@ -180,6 +183,24 @@ class TestProbability:
 
         assert below < 0.1
         assert above > 0.8
+
+    def test_defender_counts_spread_wider_than_poisson(self):
+        """Same mean, fatter tails: a busy defender clears the bar less often, a quiet one more."""
+        busy, quiet = np.array([12.0]), np.array([6.0])
+
+        assert defcon_clear_probability(busy, "DEF")[0] < poisson_at_least(busy, 10)[0]
+        assert defcon_clear_probability(quiet, "DEF")[0] > poisson_at_least(quiet, 10)[0]
+
+    def test_negative_binomial_sums_to_the_right_tail(self):
+        """Checked against the closed form, not against itself."""
+        gamma = math.gamma
+        mean, phi, bar = 9.0, 1.4, 10
+        size, p = mean / (phi - 1), 1 / phi
+        below = sum(
+            gamma(k + size) / (gamma(size) * gamma(k + 1)) * p**size * (1 - p) ** k
+            for k in range(bar)
+        )
+        assert defcon_clear_probability(np.array([mean]), "DEF")[0] == pytest.approx(1 - below)
 
     def test_probabilities_stay_between_zero_and_one(self):
         rates = np.array([0.0, 0.5, 5.0, 50.0])
@@ -273,6 +294,53 @@ class TestPlayingTime:
         # Four missed matches outweigh a season-old prior. How far they move
         # it is the tuned threshold's business; that they move it is not.
         assert result.loc[2, "p60"] < 0.5
+
+    def test_a_new_signing_is_not_pulled_toward_zero_before_gameweek_six(self):
+        """The Silva bug: no previous season, so the positional mean is the prior.
+
+        It was averaged over players with 500+ minutes, which nobody has after
+        five gameweeks, so it came out as zero and a defender making eleven
+        defensive actions a match was rated at five.
+        """
+        played = pd.concat(
+            [
+                played_rows(1, "Bournemouth", [90] * 5),
+                played_rows(2, "Bournemouth", [90] * 5),
+            ]
+        ).assign(position="DEF", defensive_contribution=11)
+        prior = pd.DataFrame([{"player_key": 1, "minutes": 3000, "defensive_contribution": 300}])
+
+        rates = player_rates(played, prior=prior).set_index("player_key")
+
+        assert rates.loc[2, "dc90"] > 10
+        assert rates.loc[2, "xg90"] > 0.2
+
+    def test_a_players_own_last_season_outweighs_five_matches_longer_than_an_average(self):
+        """Two speeds: a personal prior earns more trust than a positional one.
+
+        Same five matches at 11 defensive actions. The one with last season
+        on record (6 a match) is pulled further toward it than the newcomer is
+        toward the league's average.
+        """
+        played = pd.concat(
+            [
+                played_rows(1, "Bournemouth", [90] * 5),
+                played_rows(2, "Bournemouth", [90] * 5),
+                played_rows(3, "Bournemouth", [90] * 5).assign(defensive_contribution=6),
+            ]
+        ).assign(position="DEF")
+        played.loc[played["player_key"] != 3, "defensive_contribution"] = 11
+        prior = pd.DataFrame(
+            [{"player_key": 1, "minutes": 3150, "defensive_contribution": 210}]  # 6 per 90
+        )
+
+        rates = player_rates(played, prior=prior).set_index("player_key")
+        own = 450 / (450 + SHRINK_PERSONAL["dc90"])
+        league = 450 / (450 + SHRINK_POSITIONAL["dc90"])
+        league_mean = (11 + 11 + 6) / 3
+
+        assert rates.loc[1, "dc90"] == pytest.approx(own * 11 + (1 - own) * 6)
+        assert rates.loc[2, "dc90"] == pytest.approx(league * 11 + (1 - league) * league_mean)
 
     def test_a_player_who_has_not_played_still_gets_rated(self):
         roster = pd.DataFrame([{"player_key": 9, "position": "FWD", "team": "Leeds"}])
