@@ -42,10 +42,20 @@ const query = (overrides: Partial<PairQuery> = {}): PairQuery => ({
 });
 
 describe("canRotate", () => {
-  it("pairs keepers with keepers and outfielders across positions, never clubmates", () => {
+  it("pairs keepers with keepers, defenders with defenders, and attackers across positions", () => {
     expect(canRotate(player(1, "LEE", "GKP", []), player(2, "BHA", "GKP", []))).toBe(true);
     expect(canRotate(player(1, "LEE", "GKP", []), player(2, "BHA", "DEF", []))).toBe(false);
+    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "BHA", "DEF", []))).toBe(true);
     expect(canRotate(player(1, "LEE", "MID", []), player(2, "BHA", "FWD", []))).toBe(true);
+    expect(canRotate(player(1, "LEE", "MID", []), player(2, "BHA", "MID", []))).toBe(true);
+  });
+
+  it("never pairs a defender with an attacker: they score different ways", () => {
+    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "BHA", "MID", []))).toBe(false);
+    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "BHA", "FWD", []))).toBe(false);
+  });
+
+  it("never pairs clubmates, who share every fixture", () => {
     expect(canRotate(player(1, "LEE", "DEF", []), player(2, "LEE", "DEF", []))).toBe(false);
   });
 });
@@ -104,7 +114,9 @@ describe("bestPairs", () => {
   });
 
   it("treats a penalty taker like anyone else: benching one for a bad week is fine", () => {
-    const pairs = bestPairs(pool, fixtures, query());
+    // A Leeds midfielder to rotate with the penalty-taking Brighton one.
+    const withPartner = [...pool, player(7, "LEE", "MID", [5, 2, 5, 3, 5], 5.0)];
+    const pairs = bestPairs(withPartner, fixtures, query());
     expect(pairs[0].a.id === 5 || pairs[0].b.id === 5).toBe(true);
   });
 

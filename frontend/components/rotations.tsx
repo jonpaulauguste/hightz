@@ -12,6 +12,14 @@ import { bestPairs, type PairScore, type RotationMode, type RotationPlayer, type
 import type { Position } from "@/lib/types";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
+
+/** The groups that rotate among themselves (lib/rotation.ts, ROTATION_GROUP). */
+const GROUPS: Record<"keepers" | "defenders" | "attackers", Position[]> = {
+  keepers: ["GKP"],
+  defenders: ["DEF"],
+  attackers: ["MID", "FWD"],
+};
+type Group = keyof typeof GROUPS;
 const WEEK_OPTIONS = [5, 10, 15];
 const SHOWN = 12;
 
@@ -36,7 +44,7 @@ export function RotationFinder({
   const available = WEEK_OPTIONS.filter((w) => w <= gameweeks.length);
   const [mode, setMode] = useState<RotationMode>("points");
   const [weeks, setWeeks] = useState(available[available.length - 1] ?? gameweeks.length);
-  const [positions, setPositions] = useState<Position[]>(POSITIONS);
+  const [group, setGroup] = useState<Group>("defenders");
   // Just under £7m: nobody benches a player that expensive.
   const [maxPrice, setMaxPrice] = useState(6.5);
   const [anchor, setAnchor] = useState<number | null>(null);
@@ -60,18 +68,14 @@ export function RotationFinder({
         mode,
         weeks,
         maxPrice,
-        positions: anchor !== null ? POSITIONS : positions,
+        positions: anchor !== null ? POSITIONS : GROUPS[group],
         anchor,
         limit: SHOWN,
       }),
-    [players, fixtures, mode, weeks, maxPrice, positions, anchor],
+    [players, fixtures, mode, weeks, maxPrice, group, anchor],
   );
 
   const anchored = anchor !== null ? byId.get(anchor) : undefined;
-  const toggle = (position: Position) =>
-    setPositions((current) =>
-      current.includes(position) ? current.filter((p) => p !== position) : [...current, position],
-    );
 
   return (
     <section className="mt-10">
@@ -93,23 +97,15 @@ export function RotationFinder({
           />
         </label>
         {anchor === null && (
-          <div className="flex" role="group" aria-label="Positions">
-            {POSITIONS.map((position) => (
-              <button
-                key={position}
-                type="button"
-                aria-pressed={positions.includes(position)}
-                onClick={() => toggle(position)}
-                className={`-ml-px border px-2.5 py-1 font-mono text-xs transition-colors first:ml-0 ${
-                  positions.includes(position)
-                    ? "border-lime bg-lime text-ink"
-                    : "border-line-bright text-dim hover:text-chalk"
-                }`}
-              >
-                {position}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            options={[
+              ["keepers", ROTATIONS.keepers],
+              ["defenders", ROTATIONS.defenders],
+              ["attackers", ROTATIONS.attackers],
+            ]}
+            value={group}
+            onChange={(v) => setGroup(v as Group)}
+          />
         )}
         <label className="flex items-center gap-3">
           <span className="kicker">{ROTATIONS.maxPrice}</span>
