@@ -66,11 +66,14 @@ const FIT = 75;
  * Change in the log-odds that an owner starts a player, per step of FPL's
  * fixture difficulty. Negative: a harder fixture, fewer starts.
  *
- * Zero until estimated from a sample with picked-to-start figures
- * (scripts/eo_fixture_effect.py, model-log Experiment 8): no adjustment is
- * better than a guessed one.
+ * Estimated from the Gameweek 5 sample by scripts/eo_fixture_effect.py
+ * (model-log Experiment 8): -0.74 (95% CI -0.99 to -0.49), across 211
+ * player-bands in 10 matches, controlling for position and price, with
+ * standard errors clustered by match. Rounded towards zero, since ten matches
+ * do not earn a second decimal. Two steps easier takes a player his owners
+ * started 30% of the time to about 65%.
  */
-export const FIXTURE_EFFECT = 0;
+export const FIXTURE_EFFECT = -0.7;
 
 const logit = (p: number) => Math.log(p / (1 - p));
 const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));

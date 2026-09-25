@@ -515,13 +515,34 @@ next week's EO far better.
 - A planned team is compared with the projection; last week's confirmed team
   with what actually counted.
 
-**Results:** A 3% sample (30 managers a band) showed the gap. In the top 10k,
-João Pedro was 73% owned, 0% realised EO, and picked to start by 53%. Groß ran
-the other way: 53% realised EO, but only 23% picked him. He came off
-benches to replace players who didn't play. No accuracy result yet: the
-projection can only be scored once the GW6 picks are sampled.
+**Results** (the full GW5 resample, 1,000 managers a band):
+
+| Top 10k | Owned | Realised EO | Picked to start | Chosen EO |
+|---|---|---|---|---|
+| João Pedro (75% at the deadline) | 78% | 1% | 58% | 60% |
+| Groß (fit) | 78% | 69% | 45% | 45% |
+
+Autosubs moved both, in opposite directions: João Pedro's owners picked him
+and he came off their benches, and Groß came on for many of them.
+
+**Fixture effect** (`scripts/eo_fixture_effect.py`, added after the user
+pointed out that Groß was benched away at Arsenal): across 211 fit, owned
+outfield player-bands in GW5's 10 matches, each step of FPL fixture
+difficulty moved the log-odds of an owner starting a player by **-0.74**
+(clustered SE 0.13; 95% CI -0.99 to -0.49), controlling for position, price
+and band. The effect is large and clearly negative: a player started by 30%
+of his owners would be started by about 65% two steps easier. The projection
+uses -0.7, rounded towards zero, because ten matches are thin support for a
+second decimal. This is a cross-section, not the same player followed from
+week to week, so it could partly reflect which players face which
+opponents. The week-to-week test needs two samples.
+
+Projected GW6 EO in the top 10k: João Pedro 60% (realised GW5: 1%), Groß 58%
+(a kinder fixture than Arsenal), Palmer 31% (flagged 75% now, fit at the GW5
+deadline), Haaland 181%.
 
 **Next step:** After the GW6 deadline, score the projection against the GW6
-sample (projected vs picked, per band). Check whether the "similar players"
-start rate for returning players, and the proportional scaling for doubtful
-ones, hold up.
+sample (projected vs picked, per band). Re-estimate the fixture effect within
+players, from each player's change in start rate between GW5 and GW6 against
+his change in fixture. Check whether the "similar players" start rate for
+returning players, and the proportional scaling for doubtful ones, hold up.
