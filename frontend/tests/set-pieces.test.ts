@@ -21,7 +21,7 @@ describe("setPieces", () => {
     expect(["penalties", "free kicks", "corners"].map((r) => SET_PIECE_TAGS[r as keyof typeof SET_PIECE_TAGS].tag)).toEqual([
       "P",
       "FK",
-      "C",
+      "COR", // not "C", which cards use for the captain
     ]);
   });
 });

@@ -31,11 +31,14 @@ export function setPieces(player: SetPieceOrders): SetPiece[] {
   return roles;
 }
 
-/** The short tags cards use, and what each stands for. */
+/**
+ * The short tags cards use, and what each stands for. Corners are COR, not C:
+ * a C on a player card means the captain.
+ */
 export const SET_PIECE_TAGS: Record<SetPiece, { tag: string; label: string }> = {
   penalties: { tag: "P", label: "Penalties, first on FPL's list" },
   "free kicks": { tag: "FK", label: "Free kicks, first on FPL's list" },
-  corners: { tag: "C", label: "Corners, first on FPL's list" },
+  corners: { tag: "COR", label: "Corners, first on FPL's list" },
 };
 
 const ORDER_FIELDS: Array<[SetPiece, keyof SetPieceOrders]> = [
