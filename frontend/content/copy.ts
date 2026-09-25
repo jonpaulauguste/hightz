@@ -450,6 +450,12 @@ export const OWNERSHIP = {
   // {gameweek}
   freeHitNote:
     "You played your Free Hit in Gameweek {gameweek}, so this is that one-week team, not the squad you went back to.",
+  // {gameweek} {sample}
+  plannedNote:
+    "Your planner team for Gameweek {gameweek}, transfers, captain and bench included, against how this band lined up in Gameweek {sample}. Made a move on the FPL site? Make it in the planner too and it shows up here.",
+  // {gameweek}
+  useConfirmed: "Use my Gameweek {gameweek} team instead",
+  usePlanned: "Back to my planned team",
   threats: "Working against you",
   threatsBlurb: "Every point these score costs you ground on managers at this level.",
   differentials: "Working for you",

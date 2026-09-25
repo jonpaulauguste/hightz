@@ -24,6 +24,7 @@ import {
   MAX_PER_CLUB,
   normalise,
   positionOf,
+  POSITIONS,
   type Squad,
   summarise,
 } from "./squad";
@@ -518,4 +519,75 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
   const rank = isId(input.rank) ? input.rank : undefined;
 
   return { base, bank, freeTransfers, usedChips, weeks, ...(rank ? { rank } : {}) };
+}
+
+/**
+ * The fifteen a stored plan fields in one gameweek, as FPL-style picks.
+ *
+ * For pages that only need to know who you will field — the ownership page
+ * comparing your team with the top managers' — without the planner's full
+ * player data. Transfers in every planned week up to and including this one
+ * are applied in order; the week's chosen eleven and captain win if it has
+ * them. Multipliers follow the game: 2 for the captain (3 with Triple
+ * Captain), 1 for starters, 0 for the bench (1 with Bench Boost).
+ *
+ * @param raw The stored plan: untrusted, so validated here.
+ * @param gameweek The gameweek to field.
+ * @param known Ids of every current player; anything else is dropped.
+ * @returns Fifteen picks, or null if there is no complete squad to read.
+ */
+export function plannedPicks(
+  raw: unknown,
+  gameweek: number,
+  known: Set<number>,
+): Array<{ element: number; multiplier: number }> | null {
+  if (!raw || typeof raw !== "object") return null;
+  const input = raw as { base?: unknown; weeks?: unknown };
+  const base = input.base as Partial<Squad> | undefined;
+  if (!base?.picks || typeof base.picks !== "object") return null;
+
+  const valid = (id: unknown): id is number => isId(id) && known.has(id);
+  const picks = Object.fromEntries(
+    POSITIONS.map((position) => {
+      const slots = (base.picks as Record<string, unknown>)[position];
+      return [position, Array.isArray(slots) ? slots.map((id) => (valid(id) ? id : undefined)) : []];
+    }),
+  ) as Squad["picks"];
+  let squad: Squad = {
+    picks,
+    starters: Array.isArray(base.starters) ? base.starters.filter(valid) : [],
+    captain: valid(base.captain) ? base.captain : null,
+  };
+  if (allIds(squad).length !== 15) return null;
+
+  const weeks = (input.weeks && typeof input.weeks === "object" ? input.weeks : {}) as Record<string, unknown>;
+  let chip: ChipName | null = null;
+
+  for (const key of Object.keys(weeks).map(Number).filter((gw) => isId(gw) && gw <= gameweek).sort((a, b) => a - b)) {
+    const week = weeks[String(key)] as Partial<WeekPlan> | undefined;
+    for (const transfer of Array.isArray(week?.transfers) ? week.transfers : []) {
+      if (!valid(transfer?.out) || !valid(transfer?.in) || allIds(squad).includes(transfer.in)) continue;
+      squad = swapIn(squad, transfer.out, transfer.in) ?? squad;
+    }
+    if (key === gameweek) {
+      if (Array.isArray(week?.starters) && week.starters.length === 11) {
+        squad = { ...squad, starters: week.starters.filter(valid) };
+      }
+      if (week && valid(week.captain)) squad = { ...squad, captain: week.captain };
+      chip = (CHIP_NAMES as unknown[]).includes(week?.chip) ? (week?.chip as ChipName) : null;
+    }
+  }
+
+  const starting = new Set(squad.starters);
+  return allIds(squad).map((element) => ({
+    element,
+    multiplier:
+      element === squad.captain
+        ? chip === "3xc"
+          ? 3
+          : 2
+        : starting.has(element) || chip === "bboost"
+          ? 1
+          : 0,
+  }));
 }

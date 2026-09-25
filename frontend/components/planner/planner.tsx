@@ -33,13 +33,13 @@ import {
   withPlayer,
 } from "@/lib/squad";
 import type { ChipRule, Player, Position, TickerCell } from "@/lib/types";
+import { planStore } from "@/lib/plan-store";
 import { useTeamId } from "@/lib/use-team-id";
 
 import { Pitch, type Selection } from "./pitch";
 import { type PanelContext, PlayerPanel } from "./player-panel";
 import { Timeline } from "./timeline";
 
-const planStore = createLocalStore<unknown>("hightz.plan.v3", null);
 // The previous planner kept one squad under this key. Adopted once as the
 // base of a new plan, so nobody loses the team they built.
 const legacyStore = createLocalStore<unknown>("hightz.squad.v2", null);

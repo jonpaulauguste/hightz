@@ -6,6 +6,8 @@ import { Badge } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
 import { fill, OWNERSHIP } from "@/content/copy";
 import { bandForRank, type Exposure, exposure, extremes } from "@/lib/eo";
+import { plannedPicks } from "@/lib/plan";
+import { planStore } from "@/lib/plan-store";
 import type { Eo, EoPlayerInfo } from "@/lib/types";
 import { useTeamId } from "@/lib/use-team-id";
 
@@ -23,18 +25,44 @@ interface LoadedTeam {
   rank: number;
   picks: Array<{ element: number; multiplier: number }>;
   chip: string | null;
+  /** Your planner team for the next deadline, or the last confirmed one. */
+  source: "plan" | "confirmed";
 }
 
-export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[] }) {
+export function OwnershipBoard({
+  eo,
+  players,
+  nextGameweek,
+}: {
+  eo: Eo;
+  players: EoPlayerInfo[];
+  /** The next deadline's gameweek, for the team you have planned. */
+  nextGameweek: number | null;
+}) {
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
-  const [bandKey, setBandKey] = useState(eo.bands[0]?.key ?? "");
-  const [team, setTeam] = useState<LoadedTeam | null>(null);
+  const [bandKey, setBandKey] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState<LoadedTeam | null>(null);
+  const [preferConfirmed, setPreferConfirmed] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [rows, setRows] = useState(ROWS);
   const storedId = useTeamId();
 
-  const band = eo.bands.find((b) => b.key === bandKey) ?? eo.bands[0];
+  // The team you have planned for the next deadline, straight from the
+  // planner: the only place a transfer you made on the FPL site this week
+  // can be known before the deadline. Used whenever there is one.
+  const storedPlan = planStore.use();
+  const planned = useMemo((): LoadedTeam | null => {
+    if (nextGameweek === null) return null;
+    const picks = plannedPicks(storedPlan, nextGameweek, new Set(byId.keys()));
+    if (!picks) return null;
+    const rank = Number((storedPlan as { rank?: unknown }).rank);
+    return { name: "", rank: Number.isInteger(rank) ? rank : 0, picks, chip: null, source: "plan" };
+  }, [storedPlan, nextGameweek, byId]);
+
+  const team = preferConfirmed || !planned ? confirmed : planned;
+  const autoBand = team?.rank ? bandForRank(team.rank, eo.bands) : null;
+  const band = eo.bands.find((b) => b.key === (bandKey ?? autoBand?.key)) ?? eo.bands[0];
   const mine = useMemo(() => new Map(team?.picks.map((p) => [p.element, p.multiplier]) ?? []), [team]);
   const split = useMemo(
     () => (team && band ? extremes(exposure(team.picks, band), 6) : null),
@@ -59,9 +87,16 @@ export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[
       if (!picksResponse.ok) throw new Error(picks.error ?? OWNERSHIP.noPicks);
 
       const rank = Number(entry.entry.summary_overall_rank);
-      setTeam({ name: entry.entry.name, rank, picks: picks.picks, chip: picks.active_chip ?? null });
+      setConfirmed({
+        name: entry.entry.name,
+        rank,
+        picks: picks.picks,
+        chip: picks.active_chip ?? null,
+        source: "confirmed",
+      });
+      setPreferConfirmed(true);
+      setBandKey(null);
       const near = bandForRank(rank, eo.bands);
-      if (near) setBandKey(near.key);
       setStatus(fill(OWNERSHIP.rankLine, { rank: rank.toLocaleString("en-GB"), band: near?.label ?? "" }));
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not load that team.");
@@ -127,7 +162,22 @@ export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[
         <section className="mt-12">
           <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.yourTeam}</h2>
           <p className="mt-2 max-w-2xl text-sm text-dim">
-            {fill(team.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, { gameweek: eo.gameweek })}
+            {team.source === "plan"
+              ? fill(OWNERSHIP.plannedNote, { gameweek: nextGameweek ?? "", sample: eo.gameweek })
+              : fill(team.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, {
+                  gameweek: eo.gameweek,
+                })}{" "}
+            {planned && (
+              <button
+                type="button"
+                onClick={() => (team.source === "plan" ? load() : setPreferConfirmed(false))}
+                className="link-rule text-chalk"
+              >
+                {team.source === "plan"
+                  ? fill(OWNERSHIP.useConfirmed, { gameweek: eo.gameweek })
+                  : OWNERSHIP.usePlanned}
+              </button>
+            )}
           </p>
           <div className="mt-5 grid gap-8 lg:grid-cols-2">
             <ExposureList title={OWNERSHIP.threats} blurb={OWNERSHIP.threatsBlurb} rows={split.threats} byId={byId} />

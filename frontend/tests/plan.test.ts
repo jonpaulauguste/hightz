@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  plannedPicks,
   bestLineup,
   chipOptions,
   freeTransfersAfter,
@@ -318,5 +319,53 @@ describe("transferRejection", () => {
     const { plan, byId } = setup([third]);
     const [week] = resolve(plan, [6], byId);
     expect(transferRejection(week, 15, third, byId)).toBeNull();
+  });
+});
+
+describe("plannedPicks", () => {
+  // Ids 1-15: two keepers, five defenders, five midfielders, three forwards.
+  const base = {
+    picks: { GKP: [1, 2], DEF: [3, 4, 5, 6, 7], MID: [8, 9, 10, 11, 12], FWD: [13, 14, 15] },
+    starters: [1, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15],
+    captain: 13,
+  };
+  const known = new Set([...Array(30).keys()].map((i) => i + 1));
+  const multiplier = (picks: ReturnType<typeof plannedPicks>, id: number) =>
+    picks?.find((p) => p.element === id)?.multiplier;
+
+  it("fields the base squad when nothing is planned", () => {
+    const picks = plannedPicks({ base, weeks: {} }, 6, known);
+
+    expect(picks).toHaveLength(15);
+    expect(multiplier(picks, 13)).toBe(2);
+    expect(multiplier(picks, 3)).toBe(1);
+    expect(multiplier(picks, 6)).toBe(0); // benched, but in the squad
+  });
+
+  it("applies planned transfers up to the gameweek, not after it", () => {
+    const weeks = {
+      "6": { transfers: [{ out: 4, in: 20 }], chip: null },
+      "7": { transfers: [{ out: 9, in: 21 }], chip: null },
+    };
+    const picks = plannedPicks({ base, weeks }, 6, known)!;
+    const ids = picks.map((p) => p.element);
+
+    expect(ids).toContain(20);
+    expect(ids).not.toContain(4);
+    expect(ids).toContain(9);
+    expect(multiplier(picks, 20)).toBe(1); // inherits the starting place
+  });
+
+  it("uses the week's own captain and chip", () => {
+    const weeks = { "6": { transfers: [], chip: "3xc", captain: 8 } };
+    const picks = plannedPicks({ base, weeks }, 6, known);
+
+    expect(multiplier(picks, 8)).toBe(3);
+    expect(multiplier(picks, 13)).toBe(1);
+  });
+
+  it("returns nothing for an incomplete or tampered plan", () => {
+    expect(plannedPicks(null, 6, known)).toBeNull();
+    expect(plannedPicks({ base: { ...base, picks: { ...base.picks, FWD: [13, 14, 999] } } }, 6, known)).toBeNull();
   });
 });
