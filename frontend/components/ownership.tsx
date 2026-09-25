@@ -22,6 +22,7 @@ interface LoadedTeam {
   name: string;
   rank: number;
   picks: Array<{ element: number; multiplier: number }>;
+  chip: string | null;
 }
 
 export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[] }) {
@@ -58,7 +59,7 @@ export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[
       if (!picksResponse.ok) throw new Error(picks.error ?? OWNERSHIP.noPicks);
 
       const rank = Number(entry.entry.summary_overall_rank);
-      setTeam({ name: entry.entry.name, rank, picks: picks.picks });
+      setTeam({ name: entry.entry.name, rank, picks: picks.picks, chip: picks.active_chip ?? null });
       const near = bandForRank(rank, eo.bands);
       if (near) setBandKey(near.key);
       setStatus(fill(OWNERSHIP.rankLine, { rank: rank.toLocaleString("en-GB"), band: near?.label ?? "" }));
@@ -125,6 +126,9 @@ export function OwnershipBoard({ eo, players }: { eo: Eo; players: EoPlayerInfo[
       {team && split && (
         <section className="mt-12">
           <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.yourTeam}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-dim">
+            {fill(team.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, { gameweek: eo.gameweek })}
+          </p>
           <div className="mt-5 grid gap-8 lg:grid-cols-2">
             <ExposureList title={OWNERSHIP.threats} blurb={OWNERSHIP.threatsBlurb} rows={split.threats} byId={byId} />
             <ExposureList title={OWNERSHIP.differentials} blurb={OWNERSHIP.differentialsBlurb} rows={split.differentials} byId={byId} />
@@ -240,7 +244,9 @@ function ExposureList({
                   {player?.name ?? `#${row.id}`}
                 </PlayerLink>
                 <span className="ml-2 font-mono text-[0.625rem] text-faint">
-                  {player?.team} · you {row.mine.toFixed(0)}% · them {row.eo.toFixed(0)}%
+                  {player?.team} ·{" "}
+                  <span className={row.owned && row.mine === 0 ? "text-caution" : ""}>{yourRole(row)}</span> · them{" "}
+                  {row.eo.toFixed(0)}% EO
                 </span>
               </span>
               <span className={`font-mono font-bold tabular-nums ${row.net < 0 ? "text-flare" : "text-lime"}`}>
@@ -253,6 +259,15 @@ function ExposureList({
       </ul>
     </div>
   );
+}
+
+/** How you have him, in words: a percentage is meaningless for your own team. */
+function yourRole(row: Exposure): string {
+  if (!row.owned) return "not in your team";
+  if (row.mine === 0) return "on your bench";
+  if (row.mine >= 300) return "your triple captain";
+  if (row.mine === 200) return "your captain";
+  return "in your eleven";
 }
 
 function Th({ children, align = "right" }: { children: React.ReactNode; align?: "left" | "right" }) {
