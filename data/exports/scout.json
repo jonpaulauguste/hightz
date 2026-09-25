@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-25T13:48:13.642704+00:00",
+ "generated_at": "2026-09-25T15:16:47.115651+00:00",
  "horizon": 5,
  "gameweeks": [
   6,
@@ -44,7 +44,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -125,7 +128,12 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties",
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -206,7 +214,10 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -287,7 +298,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -368,7 +380,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -449,7 +462,11 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "spicy",
    "fixtures": [
@@ -530,7 +547,11 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties",
+     "free kicks"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -611,7 +632,10 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -692,7 +716,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "spicy",
    "fixtures": [
@@ -773,7 +800,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -854,7 +882,10 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -908,7 +939,7 @@
    "teamCode": 11,
    "position": "DEF",
    "price": 6.1,
-   "ownership": 16.1,
+   "ownership": 16.2,
    "status": "a",
    "news": "",
    "xp": 22.94,
@@ -935,7 +966,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -1016,7 +1048,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -1097,7 +1130,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -1178,7 +1214,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -1259,7 +1296,12 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties",
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -1340,7 +1382,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -1421,7 +1464,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -1502,7 +1546,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -1583,7 +1628,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -1664,7 +1710,11 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -1745,7 +1795,11 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -1826,7 +1880,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -1907,7 +1962,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -1988,7 +2044,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -2069,7 +2126,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -2150,7 +2208,10 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "spicy",
    "fixtures": [
@@ -2231,7 +2292,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -2312,7 +2374,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -2393,7 +2456,10 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -2474,7 +2540,12 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties",
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -2555,7 +2626,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -2636,7 +2708,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -2717,7 +2790,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -2798,7 +2872,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -2879,7 +2954,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -2960,7 +3036,11 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties",
+     "free kicks"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -3041,7 +3121,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 4,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3122,7 +3203,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3203,7 +3285,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3284,7 +3367,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -3365,7 +3449,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 2,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3446,7 +3531,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -3527,7 +3613,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3608,7 +3695,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3689,7 +3777,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -3770,7 +3859,11 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -3851,7 +3944,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -3932,7 +4026,11 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -4013,7 +4111,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -4094,7 +4193,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -4175,7 +4275,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -4256,7 +4357,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -4337,7 +4439,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -4418,7 +4521,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -4499,7 +4603,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -4580,7 +4685,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -4661,7 +4767,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -4742,7 +4849,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -4823,7 +4931,11 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -4904,7 +5016,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "penalties"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -4985,7 +5100,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -5066,7 +5182,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -5147,7 +5264,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -5228,7 +5346,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -5309,7 +5428,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -5390,7 +5510,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 4,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -5471,7 +5592,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -5552,7 +5674,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -5633,7 +5756,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -5714,7 +5838,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -5795,7 +5920,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -5876,7 +6002,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -5957,7 +6084,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -6038,7 +6166,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -6119,7 +6248,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -6200,7 +6330,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -6281,7 +6412,11 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "popular",
    "fixtures": [
@@ -6362,7 +6497,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -6443,7 +6579,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -6524,7 +6661,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -6605,7 +6743,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -6686,7 +6827,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -6767,7 +6909,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -6848,7 +6991,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -6929,7 +7073,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7010,7 +7155,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7091,7 +7237,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7172,7 +7319,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7253,7 +7401,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7334,7 +7483,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7415,7 +7565,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -7496,7 +7647,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -7577,7 +7729,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7658,7 +7811,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -7739,7 +7893,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7820,7 +7975,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7901,7 +8057,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -7982,7 +8139,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "spicy",
    "fixtures": [
@@ -8063,7 +8223,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8144,7 +8305,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8225,7 +8387,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -8306,7 +8471,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8387,7 +8553,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8468,7 +8635,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8549,7 +8717,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8630,7 +8799,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8711,7 +8881,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -8792,7 +8965,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -8873,7 +9047,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -8954,7 +9129,10 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -9035,7 +9213,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9116,7 +9295,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9197,7 +9377,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9278,7 +9459,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9359,7 +9541,10 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -9440,7 +9625,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9521,7 +9707,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9602,7 +9789,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9683,7 +9871,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 2,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9764,7 +9953,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -9845,7 +10035,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -9926,7 +10117,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -10007,7 +10199,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10088,7 +10281,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10169,7 +10363,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10250,7 +10445,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -10331,7 +10527,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10412,7 +10609,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 4,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10493,7 +10691,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10574,7 +10773,10 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -10655,7 +10857,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10736,7 +10939,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10817,7 +11021,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10898,7 +11103,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -10979,7 +11185,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -11060,7 +11267,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -11141,7 +11349,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -11222,7 +11431,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -11303,7 +11513,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -11384,7 +11595,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 3,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -11465,7 +11677,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -11546,7 +11759,11 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -11627,7 +11844,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -11708,7 +11926,10 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -11789,7 +12010,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -11870,7 +12092,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -11951,7 +12174,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -12032,7 +12256,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12113,7 +12338,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12194,7 +12420,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12275,7 +12502,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12356,7 +12584,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 1,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12437,7 +12666,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -12518,7 +12748,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12599,7 +12830,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 3,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12680,7 +12912,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12761,7 +12994,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12842,7 +13076,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -12923,7 +13158,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 2,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13004,7 +13240,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13085,7 +13322,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -13166,7 +13404,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13247,7 +13486,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 16,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13328,7 +13568,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13409,7 +13650,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13490,7 +13732,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13571,7 +13814,8 @@
     "cleanSheetChance": 0.35,
     "cleanSheetRank": 1,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -13652,7 +13896,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 9,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "popular",
    "fixtures": [
@@ -13733,7 +13978,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13814,7 +14060,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 2,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -13895,7 +14142,10 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": [
+     "free kicks"
+    ]
    },
    "band": "spicy",
    "fixtures": [
@@ -13976,7 +14226,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14057,7 +14308,8 @@
     "cleanSheetChance": 0.25,
     "cleanSheetRank": 5,
     "defconHits": 0,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14138,7 +14390,8 @@
     "cleanSheetChance": 0.2,
     "cleanSheetRank": 17,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14219,7 +14472,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 12,
     "defconHits": 1,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14300,7 +14554,11 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 14,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
    },
    "band": "spicy",
    "fixtures": [
@@ -14381,7 +14639,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14462,7 +14721,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14543,7 +14803,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14624,7 +14885,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14705,7 +14967,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14786,7 +15049,8 @@
     "cleanSheetChance": 0.29,
     "cleanSheetRank": 2,
     "defconHits": 1,
-    "defconMatches": 1
+    "defconMatches": 1,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14867,7 +15131,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -14948,7 +15213,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15029,7 +15295,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15110,7 +15377,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 18,
     "defconHits": 0,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15191,7 +15459,8 @@
     "cleanSheetChance": 0.21,
     "cleanSheetRank": 15,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "spicy",
    "fixtures": [
@@ -15272,7 +15541,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 7,
     "defconHits": 2,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15353,7 +15623,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 6,
     "defconHits": 0,
-    "defconMatches": 3
+    "defconMatches": 3,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15434,7 +15705,8 @@
     "cleanSheetChance": 0.27,
     "cleanSheetRank": 3,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15515,7 +15787,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 1,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15596,7 +15869,8 @@
     "cleanSheetChance": 0.23,
     "cleanSheetRank": 8,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15677,7 +15951,8 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15758,7 +16033,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 13,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15839,7 +16115,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 3,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -15920,7 +16197,8 @@
     "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -16001,7 +16279,10 @@
     "cleanSheetChance": 0.19,
     "cleanSheetRank": 19,
     "defconHits": 0,
-    "defconMatches": 4
+    "defconMatches": 4,
+    "setPieces": [
+     "corners"
+    ]
    },
    "band": "differential",
    "fixtures": [
@@ -16082,7 +16363,8 @@
     "cleanSheetChance": 0.18,
     "cleanSheetRank": 20,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
@@ -16163,7 +16445,8 @@
     "cleanSheetChance": 0.26,
     "cleanSheetRank": 4,
     "defconHits": 0,
-    "defconMatches": 5
+    "defconMatches": 5,
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [
