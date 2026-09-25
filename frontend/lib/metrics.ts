@@ -239,13 +239,15 @@ export const RADAR_AXES: Record<Position, string[]> = {
     "bonus",
     "minutes",
   ],
+  // Defensive work and clean sheets first: they are most of a defender's
+  // points. Bonus in place of minutes, which every nailed starter maxes out.
   DEF: [
-    "expected_goal_involvements_per_90",
     "defensive_contribution_per_90",
     "clean_sheets_per_90",
     "expected_goals_conceded_per_90",
+    "expected_goal_involvements_per_90",
+    "bonus",
     "points_per_game",
-    "minutes",
   ],
   MID: [
     "expected_goals_per_90",

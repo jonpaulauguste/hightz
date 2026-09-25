@@ -8,6 +8,7 @@ import { fill, PLAYER } from "@/content/copy";
 import {
   buildTicker,
   getCaptain,
+  getCleanSheets,
   getEo,
   getFixtures,
   getGameweeks,
@@ -21,7 +22,14 @@ import {
 } from "@/lib/data";
 import { oneIn, signed } from "@/lib/luck";
 import { pct } from "@/lib/match";
-import { bandShares, percentileRows, seasonRows, seriesSummary } from "@/lib/player";
+import {
+  bandShares,
+  headlineStats,
+  percentileRows,
+  seasonColumns,
+  seasonRows,
+  seriesSummary,
+} from "@/lib/player";
 import type { Player } from "@/lib/types";
 
 /** Gameweeks of fixtures and expected points shown: the planner's horizon. */
@@ -90,6 +98,11 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
   const starting = side?.xi.find((p) => p.id === player.id);
   const benched = side ? [...side.risks, ...side.pushing].find((p) => p.id === player.id) : undefined;
   const maxPoints = Math.max(10, ...season.map((r) => r.points));
+  const columns = seasonColumns(player.position);
+  // Clean sheets are worth 4 to a defender or keeper and 1 to a midfielder;
+  // only the first two get the odds on their fixture grid.
+  const defensive = player.position === "DEF" || player.position === "GKP";
+  const cleanSheets = defensive ? (getCleanSheets().teams[player.team] ?? []) : [];
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
@@ -126,14 +139,9 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
       )}
 
       <div className="mt-8 rule flex flex-wrap gap-x-10 gap-y-4 pt-4">
-        <Stat label="Points" value={String(player.total_points)} />
-        <Stat label="Per game" value={player.points_per_game.toFixed(1)} />
-        <Stat label="Minutes" value={player.minutes.toLocaleString("en-GB")} />
-        <Stat label="Goals" value={String(player.goals_scored)} />
-        <Stat label="Assists" value={String(player.assists)} />
-        <Stat label="xG" value={player.expected_goals.toFixed(2)} />
-        <Stat label="xA" value={player.expected_assists.toFixed(2)} />
-        <Stat label="Bonus" value={String(player.bonus)} />
+        {headlineStats(player, season).map((stat) => (
+          <Stat key={stat.label} label={stat.label} value={stat.value} />
+        ))}
       </div>
 
       <div className="mt-12 grid gap-12 xl:grid-cols-[minmax(0,1fr)_24rem]">
@@ -141,7 +149,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           {/* Next ten: fixtures and the Scout's expected points, one cell a week. */}
           <section>
             <h2 className="kicker">Next {horizon.length} gameweeks</h2>
-            <p className="mt-1 text-xs text-faint">{PLAYER.next}</p>
+            <p className="mt-1 text-xs text-faint">{defensive ? PLAYER.nextDefensive : PLAYER.next}</p>
             <div className="mt-3 grid grid-cols-5 gap-1 sm:grid-cols-10">
               {horizon.map((gw, i) => {
                 const cells = ticker?.get(gw) ?? [];
@@ -156,6 +164,14 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                     <div className="mt-1 font-mono text-sm font-bold tabular-nums text-lime">
                       {(player.proj?.[i] ?? 0).toFixed(1)}
                     </div>
+                    {defensive && (
+                      <div className="mt-0.5 font-mono text-[0.625rem] tabular-nums text-rise" title="Clean-sheet chance">
+                        {cleanSheets
+                          .filter((f) => f.round === gw)
+                          .map((f) => `${Math.round(f.p * 100)}%`)
+                          .join(" ") || "—"}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -174,7 +190,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                 <table className="w-full min-w-[34rem] border-collapse font-mono text-xs tabular-nums [&_td]:border-b [&_td]:border-line [&_td]:py-1.5 [&_td]:pr-3 [&_th]:border-b [&_th]:border-line [&_th]:py-2 [&_th]:pr-3">
                   <thead>
                     <tr className="text-left">
-                      {["GW", "Opp", "Min", "Points", "G", "A", "xG", "xA", "Bonus"].map((h, i) => (
+                      {["GW", "Opp", "Min", "Points", ...columns.map((c) => c.label)].map((h, i) => (
                         <th key={h} scope="col" className={i >= 4 ? "text-right" : undefined}>
                           <span className="kicker">{h}</span>
                         </th>
@@ -200,11 +216,14 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                             <span className="w-6 text-right font-bold text-chalk">{row.points}</span>
                           </span>
                         </td>
-                        <td className="text-right">{row.goals || "·"}</td>
-                        <td className="text-right">{row.assists || "·"}</td>
-                        <td className="text-right text-dim">{row.xg.toFixed(2)}</td>
-                        <td className="text-right text-dim">{row.xa.toFixed(2)}</td>
-                        <td className="text-right text-dim">{row.bonus || "·"}</td>
+                        {columns.map((column) => (
+                          <td
+                            key={column.label}
+                            className={`text-right ${column.earned?.(row) ? "font-bold text-rise" : "text-dim"}`}
+                          >
+                            {column.cell(row)}
+                          </td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>
