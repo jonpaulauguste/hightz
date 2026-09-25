@@ -387,7 +387,9 @@ def write_exports(conn: sqlite3.Connection) -> list[Path]:
                    p.expected_goal_involvements_per_90, p.expected_goals_conceded_per_90,
                    p.clean_sheets_per_90, p.saves_per_90, p.starts_per_90,
                    p.defensive_contribution, p.defensive_contribution_per_90,
-                   p.tackles, p.recoveries, p.clearances_blocks_interceptions
+                   p.tackles, p.recoveries, p.clearances_blocks_interceptions,
+                   p.penalties_order, p.direct_freekicks_order,
+                   p.corners_and_indirect_freekicks_order
             FROM players p LEFT JOIN teams t ON t.id = p.team_id
             ORDER BY p.total_points DESC
         """,

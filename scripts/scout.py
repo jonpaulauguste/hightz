@@ -300,6 +300,8 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
         """
         SELECT p.id AS player_key, p.web_name, p.code, p.position, p.price,
                p.selected_by_percent, p.status, p.news, t.short_name AS team_short,
+               p.penalties_order, p.direct_freekicks_order,
+               p.corners_and_indirect_freekicks_order,
                t.code AS team_code, t.name AS team
         FROM players p LEFT JOIN teams t ON t.id = p.team_id
         """,
@@ -420,6 +422,7 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
                     "cleanSheetRank": int(team_rank.get(row["team"], len(team_rank))),
                     "defconHits": int(defcon.get(row["player_key"], (0, 0))[0]),
                     "defconMatches": int(defcon.get(row["player_key"], (0, 0))[1]),
+                    "setPieces": set_pieces(row),
                 },
                 "band": _band(ownership),
                 "fixtures": per_fixture.get(row["player_key"], []),
@@ -432,6 +435,19 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
         "gameweeks": sorted({f["round"] for r in records for f in r["fixtures"]}),
         "players": records,
     }
+
+
+# First-choice duties, most valuable first, as the frontend names them.
+SET_PIECES = (
+    ("penalties_order", "penalties"),
+    ("direct_freekicks_order", "free kicks"),
+    ("corners_and_indirect_freekicks_order", "corners"),
+)
+
+
+def set_pieces(row: pd.Series) -> list[str]:
+    """The set pieces a player is first choice for (FPL's order of takers)."""
+    return [name for column, name in SET_PIECES if row.get(column) == 1]
 
 
 def defcon_record(current: pd.DataFrame) -> dict[int, tuple[int, int]]:

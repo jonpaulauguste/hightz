@@ -98,7 +98,33 @@ def create_schema(conn: sqlite3.Connection) -> None:
         conn: An open connection.
     """
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    _add_missing_columns(conn)
     logger.debug("Schema ensured at %s", SCHEMA_PATH)
+
+
+# Columns added to schema.sql after a table existed. CREATE TABLE IF NOT EXISTS
+# leaves an existing table alone, so a database made before the column was
+# added gets it here instead — without it the pipeline would silently drop the
+# field, since only columns the table has are written.
+ADDED_COLUMNS = {
+    "players": [
+        ("penalties_order", "INTEGER"),
+        ("direct_freekicks_order", "INTEGER"),
+        ("corners_and_indirect_freekicks_order", "INTEGER"),
+    ]
+}
+
+
+def _add_missing_columns(conn: sqlite3.Connection) -> None:
+    """ALTER existing tables to carry columns added since they were created."""
+    for table, columns in ADDED_COLUMNS.items():
+        present = set(table_columns(conn, table))
+        for name, sql_type in columns:
+            if name not in present:
+                conn.execute(
+                    f"ALTER TABLE {_identifier(table)} ADD COLUMN {_identifier(name)} {sql_type}"
+                )
+                logger.info("%s: added column %s", table, name)
 
 
 def table_columns(conn: sqlite3.Connection, table: str) -> list[str]:
