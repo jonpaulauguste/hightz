@@ -4,7 +4,7 @@ import { OwnershipBoard } from "@/components/ownership";
 import { PageFootnote, PageHeader } from "@/components/page-header";
 import { fill, PAGES } from "@/content/copy";
 import { getEo, getNextGameweek, getPlayers } from "@/lib/data";
-import { marginOfError } from "@/lib/eo";
+import { chanceNow, marginOfError, projectBand } from "@/lib/eo";
 import type { EoPlayerInfo } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -13,11 +13,22 @@ export const metadata: Metadata = {
 };
 
 export default function OwnershipPage() {
-  const eo = getEo();
+  const sampled = getEo();
+  const players = getPlayers();
+  const next = getNextGameweek()?.id ?? null;
+
+  // Between deadlines, project next gameweek's EO from this week's choices
+  // and today's injury news. Done here, at build, so the browser gets numbers.
+  const chances = new Map(players.map((p) => [p.id, chanceNow(p.status, p.chance_of_playing_next_round)]));
+  const positions = new Map(players.map((p) => [p.id, p.position]));
+  const eo =
+    next !== null && next > sampled.gameweek
+      ? { ...sampled, bands: sampled.bands.map((band) => projectBand(band, chances, positions)) }
+      : sampled;
 
   // Only what the page shows of each player — not the whole player file. All
   // players, not just those the bands own: your own team can hold anyone.
-  const info: EoPlayerInfo[] = getPlayers().map((player) => ({
+  const info: EoPlayerInfo[] = players.map((player) => ({
       id: player.id,
       name: player.web_name,
       team: player.team,
@@ -32,7 +43,7 @@ export default function OwnershipPage() {
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       <PageHeader copy={PAGES.ownership} values={{ gameweek: eo.gameweek }} />
-      <OwnershipBoard eo={eo} players={info} nextGameweek={getNextGameweek()?.id ?? null} />
+      <OwnershipBoard eo={eo} players={info} nextGameweek={next} />
       <PageFootnote className="mt-12">
         {fill(PAGES.ownership.footnote, {
           sampled: smallest.toLocaleString("en-GB"),

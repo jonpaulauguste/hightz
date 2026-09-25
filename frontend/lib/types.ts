@@ -410,11 +410,23 @@ export interface Captain {
 /** One player's ownership inside a rank band, in percent of managers sampled. */
 export interface EoPlayer {
   id: number;
-  /** Effective ownership: starts plus extra for captaincy. Can exceed 100. */
+  /** Effective ownership as it counted, after automatic subs. Can exceed 100. */
   eo: number;
   owned: number;
+  /** Share who had him in their eleven once automatic subs were made. */
   starting: number;
+  /** Share who gave him the armband. */
   captain: number;
+  /** Share who picked him to start, before any automatic subs. */
+  selected?: number;
+  /** Effective ownership as managers chose it, before automatic subs. */
+  intended?: number;
+  /** His chance of playing, as FPL flagged it at the deadline (100 = fit). */
+  chanceAtDeadline?: number;
+  /** Next gameweek's effective ownership, projected by projectBand. */
+  projected?: number;
+  /** Next gameweek's share starting him, projected by projectBand. */
+  projectedStarting?: number;
 }
 
 export interface EoBand {
@@ -433,6 +445,8 @@ export interface EoBand {
 export interface Eo {
   generated_at: string;
   gameweek: number;
+  /** The sampled gameweek's deadline. */
+  deadline?: string;
   totalManagers: number;
   scale: number;
   bands: EoBand[];

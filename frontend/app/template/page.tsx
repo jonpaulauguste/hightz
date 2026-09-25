@@ -26,7 +26,9 @@ export default function TemplatePage() {
 
   const squad = (band?.template ?? []).filter((id) => players.has(id));
   const positions = new Map(squad.map((id) => [id, players.get(id)!.position]));
-  const starting = new Map(squad.map((id) => [id, stats.get(id)?.starting ?? 0]));
+  // Who managers picked to start, before automatic subs moved anyone who did
+  // not play: the eleven they chose, not the eleven that happened to count.
+  const starting = new Map(squad.map((id) => [id, stats.get(id)?.selected ?? stats.get(id)?.starting ?? 0]));
   const { starters, bench } = templateXI(squad, positions, starting);
   const captain = [...(band?.players ?? [])].sort((a, b) => b.captain - a.captain)[0];
 

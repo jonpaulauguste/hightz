@@ -21,6 +21,7 @@ import random
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pandas as pd
 import requests
 
 from src.features.eo import (
@@ -28,6 +29,7 @@ from src.features.eo import (
     OVERALL_LEAGUE,
     PER_PAGE,
     Band,
+    chances_at,
     chips_played,
     managers_from_page,
     ownership,
@@ -40,9 +42,12 @@ logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXPORT_PATH = PROJECT_ROOT / "data" / "exports" / "eo.json"
+SNAPSHOT_DIR = PROJECT_ROOT / "data" / "snapshots"
 
-# Players listed per band: everyone above this EO, which is where decisions are.
-MIN_EO = 1.0
+# Players listed per band: anyone at least this owned or this effectively
+# owned. Ownership matters on its own: a player most of the band owns but
+# benched (or saw autosubbed off) can be 1% EO this week and 80% next.
+MIN_SHARE = 1.0
 
 # FPL's element_type codes. Anything else (the 2024/25 assistant managers) is
 # not a footballer and is left out.
@@ -58,6 +63,20 @@ def latest_locked_gameweek(bootstrap: dict) -> dict | None:
         if datetime.fromisoformat(event["deadline_time"].replace("Z", "+00:00")) <= now
     ]
     return max(locked, key=lambda event: event["id"]) if locked else None
+
+
+def load_snapshots() -> pd.DataFrame:
+    """Every status snapshot on disk, for availability at the deadline."""
+    files = sorted(SNAPSHOT_DIR.glob("*.csv"))
+    if not files:
+        return pd.DataFrame()
+    return pd.concat(
+        (
+            pd.read_csv(f, usecols=["captured_at", "id", "status", "chance_of_playing_next_round"])
+            for f in files
+        ),
+        ignore_index=True,
+    )
 
 
 def scaled(band: Band, scale: float) -> Band:
@@ -119,6 +138,9 @@ def run(force: bool, scale: float, seed: int) -> int:
     }
     names = {p["id"]: p["web_name"] for p in bootstrap["elements"]}
     rng = random.Random(seed + gameweek)
+    # How fit each player looked when managers were choosing, so the page can
+    # tell a player benched for an injury from one benched for his form.
+    at_deadline = chances_at(load_snapshots(), event["deadline_time"])
 
     bands = []
     for band in BANDS:
@@ -140,8 +162,17 @@ def run(force: bool, scale: float, seed: int) -> int:
                         "owned": float(row.owned),
                         "starting": float(row.starting),
                         "captain": float(row.captain),
+                        "selected": float(row.selected),
+                        "intended": float(row.intended),
+                        **(
+                            {"chanceAtDeadline": at_deadline[int(row.element)]}
+                            if int(row.element) in at_deadline
+                            else {}
+                        ),
                     }
-                    for row in frame[frame["eo"] >= MIN_EO].itertuples()
+                    for row in frame[
+                        (frame["eo"] >= MIN_SHARE) | (frame["owned"] >= MIN_SHARE)
+                    ].itertuples()
                 ],
             }
         )
@@ -149,6 +180,7 @@ def run(force: bool, scale: float, seed: int) -> int:
     payload = {
         "generated_at": datetime.now(UTC).isoformat(),
         "gameweek": gameweek,
+        "deadline": event["deadline_time"],
         "totalManagers": total,
         "scale": scale,
         "bands": bands,
