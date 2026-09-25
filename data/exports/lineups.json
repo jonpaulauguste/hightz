@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-24T13:53:15.950535+00:00",
+ "generated_at": "2026-09-25T04:40:43.358409+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -115,18 +115,18 @@
       "news": ""
      },
      {
-      "id": 15,
-      "name": "\u00d8degaard",
-      "code": 184029,
+      "id": 557,
+      "name": "Tzolis",
+      "code": 439509,
       "position": "MID",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 557,
-      "name": "Tzolis",
-      "code": 439509,
+      "id": 15,
+      "name": "\u00d8degaard",
+      "code": 184029,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -155,9 +155,9 @@
       "name": "Havertz",
       "code": 219847,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -241,15 +241,6 @@
       "news": ""
      },
      {
-      "id": 332,
-      "name": "Justin",
-      "code": 220627,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 334,
       "name": "Muharemovi\u0107",
       "code": 522047,
@@ -259,11 +250,11 @@
       "news": ""
      },
      {
-      "id": 331,
-      "name": "Gudmundsson",
-      "code": 243526,
+      "id": 332,
+      "name": "Justin",
+      "code": 220627,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -271,6 +262,15 @@
       "id": 598,
       "name": "Elvedi",
       "code": 173774,
+      "position": "DEF",
+      "p": 0.95,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
       "position": "DEF",
       "p": 0.95,
       "flag": false,
@@ -1258,19 +1258,19 @@
     ],
     "pushing": [
      {
-      "id": 564,
-      "name": "Scherpen",
-      "code": 240514,
-      "position": "GKP",
+      "id": 306,
+      "name": "Greaves",
+      "code": 449429,
+      "position": "DEF",
       "p": 0.4,
       "flag": false,
       "news": ""
      },
      {
-      "id": 306,
-      "name": "Greaves",
-      "code": 449429,
-      "position": "DEF",
+      "id": 564,
+      "name": "Scherpen",
+      "code": 240514,
+      "position": "GKP",
       "p": 0.4,
       "flag": false,
       "news": ""
@@ -1489,18 +1489,18 @@
       "news": ""
      },
      {
-      "id": 533,
-      "name": "Mukiele",
-      "code": 200834,
+      "id": 541,
+      "name": "Meunier",
+      "code": 93605,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 541,
-      "name": "Meunier",
-      "code": 93605,
+      "id": 533,
+      "name": "Mukiele",
+      "code": 200834,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1565,9 +1565,9 @@
       "name": "Brobbey",
       "code": 441264,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -1678,18 +1678,18 @@
       "news": "Hamstring injury - 75% chance of playing"
      },
      {
-      "id": 124,
-      "name": "Gro\u00df",
-      "code": 60307,
+      "id": 127,
+      "name": "Gomez",
+      "code": 514254,
       "position": "MID",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 127,
-      "name": "Gomez",
-      "code": 514254,
+      "id": 124,
+      "name": "Gro\u00df",
+      "code": 60307,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -1835,18 +1835,18 @@
       "news": ""
      },
      {
-      "id": 418,
-      "name": "Maguire",
-      "code": 95658,
+      "id": 419,
+      "name": "Martinez",
+      "code": 221820,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 419,
-      "name": "Martinez",
-      "code": 221820,
+      "id": 418,
+      "name": "Maguire",
+      "code": 95658,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1871,9 +1871,9 @@
       "news": ""
      },
      {
-      "id": 426,
-      "name": "B.Fernandes",
-      "code": 141746,
+      "id": 428,
+      "name": "Cunha",
+      "code": 430871,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -1889,9 +1889,9 @@
       "news": ""
      },
      {
-      "id": 428,
-      "name": "Cunha",
-      "code": 430871,
+      "id": 426,
+      "name": "B.Fernandes",
+      "code": 141746,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2495,18 +2495,18 @@
       "news": ""
      },
      {
-      "id": 290,
-      "name": "Slater",
-      "code": 243413,
+      "id": 286,
+      "name": "Belloumi",
+      "code": 540324,
       "position": "MID",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 286,
-      "name": "Belloumi",
-      "code": 540324,
+      "id": 290,
+      "name": "Slater",
+      "code": 243413,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2868,18 +2868,18 @@
       "news": ""
      },
      {
-      "id": 367,
-      "name": "Gakpo",
-      "code": 243298,
+      "id": 372,
+      "name": "Mac Allister",
+      "code": 243016,
       "position": "MID",
       "p": 0.75,
       "flag": false,
       "news": ""
      },
      {
-      "id": 372,
-      "name": "Mac Allister",
-      "code": 243016,
+      "id": 367,
+      "name": "Gakpo",
+      "code": 243298,
       "position": "MID",
       "p": 0.75,
       "flag": false,
@@ -2984,18 +2984,18 @@
       "news": ""
      },
      {
-      "id": 399,
-      "name": "Cherki",
-      "code": 466052,
+      "id": 481,
+      "name": "Anderson",
+      "code": 215379,
       "position": "MID",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 481,
-      "name": "Anderson",
-      "code": 215379,
+      "id": 399,
+      "name": "Cherki",
+      "code": 466052,
       "position": "MID",
       "p": 1.0,
       "flag": false,
