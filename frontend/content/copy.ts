@@ -484,6 +484,9 @@ export const OWNERSHIP = {
 export const ROTATIONS = {
   points: "Model points",
   fixtures: "Fixture difficulty",
+  keepers: "Keepers",
+  defenders: "Defenders",
+  attackers: "Mids & forwards",
   weeks: "Weeks",
   maxPrice: "Most per player",
   partner: "Find a partner for",
@@ -491,7 +494,7 @@ export const ROTATIONS = {
   yours: "From your planner:",
   clear: "Show all pairs",
   empty:
-    "No pairs fit those filters. Raise the price or add a position. A pair only counts if each player would start at least a third of the weeks: otherwise one is just the other's replacement.",
+    "No pairs fit those filters. Try a higher price. A pair only counts if each player would start at least a third of the weeks: otherwise one is just the other's replacement.",
   gain: "from rotating",
   clashes: "clash weeks",
   noClashes: "no clash weeks",

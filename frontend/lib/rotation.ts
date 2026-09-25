@@ -80,10 +80,19 @@ export interface PairScore {
   cost: number;
 }
 
-/** Keepers only with keepers; outfielders with anyone outfield; never clubmates. */
+/**
+ * Which positions rotate with which. Only players who score the same way can
+ * be weighed against each other week to week: a defender's points come from
+ * clean sheets and defensive work, an attacker's from goals and assists, so a
+ * defender is rotated with a defender. Midfielders and forwards both live on
+ * goal involvements, and a formation change swaps one for the other.
+ */
+const ROTATION_GROUP: Record<Position, string> = { GKP: "keepers", DEF: "defenders", MID: "attackers", FWD: "attackers" };
+
+/** Same rotation group (see ROTATION_GROUP), and never clubmates, who share every fixture. */
 export function canRotate(a: RotationPlayer, b: RotationPlayer): boolean {
   if (a.id === b.id || a.team === b.team) return false;
-  return (a.position === "GKP") === (b.position === "GKP");
+  return ROTATION_GROUP[a.position] === ROTATION_GROUP[b.position];
 }
 
 const hard = (difficulty: number | null) => difficulty === null || difficulty >= HARD;
