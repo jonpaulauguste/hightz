@@ -2,92 +2,90 @@
 
 import { useMemo, useState } from "react";
 
-import { PlayerPhoto } from "@/components/crest";
+import { Badge } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
 import { ROTATIONS } from "@/content/copy";
 import { fdrStyle } from "@/lib/fdr";
 import { plannedPicks } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
-import { bestPairs, type PairScore, type RotationMode, type RotationPlayer, type WeekFixture } from "@/lib/rotation";
-import type { Position } from "@/lib/types";
+import {
+  bestClubPairs,
+  type ClubPairScore,
+  type RotationGroup,
+  type RotationMeasure,
+  type RotationPlayer,
+  suggestions,
+  type WeekFixture,
+} from "@/lib/rotation";
 
-const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
+interface Club {
+  short: string;
+  name: string;
+  code: number;
+}
 
-/** The groups that rotate among themselves (lib/rotation.ts, ROTATION_GROUP). */
-const GROUPS: Record<"keepers" | "defenders" | "attackers", Position[]> = {
-  keepers: ["GKP"],
-  defenders: ["DEF"],
-  attackers: ["MID", "FWD"],
-};
-type Group = keyof typeof GROUPS;
 const WEEK_OPTIONS = [5, 10, 15];
-const SHOWN = 12;
+const SHOWN = 10;
+const PER_CLUB = 2;
+const GROUP_ORDER: RotationGroup[] = ["keepers", "defenders", "attackers"];
 
 /**
- * The rotation finder: filters, a partner search, and the best pairs.
- *
- * Scoring runs here, on every change. A few hundred eligible players make
- * tens of thousands of pairs; scoring each over fifteen weeks is a few
- * milliseconds, so there is no need for anything cleverer.
+ * The rotation finder: pairs of clubs whose bad weeks don't overlap, and the
+ * players at each worth owning to use them.
  */
 export function RotationFinder({
-  players,
+  clubs,
   fixtures,
+  players,
   gameweeks,
   next,
+  measures,
 }: {
-  players: RotationPlayer[];
+  clubs: Club[];
   fixtures: Record<string, WeekFixture[]>;
+  players: RotationPlayer[];
   gameweeks: number[];
   next: number | null;
+  /** Which model measures the data can support yet. */
+  measures: { cleanSheets: boolean; goals: boolean };
 }) {
   const available = WEEK_OPTIONS.filter((w) => w <= gameweeks.length);
-  const [mode, setMode] = useState<RotationMode>("points");
+  const [measure, setMeasure] = useState<RotationMeasure>("fixtures");
   const [weeks, setWeeks] = useState(available[available.length - 1] ?? gameweeks.length);
-  const [group, setGroup] = useState<Group>("defenders");
   // Just under £7m: nobody benches a player that expensive.
   const [maxPrice, setMaxPrice] = useState(6.5);
-  const [anchor, setAnchor] = useState<number | null>(null);
-  const [search, setSearch] = useState("");
+  const [club, setClub] = useState<string | null>(null);
 
-  const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
-  const label = (p: RotationPlayer) => `${p.name} (${p.team})`;
-  const byLabel = useMemo(() => new Map(players.map((p) => [label(p), p.id])), [players]);
+  const byShort = useMemo(() => new Map(clubs.map((c) => [c.short, c])), [clubs]);
 
-  // Your planner squad, for one-click partner searches.
+  // Clubs you already have players at, from the planner: one click to see who
+  // rotates with them.
   const stored = planStore.use();
-  const yours = useMemo(() => {
+  const yourClubs = useMemo(() => {
     if (next === null) return [];
-    const picks = plannedPicks(stored, next, new Set(byId.keys()));
-    return (picks ?? []).map((p) => byId.get(p.element)).filter((p): p is RotationPlayer => !!p);
-  }, [stored, next, byId]);
+    const teams = new Map(players.map((p) => [p.id, p.team]));
+    const picks = plannedPicks(stored, next, new Set(teams.keys())) ?? [];
+    return [...new Set(picks.map((p) => teams.get(p.element)).filter((t): t is string => !!t))].sort();
+  }, [stored, next, players]);
 
   const pairs = useMemo(
     () =>
-      bestPairs(players, fixtures, {
-        mode,
-        weeks,
-        maxPrice,
-        positions: anchor !== null ? POSITIONS : GROUPS[group],
-        anchor,
-        limit: SHOWN,
-      }),
-    [players, fixtures, mode, weeks, maxPrice, group, anchor],
+      bestClubPairs(
+        clubs.map((c) => c.short),
+        fixtures,
+        { measure, weeks, club, limit: SHOWN },
+      ),
+    [clubs, fixtures, measure, weeks, club],
   );
 
-  const anchored = anchor !== null ? byId.get(anchor) : undefined;
+  const measureOptions: Array<[string, string]> = [["fixtures", ROTATIONS.fixtures]];
+  if (measures.cleanSheets) measureOptions.push(["cleanSheets", ROTATIONS.cleanSheets]);
+  if (measures.goals) measureOptions.push(["goals", ROTATIONS.goals]);
 
   return (
     <section className="mt-10">
       <div className="rule flex flex-wrap items-center gap-x-8 gap-y-4 py-4">
-        <Segmented
-          options={[
-            ["points", ROTATIONS.points],
-            ["fixtures", ROTATIONS.fixtures],
-          ]}
-          value={mode}
-          onChange={(v) => setMode(v as RotationMode)}
-        />
+        <Segmented options={measureOptions} value={measure} onChange={(v) => setMeasure(v as RotationMeasure)} />
         <label className="flex items-center gap-2">
           <span className="kicker">{ROTATIONS.weeks}</span>
           <Segmented
@@ -96,17 +94,6 @@ export function RotationFinder({
             onChange={(v) => setWeeks(Number(v))}
           />
         </label>
-        {anchor === null && (
-          <Segmented
-            options={[
-              ["keepers", ROTATIONS.keepers],
-              ["defenders", ROTATIONS.defenders],
-              ["attackers", ROTATIONS.attackers],
-            ]}
-            value={group}
-            onChange={(v) => setGroup(v as Group)}
-          />
-        )}
         <label className="flex items-center gap-3">
           <span className="kicker">{ROTATIONS.maxPrice}</span>
           <input
@@ -120,68 +107,57 @@ export function RotationFinder({
           />
           <span className="w-12 font-mono text-sm tabular-nums">£{maxPrice.toFixed(1)}m</span>
         </label>
+        <label className="flex items-center gap-2">
+          <span className="kicker">{ROTATIONS.with}</span>
+          <select
+            value={club ?? ""}
+            onChange={(e) => setClub(e.target.value || null)}
+            className="border border-line-bright bg-ink px-2 py-1 text-sm focus:border-lime focus:outline-none"
+          >
+            <option value="">{ROTATIONS.anyClub}</option>
+            {clubs.map((c) => (
+              <option key={c.short} value={c.short}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <span className="kicker">{ROTATIONS.partner}</span>
-        {anchored ? (
-          <button
-            type="button"
-            onClick={() => {
-              setAnchor(null);
-              setSearch("");
-            }}
-            className="flex items-center gap-2 rounded-full border border-lime px-3 py-1 text-sm"
-          >
-            {anchored.name} <span className="text-faint">· {ROTATIONS.clear}</span>
-          </button>
-        ) : (
-          <>
-            <input
-              list="rotation-players"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                const id = byLabel.get(e.target.value);
-                if (id !== undefined) setAnchor(id);
-              }}
-              placeholder={ROTATIONS.partnerPlaceholder}
-              aria-label={ROTATIONS.partner}
-              className="w-64 border border-line-bright bg-ink px-2.5 py-1 text-sm placeholder:text-faint focus:border-lime focus:outline-none"
-            />
-            <datalist id="rotation-players">
-              {players.map((p) => (
-                <option key={p.id} value={label(p)} />
-              ))}
-            </datalist>
-          </>
-        )}
-        {!anchored && yours.length > 0 && (
-          <span className="flex flex-wrap items-center gap-1.5 text-xs text-faint">
-            {ROTATIONS.yours}
-            {yours
-              .filter((p) => p.price <= 7)
-              .map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setAnchor(p.id)}
-                  className="rounded-full border border-line-bright px-2 py-0.5 text-dim hover:border-lime hover:text-chalk"
-                >
-                  {p.name}
-                </button>
-              ))}
-          </span>
-        )}
-      </div>
+      {yourClubs.length > 0 && (
+        <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-faint">
+          {ROTATIONS.yours}
+          {yourClubs.map((short) => (
+            <button
+              key={short}
+              type="button"
+              aria-pressed={club === short}
+              onClick={() => setClub(club === short ? null : short)}
+              className={`rounded-full border px-2 py-0.5 ${
+                club === short ? "border-lime text-chalk" : "border-line-bright text-dim hover:border-lime hover:text-chalk"
+              }`}
+            >
+              {short}
+            </button>
+          ))}
+        </p>
+      )}
 
       {pairs.length === 0 ? (
         <p className="mt-10 text-dim">{ROTATIONS.empty}</p>
       ) : (
         <ol className="mt-8 space-y-6">
           {pairs.map((pair) => (
-            <li key={`${pair.a.id}-${pair.b.id}`}>
-              <PairCard pair={pair} fixtures={fixtures} gameweeks={gameweeks.slice(0, weeks)} mode={mode} />
+            <li key={`${pair.a}-${pair.b}`}>
+              <PairCard
+                pair={pair}
+                clubs={[byShort.get(pair.a), byShort.get(pair.b)]}
+                fixtures={fixtures}
+                gameweeks={gameweeks.slice(0, weeks)}
+                measure={measure}
+                players={players}
+                maxPrice={maxPrice}
+              />
             </li>
           ))}
         </ol>
@@ -218,49 +194,75 @@ function Segmented({
   );
 }
 
+const percent = (value: number) => `${Math.round(value * 100)}%`;
+
+function summary(pair: ClubPairScore, measure: RotationMeasure, names: [string, string]): string[] {
+  const clashes = pair.clashes === 0 ? ROTATIONS.noClashes : `${pair.clashes} ${ROTATIONS.clashes}`;
+  if (measure === "cleanSheets") {
+    return [
+      `${percent(pair.cleanSheets)} ${ROTATIONS.cleanSheetWeek}`,
+      `${percent(pair.alone.cleanSheets)} ${ROTATIONS.betterAlone}`,
+      clashes,
+    ];
+  }
+  if (measure === "goals") {
+    return [
+      `${pair.goals.toFixed(2)} ${ROTATIONS.goalsWeek}`,
+      `${pair.alone.goals.toFixed(2)} ${ROTATIONS.betterAlone}`,
+      clashes,
+    ];
+  }
+  return [
+    clashes,
+    `${ROTATIONS.hardAlone} ${names[0]} ${pair.hard.a}, ${names[1]} ${pair.hard.b}`,
+    `${pair.meanDifficulty.toFixed(1)} ${ROTATIONS.easier}`,
+  ];
+}
+
 function PairCard({
   pair,
+  clubs,
   fixtures,
   gameweeks,
-  mode,
+  measure,
+  players,
+  maxPrice,
 }: {
-  pair: PairScore;
+  pair: ClubPairScore;
+  clubs: [Club | undefined, Club | undefined];
   fixtures: Record<string, WeekFixture[]>;
   gameweeks: number[];
-  mode: RotationMode;
+  measure: RotationMeasure;
+  players: RotationPlayer[];
+  maxPrice: number;
 }) {
-  const summary =
-    mode === "points"
-      ? [
-          `${pair.points.toFixed(1)} pts`,
-          `+${pair.gain.toFixed(1)} ${ROTATIONS.gain}`,
-          pair.clashes ? `${pair.clashes} ${ROTATIONS.clashes}` : ROTATIONS.noClashes,
-        ]
-      : [
-          pair.clashes ? `${pair.clashes} ${ROTATIONS.clashes}` : ROTATIONS.noClashes,
-          `${pair.meanBest.toFixed(1)} ${ROTATIONS.easier}`,
-          `${pair.points.toFixed(1)} pts`,
-        ];
+  const sides = [
+    { key: "a" as const, short: pair.a, club: clubs[0] },
+    { key: "b" as const, short: pair.b, club: clubs[1] },
+  ];
+  const [first, ...rest] = summary(pair, measure, [pair.a, pair.b]);
 
   return (
     <article className="rounded-md border border-line bg-ink-raised p-4">
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Who player={pair.a} />
-          <span className="font-mono text-xs text-faint">+</span>
-          <Who player={pair.b} />
-        </div>
-        <div className="flex flex-wrap gap-x-4 font-mono text-xs tabular-nums text-dim">
-          {summary.map((s, i) => (
-            <span key={s} className={i === 0 ? "font-bold text-chalk" : undefined}>
-              {s}
+        <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-lg font-bold tracking-tight">
+          {sides.map((side, i) => (
+            <span key={side.key} className="flex items-center gap-2">
+              {i === 1 && <span className="font-mono text-xs font-normal text-faint">+</span>}
+              <Badge teamCode={side.club?.code} team={side.short} size={22} />
+              {side.club?.name ?? side.short}
             </span>
+          ))}
+        </h3>
+        <p className="flex flex-wrap gap-x-4 font-mono text-xs tabular-nums text-dim">
+          <span className="font-bold text-chalk">{first}</span>
+          {rest.map((s) => (
+            <span key={s}>{s}</span>
           ))}
           <span>
             {ROTATIONS.starts} {pair.starts.a}–{pair.starts.b}
           </span>
-          <span>£{pair.cost.toFixed(1)}m</span>
-        </div>
+        </p>
       </header>
 
       <div className="mt-4 overflow-x-auto">
@@ -276,56 +278,75 @@ function PairCard({
             </tr>
           </thead>
           <tbody>
-            {(["a", "b"] as const).map((side) => {
-              const player = pair[side];
-              return (
-                <tr key={side}>
-                  <th scope="row" className="pr-2 text-left font-normal text-dim">
-                    {player.name}
-                  </th>
-                  {gameweeks.map((gw, week) => {
-                    const fixture = fixtures[player.team]?.[week];
-                    const started = pair.picks[week] === side;
-                    return (
-                      <td
-                        key={gw}
-                        title={`${started ? `${ROTATIONS.start} · ` : ""}${fixture?.label || "Blank"} · ${(player.xp[week] ?? 0).toFixed(1)} xP`}
-                        className={`min-w-[2.75rem] rounded-sm px-1 py-1 text-center font-bold ${
-                          fixture?.difficulty == null ? "bg-fdr-3 text-chalk/50" : fdrStyle(fixture.difficulty)
-                        } ${started ? "ring-2 ring-lime ring-inset" : "opacity-35"}`}
-                      >
-                        <span className="block leading-tight">{fixture?.label || "—"}</span>
-                        {mode === "points" && (
-                          <span className="block text-[0.5625rem] font-normal leading-tight opacity-80">
-                            {(player.xp[week] ?? 0).toFixed(1)}
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              );
-            })}
+            {sides.map((side) => (
+              <tr key={side.key}>
+                <th scope="row" className="pr-2 text-left font-normal text-dim">
+                  {side.short}
+                </th>
+                {gameweeks.map((gw, week) => {
+                  const fixture = fixtures[side.short]?.[week];
+                  const started = pair.picks[week] === side.key;
+                  const odds =
+                    measure === "cleanSheets"
+                      ? percent(fixture?.cleanSheets ?? 0)
+                      : measure === "goals"
+                        ? (fixture?.goals ?? 0).toFixed(1)
+                        : null;
+                  return (
+                    <td
+                      key={gw}
+                      title={`${started ? `${ROTATIONS.start} · ` : ""}${fixture?.label || "Blank"}`}
+                      className={`min-w-[2.75rem] rounded-sm px-1 py-1 text-center font-bold ${
+                        fixture?.difficulty == null ? "bg-fdr-3 text-chalk/50" : fdrStyle(fixture.difficulty)
+                      } ${started ? "ring-2 ring-lime ring-inset" : "opacity-35"}`}
+                    >
+                      <span className="block leading-tight">{fixture?.label || "—"}</span>
+                      {odds && <span className="block text-[0.5625rem] font-normal leading-tight opacity-80">{odds}</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-    </article>
-  );
-}
 
-function Who({ player }: { player: RotationPlayer }) {
-  return (
-    <span className="flex items-center gap-2">
-      <PlayerPhoto playerCode={player.code} name={player.name} size={32} />
-      <span>
-        <PlayerLink id={player.id} className="font-display font-semibold tracking-tight">
-          {player.name}
-        </PlayerLink>
-        <span className="block font-mono text-[0.625rem] text-faint">
-          {player.position} · {player.team} · £{player.price.toFixed(1)}m
-          {player.setPieces.length > 0 && <span className="text-lime"> · {player.setPieces.join(", ")}</span>}
-        </span>
-      </span>
-    </span>
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        {GROUP_ORDER.map((group) => (
+          <div key={group}>
+            <h4 className="kicker">{ROTATIONS.groups[group]}</h4>
+            <ul className="mt-1.5 space-y-1 text-sm">
+              {sides.flatMap((side) => {
+                const options = suggestions(players, side.short, group, { maxPrice, weeks: gameweeks.length, limit: PER_CLUB });
+                if (options.length === 0) {
+                  return [
+                    <li key={`${side.short}-none`} className="font-mono text-[0.6875rem] text-faint">
+                      {side.short}: {ROTATIONS.nobody}
+                    </li>,
+                  ];
+                }
+                return options.map((player) => (
+                  <li key={player.id} className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 truncate">
+                      <span className="font-mono text-[0.625rem] text-faint">{side.short} </span>
+                      <PlayerLink id={player.id} className="font-semibold">
+                        {player.name}
+                      </PlayerLink>
+                      {player.setPieces.length > 0 && (
+                        <span className="font-mono text-[0.625rem] text-lime"> · {player.setPieces.join(", ")}</span>
+                      )}
+                    </span>
+                    <span className="shrink-0 font-mono text-[0.6875rem] tabular-nums text-dim">
+                      £{player.price.toFixed(1)}m ·{" "}
+                      {player.xp.slice(0, gameweeks.length).reduce((sum, x) => sum + x, 0).toFixed(0)} xP
+                    </span>
+                  </li>
+                ));
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </article>
   );
 }

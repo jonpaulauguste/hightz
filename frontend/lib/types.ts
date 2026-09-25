@@ -242,7 +242,8 @@ export interface ScoutPick {
 /** Each club's clean-sheet chance in each upcoming fixture (clean_sheets.json). */
 export interface CleanSheets {
   generated_at: string;
-  teams: Record<string, Array<{ round: number; opponent: string; isHome: boolean; p: number }>>;
+  /** `p` is the chance of a clean sheet; `goals` the club's expected goals. */
+  teams: Record<string, Array<{ round: number; opponent: string; isHome: boolean; p: number; goals?: number }>>;
 }
 
 export interface Scout {

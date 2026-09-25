@@ -97,14 +97,14 @@ export const PAGES = {
   rotations: {
     title: "Rotations — Hightz",
     description:
-      "Pairs of cheap Fantasy Premier League players whose fixtures cover each other: start one, bench the other, and the slot never has a bad week.",
+      "Pairs of Premier League clubs whose Fantasy fixtures cover each other, and the cheap players at each worth owning to rotate them.",
     kicker: "Rotations",
-    headline: "Two players,\nno bad weeks.",
+    headline: "Two clubs,\nno bad weeks.",
     standfirst:
-      "Own two players whose hard fixtures never land in the same week, start whichever has the kinder one, and the slot is always playing. Here are the pairs that fit best, among players you would be happy to bench.",
+      "Own a player from each of two clubs whose hard fixtures never land in the same week, start whichever has the kinder one, and the slot is always playing. Here are the clubs that fit best, and who to own at each: two keepers, two defenders, or a midfielder and a forward.",
     // {weeks}
     footnote:
-      "Model points start whichever player the Scout projects higher each week; the gain is what that adds over always starting the stronger one. Fixture difficulty is FPL's own rating, and a clash is a week when both fixtures are 4 or 5, or a blank. Regular starters only: at least two projected points a week over the {weeks} weeks shown. And only real rotations: each player starts at least a third of those weeks, or one is just the other's replacement.",
+      "Fixture difficulty is FPL's own rating; a clash is a week when both clubs' fixtures are 4 or 5, or a blank, and ties go to the likelier clean sheet. Clean sheets and goals are the Scout's odds for each fixture, the same numbers behind every projection. A pair only counts if each club gets at least a third of the starts over the {weeks} weeks shown. Players suggested are regular starters, at least two projected points a week, best projected first, with the total over the same weeks.",
   },
   template: {
     title: "Elite template — Hightz",
@@ -482,25 +482,26 @@ export const OWNERSHIP = {
 
 /** The rotations page, below its header. */
 export const ROTATIONS = {
-  points: "Model points",
   fixtures: "Fixture difficulty",
-  keepers: "Keepers",
-  defenders: "Defenders",
-  attackers: "Mids & forwards",
+  cleanSheets: "Clean sheets",
+  goals: "Goals",
   weeks: "Weeks",
-  maxPrice: "Most per player",
-  partner: "Find a partner for",
-  partnerPlaceholder: "Any player, e.g. Muharemović",
-  yours: "From your planner:",
-  clear: "Show all pairs",
-  empty:
-    "No pairs fit those filters. Try a higher price. A pair only counts if each player would start at least a third of the weeks: otherwise one is just the other's replacement.",
-  gain: "from rotating",
+  maxPrice: "Players up to",
+  with: "Rotates with",
+  anyClub: "Any club",
+  yours: "Your clubs:",
+  empty: "No pairs of clubs fit. A pair only counts if each club gets at least a third of the starts: otherwise one is a passenger.",
   clashes: "clash weeks",
   noClashes: "no clash weeks",
+  hardAlone: "bad weeks alone:",
   easier: "easier fixture on average",
+  cleanSheetWeek: "clean-sheet chance a week",
+  goalsWeek: "expected goals a week",
+  betterAlone: "for the better club alone",
   start: "Start",
   starts: "starts",
+  nobody: "nobody under the price",
+  groups: { keepers: "Keepers", defenders: "Defenders", attackers: "Mids & forwards" },
 };
 
 /** The lineups page, below its header. Labels live with the components. */

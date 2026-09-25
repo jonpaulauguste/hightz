@@ -1,25 +1,25 @@
 /**
- * Rotation pairs: two players who cover each other's bad weeks.
+ * Rotations, club by club: two clubs whose bad weeks don't overlap.
  *
- * Own both, start whichever has the better week, bench the other. A good pair
- * rarely has a hard fixture in the same gameweek, so the slot never does. It
- * works for players you would be comfortable benching, and what makes a player
- * unbenchable is his price and his underlying numbers. The price is a filter;
- * the numbers are already in the projections, and a player good enough to
- * start every week fails the rule that both halves of a pair get their starts
- * (MIN_START_SHARE) — he is a replacement for his partner, not a rotation.
- * Set-piece duty is not a reason on its own: Groß, benched against Arsenal,
- * still scored a penalty off plenty of benches.
+ * Own a player from each, start whichever club has the better week, bench the
+ * other, and the slot never has a bad fixture. Fixtures belong to clubs, so
+ * this is a question about clubs first. Once two clubs fit, there are several
+ * ways to use them — two keepers, two defenders, a midfielder and a forward —
+ * so the finder ranks pairs of clubs and then suggests players from each.
  *
- * Two ways to judge a pair, because they answer slightly different questions:
+ * Three ways to judge a pair of clubs:
  *
- * - **Model points:** each week, start whoever the Scout expects to score
- *   more. The pair is worth the sum of those picks; the *rotation gain* is how
- *   much that beats simply starting the better of the two every week.
- * - **Fixture difficulty:** each week, start whoever has the easier fixture
- *   by FPL's rating — the classic club-level rotation. Judged by *clashes*,
- *   weeks when both are hard (4 or 5, or a blank), then by how easy the
- *   easier fixture is on average.
+ * - **Fixture difficulty** (FPL's rating): start the easier fixture; judged
+ *   by *clashes*, weeks when both are hard (4 or 5, or a blank), then how
+ *   easy the easier fixture is on average. The classic view.
+ * - **Clean sheets** (the Scout's odds): start the club likelier to keep one.
+ *   For keepers and defenders.
+ * - **Goals** (the Scout's expected goals): start the club likelier to score.
+ *   For midfielders and forwards.
+ *
+ * Only real rotations count: each club must be the one to start in at least
+ * a third of the weeks. Otherwise the best "pairs" are the one club with the
+ * kindest run plus a passenger that never gets picked.
  */
 
 import type { Position } from "./types";
@@ -30,24 +30,42 @@ export const HARD = 4;
 /** A blank ranks below the hardest fixture: nothing to play for at all. */
 const BLANK = 6;
 
-/** Averaging at least this many points a week marks a regular starter. */
+/** Averaging at least this many projected points a week marks a regular starter. */
 export const MIN_WEEKLY_POINTS = 2;
 
-/**
- * Each player must start at least this share of the weeks for the pair to be
- * a rotation. Without it the "best pairs" are a strong player plus anyone,
- * with the partner benched every week: a replacement, not a rotation.
- */
+/** Each club must be the pick in at least this share of weeks. */
 export const MIN_START_SHARE = 1 / 3;
 
-export type RotationMode = "points" | "fixtures";
+export type RotationMeasure = "fixtures" | "cleanSheets" | "goals";
+
+/**
+ * The groups that rotate among themselves. A defender's points come from
+ * clean sheets and defensive work, an attacker's from goals and assists, so
+ * nobody weighs one against the other; midfielders and forwards both live on
+ * goal involvements, and a formation change swaps one for the other.
+ */
+export const GROUPS = {
+  keepers: ["GKP"],
+  defenders: ["DEF"],
+  attackers: ["MID", "FWD"],
+} as const satisfies Record<string, readonly Position[]>;
+export type RotationGroup = keyof typeof GROUPS;
+
+/** One club's gameweek: difficulty (mean over a double, null for a blank), odds, and a label. */
+export interface WeekFixture {
+  difficulty: number | null;
+  label: string;
+  /** Expected clean sheets: the chance of one, summed over a double gameweek. */
+  cleanSheets: number;
+  /** Expected goals for, summed over a double gameweek. */
+  goals: number;
+}
 
 export interface RotationPlayer {
   id: number;
   name: string;
   code: number;
   team: string;
-  teamCode: number | null;
   position: Position;
   price: number;
   /** Every first-choice set-piece duty, for display. */
@@ -56,183 +74,174 @@ export interface RotationPlayer {
   xp: number[];
 }
 
-/** One gameweek of a club's fixtures: mean difficulty (null for a blank) and a label. */
-export interface WeekFixture {
-  difficulty: number | null;
-  label: string;
-}
-
-export interface PairScore {
-  a: RotationPlayer;
-  b: RotationPlayer;
-  /** Expected points from starting the better of the two each week. */
-  points: number;
-  /** How much rotating beats starting the stronger player every week. */
-  gain: number;
+export interface ClubPairScore {
+  a: string;
+  b: string;
+  /** Which club to start each week. */
+  picks: Array<"a" | "b">;
+  starts: { a: number; b: number };
   /** Weeks when both fixtures are hard or blank. */
   clashes: number;
-  /** Mean difficulty of the fixture you would start, a blank counting 6. */
-  meanBest: number;
-  /** Who to start each week: "a" or "b". */
-  picks: Array<"a" | "b">;
-  /** Weeks each would start. */
-  starts: { a: number; b: number };
-  cost: number;
+  /** Hard or blank weeks for each club on its own. */
+  hard: { a: number; b: number };
+  /** Mean difficulty of the fixture you would start (a blank counts 6). */
+  meanDifficulty: number;
+  /** Mean expected clean sheets a week from the club you would start. */
+  cleanSheets: number;
+  /** Mean expected goals a week from the club you would start. */
+  goals: number;
+  /** The same two means for the better club on its own, for comparison. */
+  alone: { cleanSheets: number; goals: number };
 }
 
-/**
- * Which positions rotate with which. Only players who score the same way can
- * be weighed against each other week to week: a defender's points come from
- * clean sheets and defensive work, an attacker's from goals and assists, so a
- * defender is rotated with a defender. Midfielders and forwards both live on
- * goal involvements, and a formation change swaps one for the other.
- */
-const ROTATION_GROUP: Record<Position, string> = { GKP: "keepers", DEF: "defenders", MID: "attackers", FWD: "attackers" };
-
-/** Same rotation group (see ROTATION_GROUP), and never clubmates, who share every fixture. */
-export function canRotate(a: RotationPlayer, b: RotationPlayer): boolean {
-  if (a.id === b.id || a.team === b.team) return false;
-  return ROTATION_GROUP[a.position] === ROTATION_GROUP[b.position];
-}
-
-const hard = (difficulty: number | null) => difficulty === null || difficulty >= HARD;
+const isHard = (difficulty: number | null) => difficulty === null || difficulty >= HARD;
 const rank = (difficulty: number | null) => difficulty ?? BLANK;
+const round2 = (value: number) => Math.round(value * 100) / 100;
 
 /**
- * Score one pair over the first `weeks` gameweeks.
- *
- * @param fixtures Club short name to its fixtures, one entry per gameweek.
- * @param mode Which of the two decides who starts each week.
+ * Which of two weeks to start. Each measure decides first; ties fall to the
+ * easier fixture, then the likelier clean sheet, then the likelier goals. FPL's
+ * difficulty is a 1-5 scale, so two "2"s are common, and the odds tell them
+ * apart better than list order would.
  */
-export function scorePair(
-  a: RotationPlayer,
-  b: RotationPlayer,
+function pick(a: WeekFixture | undefined, b: WeekFixture | undefined, measure: RotationMeasure): "a" | "b" {
+  const keys: Array<(w: WeekFixture | undefined) => number> = [
+    (w) => -rank(w?.difficulty ?? null),
+    (w) => w?.cleanSheets ?? 0,
+    (w) => w?.goals ?? 0,
+  ];
+  const order =
+    measure === "cleanSheets" ? [keys[1], keys[0], keys[2]] : measure === "goals" ? [keys[2], keys[0], keys[1]] : keys;
+  for (const key of order) {
+    if (key(a) !== key(b)) return key(a) > key(b) ? "a" : "b";
+  }
+  return "a";
+}
+
+/**
+ * Score one pair of clubs over the first `weeks` gameweeks.
+ *
+ * @param fixtures Club short name to its weeks, one entry per gameweek.
+ */
+export function scoreClubPair(
+  a: string,
+  b: string,
   fixtures: Record<string, WeekFixture[]>,
   weeks: number,
-  mode: RotationMode,
-): PairScore {
-  let points = 0;
-  let totalA = 0;
-  let totalB = 0;
-  let clashes = 0;
-  let best = 0;
+  measure: RotationMeasure,
+): ClubPairScore {
   const picks: Array<"a" | "b"> = [];
+  let clashes = 0;
+  let hardA = 0;
+  let hardB = 0;
+  let difficulty = 0;
+  let cleanSheets = 0;
+  let goals = 0;
+  const alone = { a: { cleanSheets: 0, goals: 0 }, b: { cleanSheets: 0, goals: 0 } };
 
   for (let week = 0; week < weeks; week++) {
-    const xpA = a.xp[week] ?? 0;
-    const xpB = b.xp[week] ?? 0;
-    const fa = fixtures[a.team]?.[week]?.difficulty ?? null;
-    const fb = fixtures[b.team]?.[week]?.difficulty ?? null;
+    const fa = fixtures[a]?.[week];
+    const fb = fixtures[b]?.[week];
+    const choice = pick(fa, fb, measure);
+    const chosen = choice === "a" ? fa : fb;
+    picks.push(choice);
 
-    const pick: "a" | "b" =
-      mode === "points"
-        ? xpA >= xpB
-          ? "a"
-          : "b"
-        : rank(fa) !== rank(fb)
-          ? rank(fa) < rank(fb)
-            ? "a"
-            : "b"
-          : xpA >= xpB
-            ? "a"
-            : "b";
+    const hardForA = isHard(fa?.difficulty ?? null);
+    const hardForB = isHard(fb?.difficulty ?? null);
+    if (hardForA) hardA += 1;
+    if (hardForB) hardB += 1;
+    if (hardForA && hardForB) clashes += 1;
 
-    picks.push(pick);
-    points += pick === "a" ? xpA : xpB;
-    totalA += xpA;
-    totalB += xpB;
-    if (hard(fa) && hard(fb)) clashes += 1;
-    best += Math.min(rank(fa), rank(fb));
+    difficulty += rank(chosen?.difficulty ?? null);
+    cleanSheets += chosen?.cleanSheets ?? 0;
+    goals += chosen?.goals ?? 0;
+    alone.a.cleanSheets += fa?.cleanSheets ?? 0;
+    alone.a.goals += fa?.goals ?? 0;
+    alone.b.cleanSheets += fb?.cleanSheets ?? 0;
+    alone.b.goals += fb?.goals ?? 0;
   }
 
-  const round1 = (value: number) => Math.round(value * 10) / 10;
+  const per = (total: number) => (weeks > 0 ? round2(total / weeks) : 0);
   return {
     a,
     b,
-    points: round1(points),
-    gain: round1(points - Math.max(totalA, totalB)),
-    clashes,
-    meanBest: weeks > 0 ? Math.round((best / weeks) * 100) / 100 : 0,
     picks,
     starts: { a: picks.filter((p) => p === "a").length, b: picks.filter((p) => p === "b").length },
-    cost: round1(a.price + b.price),
+    clashes,
+    hard: { a: hardA, b: hardB },
+    meanDifficulty: per(difficulty),
+    cleanSheets: per(cleanSheets),
+    goals: per(goals),
+    alone: {
+      cleanSheets: per(Math.max(alone.a.cleanSheets, alone.b.cleanSheets)),
+      goals: per(Math.max(alone.a.goals, alone.b.goals)),
+    },
   };
 }
 
-/** Does each player start often enough for the pair to be a real rotation? */
-export function rotates(score: PairScore, weeks: number): boolean {
+/** Does each club get picked often enough for the pair to be a real rotation? */
+export function rotates(score: ClubPairScore, weeks: number): boolean {
   const needed = Math.ceil(weeks * MIN_START_SHARE);
   return score.starts.a >= needed && score.starts.b >= needed;
 }
 
-export interface PairQuery {
-  mode: RotationMode;
+export interface ClubPairQuery {
+  measure: RotationMeasure;
   weeks: number;
-  /** Most either player may cost, in £m. */
-  maxPrice: number;
-  positions: Position[];
-  /** Only pairs containing this player; he is exempt from the other filters. */
-  anchor?: number | null;
+  /** Only pairs including this club. */
+  club?: string | null;
   limit: number;
 }
 
-/** Can this player be part of a pair under the query's filters? */
-export function eligible(player: RotationPlayer, query: PairQuery): boolean {
-  const weeks = Math.max(query.weeks, 1);
-  const mean = player.xp.slice(0, weeks).reduce((sum, x) => sum + x, 0) / weeks;
-  return (
-    player.price <= query.maxPrice &&
-    query.positions.includes(player.position) &&
-    mean >= MIN_WEEKLY_POINTS
-  );
-}
-
 /**
- * The best pairs for a query, best first. Only real rotations: each player
- * starts at least a third of the weeks (MIN_START_SHARE).
+ * The best pairs of clubs, best first.
  *
- * Model mode ranks by points from the pair, then fewest clashes. Fixture
- * mode ranks by fewest clashes, then the easiest average fixture, and keeps
- * one pair per pair of clubs — every pair from the same two clubs has the
- * same fixtures, so a list of them would repeat one answer.
+ * Fixture difficulty ranks by fewest clashes, then the easiest average
+ * fixture; clean sheets and goals by the better club's odds each week, then
+ * fewest clashes.
  */
-export function bestPairs(
-  players: RotationPlayer[],
+export function bestClubPairs(
+  clubs: string[],
   fixtures: Record<string, WeekFixture[]>,
-  query: PairQuery,
-): PairScore[] {
-  const pool = players.filter((p) => eligible(p, query) || p.id === query.anchor);
-  const anchor = query.anchor != null ? pool.find((p) => p.id === query.anchor) : undefined;
-
-  const scores: PairScore[] = [];
-  const firstHalf = anchor ? [anchor] : pool;
-  for (let i = 0; i < firstHalf.length; i++) {
-    const a = firstHalf[i];
-    const partners = anchor ? pool : pool.slice(i + 1);
-    for (const b of partners) {
-      if (!canRotate(a, b)) continue;
-      if (anchor && b.id !== anchor.id && !eligible(b, query)) continue;
-      const score = scorePair(a, b, fixtures, query.weeks, query.mode);
+  query: ClubPairQuery,
+): ClubPairScore[] {
+  const scores: ClubPairScore[] = [];
+  for (let i = 0; i < clubs.length; i++) {
+    for (let j = i + 1; j < clubs.length; j++) {
+      if (query.club && clubs[i] !== query.club && clubs[j] !== query.club) continue;
+      const score = scoreClubPair(clubs[i], clubs[j], fixtures, query.weeks, query.measure);
       if (rotates(score, query.weeks)) scores.push(score);
     }
   }
 
-  if (query.mode === "points") {
-    scores.sort((x, y) => y.points - x.points || x.clashes - y.clashes);
-    return scores.slice(0, query.limit);
-  }
+  const byMeasure: Record<RotationMeasure, (x: ClubPairScore, y: ClubPairScore) => number> = {
+    fixtures: (x, y) => x.clashes - y.clashes || x.meanDifficulty - y.meanDifficulty,
+    cleanSheets: (x, y) => y.cleanSheets - x.cleanSheets || x.clashes - y.clashes,
+    goals: (x, y) => y.goals - x.goals || x.clashes - y.clashes,
+  };
+  return scores.sort(byMeasure[query.measure]).slice(0, query.limit);
+}
 
-  scores.sort((x, y) => x.clashes - y.clashes || x.meanBest - y.meanBest || y.points - x.points);
-  if (anchor) return scores.slice(0, query.limit);
-
-  const seen = new Set<string>();
-  const unique: PairScore[] = [];
-  for (const score of scores) {
-    const clubs = `${[score.a.team, score.b.team].sort().join("|")}|${score.a.position === "GKP"}`;
-    if (seen.has(clubs)) continue;
-    seen.add(clubs);
-    unique.push(score);
-    if (unique.length === query.limit) break;
-  }
-  return unique;
+/**
+ * Players worth considering at one club for one group: regular starters under
+ * the price cap, best projected over the horizon first.
+ */
+export function suggestions(
+  players: RotationPlayer[],
+  club: string,
+  group: RotationGroup,
+  { maxPrice, weeks, limit }: { maxPrice: number; weeks: number; limit: number },
+): RotationPlayer[] {
+  const positions: readonly Position[] = GROUPS[group];
+  const total = (p: RotationPlayer) => p.xp.slice(0, weeks).reduce((sum, x) => sum + x, 0);
+  return players
+    .filter(
+      (p) =>
+        p.team === club &&
+        positions.includes(p.position) &&
+        p.price <= maxPrice &&
+        total(p) / Math.max(weeks, 1) >= MIN_WEEKLY_POINTS,
+    )
+    .sort((x, y) => total(y) - total(x))
+    .slice(0, limit);
 }

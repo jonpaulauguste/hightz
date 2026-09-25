@@ -469,14 +469,16 @@ def defcon_record(current: pd.DataFrame) -> dict[int, tuple[int, int]]:
 
 
 def build_clean_sheets(conn: sqlite3.Connection, horizon: int = CLEAN_SHEET_HORIZON) -> dict:
-    """Each club's chance of a clean sheet in each of its upcoming fixtures.
+    """Each club's chance of a clean sheet, and its expected goals, per upcoming fixture.
 
-    The same Poisson-on-expected-goals-against the Scout scores clean sheets
-    with, so a player page and the projection cannot disagree.
+    The same numbers the Scout scores players with (Poisson on expected goals
+    against; the fixture's expected goals for), so a player page, the
+    rotation finder and the projection cannot disagree.
 
     Returns:
-        {"generated_at", "teams": {short name: [{round, opponent, isHome, p}]}},
-        fixtures in kick-off order, a double gameweek as two entries.
+        {"generated_at", "teams": {short name: [{round, opponent, isHome, p, goals}]}},
+        fixtures in kick-off order, a double gameweek as two entries. `p` is
+        the clean-sheet chance, `goals` the club's expected goals.
     """
     projection, _ = project(conn, horizon)
     short_names = dict(conn.execute("SELECT name, short_name FROM teams").fetchall())
@@ -491,6 +493,7 @@ def build_clean_sheets(conn: sqlite3.Connection, horizon: int = CLEAN_SHEET_HORI
                     "opponent": short_names.get(row["opponent"], row["opponent"]),
                     "isHome": bool(row["is_home"]),
                     "p": round(float(row["clean_sheet_probability"]), 3),
+                    "goals": round(float(row["team_goals"]), 2),
                 }
             )
 
