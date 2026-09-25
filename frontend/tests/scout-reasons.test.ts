@@ -17,7 +17,13 @@ function pick(overrides: Partial<ScoutPick> = {}): ScoutPick {
     news: "",
     xp: 20,
     xpPerMatch: 4,
-    sources: { appearance: 8, goals: 6, assists: 3, cleanSheet: 1, defensive: 0 },
+    sources: {
+      appearance: 8,
+      goals: 6,
+      assists: 3,
+      cleanSheet: 1,
+      defensive: 0,
+    },
     evidence: {
       p60: 0.9,
       startedLast: true,
@@ -44,7 +50,9 @@ function pick(overrides: Partial<ScoutPick> = {}): ScoutPick {
 
 describe("reasons", () => {
   it("leads with a rotation risk, because everything else assumes he plays", () => {
-    const [first] = reasons(pick({ evidence: { ...pick().evidence, p60: 0.4 } }));
+    const [first] = reasons(
+      pick({ evidence: { ...pick().evidence, p60: 0.4 } }),
+    );
 
     expect(first.kind).toBe("warning");
     expect(first.text).toContain("40%");
@@ -56,7 +64,12 @@ describe("reasons", () => {
     // confident "38% chance of starting" reads as a finding when it is really
     // last season's minutes wearing a percentage sign.
     const early = pick({
-      evidence: { ...pick().evidence, p60: 0.38, startedLast: true, teamMatches: 1 },
+      evidence: {
+        ...pick().evidence,
+        p60: 0.38,
+        startedLast: true,
+        teamMatches: 1,
+      },
     });
 
     const [first] = reasons(early);
@@ -67,7 +80,12 @@ describe("reasons", () => {
 
   it("says plainly when someone was left out", () => {
     const unused = pick({
-      evidence: { ...pick().evidence, p60: 0.2, startedLast: false, teamMatches: 2 },
+      evidence: {
+        ...pick().evidence,
+        p60: 0.2,
+        startedLast: false,
+        teamMatches: 2,
+      },
     });
 
     expect(reasons(unused)[0]).toMatchObject({ kind: "warning" });
@@ -88,7 +106,12 @@ describe("reasons", () => {
 
   it("starts quoting rotation once there is a season to judge it on", () => {
     const settled = pick({
-      evidence: { ...pick().evidence, p60: 0.4, startedLast: false, teamMatches: 12 },
+      evidence: {
+        ...pick().evidence,
+        p60: 0.4,
+        startedLast: false,
+        teamMatches: 12,
+      },
     });
 
     expect(reasons(settled)[0].text).toContain("40%");
@@ -99,7 +122,9 @@ describe("reasons", () => {
   });
 
   it("mentions a strong attack", () => {
-    const said = reasons(pick({ evidence: { ...pick().evidence, teamXg: 2.1 } }));
+    const said = reasons(
+      pick({ evidence: { ...pick().evidence, teamXg: 2.1 } }),
+    );
 
     expect(said.some((r) => r.text.includes("2.10 expected goals"))).toBe(true);
   });
@@ -107,11 +132,19 @@ describe("reasons", () => {
   it("argues a defender's case from clean sheets, not goals", () => {
     const defender = pick({
       position: "DEF",
-      sources: { appearance: 8, goals: 0.5, assists: 0.2, cleanSheet: 4, defensive: 0 },
+      sources: {
+        appearance: 8,
+        goals: 0.5,
+        assists: 0.2,
+        cleanSheet: 4,
+        defensive: 0,
+      },
       evidence: { ...pick().evidence, xg90: 0.05, xa90: 0.05, teamXgc: 0.8 },
     });
 
-    expect(reasons(defender).some((r) => r.text.includes("concede just"))).toBe(true);
+    expect(reasons(defender).some((r) => r.text.includes("concede just"))).toBe(
+      true,
+    );
   });
 
   it("flags a hard run of fixtures", () => {
@@ -128,18 +161,28 @@ describe("reasons", () => {
   it("mentions an unbeaten run", () => {
     const inForm = pick({ evidence: { ...pick().evidence, unbeaten: 6 } });
 
-    expect(reasons(inForm).some((r) => r.text.includes("unbeaten in 6"))).toBe(true);
+    expect(reasons(inForm).some((r) => r.text.includes("unbeaten in 6"))).toBe(
+      true,
+    );
   });
 
   it("mentions a bad run rather than hiding it", () => {
     const outOfForm = pick({ evidence: { ...pick().evidence, winless: 5 } });
 
-    expect(reasons(outOfForm).some((r) => r.text.includes("without a win in 5"))).toBe(true);
+    expect(
+      reasons(outOfForm).some((r) => r.text.includes("without a win in 5")),
+    ).toBe(true);
   });
 
   it("never returns nothing at all", () => {
     const dull = pick({
-      sources: { appearance: 2, goals: 0, assists: 0, cleanSheet: 0, defensive: 0 },
+      sources: {
+        appearance: 2,
+        goals: 0,
+        assists: 0,
+        cleanSheet: 0,
+        defensive: 0,
+      },
       evidence: {
         p60: 0.7,
         xg90: 0,
@@ -151,7 +194,9 @@ describe("reasons", () => {
         unbeaten: 0,
         winless: 0,
       },
-      fixtures: [{ round: 2, opponent: "COV", isHome: true, difficulty: 3, xp: 2 }],
+      fixtures: [
+        { round: 2, opponent: "COV", isHome: true, difficulty: 3, xp: 2 },
+      ],
     });
 
     expect(reasons(dull).length).toBeGreaterThan(0);
@@ -159,8 +204,21 @@ describe("reasons", () => {
 
   it("keeps the case short enough to read", () => {
     const loud = pick({
-      evidence: { ...pick().evidence, p60: 0.95, teamXg: 2.2, teamXgc: 0.7, unbeaten: 8, dc90: 14 },
-      sources: { appearance: 9, goals: 8, assists: 4, cleanSheet: 3, defensive: 2 },
+      evidence: {
+        ...pick().evidence,
+        p60: 0.95,
+        teamXg: 2.2,
+        teamXgc: 0.7,
+        unbeaten: 8,
+        dc90: 14,
+      },
+      sources: {
+        appearance: 9,
+        goals: 8,
+        assists: 4,
+        cleanSheet: 3,
+        defensive: 2,
+      },
     });
 
     expect(reasons(loud).length).toBeLessThanOrEqual(4);
@@ -174,5 +232,73 @@ describe("attackingShare", () => {
 
   it("does not divide by zero", () => {
     expect(attackingShare(pick({ xp: 0 }))).toBe(0);
+  });
+
+  describe("defenders", () => {
+    const defender = (evidence: Partial<ScoutPick["evidence"]>) =>
+      pick({
+        position: "DEF",
+        sources: {
+          appearance: 8,
+          goals: 0.5,
+          assists: 0.5,
+          cleanSheet: 4,
+          defensive: 5,
+        },
+        evidence: {
+          ...pick().evidence,
+          dc90: 11.2,
+          teamXgc: 1.37,
+          ...evidence,
+        },
+      });
+
+    it("argues from upcoming clean-sheet odds, not a season's goals against", () => {
+      // Bournemouth concede 1.37 xG a game — not a top defence — but their
+      // next five rank 3rd for clean-sheet chances.
+      const texts = reasons(
+        defender({ cleanSheetChance: 0.31, cleanSheetRank: 3 }),
+      ).map((r) => r.text);
+
+      expect(
+        texts.some(
+          (t) => t.includes("31% clean-sheet chance") && t.includes("3rd best"),
+        ),
+      ).toBe(true);
+    });
+
+    it("says nothing about clean sheets for a poorly ranked run", () => {
+      const texts = reasons(
+        defender({ cleanSheetChance: 0.18, cleanSheetRank: 15 }),
+      ).map((r) => r.text);
+
+      expect(texts.some((t) => t.includes("clean-sheet"))).toBe(false);
+    });
+
+    it("quotes his defensive-bonus record once there are matches to quote", () => {
+      const texts = reasons(defender({ defconHits: 4, defconMatches: 5 })).map(
+        (r) => r.text,
+      );
+
+      expect(texts).toContain(
+        "Hit the defensive bonus in 4 of 5 — 11.2 actions per 90",
+      );
+    });
+
+    it("puts the defensive case before the attacking one", () => {
+      const out = reasons(
+        defender({
+          cleanSheetChance: 0.31,
+          cleanSheetRank: 3,
+          defconHits: 4,
+          defconMatches: 5,
+        }),
+      );
+      const firstDefence = out.findIndex((r) => r.kind === "defence");
+      const firstAttack = out.findIndex((r) => r.kind === "attack");
+
+      expect(firstDefence).toBeGreaterThanOrEqual(0);
+      expect(firstAttack === -1 || firstDefence < firstAttack).toBe(true);
+    });
   });
 });

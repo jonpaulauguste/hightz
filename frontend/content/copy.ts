@@ -479,6 +479,8 @@ export const LINEUPS = {
 /** Player pages. Labels live with the page; this is the prose. */
 export const PLAYER = {
   next: "The Scout's expected points for each of his next ten gameweeks.",
+  nextDefensive:
+    "The Scout's expected points for each of his next ten gameweeks, and underneath, his side's chance of keeping a clean sheet.",
   season: "Every match this season.",
   luck: "Points from his goals and assists, against what his chances were worth.",
   // {oneIn} — how rarely chance alone would produce his returns.

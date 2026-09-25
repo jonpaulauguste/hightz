@@ -6,7 +6,7 @@
  * API. Freshness comes from the scheduled pipeline, and the manifest records
  * exactly when — so the UI can state it rather than imply the numbers are live.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type {
@@ -27,6 +27,7 @@ import type {
   Scout,
   Team,
   TickerCell,
+  CleanSheets,
 } from "./types";
 
 const DATA_DIR = join(process.cwd(), "data");
@@ -43,6 +44,12 @@ export const getManifest = (): Manifest => read<Manifest>("manifest");
 export const getPriceWatch = (): PriceWatch => read<PriceWatch>("price_watch");
 export const getRules = (): Rules => read<Rules>("rules");
 export const getScout = (): Scout => read<Scout>("scout");
+
+/** Optional: written by the Scout's export, so absent until that has run once. */
+export function getCleanSheets(): CleanSheets {
+  const path = join(DATA_DIR, "clean_sheets.json");
+  return existsSync(path) ? read<CleanSheets>("clean_sheets") : { generated_at: "", teams: {} };
+}
 export const getLuck = (): Luck => read<Luck>("luck");
 export const getCaptain = (): Captain => read<Captain>("captain");
 export const getEo = (): Eo => read<Eo>("eo");

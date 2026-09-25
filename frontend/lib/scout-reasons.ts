@@ -33,6 +33,12 @@ const ENOUGH_MATCHES = 4;
 /** Fixture difficulty at or below this counts as a good run. */
 const EASY_FIXTURE = 2;
 
+/** Clubs ranked this high for clean-sheet chances over the horizon get it said. */
+const CLEAN_SHEET_RANK = 6;
+
+/** Matches before a defensive-contribution record is worth quoting. */
+const DEFCON_MATCHES = 3;
+
 export interface Reason {
   /** Short label for the evidence type, used for the marker colour. */
   kind: "attack" | "defence" | "minutes" | "fixtures" | "form" | "warning";
@@ -67,11 +73,17 @@ export function reasons(pick: ScoutPick): Reason[] {
     // Their club has not kicked off. Calling that "has not started yet" reads
     // as a warning about the player, when the only fact available is about
     // the calendar.
-    out.push({ kind: "minutes", text: "Club has not played yet — this is last season's form" });
+    out.push({
+      kind: "minutes",
+      text: "Club has not played yet — this is last season's form",
+    });
   } else if (!settled) {
     out.push(
       e.startedLast
-        ? { kind: "minutes", text: "Started the last match — too early to read much past that" }
+        ? {
+            kind: "minutes",
+            text: "Started the last match — too early to read much past that",
+          }
         : { kind: "warning", text: "Left out of the last match" },
     );
   } else if (e.p60 < ROTATION_RISK) {
@@ -82,6 +94,12 @@ export function reasons(pick: ScoutPick): Reason[] {
   } else if (e.p60 >= NAILED) {
     out.push({ kind: "minutes", text: "Starts every week" });
   }
+
+  // For defenders and keepers, the case is defensive first: clean sheets and
+  // (for defenders) the defensive-contribution bonus, which together are
+  // most of what they score. Attacking returns come after, if at all.
+  const defensive = pick.position === "DEF" || pick.position === "GKP";
+  if (defensive) out.push(...defensiveReasons(pick));
 
   if (e.teamXg !== null && e.teamXg >= STRONG_ATTACK) {
     out.push({
@@ -98,7 +116,12 @@ export function reasons(pick: ScoutPick): Reason[] {
       kind: "attack",
       text: `${(e.xg90 + e.xa90).toFixed(2)} expected goal involvements per 90`,
     });
-  } else if (sources.cleanSheet > 1 && e.teamXgc !== null && e.teamXgc <= STRONG_DEFENCE) {
+  } else if (
+    !defensive &&
+    sources.cleanSheet > 1 &&
+    e.teamXgc !== null &&
+    e.teamXgc <= STRONG_DEFENCE
+  ) {
     out.push({
       kind: "defence",
       text: `${pick.team} concede just ${e.teamXgc.toFixed(2)} expected goals a game`,
@@ -121,10 +144,13 @@ export function reasons(pick: ScoutPick): Reason[] {
   if (e.unbeaten >= 3) {
     out.push({ kind: "form", text: `${pick.team} unbeaten in ${e.unbeaten}` });
   } else if (e.winless >= 3) {
-    out.push({ kind: "warning", text: `${pick.team} without a win in ${e.winless}` });
+    out.push({
+      kind: "warning",
+      text: `${pick.team} without a win in ${e.winless}`,
+    });
   }
 
-  if (sources.defensive >= 2) {
+  if (!defensive && sources.defensive >= 2) {
     out.push({
       kind: "defence",
       text: `${e.dc90.toFixed(1)} defensive actions per 90 — in range of the bonus`,
@@ -132,10 +158,72 @@ export function reasons(pick: ScoutPick): Reason[] {
   }
 
   if (out.length === 0) {
-    out.push({ kind: "minutes", text: "Nothing standing out beyond the fixtures" });
+    out.push({
+      kind: "minutes",
+      text: "Nothing standing out beyond the fixtures",
+    });
   }
 
   return out.slice(0, 4);
+}
+
+/**
+ * A defender's or keeper's case: his defensive record and his club's
+ * clean-sheet chances in the fixtures actually coming up.
+ *
+ * The clean-sheet line uses the Scout's odds for these fixtures, ranked
+ * against every club, rather than a season-long goals-against figure: a
+ * middling defence with a kind run is a better bet than a good one facing
+ * Arsenal and City, and only the fixture-by-fixture number can tell.
+ */
+function defensiveReasons(pick: ScoutPick): Reason[] {
+  const out: Reason[] = [];
+  const e = pick.evidence;
+  const games = pick.fixtures.length;
+
+  if (e.cleanSheetChance !== undefined && e.cleanSheetRank !== undefined) {
+    if (e.cleanSheetRank <= CLEAN_SHEET_RANK) {
+      out.push({
+        kind: "defence",
+        text: `${Math.round(e.cleanSheetChance * 100)}% clean-sheet chance a game over the next ${games} — ${ordinal(e.cleanSheetRank)} best`,
+      });
+    }
+  } else if (e.teamXgc !== null && e.teamXgc <= STRONG_DEFENCE) {
+    out.push({
+      kind: "defence",
+      text: `${pick.team} concede just ${e.teamXgc.toFixed(2)} expected goals a game`,
+    });
+  }
+
+  if (pick.position === "DEF") {
+    const matches = e.defconMatches ?? 0;
+    const hits = e.defconHits ?? 0;
+    if (matches >= DEFCON_MATCHES && hits * 2 >= matches) {
+      out.push({
+        kind: "defence",
+        text: `Hit the defensive bonus in ${hits} of ${matches} — ${e.dc90.toFixed(1)} actions per 90`,
+      });
+    } else if (pick.sources.defensive >= 2) {
+      out.push({
+        kind: "defence",
+        text: `${e.dc90.toFixed(1)} defensive actions per 90 — in range of the bonus`,
+      });
+    }
+  }
+
+  return out;
+}
+
+function ordinal(n: number): string {
+  const suffix =
+    n % 10 === 1 && n % 100 !== 11
+      ? "st"
+      : n % 10 === 2 && n % 100 !== 12
+        ? "nd"
+        : n % 10 === 3 && n % 100 !== 13
+          ? "rd"
+          : "th";
+  return `${n}${suffix}`;
 }
 
 /** How much of a pick's projection is attacking returns rather than showing up. */

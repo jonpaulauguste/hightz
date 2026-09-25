@@ -212,6 +212,13 @@ export interface ScoutPick {
     teamXgc: number | null;
     unbeaten: number;
     winless: number;
+    /** The club's mean clean-sheet chance over the horizon's fixtures. */
+    cleanSheetChance?: number;
+    /** Where that ranks among the twenty clubs, 1 the best. */
+    cleanSheetRank?: number;
+    /** Matches at or over the defensive-contribution bar, and matches played. */
+    defconHits?: number;
+    defconMatches?: number;
   };
   /** Ownership shelf: everyone's, a few people's, or nobody's. */
   band: "popular" | "spicy" | "differential";
@@ -221,7 +228,15 @@ export interface ScoutPick {
     isHome: boolean;
     difficulty: number;
     xp: number;
+    /** The club's chance of a clean sheet in this fixture. */
+    cleanSheet?: number;
   }>;
+}
+
+/** Each club's clean-sheet chance in each upcoming fixture (clean_sheets.json). */
+export interface CleanSheets {
+  generated_at: string;
+  teams: Record<string, Array<{ round: number; opponent: string; isHome: boolean; p: number }>>;
 }
 
 export interface Scout {
@@ -555,7 +570,11 @@ export interface PlayerGameweek {
   bps: number;
   expected_goals: number;
   expected_assists: number;
+  expected_goals_conceded: number;
   defensive_contribution: number;
+  saves: number;
+  yellow_cards: number;
+  red_cards: number;
 }
 
 /** Daily price (£m) and ownership (%) per player, aligned with `days`. */
