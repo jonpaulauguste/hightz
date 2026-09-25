@@ -490,3 +490,38 @@ and centre-backs do different jobs.
 **Next step:** Detect role changes, where a player's rate this season sits far
 outside last season's (a new position or a new manager), and let this season
 win sooner there. A heavy-tailed prior or a simple changepoint test would do it.
+
+### Experiment 8 — Next gameweek's effective ownership, from last week's choices
+**Date:** 2026-09-25
+**Hypothesis:** Between deadlines the ownership page compared a planned team with
+last gameweek's *realised* EO. That misleads twice. FPL rewrites picks with
+automatic subs once matches are played, so João Pedro (75% fit at the GW5
+deadline, didn't play) showed as started by 1.4% of a band where 80% owned
+him. And the sampler listed only players with 1%+ EO, so he vanished
+entirely. Managers' *choices*, adjusted for injury news since, should predict
+next week's EO far better.
+
+**What changed:**
+- `intended_multipliers` rebuilds each sampled team as chosen, from the
+  `automatic_subs` list and the armband flags. `eo.json` now carries
+  `selected` (picked to start) and `intended` (chosen EO) beside the realised
+  `starting` and `eo`, plus each player's `chanceAtDeadline` from the status
+  snapshots.
+- Every player owned by 1%+ of a band is listed, not only those at 1%+ EO.
+- `projectBand` (frontend, at build time): chosen EO, with starts and
+  captaincy scaled by (chance now / chance at the deadline) for anyone
+  less fit. Anyone back from a knock (under 75% then) is started at the rate
+  owners start fit players at his position with similar ownership.
+- A planned team is compared with the projection; last week's confirmed team
+  with what actually counted.
+
+**Results:** A 3% sample (30 managers a band) showed the gap. In the top 10k,
+João Pedro was 73% owned, 0% realised EO, and picked to start by 53%. Groß ran
+the other way: 53% realised EO, but only 23% picked him. He came off
+benches to replace players who didn't play. No accuracy result yet: the
+projection can only be scored once the GW6 picks are sampled.
+
+**Next step:** After the GW6 deadline, score the projection against the GW6
+sample (projected vs picked, per band). Check whether the "similar players"
+start rate for returning players, and the proportional scaling for doubtful
+ones, hold up.

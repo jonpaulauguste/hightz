@@ -64,9 +64,14 @@ export function OwnershipBoard({
   const autoBand = team?.rank ? bandForRank(team.rank, eo.bands) : null;
   const band = eo.bands.find((b) => b.key === (bandKey ?? autoBand?.key)) ?? eo.bands[0];
   const mine = useMemo(() => new Map(team?.picks.map((p) => [p.element, p.multiplier]) ?? []), [team]);
+  // Next gameweek's projection exists between deadlines (see projectBand).
+  // A planned team is compared with it; last week's confirmed team with what
+  // actually counted last week.
+  const projected = nextGameweek !== null && Boolean(band?.players.some((p) => p.projected !== undefined));
+  const forward = team?.source === "plan" && projected;
   const split = useMemo(
-    () => (team && band ? extremes(exposure(team.picks, band), 6) : null),
-    [team, band],
+    () => (team && band ? extremes(exposure(team.picks, band, { projected: forward }), 6) : null),
+    [team, band, forward],
   );
 
   if (!band) return null;
@@ -103,6 +108,9 @@ export function OwnershipBoard({
     }
   }
 
+  const tableRows = projected
+    ? [...band.players].sort((a, b) => (b.projected ?? b.eo) - (a.projected ?? a.eo))
+    : band.players;
   const topCaptains = [...band.players].sort((a, b) => b.captain - a.captain).slice(0, 3);
   const chips = Object.entries(band.chips).filter(([name]) => name in CHIP_NAMES);
 
@@ -163,7 +171,7 @@ export function OwnershipBoard({
           <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.yourTeam}</h2>
           <p className="mt-2 max-w-2xl text-sm text-dim">
             {team.source === "plan"
-              ? fill(OWNERSHIP.plannedNote, { gameweek: nextGameweek ?? "", sample: eo.gameweek })
+              ? fill(OWNERSHIP.plannedNote, { gameweek: nextGameweek ?? "" })
               : fill(team.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, {
                   gameweek: eo.gameweek,
                 })}{" "}
@@ -180,28 +188,46 @@ export function OwnershipBoard({
             )}
           </p>
           <div className="mt-5 grid gap-8 lg:grid-cols-2">
-            <ExposureList title={OWNERSHIP.threats} blurb={OWNERSHIP.threatsBlurb} rows={split.threats} byId={byId} />
-            <ExposureList title={OWNERSHIP.differentials} blurb={OWNERSHIP.differentialsBlurb} rows={split.differentials} byId={byId} />
+            <ExposureList
+              title={OWNERSHIP.threats}
+              blurb={OWNERSHIP.threatsBlurb}
+              rows={split.threats}
+              byId={byId}
+              eoLabel={forward ? `GW${nextGameweek} EO` : "EO"}
+            />
+            <ExposureList
+              title={OWNERSHIP.differentials}
+              blurb={OWNERSHIP.differentialsBlurb}
+              rows={split.differentials}
+              byId={byId}
+              eoLabel={forward ? `GW${nextGameweek} EO` : "EO"}
+            />
           </div>
         </section>
       )}
 
       <section className="mt-14">
         <h2 className="kicker">{OWNERSHIP.table}</h2>
+        {projected && (
+          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-faint">
+            {fill(OWNERSHIP.projectedNote, { next: nextGameweek ?? "", sample: eo.gameweek })}
+          </p>
+        )}
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse">
             <thead>
               <tr>
                 <Th align="left">Player</Th>
-                <Th align="left">EO</Th>
+                <Th align="left">{projected ? `GW${nextGameweek} EO, projected` : "EO"}</Th>
+                {projected && <Th>GW{eo.gameweek} EO</Th>}
                 <Th>Owned</Th>
-                <Th>Starting</Th>
+                <Th>{projected ? "Picked" : "Starting"}</Th>
                 <Th>Captain</Th>
                 {team && <Th>You</Th>}
               </tr>
             </thead>
             <tbody>
-              {band.players.slice(0, rows).map((row) => {
+              {tableRows.slice(0, rows).map((row) => {
                 const player = byId.get(row.id);
                 const you = mine.get(row.id);
                 return (
@@ -220,13 +246,19 @@ export function OwnershipBoard({
                     <td className="py-2 pr-4 border-b border-line w-[40%]">
                       <span className="flex items-center gap-3">
                         <span className="h-1.5 flex-1 bg-line">
-                          <span className="block h-full bg-lime" style={{ width: `${Math.min(row.eo / 2, 100)}%` }} />
+                          <span
+                            className="block h-full bg-lime"
+                            style={{ width: `${Math.min((row.projected ?? row.eo) / 2, 100)}%` }}
+                          />
                         </span>
-                        <span className="w-12 text-right font-mono text-sm font-bold tabular-nums">{row.eo.toFixed(0)}%</span>
+                        <span className="w-12 text-right font-mono text-sm font-bold tabular-nums">
+                          {(row.projected ?? row.eo).toFixed(0)}%
+                        </span>
                       </span>
                     </td>
+                    {projected && <Td>{row.eo.toFixed(0)}%</Td>}
                     <Td>{row.owned.toFixed(0)}%</Td>
-                    <Td>{row.starting.toFixed(0)}%</Td>
+                    <Td>{(projected ? (row.selected ?? row.starting) : row.starting).toFixed(0)}%</Td>
                     <Td>{row.captain.toFixed(0)}%</Td>
                     {team && (
                       <Td strong={you !== undefined && you > 0}>
@@ -274,11 +306,14 @@ function ExposureList({
   blurb,
   rows,
   byId,
+  eoLabel,
 }: {
   title: string;
   blurb: string;
   rows: Exposure[];
   byId: Map<number, EoPlayerInfo>;
+  /** "EO", or "GW6 EO" when the numbers are next week's projection. */
+  eoLabel: string;
 }) {
   return (
     <div>
@@ -296,7 +331,7 @@ function ExposureList({
                 <span className="ml-2 font-mono text-[0.625rem] text-faint">
                   {player?.team} ·{" "}
                   <span className={row.owned && row.mine === 0 ? "text-caution" : ""}>{yourRole(row)}</span> · them{" "}
-                  {row.eo.toFixed(0)}% EO
+                  {row.eo.toFixed(0)}% {eoLabel}
                 </span>
               </span>
               <span className={`font-mono font-bold tabular-nums ${row.net < 0 ? "text-flare" : "text-lime"}`}>

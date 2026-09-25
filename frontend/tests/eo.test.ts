@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { bandForRank, exposure, extremes, marginOfError, templateXI } from "@/lib/eo";
+import { bandForRank, chanceNow, exposure, extremes, marginOfError, projectBand, templateXI } from "@/lib/eo";
 import type { EoBand, Position } from "@/lib/types";
 
 const band = (key: string, first: number, last: number, players: EoBand["players"] = []): EoBand =>
@@ -82,5 +82,67 @@ describe("templateXI", () => {
     expect(bench).toHaveLength(4);
     expect(bench).toEqual(expect.arrayContaining([2, 7, 15]));
     expect(starters.filter((id) => positions.get(id) === "GKP")).toEqual([1]);
+  });
+});
+
+describe("projectBand", () => {
+  const positions = new Map<number, Position>([
+    [1, "FWD"],
+    [2, "FWD"],
+    [3, "FWD"],
+    [4, "DEF"],
+  ]);
+  const sampled = band("top100k", 10_001, 100_000, [
+    // João Pedro: 75% at the deadline, picked by most owners, autosubbed off.
+    { id: 1, eo: 1.4, owned: 80, starting: 1.4, captain: 1.9, selected: 70, intended: 71.9, chanceAtDeadline: 75 },
+    // A fit forward, as popular: started by nine owners in ten.
+    { id: 2, eo: 72, owned: 70, starting: 63, captain: 9, selected: 63, intended: 72, chanceAtDeadline: 100 },
+    // Out at the deadline, benched by his owners, fit now.
+    { id: 3, eo: 3, owned: 60, starting: 3, captain: 0, selected: 3, intended: 3, chanceAtDeadline: 0 },
+    // Fit at the deadline, ruled out since.
+    { id: 4, eo: 45, owned: 50, starting: 40, captain: 5, selected: 40, intended: 45, chanceAtDeadline: 100 },
+  ]);
+  const now = new Map([
+    [1, 75],
+    [2, 100],
+    [3, 100],
+    [4, 0],
+  ]);
+  const byId = new Map(projectBand(sampled, now, positions).players.map((p) => [p.id, p]));
+
+  it("keeps what managers chose when nothing has changed, autosubs undone", () => {
+    expect(byId.get(1)?.projected).toBe(71.9);
+    expect(byId.get(2)?.projected).toBe(72);
+  });
+
+  it("starts a player back from injury like similarly popular players at his position", () => {
+    // Owners of the comparable forwards (both fit enough at 75%+, both owned
+    // within a factor of two) picked them (70 + 63) / (80 + 70) = 89% of the time.
+    expect(byId.get(3)?.projectedStarting).toBe(53.2);
+  });
+
+  it("takes a player ruled out since the deadline out of everyone's eleven", () => {
+    expect(byId.get(4)?.projected).toBe(0);
+  });
+
+  it("falls back to what counted for a sample taken before choices were recorded", () => {
+    const old = band("old", 1, 10, [{ id: 2, eo: 72, owned: 70, starting: 63, captain: 9 }]);
+    expect(projectBand(old, new Map(), positions).players[0].projected).toBe(72);
+  });
+
+  it("feeds the comparison when asked to", () => {
+    const projected = projectBand(sampled, now, positions);
+    const benched = exposure([{ element: 1, multiplier: 0 }], projected, { projected: true });
+
+    expect(benched.find((r) => r.id === 1)?.net).toBe(-71.9);
+    expect(exposure([{ element: 1, multiplier: 0 }], projected).find((r) => r.id === 1)?.net).toBe(-1.4);
+  });
+});
+
+describe("chanceNow", () => {
+  it("treats an unflagged player as certain and a flag without a figure as out", () => {
+    expect(chanceNow("a", null)).toBe(100);
+    expect(chanceNow("d", 75)).toBe(75);
+    expect(chanceNow("i", null)).toBe(0);
   });
 });

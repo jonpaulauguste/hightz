@@ -450,9 +450,12 @@ export const OWNERSHIP = {
   // {gameweek}
   freeHitNote:
     "You played your Free Hit in Gameweek {gameweek}, so this is that one-week team, not the squad you went back to.",
-  // {gameweek} {sample}
+  // {gameweek}
   plannedNote:
-    "Your planner team for Gameweek {gameweek}, transfers, captain and bench included, against how this band lined up in Gameweek {sample}. Made a move on the FPL site? Make it in the planner too and it shows up here.",
+    "Your planner team for Gameweek {gameweek}, transfers, captain and bench included, against how this band is projected to line up for it (below). Made a move on the FPL site? Make it in the planner too and it shows up here.",
+  // {next} {sample}
+  projectedNote:
+    "Gameweek {next} is projected from who managers picked in Gameweek {sample}, before anyone was autosubbed off. A player less likely to play than at that deadline is started less; one back from a knock is started as often as similarly popular players at his position. Transfers made since the deadline aren't in it.",
   // {gameweek}
   useConfirmed: "Use my Gameweek {gameweek} team instead",
   usePlanned: "Back to my planned team",
