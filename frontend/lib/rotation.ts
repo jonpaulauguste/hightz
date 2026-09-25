@@ -22,6 +22,7 @@
  * kindest run plus a passenger that never gets picked.
  */
 
+import type { SetPiece } from "./set-pieces";
 import type { Position } from "./types";
 
 /** A fixture this hard or harder, or a blank, is a week you want to bench. */
@@ -69,7 +70,7 @@ export interface RotationPlayer {
   position: Position;
   price: number;
   /** Every first-choice set-piece duty, for display. */
-  setPieces: string[];
+  setPieces: SetPiece[];
   /** The Scout's expected points, one per upcoming gameweek. */
   xp: number[];
 }

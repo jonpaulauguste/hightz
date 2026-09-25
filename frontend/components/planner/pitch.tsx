@@ -1,6 +1,7 @@
 "use client";
 
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
+import { setPieces } from "@/lib/set-pieces";
 import { layout, POSITIONS, type Squad, type Tile } from "@/lib/squad";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
@@ -120,6 +121,7 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
         corner={props.incoming.has(player.id) ? "IN" : undefined}
         flag={flagged ? ((player.chance_of_playing_next_round ?? 0) >= 50 ? "doubt" : "out") : undefined}
         fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
+        setPieces={setPieces(player)}
         footer={
           <>
             <span className="flex items-center justify-between gap-1">

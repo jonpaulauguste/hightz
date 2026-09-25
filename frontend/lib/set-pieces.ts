@@ -24,6 +24,13 @@ export function setPieces(player: SetPieceOrders): SetPiece[] {
   return roles;
 }
 
+/** The short tags cards use, and what each stands for. */
+export const SET_PIECE_TAGS: Record<SetPiece, { tag: string; label: string }> = {
+  penalties: { tag: "P", label: "Penalties" },
+  "free kicks": { tag: "FK", label: "Free kicks" },
+  corners: { tag: "C", label: "Corners" },
+};
+
 /** "penalties", "penalties and corners", "penalties, free kicks and corners". */
 export function listRoles(roles: SetPiece[]): string {
   if (roles.length <= 1) return roles.join("");

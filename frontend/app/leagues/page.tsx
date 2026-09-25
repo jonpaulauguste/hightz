@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { LeagueLive } from "@/components/league-live";
 import type { RosterPlayer } from "@/components/team-breakdown";
 import { getGameweeks, getPlayers } from "@/lib/data";
+import { setPieces } from "@/lib/set-pieces";
 
 export const metadata: Metadata = {
   title: PAGES.leagues.title,
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 /** Just what a pitch card shows, keyed by id: a few KB instead of the full player table. */
 function roster(): Record<number, RosterPlayer> {
   return Object.fromEntries(
-    getPlayers().map(({ id, web_name, code, team, position }) => [id, { web_name, code, team, position }]),
+    getPlayers().map((p) => [
+      p.id,
+      { web_name: p.web_name, code: p.code, team: p.team, position: p.position, setPieces: setPieces(p) },
+    ]),
   );
 }
 

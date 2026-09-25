@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageFootnote, PageHeader } from "@/components/page-header";
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
+import { setPieces } from "@/lib/set-pieces";
 import { fill, PAGES } from "@/content/copy";
 import { getEo, getPlayers } from "@/lib/data";
 import { marginOfError, templateXI } from "@/lib/eo";
@@ -87,6 +88,7 @@ function Card({ player, stat, captain }: { player: Player; stat: EoPlayer | unde
         photoCode={player.code}
         team={player.team}
         marker={captain ? "C" : undefined}
+        setPieces={setPieces(player)}
         footer={
           <>
             <span className="flex items-baseline justify-between gap-1">

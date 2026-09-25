@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
+import { SetPieceTags } from "@/components/set-piece-tags";
 import { ROTATIONS } from "@/content/copy";
 import { fdrStyle } from "@/lib/fdr";
 import { plannedPicks } from "@/lib/plan";
@@ -332,9 +333,7 @@ function PairCard({
                       <PlayerLink id={player.id} className="font-semibold">
                         {player.name}
                       </PlayerLink>
-                      {player.setPieces.length > 0 && (
-                        <span className="font-mono text-[0.625rem] text-lime"> · {player.setPieces.join(", ")}</span>
-                      )}
+                      <SetPieceTags roles={player.setPieces} className="ml-1.5 align-middle" />
                     </span>
                     <span className="shrink-0 font-mono text-[0.6875rem] tabular-nums text-dim">
                       £{player.price.toFixed(1)}m ·{" "}
