@@ -1,156 +1,108 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  bestPairs,
-  canRotate,
-  eligible,
-  type PairQuery,
+  bestClubPairs,
   rotates,
   type RotationPlayer,
-  scorePair,
+  scoreClubPair,
+  suggestions,
   type WeekFixture,
 } from "@/lib/rotation";
 import type { Position } from "@/lib/types";
 
-const player = (
-  id: number,
-  team: string,
-  position: Position,
-  xp: number[],
-  price = 4.5,
-  setPieces: string[] = [],
-): RotationPlayer => ({ id, name: `P${id}`, code: id, team, teamCode: null, position, price, setPieces, xp });
-
-const week = (difficulty: number | null): WeekFixture => ({ difficulty, label: "" });
+const week = (difficulty: number | null, cleanSheets = 0.3, goals = 1.4): WeekFixture => ({
+  difficulty,
+  label: "",
+  cleanSheets: difficulty === null ? 0 : cleanSheets,
+  goals: difficulty === null ? 0 : goals,
+});
 
 // Leeds and Brighton interleave: whenever one is hard, the other is kind.
+// Arsenal share Leeds' hard weeks; City blank in week 5; Everton are kind
+// every week, so nobody would ever start their partner.
 const fixtures: Record<string, WeekFixture[]> = {
-  LEE: [2, 5, 2, 4, 2].map(week),
-  BHA: [4, 2, 5, 2, 3].map(week),
-  // Arsenal and City share their hard weeks with Leeds.
-  ARS: [2, 5, 3, 4, 2].map(week),
-  MCI: [2, 2, 2, 2, null].map(week),
+  LEE: [week(2, 0.4, 1.8), week(5, 0.1, 0.8), week(2, 0.4, 1.7), week(4, 0.2, 1.0), week(2, 0.4, 1.9)],
+  BHA: [week(4, 0.2, 1.1), week(2, 0.4, 1.8), week(5, 0.1, 0.9), week(2, 0.4, 1.7), week(3, 0.3, 1.4)],
+  ARS: [week(2), week(5), week(3), week(4), week(2)],
+  MCI: [week(2), week(2), week(2), week(2), week(null)],
+  EVE: [week(2, 0.5, 2.0), week(2, 0.5, 2.0), week(2, 0.5, 2.0), week(2, 0.5, 2.0), week(2, 0.5, 2.0)],
 };
 
-const query = (overrides: Partial<PairQuery> = {}): PairQuery => ({
-  mode: "points",
-  weeks: 5,
-  maxPrice: 5.5,
-  positions: ["GKP", "DEF", "MID", "FWD"],
-  limit: 10,
-  ...overrides,
-});
-
-describe("canRotate", () => {
-  it("pairs keepers with keepers, defenders with defenders, and attackers across positions", () => {
-    expect(canRotate(player(1, "LEE", "GKP", []), player(2, "BHA", "GKP", []))).toBe(true);
-    expect(canRotate(player(1, "LEE", "GKP", []), player(2, "BHA", "DEF", []))).toBe(false);
-    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "BHA", "DEF", []))).toBe(true);
-    expect(canRotate(player(1, "LEE", "MID", []), player(2, "BHA", "FWD", []))).toBe(true);
-    expect(canRotate(player(1, "LEE", "MID", []), player(2, "BHA", "MID", []))).toBe(true);
-  });
-
-  it("never pairs a defender with an attacker: they score different ways", () => {
-    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "BHA", "MID", []))).toBe(false);
-    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "BHA", "FWD", []))).toBe(false);
-  });
-
-  it("never pairs clubmates, who share every fixture", () => {
-    expect(canRotate(player(1, "LEE", "DEF", []), player(2, "LEE", "DEF", []))).toBe(false);
-  });
-});
-
-describe("scorePair", () => {
-  const muharemovic = player(1, "LEE", "DEF", [5, 2, 5, 3, 5]);
-  const vuskovic = player(2, "BHA", "DEF", [3, 5, 2, 5, 4]);
-
-  it("starts the better projection each week and counts what rotating adds", () => {
-    const score = scorePair(muharemovic, vuskovic, fixtures, 5, "points");
+describe("scoreClubPair", () => {
+  it("starts the easier fixture each week and counts what each club covers", () => {
+    const score = scoreClubPair("LEE", "BHA", fixtures, 5, "fixtures");
 
     expect(score.picks).toEqual(["a", "b", "a", "b", "a"]);
-    expect(score.points).toBe(25); // 5 + 5 + 5 + 5 + 5
-    expect(score.gain).toBe(5); // 25 against 20 for always starting the Leeds defender
-    expect(score.clashes).toBe(0);
+    expect(score.hard).toEqual({ a: 2, b: 2 }); // two bad weeks each on their own...
+    expect(score.clashes).toBe(0); // ...none together
+    expect(score.meanDifficulty).toBe(2);
   });
 
-  it("in fixture mode starts the easier fixture and finds the shared hard weeks", () => {
-    const arsenal = player(3, "ARS", "DEF", [4, 2, 4, 3, 4]);
-    const score = scorePair(muharemovic, arsenal, fixtures, 5, "fixtures");
-
-    expect(score.clashes).toBe(2); // weeks 2 and 4, both hard
-    expect(score.meanBest).toBe(3); // the easier each week: (2 + 5 + 2 + 4 + 2) / 5
+  it("finds the weeks two clubs are both hard", () => {
+    expect(scoreClubPair("LEE", "ARS", fixtures, 5, "fixtures").clashes).toBe(2);
   });
 
   it("treats a blank as worse than the hardest fixture", () => {
-    const city = player(4, "MCI", "DEF", [4, 4, 4, 4, 0]);
-    const score = scorePair(muharemovic, city, fixtures, 5, "fixtures");
+    expect(scoreClubPair("LEE", "MCI", fixtures, 5, "fixtures").picks[4]).toBe("a");
+  });
 
-    expect(score.picks[4]).toBe("a"); // Leeds (2) over City's blank
+  it("by clean sheets, starts the likelier clean sheet and compares with the better club alone", () => {
+    const score = scoreClubPair("LEE", "BHA", fixtures, 5, "cleanSheets");
+
+    expect(score.cleanSheets).toBe(0.4);
+    expect(score.alone.cleanSheets).toBe(0.3); // Leeds on their own: (0.4 + 0.1 + 0.4 + 0.2 + 0.4) / 5
+  });
+
+  it("by goals, starts the likelier scorer", () => {
+    expect(scoreClubPair("LEE", "BHA", fixtures, 5, "goals").picks).toEqual(["a", "b", "a", "b", "a"]);
   });
 });
 
-describe("bestPairs", () => {
-  const pool = [
-    player(1, "LEE", "DEF", [5, 2, 5, 3, 5]),
-    player(2, "BHA", "DEF", [3, 5, 2, 5, 4]),
-    player(3, "ARS", "DEF", [4, 2, 4, 3, 4], 6.0), // over the cap
-    player(5, "BHA", "MID", [2, 6, 2, 6, 2], 5.5, ["penalties"]), // takes penalties
-    player(6, "MCI", "DEF", [1, 1, 1, 1, 0]), // rarely plays
+describe("bestClubPairs", () => {
+  const clubs = Object.keys(fixtures);
+
+  it("ranks by fewest clashes, and only real rotations", () => {
+    const pairs = bestClubPairs(clubs, fixtures, { measure: "fixtures", weeks: 5, limit: 10 });
+
+    expect([pairs[0].a, pairs[0].b].sort()).toEqual(["BHA", "LEE"]);
+    // Everton are kinder than anyone every week: their partner never starts.
+    expect(pairs.some((p) => p.a === "EVE" || p.b === "EVE")).toBe(false);
+    expect(pairs.every((p) => rotates(p, 5))).toBe(true);
+  });
+
+  it("can be limited to pairs including one club", () => {
+    const pairs = bestClubPairs(clubs, fixtures, { measure: "fixtures", weeks: 5, club: "ARS", limit: 10 });
+    expect(pairs.every((p) => p.a === "ARS" || p.b === "ARS")).toBe(true);
+  });
+});
+
+describe("suggestions", () => {
+  const player = (id: number, team: string, position: Position, price: number, xp: number[]): RotationPlayer => ({
+    id,
+    name: `P${id}`,
+    code: id,
+    team,
+    position,
+    price,
+    setPieces: [],
+    xp,
+  });
+  const squad = [
+    player(1, "LEE", "DEF", 5.0, [4, 4, 4, 4, 4]),
+    player(2, "LEE", "DEF", 4.5, [3, 3, 3, 3, 3]),
+    player(3, "LEE", "DEF", 6.0, [5, 5, 5, 5, 5]), // over the cap
+    player(4, "LEE", "DEF", 4.0, [1, 1, 1, 1, 1]), // rarely plays
+    player(5, "LEE", "MID", 5.5, [4, 4, 4, 4, 4]),
+    player(6, "LEE", "FWD", 5.5, [3, 3, 3, 3, 3]),
   ];
 
-  it("leaves out expensive players and non-starters", () => {
-    const pairs = bestPairs(pool, fixtures, query());
-    const ids = new Set(pairs.flatMap((p) => [p.a.id, p.b.id]));
-
-    expect(ids.has(3)).toBe(false); // over the cap
-    expect(ids.has(6)).toBe(false); // rarely plays
+  it("lists regular starters under the cap, best projected first", () => {
+    const ids = suggestions(squad, "LEE", "defenders", { maxPrice: 5.5, weeks: 5, limit: 5 }).map((p) => p.id);
+    expect(ids).toEqual([1, 2]);
   });
 
-  it("finds partners for a chosen player, even one the filters would drop", () => {
-    const pairs = bestPairs(pool, fixtures, query({ anchor: 3 }));
-
-    expect(pairs.every((p) => p.a.id === 3 || p.b.id === 3)).toBe(true);
-    expect(pairs.length).toBeGreaterThan(0);
-  });
-
-  it("treats a penalty taker like anyone else: benching one for a bad week is fine", () => {
-    // A Leeds midfielder to rotate with the penalty-taking Brighton one.
-    const withPartner = [...pool, player(7, "LEE", "MID", [5, 2, 5, 3, 5], 5.0)];
-    const pairs = bestPairs(withPartner, fixtures, query());
-    expect(pairs[0].a.id === 5 || pairs[0].b.id === 5).toBe(true);
-  });
-
-  it("keeps one pair per pair of clubs in fixture mode", () => {
-    const clubs = [player(7, "LEE", "MID", [3, 3, 3, 3, 3]), ...pool];
-    const pairs = bestPairs(clubs, fixtures, query({ mode: "fixtures" }));
-    const keys = pairs.map((p) => [p.a.team, p.b.team].sort().join("|"));
-
-    expect(new Set(keys).size).toBe(keys.length);
-  });
-});
-
-describe("rotates", () => {
-  it("rejects a pair where one player would start every week", () => {
-    const strong = player(1, "LEE", "DEF", [6, 6, 6, 6, 6]);
-    const spare = player(2, "BHA", "DEF", [3, 3, 3, 3, 3]);
-    const score = scorePair(strong, spare, fixtures, 5, "points");
-
-    expect(score.starts).toEqual({ a: 5, b: 0 });
-    expect(rotates(score, 5)).toBe(false);
-    expect(bestPairs([strong, spare], fixtures, query())).toEqual([]);
-  });
-
-  it("accepts a pair that shares the weeks", () => {
-    const score = scorePair(player(1, "LEE", "DEF", [5, 2, 5, 3, 5]), player(2, "BHA", "DEF", [3, 5, 2, 5, 4]), fixtures, 5, "points");
-    expect(score.starts).toEqual({ a: 3, b: 2 });
-    expect(rotates(score, 5)).toBe(true);
-  });
-});
-
-describe("eligible", () => {
-  it("judges a regular starter over the chosen horizon only", () => {
-    const fading = player(8, "LEE", "DEF", [4, 4, 0, 0, 0]);
-    expect(eligible(fading, query({ weeks: 2 }))).toBe(true);
-    expect(eligible(fading, query({ weeks: 5 }))).toBe(false);
+  it("groups midfielders and forwards together", () => {
+    const ids = suggestions(squad, "LEE", "attackers", { maxPrice: 6, weeks: 5, limit: 5 }).map((p) => p.id);
+    expect(ids).toEqual([5, 6]);
   });
 });
