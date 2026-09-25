@@ -94,6 +94,18 @@ export const PAGES = {
       "Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.",
   },
 
+  rotations: {
+    title: "Rotations — Hightz",
+    description:
+      "Pairs of cheap Fantasy Premier League players whose fixtures cover each other: start one, bench the other, and the slot never has a bad week.",
+    kicker: "Rotations",
+    headline: "Two players,\nno bad weeks.",
+    standfirst:
+      "Own two players whose hard fixtures never land in the same week, start whichever has the kinder one, and the slot is always playing. Here are the pairs that fit best, among players you would be happy to bench.",
+    // {weeks}
+    footnote:
+      "Model points start whichever player the Scout projects higher each week; the gain is what that adds over always starting the stronger one. Fixture difficulty is FPL's own rating, and a clash is a week when both fixtures are 4 or 5, or a blank. Regular starters only: at least two projected points a week over the {weeks} weeks shown. And only real rotations: each player starts at least a third of those weeks, or one is just the other's replacement.",
+  },
   template: {
     title: "Elite template — Hightz",
     description: "The team the top 10k are running: their most-owned players, as an eleven, with effective ownership.",
@@ -150,11 +162,11 @@ export const PAGES = {
   planner: {
     title: "Planner — Hightz",
     description:
-      "Plan transfers, chips and captains across the next ten Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.",
+      "Plan transfers, chips and captains across the next fifteen Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.",
     kicker: "Planner",
     headline: "The Planner.",
     standfirst:
-      "Load your team, then plan the next ten gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.",
+      "Load your team, then plan the next fifteen gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.",
     note: {
       lead: "Proj is the Scout's expected points.",
       body: "The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.",
@@ -466,6 +478,26 @@ export const OWNERSHIP = {
   // {rank} {band}
   rankLine: "Ranked {rank} — comparing you with {band}.",
   noPicks: "No picks for that team this gameweek.",
+};
+
+/** The rotations page, below its header. */
+export const ROTATIONS = {
+  points: "Model points",
+  fixtures: "Fixture difficulty",
+  weeks: "Weeks",
+  maxPrice: "Most per player",
+  partner: "Find a partner for",
+  partnerPlaceholder: "Any player, e.g. Muharemović",
+  yours: "From your planner:",
+  clear: "Show all pairs",
+  empty:
+    "No pairs fit those filters. Raise the price or add a position. A pair only counts if each player would start at least a third of the weeks: otherwise one is just the other's replacement.",
+  gain: "from rotating",
+  clashes: "clash weeks",
+  noClashes: "no clash weeks",
+  easier: "easier fixture on average",
+  start: "Start",
+  starts: "starts",
 };
 
 /** The lineups page, below its header. Labels live with the components. */
