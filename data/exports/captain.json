@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-25T04:40:40.512211+00:00",
+ "generated_at": "2026-09-25T13:48:16.399316+00:00",
  "gameweek": 6,
  "haulLine": 10,
  "options": [
@@ -12,9 +12,9 @@
    "position": "FWD",
    "price": 15.6,
    "ownership": 73.7,
-   "xp": 6.28,
-   "pHaul": 0.168,
-   "pBlank": 0.352,
+   "xp": 6.12,
+   "pHaul": 0.167,
+   "pBlank": 0.364,
    "p90": 13.0,
    "fixtures": [
     {
@@ -26,34 +26,8 @@
     }
    ],
    "p60": 0.96,
-   "xg90": 0.83,
+   "xg90": 0.82,
    "xa90": 0.09
-  },
-  {
-   "id": 12,
-   "code": 223340,
-   "name": "Saka",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "MID",
-   "price": 9.5,
-   "ownership": 13.6,
-   "xp": 5.78,
-   "pHaul": 0.178,
-   "pBlank": 0.329,
-   "p90": 13.0,
-   "fixtures": [
-    {
-     "opponent": "LEE",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.73,
-     "cleanSheet": 0.35
-    }
-   ],
-   "p60": 0.88,
-   "xg90": 0.48,
-   "xa90": 0.25
   },
   {
    "id": 426,
@@ -64,22 +38,74 @@
    "position": "MID",
    "price": 11.9,
    "ownership": 38.6,
-   "xp": 5.67,
-   "pHaul": 0.17,
-   "pBlank": 0.28,
+   "xp": 5.8,
+   "pHaul": 0.196,
+   "pBlank": 0.267,
    "p90": 12.0,
    "fixtures": [
     {
      "opponent": "TOT",
      "isHome": true,
-     "difficulty": 3,
+     "difficulty": 2,
      "teamGoals": 1.57,
      "cleanSheet": 0.33
     }
    ],
    "p60": 0.97,
-   "xg90": 0.41,
-   "xa90": 0.31
+   "xg90": 0.39,
+   "xa90": 0.32
+  },
+  {
+   "id": 12,
+   "code": 223340,
+   "name": "Saka",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "MID",
+   "price": 9.5,
+   "ownership": 13.6,
+   "xp": 5.63,
+   "pHaul": 0.165,
+   "pBlank": 0.334,
+   "p90": 12.0,
+   "fixtures": [
+    {
+     "opponent": "LEE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.73,
+     "cleanSheet": 0.35
+    }
+   ],
+   "p60": 0.88,
+   "xg90": 0.45,
+   "xa90": 0.26
+  },
+  {
+   "id": 4,
+   "code": 226597,
+   "name": "Gabriel",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "DEF",
+   "price": 8.0,
+   "ownership": 22.8,
+   "xp": 5.2,
+   "pHaul": 0.104,
+   "pBlank": 0.3,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "LEE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.73,
+     "cleanSheet": 0.35
+    }
+   ],
+   "p60": 0.94,
+   "xg90": 0.1,
+   "xa90": 0.05
   },
   {
    "id": 68,
@@ -90,10 +116,10 @@
    "position": "MID",
    "price": 6.1,
    "ownership": 6.7,
-   "xp": 5.37,
-   "pHaul": 0.178,
-   "pBlank": 0.323,
-   "p90": 11.0,
+   "xp": 5.06,
+   "pHaul": 0.128,
+   "pBlank": 0.356,
+   "p90": 10.0,
    "fixtures": [
     {
      "opponent": "CHE",
@@ -104,7 +130,33 @@
     }
    ],
    "p60": 0.93,
-   "xg90": 0.33,
+   "xg90": 0.32,
+   "xa90": 0.17
+  },
+  {
+   "id": 427,
+   "code": 446008,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 7.9,
+   "ownership": 20.6,
+   "xp": 5.02,
+   "pHaul": 0.104,
+   "pBlank": 0.378,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "TOT",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.57,
+     "cleanSheet": 0.33
+    }
+   ],
+   "p60": 0.93,
+   "xg90": 0.49,
    "xa90": 0.17
   },
   {
@@ -116,9 +168,9 @@
    "position": "MID",
    "price": 8.0,
    "ownership": 15.7,
-   "xp": 5.19,
-   "pHaul": 0.126,
-   "pBlank": 0.37,
+   "xp": 4.98,
+   "pHaul": 0.104,
+   "pBlank": 0.399,
    "p90": 10.0,
    "fixtures": [
     {
@@ -131,59 +183,59 @@
    ],
    "p60": 0.97,
    "xg90": 0.31,
-   "xa90": 0.18
+   "xa90": 0.16
   },
   {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 7.9,
-   "ownership": 20.6,
-   "xp": 5.1,
-   "pHaul": 0.105,
-   "pBlank": 0.37,
-   "p90": 10.0,
+   "id": 106,
+   "code": 502500,
+   "name": "Thiago",
+   "team": "BRE",
+   "teamCode": 94,
+   "position": "FWD",
+   "price": 7.8,
+   "ownership": 9.0,
+   "xp": 4.72,
+   "pHaul": 0.118,
+   "pBlank": 0.502,
+   "p90": 11.0,
    "fixtures": [
     {
-     "opponent": "TOT",
+     "opponent": "AVL",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.62,
+     "cleanSheet": 0.22
+    }
+   ],
+   "p60": 0.97,
+   "xg90": 0.59,
+   "xa90": 0.04
+  },
+  {
+   "id": 542,
+   "code": 484420,
+   "name": "E.Le F\u00e9e",
+   "team": "SUN",
+   "teamCode": 56,
+   "position": "MID",
+   "price": 5.7,
+   "ownership": 3.4,
+   "xp": 4.66,
+   "pHaul": 0.09,
+   "pBlank": 0.417,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "BHA",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.57,
-     "cleanSheet": 0.33
+     "teamGoals": 1.61,
+     "cleanSheet": 0.18
     }
    ],
-   "p60": 0.93,
-   "xg90": 0.51,
-   "xa90": 0.17
-  },
-  {
-   "id": 4,
-   "code": 226597,
-   "name": "Gabriel",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "DEF",
-   "price": 8.0,
-   "ownership": 22.8,
-   "xp": 5.04,
-   "pHaul": 0.104,
-   "pBlank": 0.32,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "LEE",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.73,
-     "cleanSheet": 0.35
-    }
-   ],
-   "p60": 0.94,
-   "xg90": 0.1,
-   "xa90": 0.05
+   "p60": 0.95,
+   "xg90": 0.26,
+   "xa90": 0.22
   },
   {
    "id": 229,
@@ -194,9 +246,9 @@
    "position": "DEF",
    "price": 6.1,
    "ownership": 16.1,
-   "xp": 4.92,
-   "pHaul": 0.057,
-   "pBlank": 0.24,
+   "xp": 4.65,
+   "pHaul": 0.059,
+   "pBlank": 0.284,
    "p90": 9.0,
    "fixtures": [
     {
@@ -208,60 +260,8 @@
     }
    ],
    "p60": 0.97,
-   "xg90": 0.05,
-   "xa90": 0.03
-  },
-  {
-   "id": 542,
-   "code": 484420,
-   "name": "E.Le F\u00e9e",
-   "team": "SUN",
-   "teamCode": 56,
-   "position": "MID",
-   "price": 5.7,
-   "ownership": 3.4,
-   "xp": 4.68,
-   "pHaul": 0.093,
-   "pBlank": 0.43,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "BHA",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.61,
-     "cleanSheet": 0.18
-    }
-   ],
-   "p60": 0.95,
-   "xg90": 0.28,
-   "xa90": 0.23
-  },
-  {
-   "id": 69,
-   "code": 503139,
-   "name": "Scott",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "MID",
-   "price": 6.1,
-   "ownership": 5.7,
-   "xp": 4.67,
-   "pHaul": 0.094,
-   "pBlank": 0.229,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "CHE",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.52,
-     "cleanSheet": 0.26
-    }
-   ],
-   "p60": 0.95,
-   "xg90": 0.12,
-   "xa90": 0.09
+   "xg90": 0.06,
+   "xa90": 0.04
   }
  ],
  "record": [
