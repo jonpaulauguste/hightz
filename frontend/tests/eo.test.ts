@@ -47,6 +47,15 @@ describe("exposure", () => {
     expect(byId.get(3)?.net).toBe(100); // yours, not theirs
   });
 
+  it("marks a benched player as owned, so he is not mistaken for one you lack", () => {
+    const rows = exposure([{ element: 2, multiplier: 0 }], elite);
+    const benched = rows.find((r) => r.id === 2);
+    const missing = rows.find((r) => r.id === 1);
+
+    expect(benched).toMatchObject({ mine: 0, owned: true, net: -40 });
+    expect(missing).toMatchObject({ mine: 0, owned: false });
+  });
+
   it("sorts threats and differentials by size", () => {
     const { threats, differentials } = extremes(
       exposure([{ element: 3, multiplier: 1 }], elite),

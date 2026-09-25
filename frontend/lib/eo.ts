@@ -24,6 +24,8 @@ export interface Exposure {
   id: number;
   /** Your multiplier as a percentage: 0 benched or unowned, 100 starting, 200 captain. */
   mine: number;
+  /** In your fifteen at all. Tells a benched player apart from one you do not own. */
+  owned: boolean;
   eo: number;
   /** Positive: his points gain you ground on this band. Negative: they cost you. */
   net: number;
@@ -47,7 +49,7 @@ export function exposure(
   return [...ids].map((id) => {
     const own = mine.get(id) ?? 0;
     const theirs = eo.get(id) ?? 0;
-    return { id, mine: own, eo: theirs, net: Math.round((own - theirs) * 10) / 10 };
+    return { id, mine: own, owned: mine.has(id), eo: theirs, net: Math.round((own - theirs) * 10) / 10 };
   });
 }
 

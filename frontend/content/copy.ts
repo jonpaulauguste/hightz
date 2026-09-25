@@ -444,9 +444,15 @@ export const PLANNER = {
 export const OWNERSHIP = {
   table: "Highest effective ownership",
   yourTeam: "Your team against this band",
-  threats: "Theirs, not yours",
+  // {gameweek}
+  yourTeamNote:
+    "Your Gameweek {gameweek} team, bench and all, as it lined up at the deadline. Anyone you've signed since joins in from the next one.",
+  // {gameweek}
+  freeHitNote:
+    "You played your Free Hit in Gameweek {gameweek}, so this is that one-week team, not the squad you went back to.",
+  threats: "Working against you",
   threatsBlurb: "Every point these score costs you ground on managers at this level.",
-  differentials: "Yours, not theirs",
+  differentials: "Working for you",
   differentialsBlurb: "Every point these score gains you ground.",
   // {rank} {band}
   rankLine: "Ranked {rank} — comparing you with {band}.",
