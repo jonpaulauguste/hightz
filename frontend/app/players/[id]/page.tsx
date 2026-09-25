@@ -22,7 +22,7 @@ import {
 } from "@/lib/data";
 import { oneIn, signed } from "@/lib/luck";
 import { pct } from "@/lib/match";
-import { listRoles, setPieces } from "@/lib/set-pieces";
+import { describeDuties, duties } from "@/lib/set-pieces";
 import {
   bandShares,
   headlineStats,
@@ -100,7 +100,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
   const benched = side ? [...side.risks, ...side.pushing].find((p) => p.id === player.id) : undefined;
   const maxPoints = Math.max(10, ...season.map((r) => r.points));
   const columns = seasonColumns(player.position);
-  const roles = setPieces(player);
+  const setPieceDuties = duties(player, players);
   // Clean sheets are worth 4 to a defender or keeper and 1 to a midfielder;
   // only the first two get the odds on their fixture grid.
   const defensive = player.position === "DEF" || player.position === "GKP";
@@ -121,8 +121,10 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           <h1 className="mt-2 font-display text-[clamp(2.25rem,5vw,4rem)] font-black tracking-[-0.04em] leading-[0.95]">
             {player.web_name}
           </h1>
-          {roles.length > 0 && (
-            <p className="mt-2 font-mono text-xs text-lime">{fill(PLAYER.setPieces, { roles: listRoles(roles) })}</p>
+          {setPieceDuties.length > 0 && (
+            <p className="mt-2 font-mono text-xs text-lime">
+              {fill(PLAYER.setPieces, { duties: describeDuties(setPieceDuties) })}
+            </p>
           )}
           <div className="mt-2 flex items-center gap-2 text-dim">
             {player.full_name} ·

@@ -518,8 +518,8 @@ export const LINEUPS = {
 /** Player pages. Labels live with the page; this is the prose. */
 export const PLAYER = {
   next: "The Scout's expected points for each of his next ten gameweeks.",
-  // {roles}
-  setPieces: "First choice for {roles}",
+  // {duties}, e.g. "1st on penalties, ahead of Gyökeres and Ødegaard"
+  setPieces: "Set pieces: {duties}",
   nextDefensive:
     "The Scout's expected points for each of his next ten gameweeks, and underneath, his side's chance of keeping a clean sheet.",
   season: "Every match this season.",

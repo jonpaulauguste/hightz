@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { listRoles, SET_PIECE_TAGS, setPieces } from "@/lib/set-pieces";
+import { describeDuties, duties, listRoles, SET_PIECE_TAGS, type SetPieceTaker, setPieces } from "@/lib/set-pieces";
 
 describe("setPieces", () => {
   it("lists first-choice duties only, penalties first", () => {
@@ -23,5 +23,37 @@ describe("setPieces", () => {
       "FK",
       "C",
     ]);
+  });
+});
+
+describe("duties", () => {
+  // Arsenal, as FPL lists them.
+  const arsenal: SetPieceTaker[] = [
+    { web_name: "Saka", team: "ARS", penalties_order: 1, direct_freekicks_order: 2, corners_and_indirect_freekicks_order: 2 },
+    { web_name: "Gyökeres", team: "ARS", penalties_order: 2 },
+    { web_name: "Ødegaard", team: "ARS", penalties_order: 3, direct_freekicks_order: 4 },
+    { web_name: "Rice", team: "ARS", direct_freekicks_order: 1, corners_and_indirect_freekicks_order: 1 },
+    { web_name: "Bruno G.", team: "ARS", penalties_order: 4, corners_and_indirect_freekicks_order: 4 },
+    { web_name: "Palmer", team: "CHE", penalties_order: 1 },
+  ];
+  const [saka, gyokeres] = arsenal;
+
+  it("names the next in line for a first-choice penalty taker, and groups matching places", () => {
+    expect(describeDuties(duties(saka, arsenal))).toBe(
+      "1st on penalties (Gyökeres next); 2nd on free kicks and corners, behind Rice",
+    );
+  });
+
+  it("reads first-choice duties as one phrase", () => {
+    expect(describeDuties(duties(arsenal[3], arsenal))).toBe("1st on free kicks and corners");
+  });
+
+  it("shows a second choice who is ahead of him", () => {
+    expect(describeDuties(duties(gyokeres, arsenal))).toBe("2nd on penalties, behind Saka");
+  });
+
+  it("ignores places too far down the list to matter, and other clubs", () => {
+    expect(duties(arsenal[4], arsenal)).toEqual([]);
+    expect(duties(saka, arsenal).flatMap((d) => d.others)).not.toContain("Palmer");
   });
 });
