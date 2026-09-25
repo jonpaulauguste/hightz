@@ -28,7 +28,8 @@ Points sources modelled, with the rule each implements:
     clean sheets    4 / 4 / 1 / 0, from opponent-adjusted xGC via Poisson
     goals conceded  -1 per 2 conceded, keepers and defenders only
     saves           1 per 3, keepers only
-    defensive work  2 points at 10 actions (DEF) or 12 (MID, FWD)
+    defensive work  2 points at 10 actions (DEF) or 12 (MID, FWD), with
+                    match-to-match counts negative binomial, not Poisson
     bonus           from the player's own historical rate
 """
 
@@ -55,10 +56,49 @@ SAVES_PER_POINT = 3
 DEFCON_POINTS = 2
 DEFCON_THRESHOLD = {"GKP": 99, "DEF": 10, "MID": 12, "FWD": 12}
 
+# How much more a player's defensive-action count swings from match to match
+# than Poisson allows (variance / mean). Measured on 2025-26, players with 15+
+# full matches: median 1.40 for defenders (77 players), 1.08 for midfielders
+# (50). Forwards had five qualifying players, too few to trust, so they take
+# the midfield figure. Poisson (1.0) overrated a defender averaging 11 a match
+# — predicted 71% to clear the bar, 58% did — and underrated the ones
+# averaging 7. See model-log Experiment 7.
+DEFCON_DISPERSION = {"GKP": 1.0, "DEF": 1.4, "MID": 1.1, "FWD": 1.1}
+
 # Minutes of evidence before a player's own rate is trusted over the prior.
 # At 500 the current season carries half the weight once a player has started
 # about six matches, which is roughly when a per-90 rate stops swinging wildly.
 SHRINK_MINUTES = 500
+
+# ...but how far to trust this season depends on what it is weighed against,
+# and on the stat. Swept on the archive (scripts/rate_shrinkage.py, model-log
+# Experiment 7), predicting each player's rate over the rest of a season:
+#
+# - Against his *own* last season, the best value was about 750 for every
+#   rate but bonus (1,500): 38 matches of the same player are worth more than
+#   five, and trusting this season alone gave 2.5-2.8x the error. It still
+#   takes over as the season goes: 37% at Gameweek 5, 70% by midseason.
+# - Against a *positional mean* (a player new to the league), much less:
+#   the league's average defender says little about this one, so his own
+#   matches win sooner. Defensive contributions, about ten a match, settle
+#   fastest (270); saves and bonus are noisy (1,500); xG and xA sit at 500.
+#   His club's regulars were a worse starting point than the league's.
+#
+# Round values in each flat region, not the exact minimum.
+SHRINK_PERSONAL = {
+    "xg90": 750,
+    "xa90": 750,
+    "dc90": 750,
+    "saves90": 750,
+    "bonus_rate": 1500,
+}
+SHRINK_POSITIONAL = {
+    "xg90": SHRINK_MINUTES,
+    "xa90": SHRINK_MINUTES,
+    "dc90": 270,
+    "saves90": 1500,
+    "bonus_rate": 1500,
+}
 
 # Home advantage, as a multiplier on expected goals. Long-run Premier League
 # home teams score about 12% more than the same sides away.
@@ -96,7 +136,10 @@ class Context:
 
 
 def shrink(
-    observed: pd.Series, minutes: pd.Series, prior: pd.Series, threshold: int = SHRINK_MINUTES
+    observed: pd.Series,
+    minutes: pd.Series,
+    prior: pd.Series,
+    threshold: float | pd.Series = SHRINK_MINUTES,
 ) -> pd.Series:
     """Blend a player's own rate with a prior, weighted by how much he has played.
 
@@ -143,6 +186,37 @@ def poisson_at_least(rate: np.ndarray, threshold: int) -> np.ndarray:
         below += term
         term = term * rate / (k + 1)
 
+    return np.clip(1.0 - below, 0.0, 1.0)
+
+
+def defcon_clear_probability(rate: np.ndarray, position: str) -> np.ndarray:
+    """Chance of reaching the defensive-contribution bar in a full match.
+
+    Negative binomial with the variance / mean ratio in DEFCON_DISPERSION:
+    the same mean as Poisson, fatter on both sides. With a ratio p = 1/phi
+    and size r = mean / (phi - 1), the probabilities step up by
+    P(k + 1) = P(k) * (k + r) / (k + 1) * (1 - p).
+
+    Args:
+        rate: Expected defensive actions in a full match.
+        position: Sets both the bar and the dispersion.
+
+    Returns:
+        P(actions >= bar), one per rate.
+    """
+    threshold = DEFCON_THRESHOLD[position]
+    phi = DEFCON_DISPERSION[position]
+    if phi <= 1.0:
+        return poisson_at_least(rate, threshold)
+
+    mean = np.clip(np.asarray(rate, dtype=float), 1e-9, None)
+    p = 1.0 / phi
+    size = mean / (phi - 1.0)
+    term = p**size  # P(X = 0)
+    below = np.zeros_like(mean)
+    for k in range(threshold):
+        below += term
+        term = term * (k + size) / (k + 1) * (1 - p)
     return np.clip(1.0 - below, 0.0, 1.0)
 
 
@@ -249,14 +323,12 @@ def expected_points(players: pd.DataFrame, context: Context) -> pd.DataFrame:
     # bar — *while playing*, times the chance of playing. Blending the chance
     # of playing into the rate first gives a different number, because a
     # threshold is not linear (Jensen's inequality).
-    threshold = frame["position"].map(DEFCON_THRESHOLD).to_numpy()
     per_match = frame["dc90"].fillna(0).to_numpy()
-    clears = np.array(
-        [
-            poisson_at_least(np.array([rate]), int(bar))[0]
-            for rate, bar in zip(per_match, threshold, strict=True)
-        ]
-    )
+    clears = np.zeros(len(frame))
+    for position in POSITIONS:
+        rows = (frame["position"] == position).to_numpy()
+        if rows.any():
+            clears[rows] = defcon_clear_probability(per_match[rows], position)
     frame["xp_defensive"] = clears * minutes_share.to_numpy() * DEFCON_POINTS
 
     frame["xp_bonus"] = frame["bonus_rate"].fillna(0) * minutes_share

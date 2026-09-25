@@ -418,3 +418,75 @@ a bookmaker's.
 
 **Next step:** A Dixon-Coles correction for the draw shortfall, and a
 leave-one-season-out check of TEAM_WEIGHT.
+
+### Experiment 7 — How far to trust this season, stat by stat, and a zero prior
+**Date:** 2026-09-25
+**Hypothesis:** Defenders looked undervalued. Bournemouth's Silva, making 11.2
+defensive actions per 90, was projected well below team-mates with fewer. The
+suspicion was the model's reliance on xGI; the cause turned out to be how
+each rate is blended with its prior.
+
+**What changed:**
+- **Bug:** a player with no previous Premier League season falls back to his
+  position's mean, averaged over players with 500+ minutes this season. Nobody
+  has 500 minutes before Gameweek 6, so for five weeks that mean was **zero**,
+  and every new player's rates (defensive actions, xG, xA, saves, bonus) were
+  pulled halfway to nothing. It now averages this season's regulars (60% of
+  the busiest player's minutes), or last season's rates before a ball is
+  kicked. Silva's defensive rate went from 5.3 to 9.8.
+- **Two blending speeds, per stat** (`SHRINK_PERSONAL`, `SHRINK_POSITIONAL`),
+  replacing one 500-minute threshold for everything.
+- **Defensive threshold as a negative binomial** (`defcon_clear_probability`)
+  instead of Poisson, with dispersion 1.4 for defenders and 1.1 elsewhere.
+- `scripts/rate_shrinkage.py`: the experiment below.
+
+**Method:** at gameweeks 3, 5, 8 and 12, estimate each player's per-90 rate
+from the matches so far, and score it against his rate over the rest of that
+season (squared error, weighted by later minutes, players with 450+ later
+minutes). Personal priors link players to their previous season by name,
+since the archive re-numbers players each summer; 2025-26 defensive actions
+take their 2024-25 prior from FPL's season summaries (238 of 258 matched).
+
+**Results:**
+
+| Question | Answer |
+|---|---|
+| Zero or positional-mean prior for a newcomer? | Zero is 9x the error for defensive actions, 6x for saves, 1.7x for xG and xA |
+| Best k, own last season as prior | ~750 for every rate, bonus 1,500 |
+| Best k, positional mean as prior | defensive actions 270, xG/xA 500, saves/bonus 1,500 |
+| This season only (k = 15), established players | 2.5-2.8x the error of the best k |
+| Club's regulars instead of the league's as a newcomer's prior | Worse for every stat (defensive actions 3.23 vs 2.80) |
+| Defensive actions, variance / mean | 1.40 for defenders (77 players), 1.08 for midfielders |
+
+Threshold calibration, defenders reaching 10 in a full match (2025-26):
+
+| Predicted | Poisson: actual | Negative binomial: actual |
+|---|---|---|
+| ~7% | 10.3% | 7.0% |
+| ~15% | 18.2% | 15.8% |
+| ~27% | 31.5% | 29.2% |
+| ~70% | 58.3% | 63.4% |
+
+The dispersion is measured on the same season the calibration is checked on,
+so this is a consistency check rather than an out-of-sample one.
+
+Back-test, top five per position in gameweeks up to 8: defenders 4.24 -> 4.56,
+keepers 3.87 -> 4.09, midfielders 4.67 -> 4.93, forwards 4.80 -> 5.15. Over
+whole seasons the 20-player shortlist is unchanged (4.70). The back-test runs
+without personal priors, so it cannot see the largest live effect: players
+new to the league, most of three promoted squads among them, moved 5-7 points
+over five gameweeks.
+
+**What I learned:** "How much to trust this season" has no single answer. It
+depends on the stat's noise and on the quality of what it is weighed against.
+A player's own 38 matches are a far better prior than the average of his
+position, so they deserve more weight. At Gameweek 5 that weight is about
+63%, and this season still takes over as it goes (70% by midseason). A stat
+counted ten times a match settles faster than one counted a tenth of a time,
+but only relative to a weak prior. Averaging a team's own players sounds more
+specific, but it is noisier than the league's: too few players, and full-backs
+and centre-backs do different jobs.
+
+**Next step:** Detect role changes, where a player's rate this season sits far
+outside last season's (a new position or a new manager), and let this season
+win sooner there. A heavy-tailed prior or a simple changepoint test would do it.

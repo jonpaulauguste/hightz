@@ -31,12 +31,17 @@ from src.features.scout import (
     upcoming_fixtures,
 )
 from src.features.teams import match_totals, team_strength
-from src.models.scout import Context, expected_points
+from src.models.scout import DEFCON_THRESHOLD, Context, expected_points
 from src.models.scout_eval import SHORTLIST, backtest, score_gameweek
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 EXPORT_PATH = PROJECT_ROOT / "data" / "exports" / "scout.json"
+CLEAN_SHEETS_PATH = PROJECT_ROOT / "data" / "exports" / "clean_sheets.json"
+
+# Gameweeks of clean-sheet odds for the player pages: the same ten the
+# planner plans over.
+CLEAN_SHEET_HORIZON = 10
 PRIORS_PATH = PROJECT_ROOT / "data" / "exports" / "priors.json"
 
 # Gameweeks to look ahead. Far enough to reward a good run of fixtures, short
@@ -336,6 +341,7 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
                     "isHome": bool(row["is_home"]),
                     "difficulty": int(row["difficulty"]) if pd.notna(row["difficulty"]) else 3,
                     "xp": round(float(row["xp"]), 2),
+                    "cleanSheet": round(float(row["clean_sheet_probability"]), 2),
                 }
                 for _, row in g.iterrows()
             ],
@@ -345,6 +351,18 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
     )
 
     current = load_current(conn)
+    defcon = defcon_record(current)
+
+    # Clean-sheet odds over the horizon, per club, and where that ranks. The
+    # fixtures are already in the odds — this is the "Bournemouth are not a
+    # great defence, but look who they play" signal, which a season xGC
+    # figure alone cannot give.
+    team_odds = (
+        projection.drop_duplicates(["team", "fixture"])
+        .groupby("team")["clean_sheet_probability"]
+        .mean()
+    )
+    team_rank = team_odds.rank(ascending=False, method="min")
 
     # Did they start their club's most recent match? The single most useful
     # fact about whether someone starts the next one, and the one a human
@@ -398,6 +416,10 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
                     "teamXgc": round(float(team_row["xgc"]), 2) if team_row is not None else None,
                     "unbeaten": int(team_row["unbeaten"]) if team_row is not None else 0,
                     "winless": int(team_row["winless"]) if team_row is not None else 0,
+                    "cleanSheetChance": round(float(team_odds.get(row["team"], 0.0)), 2),
+                    "cleanSheetRank": int(team_rank.get(row["team"], len(team_rank))),
+                    "defconHits": int(defcon.get(row["player_key"], (0, 0))[0]),
+                    "defconMatches": int(defcon.get(row["player_key"], (0, 0))[1]),
                 },
                 "band": _band(ownership),
                 "fixtures": per_fixture.get(row["player_key"], []),
@@ -410,6 +432,53 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
         "gameweeks": sorted({f["round"] for r in records for f in r["fixtures"]}),
         "players": records,
     }
+
+
+def defcon_record(current: pd.DataFrame) -> dict[int, tuple[int, int]]:
+    """How often each player has reached his defensive-contribution bar.
+
+    Args:
+        current: This season's per-player-per-match rows (load_current).
+
+    Returns:
+        Player id to (matches at or over the bar, matches played).
+    """
+    if current.empty:
+        return {}
+    played = current[current["minutes"] > 0]
+    bar = played["position"].map(DEFCON_THRESHOLD)
+    hit = played["defensive_contribution"].fillna(0) >= bar
+    counts = hit.groupby(played["player_key"]).agg(["sum", "size"])
+    return {int(k): (int(v["sum"]), int(v["size"])) for k, v in counts.iterrows()}
+
+
+def build_clean_sheets(conn: sqlite3.Connection, horizon: int = CLEAN_SHEET_HORIZON) -> dict:
+    """Each club's chance of a clean sheet in each of its upcoming fixtures.
+
+    The same Poisson-on-expected-goals-against the Scout scores clean sheets
+    with, so a player page and the projection cannot disagree.
+
+    Returns:
+        {"generated_at", "teams": {short name: [{round, opponent, isHome, p}]}},
+        fixtures in kick-off order, a double gameweek as two entries.
+    """
+    projection, _ = project(conn, horizon)
+    short_names = dict(conn.execute("SELECT name, short_name FROM teams").fetchall())
+    teams: dict[str, list[dict]] = {}
+
+    if not projection.empty:
+        fixtures = projection.drop_duplicates(["team", "fixture"]).sort_values(["round", "fixture"])
+        for _, row in fixtures.iterrows():
+            teams.setdefault(short_names.get(row["team"], row["team"]), []).append(
+                {
+                    "round": int(row["round"]),
+                    "opponent": short_names.get(row["opponent"], row["opponent"]),
+                    "isHome": bool(row["is_home"]),
+                    "p": round(float(row["clean_sheet_probability"]), 3),
+                }
+            )
+
+    return {"generated_at": pd.Timestamp.now("UTC").isoformat(), "teams": teams}
 
 
 def _band(ownership: float) -> str:
@@ -426,10 +495,12 @@ def run_export(conn: sqlite3.Connection, horizon: int) -> int:
     payload = build_export(conn, horizon)
     EXPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     EXPORT_PATH.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    CLEAN_SHEETS_PATH.write_text(json.dumps(build_clean_sheets(conn), indent=1), encoding="utf-8")
 
     players = payload["players"]
     print(f"\nscout: {len(players):,} players over GW{payload['gameweeks']}")
     print(f"  -> {EXPORT_PATH.relative_to(PROJECT_ROOT)}")
+    print(f"  -> {CLEAN_SHEETS_PATH.relative_to(PROJECT_ROOT)}")
 
     if players:
         print("\n  Top 8 by expected points")
