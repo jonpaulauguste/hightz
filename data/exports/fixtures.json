@@ -32,7 +32,7 @@
   "away":"CRY",
   "team_h_score":2.0,
   "team_a_score":0.0,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -44,7 +44,7 @@
   "away":"SUN",
   "team_h_score":2.0,
   "team_a_score":1.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -56,7 +56,7 @@
   "away":"LEE",
   "team_h_score":0.0,
   "team_a_score":1.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -68,7 +68,7 @@
   "away":"TOT",
   "team_h_score":3.0,
   "team_a_score":0.0,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -81,7 +81,7 @@
   "team_h_score":4.0,
   "team_a_score":0.0,
   "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":8,
@@ -176,7 +176,7 @@
   "away":"NEW",
   "team_h_score":0.0,
   "team_a_score":2.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -188,7 +188,7 @@
   "away":"BHA",
   "team_h_score":4.0,
   "team_a_score":3.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -237,7 +237,7 @@
   "team_h_score":0.0,
   "team_a_score":1.0,
   "team_h_difficulty":4,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":21,
@@ -272,7 +272,7 @@
   "away":"SUN",
   "team_h_score":1.0,
   "team_a_score":1.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -284,8 +284,8 @@
   "away":"LEE",
   "team_h_score":1.0,
   "team_a_score":1.0,
-  "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_h_difficulty":3,
+  "team_a_difficulty":4
  },
  {
   "id":24,
@@ -296,7 +296,7 @@
   "away":"CRY",
   "team_h_score":2.0,
   "team_a_score":3.0,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -320,7 +320,7 @@
   "away":"TOT",
   "team_h_score":0.0,
   "team_a_score":0.0,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -369,7 +369,7 @@
   "team_h_score":1.0,
   "team_a_score":2.0,
   "team_h_difficulty":3,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":32,
@@ -452,7 +452,7 @@
   "away":"BHA",
   "team_h_score":0.0,
   "team_a_score":5.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -476,7 +476,7 @@
   "away":"NEW",
   "team_h_score":4.0,
   "team_a_score":1.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -513,7 +513,7 @@
   "team_h_score":3.0,
   "team_a_score":0.0,
   "team_h_difficulty":4,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":43,
@@ -560,7 +560,7 @@
   "away":"CRY",
   "team_h_score":0.0,
   "team_a_score":0.0,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -572,7 +572,7 @@
   "away":"SUN",
   "team_h_score":5.0,
   "team_a_score":3.0,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -608,7 +608,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -621,7 +621,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":53,
@@ -656,7 +656,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -668,7 +668,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":4
  },
  {
@@ -716,7 +716,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -788,7 +788,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -800,8 +800,8 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_h_difficulty":2,
+  "team_a_difficulty":4
  },
  {
   "id":66,
@@ -861,7 +861,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":71,
@@ -896,7 +896,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":4
  },
  {
@@ -908,7 +908,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -932,7 +932,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -956,7 +956,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -980,7 +980,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1004,7 +1004,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -1028,7 +1028,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -1040,7 +1040,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -1053,7 +1053,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":87,
@@ -1100,7 +1100,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -1124,7 +1124,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1149,7 +1149,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":93,
@@ -1220,8 +1220,8 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
  },
  {
   "id":102,
@@ -1244,7 +1244,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -1256,7 +1256,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":2
  },
  {
@@ -1292,7 +1292,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -1388,8 +1388,8 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_h_difficulty":3,
+  "team_a_difficulty":4
  },
  {
   "id":113,
@@ -1424,7 +1424,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -1449,7 +1449,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":122,
@@ -1460,7 +1460,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1484,7 +1484,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":4
  },
  {
@@ -1520,7 +1520,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -1532,7 +1532,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -1568,8 +1568,8 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":4
+  "team_h_difficulty":2,
+  "team_a_difficulty":3
  },
  {
   "id":132,
@@ -1652,7 +1652,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1664,7 +1664,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1701,7 +1701,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":143,
@@ -1748,7 +1748,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":2
  },
  {
@@ -1760,7 +1760,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -1772,7 +1772,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -1832,7 +1832,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1845,7 +1845,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":155,
@@ -1880,7 +1880,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":4
  },
  {
@@ -1916,7 +1916,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -1928,8 +1928,8 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
  },
  {
   "id":164,
@@ -1940,7 +1940,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -1952,7 +1952,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2048,7 +2048,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -2060,7 +2060,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2120,7 +2120,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -2145,7 +2145,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":177,
@@ -2181,7 +2181,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":181,
@@ -2204,7 +2204,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -2264,7 +2264,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -2276,7 +2276,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":5
  },
  {
@@ -2301,7 +2301,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":194,
@@ -2360,7 +2360,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -2396,7 +2396,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -2409,7 +2409,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":202,
@@ -2432,7 +2432,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2444,7 +2444,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -2480,7 +2480,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":4
  },
  {
@@ -2516,7 +2516,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2528,7 +2528,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -2541,7 +2541,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":213,
@@ -2552,7 +2552,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -2649,7 +2649,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":222,
@@ -2696,7 +2696,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -2708,7 +2708,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":2
  },
  {
@@ -2744,7 +2744,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2756,7 +2756,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2781,7 +2781,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":233,
@@ -2804,7 +2804,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2828,7 +2828,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":2
  },
  {
@@ -2889,7 +2889,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":242,
@@ -2924,7 +2924,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -2948,7 +2948,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -2972,7 +2972,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -3020,7 +3020,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -3044,8 +3044,8 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_h_difficulty":2,
+  "team_a_difficulty":4
  },
  {
   "id":255,
@@ -3092,7 +3092,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -3129,7 +3129,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":262,
@@ -3152,7 +3152,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3176,7 +3176,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3200,7 +3200,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -3248,7 +3248,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":5
  },
  {
@@ -3260,7 +3260,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -3285,7 +3285,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":275,
@@ -3344,7 +3344,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3369,7 +3369,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":282,
@@ -3380,7 +3380,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3428,7 +3428,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3488,7 +3488,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -3513,7 +3513,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":294,
@@ -3524,7 +3524,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -3560,7 +3560,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":2
  },
  {
@@ -3584,7 +3584,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3608,8 +3608,8 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
  },
  {
   "id":302,
@@ -3680,7 +3680,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -3740,7 +3740,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3753,7 +3753,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":314,
@@ -3776,7 +3776,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3812,7 +3812,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":5
  },
  {
@@ -3824,7 +3824,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -3849,7 +3849,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_a_difficulty":3
  },
  {
   "id":322,
@@ -3896,7 +3896,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3920,7 +3920,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":4
  },
  {
@@ -3944,7 +3944,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -3968,7 +3968,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":5
  },
  {
@@ -3981,7 +3981,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":333,
@@ -4040,7 +4040,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {
@@ -4076,7 +4076,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -4112,8 +4112,8 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":3
+  "team_h_difficulty":3,
+  "team_a_difficulty":4
  },
  {
   "id":344,
@@ -4184,7 +4184,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -4220,8 +4220,8 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
  },
  {
   "id":353,
@@ -4244,7 +4244,7 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":2
  },
  {
@@ -4256,7 +4256,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -4304,7 +4304,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":4
  },
  {
@@ -4353,7 +4353,7 @@
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":3
+  "team_a_difficulty":4
  },
  {
   "id":364,
@@ -4388,7 +4388,7 @@
   "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -4412,7 +4412,7 @@
   "away":"CRY",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
+  "team_h_difficulty":2,
   "team_a_difficulty":3
  },
  {
@@ -4448,7 +4448,7 @@
   "away":"BHA",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":5
  },
  {
@@ -4460,8 +4460,8 @@
   "away":"TOT",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":4
+  "team_h_difficulty":2,
+  "team_a_difficulty":3
  },
  {
   "id":373,
@@ -4496,7 +4496,7 @@
   "away":"LEE",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":3
  },
  {
@@ -4508,7 +4508,7 @@
   "away":"NEW",
   "team_h_score":null,
   "team_a_score":null,
-  "team_h_difficulty":2,
+  "team_h_difficulty":3,
   "team_a_difficulty":2
  },
  {

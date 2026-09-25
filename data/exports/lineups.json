@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-25T04:40:43.358409+00:00",
+ "generated_at": "2026-09-25T13:48:18.961627+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -198,21 +198,21 @@
       "name": "Saka",
       "code": 223340,
       "position": "MID",
-      "xp": 5.8
+      "xp": 5.6
      },
      {
       "id": 4,
       "name": "Gabriel",
       "code": 226597,
       "position": "DEF",
-      "xp": 5.0
+      "xp": 5.2
      },
      {
-      "id": 8,
-      "name": "Calafiori",
-      "code": 466075,
-      "position": "DEF",
-      "xp": 4.1
+      "id": 13,
+      "name": "Rice",
+      "code": 204480,
+      "position": "MID",
+      "xp": 4.3
      }
     ]
    },
@@ -338,14 +338,14 @@
       "name": "Stach",
       "code": 466525,
       "position": "MID",
-      "xp": 4.1
+      "xp": 4.0
      },
      {
       "id": 338,
       "name": "Ampadu",
       "code": 199598,
       "position": "MID",
-      "xp": 3.6
+      "xp": 3.7
      }
     ]
    },
@@ -556,7 +556,7 @@
       "name": "Kamara",
       "code": 226944,
       "position": "MID",
-      "xp": 2.7
+      "xp": 2.8
      }
     ]
    },
@@ -685,21 +685,21 @@
       "name": "Thiago",
       "code": 502500,
       "position": "FWD",
-      "xp": 4.6
+      "xp": 4.7
      },
      {
       "id": 94,
       "name": "Schade",
       "code": 513418,
       "position": "MID",
-      "xp": 4.6
+      "xp": 4.4
      },
      {
       "id": 98,
       "name": "Janelt",
       "code": 204580,
       "position": "MID",
-      "xp": 3.9
+      "xp": 3.8
      }
     ]
    },
@@ -905,21 +905,21 @@
       "name": "Palmer",
       "code": 244851,
       "position": "MID",
-      "xp": 4.8
+      "xp": 4.9
      },
      {
       "id": 165,
       "name": "Jo\u00e3o Pedro",
       "code": 475168,
       "position": "FWD",
-      "xp": 4.8
+      "xp": 4.6
      },
      {
       "id": 40,
       "name": "Rogers",
       "code": 244850,
       "position": "MID",
-      "xp": 4.7
+      "xp": 4.6
      }
     ]
    },
@@ -1048,14 +1048,14 @@
       "name": "Tavernier",
       "code": 201658,
       "position": "MID",
-      "xp": 5.4
+      "xp": 5.1
      },
      {
       "id": 69,
       "name": "Scott",
       "code": 503139,
       "position": "MID",
-      "xp": 4.7
+      "xp": 4.5
      },
      {
       "id": 61,
@@ -1282,21 +1282,21 @@
       "name": "Davis",
       "code": 455084,
       "position": "DEF",
-      "xp": 3.1
+      "xp": 3.7
      },
      {
-      "id": 267,
-      "name": "Luki\u0107",
-      "code": 212314,
-      "position": "MID",
-      "xp": 3.0
+      "id": 316,
+      "name": "Emersonn",
+      "code": 543968,
+      "position": "FWD",
+      "xp": 3.3
      },
      {
-      "id": 259,
-      "name": "Diop",
-      "code": 219924,
+      "id": 304,
+      "name": "O'Shea",
+      "code": 216616,
       "position": "DEF",
-      "xp": 2.8
+      "xp": 3.3
      }
     ]
    },
@@ -1411,11 +1411,11 @@
     "pushing": [],
     "picks": [
      {
-      "id": 268,
-      "name": "King",
-      "code": 577725,
-      "position": "MID",
-      "xp": 3.6
+      "id": 569,
+      "name": "Gonzalo",
+      "code": 551466,
+      "position": "FWD",
+      "xp": 4.1
      },
      {
       "id": 261,
@@ -1425,11 +1425,11 @@
       "xp": 3.6
      },
      {
-      "id": 258,
-      "name": "Castagne",
-      "code": 166477,
-      "position": "DEF",
-      "xp": 3.1
+      "id": 268,
+      "name": "King",
+      "code": 577725,
+      "position": "MID",
+      "xp": 3.5
      }
     ]
    },
@@ -1606,14 +1606,14 @@
       "name": "Xhaka",
       "code": 84450,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.0
      },
      {
       "id": 552,
       "name": "Brobbey",
       "code": 441264,
       "position": "FWD",
-      "xp": 4.0
+      "xp": 3.9
      }
     ]
    },
@@ -1761,21 +1761,21 @@
       "name": "Gro\u00df",
       "code": 60307,
       "position": "MID",
-      "xp": 4.3
+      "xp": 3.9
      },
      {
       "id": 115,
       "name": "De Cuyper",
       "code": 465730,
       "position": "DEF",
-      "xp": 4.0
+      "xp": 3.8
      },
      {
       "id": 127,
       "name": "Gomez",
       "code": 514254,
       "position": "MID",
-      "xp": 3.7
+      "xp": 3.8
      }
     ]
    },
@@ -1925,21 +1925,21 @@
       "name": "B.Fernandes",
       "code": 141746,
       "position": "MID",
-      "xp": 5.7
+      "xp": 5.8
      },
      {
       "id": 427,
       "name": "Mbeumo",
       "code": 446008,
       "position": "MID",
-      "xp": 5.1
+      "xp": 5.0
      },
      {
       "id": 428,
       "name": "Cunha",
       "code": 430871,
       "position": "MID",
-      "xp": 3.9
+      "xp": 3.8
      }
     ]
    },
@@ -2078,9 +2078,9 @@
       "xp": 3.2
      },
      {
-      "id": 516,
-      "name": "Bentancur",
-      "code": 202993,
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
       "position": "MID",
       "xp": 3.1
      }
@@ -2242,6 +2242,13 @@
       "name": "Richards",
       "code": 427623,
       "position": "DEF",
+      "xp": 3.8
+     },
+     {
+      "id": 210,
+      "name": "Wharton",
+      "code": 496221,
+      "position": "MID",
       "xp": 3.7
      },
      {
@@ -2249,13 +2256,6 @@
       "name": "Mitchell",
       "code": 244723,
       "position": "DEF",
-      "xp": 3.6
-     },
-     {
-      "id": 210,
-      "name": "Wharton",
-      "code": 496221,
-      "position": "MID",
       "xp": 3.5
      }
     ]
@@ -2385,21 +2385,21 @@
       "name": "Gibbs-White",
       "code": 222531,
       "position": "MID",
-      "xp": 5.2
-     },
-     {
-      "id": 472,
-      "name": "Murillo",
-      "code": 575476,
-      "position": "DEF",
-      "xp": 3.7
+      "xp": 5.0
      },
      {
       "id": 469,
       "name": "N.Williams",
       "code": 215136,
       "position": "DEF",
-      "xp": 3.7
+      "xp": 3.8
+     },
+     {
+      "id": 472,
+      "name": "Murillo",
+      "code": 575476,
+      "position": "DEF",
+      "xp": 3.6
      }
     ]
    },
@@ -2583,25 +2583,25 @@
     ],
     "picks": [
      {
-      "id": 572,
-      "name": "Tzolakis",
-      "code": 473284,
-      "position": "GKP",
-      "xp": 2.9
+      "id": 277,
+      "name": "Egan",
+      "code": 108416,
+      "position": "DEF",
+      "xp": 3.8
+     },
+     {
+      "id": 295,
+      "name": "McBurnie",
+      "code": 169432,
+      "position": "FWD",
+      "xp": 3.7
      },
      {
       "id": 279,
       "name": "Ajayi",
       "code": 146426,
       "position": "DEF",
-      "xp": 2.8
-     },
-     {
-      "id": 282,
-      "name": "Giles",
-      "code": 232351,
-      "position": "DEF",
-      "xp": 2.6
+      "xp": 3.5
      }
     ]
    },
@@ -2740,7 +2740,7 @@
       "name": "Tarkowski",
       "code": 17761,
       "position": "DEF",
-      "xp": 4.9
+      "xp": 4.6
      },
      {
       "id": 236,
@@ -2754,7 +2754,7 @@
       "name": "Barry",
       "code": 586309,
       "position": "FWD",
-      "xp": 4.1
+      "xp": 4.0
      }
     ]
    },
@@ -2914,13 +2914,13 @@
       "name": "Szoboszlai",
       "code": 424876,
       "position": "MID",
-      "xp": 4.4
+      "xp": 4.5
      },
      {
-      "id": 379,
-      "name": "Isak",
-      "code": 219168,
-      "position": "FWD",
+      "id": 366,
+      "name": "Wirtz",
+      "code": 494595,
+      "position": "MID",
       "xp": 4.1
      },
      {
@@ -2928,7 +2928,7 @@
       "name": "Gakpo",
       "code": 243298,
       "position": "MID",
-      "xp": 4.0
+      "xp": 3.8
      }
     ]
    },
@@ -3047,14 +3047,14 @@
       "name": "Haaland",
       "code": 223094,
       "position": "FWD",
-      "xp": 6.3
+      "xp": 6.1
      },
      {
       "id": 481,
       "name": "Anderson",
       "code": 215379,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.3
      },
      {
       "id": 388,
@@ -3235,25 +3235,25 @@
     "pushing": [],
     "picks": [
      {
-      "id": 176,
-      "name": "Dasilva",
-      "code": 173878,
-      "position": "DEF",
-      "xp": 2.9
-     },
-     {
       "id": 173,
       "name": "Thomas",
       "code": 461102,
       "position": "DEF",
-      "xp": 2.9
+      "xp": 4.0
      },
      {
-      "id": 492,
-      "name": "Awoniyi",
-      "code": 210156,
-      "position": "FWD",
-      "xp": 2.4
+      "id": 183,
+      "name": "Rudoni",
+      "code": 480457,
+      "position": "MID",
+      "xp": 3.5
+     },
+     {
+      "id": 176,
+      "name": "Dasilva",
+      "code": 173878,
+      "position": "DEF",
+      "xp": 3.5
      }
     ]
    },
@@ -3388,9 +3388,9 @@
     ],
     "picks": [
      {
-      "id": 449,
-      "name": "Hall",
-      "code": 487838,
+      "id": 445,
+      "name": "Thiaw",
+      "code": 465642,
       "position": "DEF",
       "xp": 4.2
      },
@@ -3402,10 +3402,10 @@
       "xp": 4.1
      },
      {
-      "id": 445,
-      "name": "Thiaw",
-      "code": 465642,
-      "position": "DEF",
+      "id": 453,
+      "name": "Barnes",
+      "code": 201666,
+      "position": "MID",
       "xp": 4.0
      }
     ]
