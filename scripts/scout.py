@@ -39,9 +39,9 @@ DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 EXPORT_PATH = PROJECT_ROOT / "data" / "exports" / "scout.json"
 CLEAN_SHEETS_PATH = PROJECT_ROOT / "data" / "exports" / "clean_sheets.json"
 
-# Gameweeks of clean-sheet odds for the player pages: the same ten the
-# planner plans over.
-CLEAN_SHEET_HORIZON = 10
+# Gameweeks of clean-sheet odds for the player pages and rotations: the same
+# fifteen the projections cover.
+CLEAN_SHEET_HORIZON = 15
 PRIORS_PATH = PROJECT_ROOT / "data" / "exports" / "priors.json"
 
 # Gameweeks to look ahead. Far enough to reward a good run of fixtures, short

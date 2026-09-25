@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * Gameweeks the plan covers: every projection is made ten ahead
+ * Gameweeks the plan covers: every projection is made fifteen ahead
  * (PROJECTION_GAMEWEEKS in scripts/export_data.py). Five was too short to plan
  * a Wildcard or a run of fixtures.
  */
-const HORIZON = 10;
+const HORIZON = 15;
 
 export default function PlannerPage() {
   const teams = getTeams();
