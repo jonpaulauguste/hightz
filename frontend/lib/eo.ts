@@ -63,46 +63,90 @@ export function chanceNow(status: string, chance: number | null): number {
 const FIT = 75;
 
 /**
- * Next gameweek's effective ownership in a band, from this one's choices and
- * today's injury news.
+ * Change in the log-odds that an owner starts a player, per step of FPL's
+ * fixture difficulty. Negative: a harder fixture, fewer starts.
+ *
+ * Zero until estimated from a sample with picked-to-start figures
+ * (scripts/eo_fixture_effect.py, model-log Experiment 8): no adjustment is
+ * better than a guessed one.
+ */
+export const FIXTURE_EFFECT = 0;
+
+const logit = (p: number) => Math.log(p / (1 - p));
+const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
+
+/**
+ * A start rate carried from one fixture to another: the same log-odds shift
+ * for every player, so a rate near 0 or 1 moves least, as it should — a nailed
+ * premium is started against anyone, and a bench fodder against almost no one.
+ */
+export function shiftForFixture(rate: number, from: number, to: number, effect = FIXTURE_EFFECT): number {
+  const clipped = Math.min(Math.max(rate, 0.01), 0.99);
+  return sigmoid(logit(clipped) + effect * (to - from));
+}
+
+/** Each player's mean fixture difficulty in a gameweek; null for a blank. */
+export type FixtureDifficulty = Map<number, number | null>;
+
+/**
+ * Next gameweek's effective ownership in a band, from this one's choices,
+ * the change in fixture, and today's injury news.
  *
  * Starts from what managers *chose* for the sampled gameweek (before any
- * automatic subs), then adjusts only for what has changed since:
+ * automatic subs), then adjusts for what has changed since:
  *
+ * - **The fixture.** Owners start a player more against an easier side:
+ *   his start rate moves by FIXTURE_EFFECT per step of difficulty between
+ *   the two fixtures, with the captaincy moving in step. A blank next week
+ *   means nobody's points from him, so no EO.
  * - **Less likely to play than at the deadline:** his owners start him in
  *   proportion. A player who was fit and is now ruled out keeps no starts.
- * - **Back from a knock** (flagged under 75% then, fitter now): his owners
- *   could not show how often they start him fit, so he gets the rate at which
- *   owners start similarly popular players at his position, scaled by his
- *   chance of playing now. Never fewer starts than he actually had.
- * - Otherwise, the choices stand.
+ * - **Back from a knock, or from a blank** (flagged under 75% then, or no
+ *   fixture): his owners could not show how often they start him, so he gets
+ *   the rate at which owners started similarly popular fit players at his
+ *   position, carried to his fixture and scaled by his chance of playing.
+ *   Never fewer starts than he actually had.
  *
- * Captaincy moves with the starts when a player gets less fit; a player back
- * from injury keeps the captaincy he had, which will undercount a returning
- * star. Transfers made since the deadline are not in the sample, so ownership
- * itself is last week's.
+ * A player back from injury keeps the captaincy he had, which will undercount
+ * a returning star; a double gameweek is its mean difficulty, which will
+ * undercount the rush to start its players. Transfers made since the deadline
+ * are not in the sample, so ownership itself is last week's.
  *
  * @param band One rank band from eo.json.
  * @param chances Player id to chance of playing now (chanceNow).
  * @param positions Player id to position.
+ * @param fixtures Difficulty in the sampled gameweek and the next, by player.
  * @returns The band with `projected` and `projectedStarting` on every player.
  */
 export function projectBand(
   band: EoBand,
   chances: Map<number, number>,
   positions: Map<number, Position>,
+  fixtures?: { then: FixtureDifficulty; next: FixtureDifficulty },
 ): EoBand {
   const chosen = (p: EoBand["players"][number]) => p.selected ?? p.starting;
-  const fit = band.players.filter((p) => (p.chanceAtDeadline ?? 100) >= FIT && (chances.get(p.id) ?? 100) >= FIT);
+  const hadFixture = (id: number) => !fixtures || fixtures.then.get(id) !== null;
+  const fit = band.players.filter(
+    (p) =>
+      (p.chanceAtDeadline ?? 100) >= FIT && (chances.get(p.id) ?? 100) >= FIT && hadFixture(p.id) && p.owned > 0,
+  );
 
-  // Of all the owners of comparable fit players, the share who started them.
-  const startRate = (player: EoBand["players"][number]): number => {
+  // Of all the owners of comparable fit players, the share who started them,
+  // and the (owner-weighted) difficulty of the fixtures they were started for.
+  const comparable = (player: EoBand["players"][number]): { rate: number; difficulty: number | null } => {
     const position = positions.get(player.id);
-    const samePosition = fit.filter((p) => positions.get(p.id) === position && p.owned > 0);
+    const samePosition = fit.filter((p) => positions.get(p.id) === position);
     const similar = samePosition.filter((p) => p.owned >= player.owned / 2 && p.owned <= player.owned * 2);
     const pool = similar.length > 0 ? similar : samePosition;
     const owned = pool.reduce((sum, p) => sum + p.owned, 0);
-    return owned > 0 ? pool.reduce((sum, p) => sum + chosen(p), 0) / owned : 0;
+    if (owned === 0) return { rate: 0, difficulty: null };
+    const rated = pool.filter((p) => typeof fixtures?.then.get(p.id) === "number");
+    const ratedOwned = rated.reduce((sum, p) => sum + p.owned, 0);
+    return {
+      rate: pool.reduce((sum, p) => sum + chosen(p), 0) / owned,
+      difficulty:
+        ratedOwned > 0 ? rated.reduce((sum, p) => sum + p.owned * (fixtures!.then.get(p.id) as number), 0) / ratedOwned : null,
+    };
   };
 
   const round1 = (value: number) => Math.round(value * 10) / 10;
@@ -110,22 +154,40 @@ export function projectBand(
   return {
     ...band,
     players: band.players.map((player) => {
-      const starts = chosen(player);
-      const armband = Math.max((player.intended ?? player.eo) - starts, 0);
-      const then = player.chanceAtDeadline ?? 100;
-      const now = chances.get(player.id) ?? 100;
-
-      let nextStarts = starts;
-      let nextArmband = armband;
-      if (now < then) {
-        const keep = then > 0 ? now / then : 0;
-        nextStarts = starts * keep;
-        nextArmband = armband * keep;
-      } else if (then < FIT && now > then) {
-        nextStarts = Math.max(starts, player.owned * startRate(player) * (now / 100));
+      const difficultyThen = fixtures?.then.get(player.id);
+      const difficultyNext = fixtures?.next.get(player.id);
+      if (fixtures && difficultyNext === null) {
+        return { ...player, projected: 0, projectedStarting: 0 };
       }
 
-      return { ...player, projected: round1(nextStarts + nextArmband), projectedStarting: round1(nextStarts) };
+      let starts = chosen(player);
+      let armband = Math.max((player.intended ?? player.eo) - starts, 0);
+      const then = player.chanceAtDeadline ?? 100;
+      const now = chances.get(player.id) ?? 100;
+      const returning = (then < FIT && now > then) || (fixtures !== undefined && difficultyThen === null);
+
+      // The fixture: his own start rate, carried to next week's opponent.
+      if (typeof difficultyThen === "number" && typeof difficultyNext === "number" && player.owned > 0) {
+        const rate = starts / player.owned;
+        const moved = shiftForFixture(rate, difficultyThen, difficultyNext);
+        armband = rate > 0 ? armband * (moved / rate) : armband;
+        starts = player.owned * moved;
+      }
+
+      if (now < then) {
+        const keep = then > 0 ? now / then : 0;
+        starts *= keep;
+        armband *= keep;
+      } else if (returning) {
+        const { rate, difficulty } = comparable(player);
+        const carried =
+          typeof difficulty === "number" && typeof difficultyNext === "number"
+            ? shiftForFixture(rate, difficulty, difficultyNext)
+            : rate;
+        starts = Math.max(starts, player.owned * carried * (now / 100));
+      }
+
+      return { ...player, projected: round1(starts + armband), projectedStarting: round1(starts) };
     }),
   };
 }

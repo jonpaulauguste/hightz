@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { bandForRank, chanceNow, exposure, extremes, marginOfError, projectBand, templateXI } from "@/lib/eo";
+import {
+  bandForRank,
+  chanceNow,
+  exposure,
+  extremes,
+  marginOfError,
+  projectBand,
+  shiftForFixture,
+  templateXI,
+} from "@/lib/eo";
 import type { EoBand, Position } from "@/lib/types";
 
 const band = (key: string, first: number, last: number, players: EoBand["players"] = []): EoBand =>
@@ -144,5 +153,58 @@ describe("chanceNow", () => {
     expect(chanceNow("a", null)).toBe(100);
     expect(chanceNow("d", 75)).toBe(75);
     expect(chanceNow("i", null)).toBe(0);
+  });
+});
+
+describe("fixture changes", () => {
+  const positions = new Map<number, Position>([
+    [1, "MID"],
+    [2, "FWD"],
+    [3, "MID"],
+  ]);
+  const sampled = band("top10k", 1, 10_000, [
+    // Groß: 77% owned, picked by 23% away at Arsenal.
+    { id: 1, eo: 53, owned: 77, starting: 53, captain: 0, selected: 23, intended: 23, chanceAtDeadline: 100 },
+    // Nailed, and captained by some: barely moves.
+    { id: 2, eo: 180, owned: 93, starting: 93, captain: 87, selected: 93, intended: 180, chanceAtDeadline: 100 },
+    // His club blanks next week.
+    { id: 3, eo: 30, owned: 40, starting: 30, captain: 0, selected: 30, intended: 30, chanceAtDeadline: 100 },
+  ]);
+  const then = new Map<number, number | null>([
+    [1, 5],
+    [2, 3],
+    [3, 3],
+  ]);
+  const next = new Map<number, number | null>([
+    [1, 2],
+    [2, 2],
+    [3, null],
+  ]);
+  const byId = new Map(
+    projectBand(sampled, new Map(), positions, { then, next }).players.map((p) => [p.id, p]),
+  );
+
+  it("carries his start rate to the new fixture by the estimated shift in log-odds", () => {
+    const expected = 77 * shiftForFixture(23 / 77, 5, 2);
+    expect(byId.get(1)?.projectedStarting).toBeCloseTo(expected, 1);
+  });
+
+  it("starts more against an easier side whenever the effect is negative", () => {
+    expect(shiftForFixture(23 / 77, 5, 2, -0.4)).toBeGreaterThan(23 / 77);
+    expect(shiftForFixture(23 / 77, 2, 5, -0.4)).toBeLessThan(23 / 77);
+  });
+
+  it("barely moves a player almost everyone starts anyway", () => {
+    expect(Math.abs(93 * shiftForFixture(93 / 93, 3, 2, -0.4) - 93)).toBeLessThan(3);
+  });
+
+  it("gives a blank no effective ownership", () => {
+    expect(byId.get(3)?.projected).toBe(0);
+  });
+
+  it("moves rates in log-odds: the same step matters most near a coin flip", () => {
+    const middle = shiftForFixture(0.5, 4, 2, -0.4) - 0.5;
+    const edge = shiftForFixture(0.95, 4, 2, -0.4) - 0.95;
+    expect(middle).toBeGreaterThan(edge);
   });
 });
