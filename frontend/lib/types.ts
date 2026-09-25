@@ -59,6 +59,10 @@ export interface Player {
 
   /** Naive per-gameweek projection over the planning horizon. Not a model. */
   proj?: number[];
+  /** 1 for his club's first-choice penalty taker; null if not on the list. */
+  penalties_order?: number | null;
+  direct_freekicks_order?: number | null;
+  corners_and_indirect_freekicks_order?: number | null;
 
   /* Last season's totals, carried alongside this season's.
      Season totals reset in August, so without these every rate-based page
@@ -219,6 +223,8 @@ export interface ScoutPick {
     /** Matches at or over the defensive-contribution bar, and matches played. */
     defconHits?: number;
     defconMatches?: number;
+    /** First-choice set-piece duties. */
+    setPieces?: Array<"penalties" | "free kicks" | "corners">;
   };
   /** Ownership shelf: everyone's, a few people's, or nobody's. */
   band: "popular" | "spicy" | "differential";

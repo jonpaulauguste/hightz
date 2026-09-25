@@ -10,6 +10,7 @@
  * would say them. If the reasons look thin, the pick probably is.
  */
 
+import { listRoles } from "./set-pieces";
 import type { ScoutPick } from "./types";
 
 /** A team creating this much is worth mentioning. Roughly the top quarter. */
@@ -100,6 +101,13 @@ export function reasons(pick: ScoutPick): Reason[] {
   // most of what they score. Attacking returns come after, if at all.
   const defensive = pick.position === "DEF" || pick.position === "GKP";
   if (defensive) out.push(...defensiveReasons(pick));
+
+  // Set pieces are points that do not depend on open play: a penalty can come
+  // against anyone. Worth saying for anyone, and first for an attacker.
+  const roles = e.setPieces ?? [];
+  if (roles.length > 0 && !defensive) {
+    out.push({ kind: "attack", text: `On ${listRoles(roles)} — more routes to points` });
+  }
 
   if (e.teamXg !== null && e.teamXg >= STRONG_ATTACK) {
     out.push({
@@ -193,6 +201,10 @@ function defensiveReasons(pick: ScoutPick): Reason[] {
       kind: "defence",
       text: `${pick.team} concede just ${e.teamXgc.toFixed(2)} expected goals a game`,
     });
+  }
+
+  if (e.setPieces?.length) {
+    out.push({ kind: "attack", text: `On ${listRoles(e.setPieces)} — more routes to points` });
   }
 
   if (pick.position === "DEF") {

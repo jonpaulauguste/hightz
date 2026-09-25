@@ -107,6 +107,13 @@ CREATE TABLE IF NOT EXISTS players (
     saves_per_90                 REAL,
     starts_per_90                REAL,
     defensive_contribution_per_90 REAL,
+    -- Set pieces: 1 is first choice. More routes to points than open play
+    -- alone: a penalty taker can score against anyone, which is why nobody
+    -- benches one for a fixture, and corners and free kicks are assists and
+    -- goals that do not depend on how the team is playing.
+    penalties_order              INTEGER,
+    direct_freekicks_order       INTEGER,
+    corners_and_indirect_freekicks_order INTEGER,
     -- Availability. 'news' is where injuries and suspensions are announced.
     news                         TEXT,
     news_added                   TEXT,

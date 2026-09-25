@@ -1,5 +1,7 @@
 """Tests for the SQLite storage layer."""
 
+import sqlite3
+
 import pandas as pd
 import pytest
 
@@ -25,6 +27,22 @@ def test_create_schema_is_idempotent(db):
     database.create_schema(db)
     database.create_schema(db)
     assert "teams" in database.row_counts(db)
+
+
+def test_an_older_database_gains_columns_added_since():
+    """A table made before a column existed gets it, rather than silently dropping the field."""
+    conn = sqlite3.connect(":memory:")
+    database.create_schema(conn)
+    # Wind the table back to before the columns were added.
+    for name, _ in database.ADDED_COLUMNS["players"]:
+        conn.execute(f"ALTER TABLE players DROP COLUMN {name}")
+    assert "penalties_order" not in database.table_columns(conn, "players")
+
+    database.create_schema(conn)
+
+    columns = database.table_columns(conn, "players")
+    for name, _ in database.ADDED_COLUMNS["players"]:
+        assert name in columns
 
 
 def test_upsert_writes_rows(db, bootstrap):
