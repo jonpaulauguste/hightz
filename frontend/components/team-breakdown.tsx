@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { PlayerLink } from "@/components/player-link";
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { livePoints, playerStat, type LiveSnapshot, type Pick } from "@/lib/live";
+import type { SetPiece } from "@/lib/set-pieces";
 import type { Position } from "@/lib/types";
 
 /** The few fields a pitch needs, so the page ships a small roster, not every player. */
@@ -13,6 +14,7 @@ export interface RosterPlayer {
   code: number;
   team: string;
   position: Position;
+  setPieces: SetPiece[];
 }
 
 interface PicksPayload {
@@ -128,6 +130,7 @@ export function TeamBreakdown({
           team={player?.team ?? ""}
           marker={marker}
           corner={subbedIn.has(pick.element) ? "SUB" : undefined}
+          setPieces={player?.setPieces}
           footer={
             <span className="flex items-center justify-between gap-1">
               <span className="text-ink/60">{stat.minutes}&apos;</span>

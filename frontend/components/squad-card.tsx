@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 
 import { PlayerPhoto } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
+import { SetPieceTags } from "@/components/set-piece-tags";
 import { clubColours } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
+import type { SetPiece } from "@/lib/set-pieces";
 import type { TickerCell } from "@/lib/types";
 
 /** Card widths, shared with the empty slots that sit in the same rows. */
@@ -28,6 +30,7 @@ export function SquadCard({
   flag,
   fixtures,
   footer,
+  setPieces = [],
 }: {
   name: string;
   /** Link the name to the player's page. Leave out when the card is itself a button. */
@@ -43,6 +46,8 @@ export function SquadCard({
   /** Fixture chips, one slot per gameweek. */
   fixtures?: TickerCell[][];
   footer: ReactNode;
+  /** First-choice set-piece duties, shown as P / FK / C tags on the photo. */
+  setPieces?: readonly SetPiece[];
 }) {
   const { primary } = clubColours(team);
 
@@ -71,12 +76,13 @@ export function SquadCard({
       )}
 
       <div
-        className="flex justify-center pt-2"
+        className="relative flex justify-center pt-2"
         style={{
           background: `linear-gradient(170deg, color-mix(in srgb, ${primary} 88%, white), color-mix(in srgb, ${primary} 72%, black))`,
         }}
       >
         <PlayerPhoto playerCode={photoCode} name={name} size={52} className="!bg-transparent" />
+        <SetPieceTags roles={setPieces} className="absolute bottom-0.5 left-1" />
       </div>
       <div className="truncate bg-[#dfe3e7] px-1 py-1 text-center text-[0.6875rem] font-semibold text-ink">
         {playerId === undefined ? name : <PlayerLink id={playerId}>{name}</PlayerLink>}

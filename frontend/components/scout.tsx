@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
+import { SetPieceTags } from "@/components/set-piece-tags";
 import { SCOUT_BANDS } from "@/content/copy";
 import { clubColours } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
@@ -137,6 +138,7 @@ function PickCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
         <div className="min-w-0 flex-1">
           <h3 className="font-display font-semibold tracking-tight truncate">
             <PlayerLink id={pick.id}>{pick.name}</PlayerLink>
+            <SetPieceTags roles={pick.evidence.setPieces ?? []} className="ml-1.5 align-middle" />
           </h3>
           <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
             <Badge teamCode={pick.teamCode} team={pick.team} size={12} />
