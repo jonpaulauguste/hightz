@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-25T15:31:55.245031+00:00",
+ "generated_at": "2026-09-26T04:39:35.404201+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -1480,9 +1480,9 @@
       "news": ""
      },
      {
-      "id": 532,
-      "name": "Ballard",
-      "code": 223827,
+      "id": 533,
+      "name": "Mukiele",
+      "code": 200834,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1498,15 +1498,6 @@
       "news": ""
      },
      {
-      "id": 533,
-      "name": "Mukiele",
-      "code": 200834,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 501,
       "name": "Danso",
       "code": 135720,
@@ -1514,6 +1505,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 532,
+      "name": "Ballard",
+      "code": 223827,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 612,
