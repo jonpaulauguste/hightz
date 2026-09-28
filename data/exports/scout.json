@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-27T04:40:12.857638+00:00",
+ "generated_at": "2026-09-28T04:45:23.463602+00:00",
  "horizon": 5,
  "gameweeks": [
   6,
@@ -773,7 +773,7 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 4.9,
-   "ownership": 6.6,
+   "ownership": 6.5,
    "status": "a",
    "news": "",
    "xp": 23.39,
@@ -2180,8 +2180,8 @@
    "team": "EVE",
    "teamCode": 11,
    "position": "FWD",
-   "price": 5.6,
-   "ownership": 8.2,
+   "price": 5.7,
+   "ownership": 8.3,
    "status": "a",
    "news": "",
    "xp": 20.4,
@@ -2513,7 +2513,7 @@
    "teamCode": 36,
    "position": "MID",
    "price": 5.8,
-   "ownership": 28.6,
+   "ownership": 28.7,
    "status": "a",
    "news": "",
    "xp": 20.07,
@@ -4084,9 +4084,9 @@
    "teamCode": 14,
    "position": "MID",
    "price": 7.2,
-   "ownership": 12.6,
-   "status": "a",
-   "news": "",
+   "ownership": 12.5,
+   "status": "d",
+   "news": "Ankle injury - 75% chance of playing",
    "xp": 18.73,
    "xpPerMatch": 3.75,
    "sources": {
@@ -4331,8 +4331,8 @@
    "position": "FWD",
    "price": 9.1,
    "ownership": 22.5,
-   "status": "a",
-   "news": "",
+   "status": "d",
+   "news": "Thigh injury - 75% chance of playing",
    "xp": 18.53,
    "xpPerMatch": 3.71,
    "sources": {
@@ -5729,7 +5729,7 @@
    "teamCode": 43,
    "position": "DEF",
    "price": 5.7,
-   "ownership": 26.7,
+   "ownership": 26.8,
    "status": "a",
    "news": "",
    "xp": 17.46,
@@ -6385,7 +6385,7 @@
    "teamCode": 43,
    "position": "MID",
    "price": 7.8,
-   "ownership": 28.3,
+   "ownership": 28.4,
    "status": "a",
    "news": "",
    "xp": 16.84,
@@ -6800,7 +6800,7 @@
    "teamCode": 36,
    "position": "FWD",
    "price": 5.6,
-   "ownership": 3.9,
+   "ownership": 4.0,
    "status": "a",
    "news": "",
    "xp": 16.59,
@@ -8112,7 +8112,7 @@
    "teamCode": 88,
    "position": "MID",
    "price": 4.5,
-   "ownership": 5.3,
+   "ownership": 5.2,
    "status": "a",
    "news": "",
    "xp": 15.86,
@@ -9680,7 +9680,7 @@
    "teamCode": 14,
    "position": "GKP",
    "price": 5.5,
-   "ownership": 4.0,
+   "ownership": 4.1,
    "status": "a",
    "news": "",
    "xp": 14.74,
@@ -10008,7 +10008,7 @@
    "teamCode": 8,
    "position": "GKP",
    "price": 5.0,
-   "ownership": 4.8,
+   "ownership": 4.7,
    "status": "a",
    "news": "",
    "xp": 14.55,
@@ -14142,7 +14142,8 @@
     "defconHits": 0,
     "defconMatches": 3,
     "setPieces": [
-     "free kicks"
+     "free kicks",
+     "corners"
     ]
    },
    "band": "spicy",
@@ -14884,9 +14885,7 @@
     "cleanSheetRank": 2,
     "defconHits": 0,
     "defconMatches": 5,
-    "setPieces": [
-     "corners"
-    ]
+    "setPieces": []
    },
    "band": "differential",
    "fixtures": [

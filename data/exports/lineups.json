@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-27T04:40:17.480601+00:00",
+ "generated_at": "2026-09-28T04:45:28.794177+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -2881,22 +2881,32 @@
       "name": "Gakpo",
       "code": 243298,
       "position": "MID",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
+      "p": 0.56,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 379,
       "name": "Isak",
       "code": 219168,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Thigh injury - 75% chance of playing"
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 367,
+      "name": "Gakpo",
+      "code": 243298,
+      "position": "MID",
+      "p": 0.56,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
+     }
+    ],
     "pushing": [
      {
       "id": 377,
