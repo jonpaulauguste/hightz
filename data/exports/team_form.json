@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-28T04:45:19.735928+00:00",
+ "generated_at": "2026-09-29T03:19:59.907207+00:00",
  "teams": {
   "ARS": {
    "recent": [
@@ -455,8 +455,8 @@
      "round": 1,
      "opponent": "EVE",
      "isHome": false,
-     "xg": 2.21,
-     "xgc": 0.88,
+     "xg": 1.97,
+     "xgc": 1.12,
      "goals": 0,
      "conceded": 2
     },
@@ -499,18 +499,18 @@
    ],
    "season": {
     "played": 5,
-    "xg": 1.31,
-    "xgc": 1.86,
+    "xg": 1.26,
+    "xgc": 1.9,
     "goals": 1.2,
     "conceded": 2.2,
     "cleanSheets": 1,
     "rankXg": 15,
-    "rankXgc": 19
+    "rankXgc": 20
    },
    "window": {
     "matches": 5,
-    "xg": 1.31,
-    "xgc": 1.86
+    "xg": 1.26,
+    "xgc": 1.9
    }
   },
   "EVE": {
@@ -519,8 +519,8 @@
      "round": 1,
      "opponent": "CRY",
      "isHome": true,
-     "xg": 0.88,
-     "xgc": 2.21,
+     "xg": 1.12,
+     "xgc": 1.97,
      "goals": 2,
      "conceded": 0
     },
@@ -563,18 +563,18 @@
    ],
    "season": {
     "played": 5,
-    "xg": 1.43,
-    "xgc": 1.44,
+    "xg": 1.47,
+    "xgc": 1.4,
     "goals": 1.2,
     "conceded": 0.6,
     "cleanSheets": 3,
-    "rankXg": 13,
-    "rankXgc": 8
+    "rankXg": 12,
+    "rankXgc": 7
    },
    "window": {
     "matches": 5,
-    "xg": 1.43,
-    "xgc": 1.44
+    "xg": 1.47,
+    "xgc": 1.4
    }
   },
   "FUL": {
@@ -761,7 +761,7 @@
     "conceded": 2.2,
     "cleanSheets": 0,
     "rankXg": 10,
-    "rankXgc": 20
+    "rankXgc": 19
    },
    "window": {
     "matches": 5,
@@ -1144,7 +1144,7 @@
     "goals": 0.8,
     "conceded": 1.0,
     "cleanSheets": 1,
-    "rankXg": 12,
+    "rankXg": 13,
     "rankXgc": 2
    },
    "window": {
