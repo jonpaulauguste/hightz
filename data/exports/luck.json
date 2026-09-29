@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-29T03:20:04.402391+00:00",
+ "generated_at": "2026-09-29T04:41:46.831867+00:00",
  "minMinutes": 270,
  "assistRatio": 1.39,
  "recentWindow": 6,
@@ -1215,16 +1215,16 @@
      "code": 11,
      "played": 5,
      "cleanSheets": 3,
-     "xCleanSheets": 1.49,
-     "gap": 1.51,
+     "xCleanSheets": 1.46,
+     "gap": 1.54,
      "conceded": 3,
-     "xgc": 6.98,
-     "xgcPerMatch": 1.4,
+     "xgc": 7.22,
+     "xgcPerMatch": 1.44,
      "concededPerMatch": 0.6,
-     "rankXgc": 7,
+     "rankXgc": 8,
      "rankCleanSheets": 1,
      "rankConceded": 1,
-     "p": 0.1397
+     "p": 0.13
     },
     {
      "team": "LIV",
@@ -1346,23 +1346,6 @@
      "p": 0.6135
     },
     {
-     "team": "CRY",
-     "name": "Crystal Palace",
-     "code": 31,
-     "played": 5,
-     "cleanSheets": 1,
-     "xCleanSheets": 0.93,
-     "gap": 0.07,
-     "conceded": 11,
-     "xgc": 9.52,
-     "xgcPerMatch": 1.9,
-     "concededPerMatch": 2.2,
-     "rankXgc": 20,
-     "rankCleanSheets": 10,
-     "rankConceded": 18,
-     "p": 0.6555
-    },
-    {
      "team": "NEW",
      "name": "Newcastle",
      "code": 4,
@@ -1378,6 +1361,23 @@
      "rankCleanSheets": 10,
      "rankConceded": 14,
      "p": 0.6661
+    },
+    {
+     "team": "CRY",
+     "name": "Crystal Palace",
+     "code": 31,
+     "played": 5,
+     "cleanSheets": 1,
+     "xCleanSheets": 1.02,
+     "gap": -0.02,
+     "conceded": 11,
+     "xgc": 9.28,
+     "xgcPerMatch": 1.86,
+     "concededPerMatch": 2.2,
+     "rankXgc": 19,
+     "rankCleanSheets": 10,
+     "rankConceded": 18,
+     "p": 0.7369
     },
     {
      "team": "SUN",
@@ -1493,7 +1493,7 @@
      "xgc": 6.98,
      "xgcPerMatch": 1.4,
      "concededPerMatch": 1.6,
-     "rankXgc": 8,
+     "rankXgc": 7,
      "rankCleanSheets": 17,
      "rankConceded": 10,
      "p": 0.1247
@@ -1510,7 +1510,7 @@
      "xgc": 9.36,
      "xgcPerMatch": 1.87,
      "concededPerMatch": 2.2,
-     "rankXgc": 19,
+     "rankXgc": 20,
      "rankCleanSheets": 17,
      "rankConceded": 18,
      "p": 0.0987
@@ -2728,16 +2728,16 @@
      "code": 11,
      "played": 5,
      "cleanSheets": 3,
-     "xCleanSheets": 1.49,
-     "gap": 1.51,
+     "xCleanSheets": 1.46,
+     "gap": 1.54,
      "conceded": 3,
-     "xgc": 6.98,
-     "xgcPerMatch": 1.4,
+     "xgc": 7.22,
+     "xgcPerMatch": 1.44,
      "concededPerMatch": 0.6,
-     "rankXgc": 7,
+     "rankXgc": 8,
      "rankCleanSheets": 1,
      "rankConceded": 1,
-     "p": 0.1397
+     "p": 0.13
     },
     {
      "team": "LIV",
@@ -2859,23 +2859,6 @@
      "p": 0.6135
     },
     {
-     "team": "CRY",
-     "name": "Crystal Palace",
-     "code": 31,
-     "played": 5,
-     "cleanSheets": 1,
-     "xCleanSheets": 0.93,
-     "gap": 0.07,
-     "conceded": 11,
-     "xgc": 9.52,
-     "xgcPerMatch": 1.9,
-     "concededPerMatch": 2.2,
-     "rankXgc": 20,
-     "rankCleanSheets": 10,
-     "rankConceded": 18,
-     "p": 0.6555
-    },
-    {
      "team": "NEW",
      "name": "Newcastle",
      "code": 4,
@@ -2891,6 +2874,23 @@
      "rankCleanSheets": 10,
      "rankConceded": 14,
      "p": 0.6661
+    },
+    {
+     "team": "CRY",
+     "name": "Crystal Palace",
+     "code": 31,
+     "played": 5,
+     "cleanSheets": 1,
+     "xCleanSheets": 1.02,
+     "gap": -0.02,
+     "conceded": 11,
+     "xgc": 9.28,
+     "xgcPerMatch": 1.86,
+     "concededPerMatch": 2.2,
+     "rankXgc": 19,
+     "rankCleanSheets": 10,
+     "rankConceded": 18,
+     "p": 0.7369
     },
     {
      "team": "SUN",
@@ -3006,7 +3006,7 @@
      "xgc": 6.98,
      "xgcPerMatch": 1.4,
      "concededPerMatch": 1.6,
-     "rankXgc": 8,
+     "rankXgc": 7,
      "rankCleanSheets": 17,
      "rankConceded": 10,
      "p": 0.1247
@@ -3023,7 +3023,7 @@
      "xgc": 9.36,
      "xgcPerMatch": 1.87,
      "concededPerMatch": 2.2,
-     "rankXgc": 19,
+     "rankXgc": 20,
      "rankCleanSheets": 17,
      "rankConceded": 18,
      "p": 0.0987
