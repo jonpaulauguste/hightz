@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-30T04:42:28.398432+00:00",
+ "generated_at": "2026-10-01T04:42:35.249684+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -1959,15 +1959,6 @@
       "news": ""
      },
      {
-      "id": 112,
-      "name": "Van Hecke",
-      "code": 469142,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 503,
       "name": "Van de Ven",
       "code": 491279,
@@ -1984,6 +1975,15 @@
       "p": 0.9,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 112,
+      "name": "Van Hecke",
+      "code": 469142,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Foot injury - 75% chance of playing"
      },
      {
       "id": 499,
