@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-01T04:42:35.249684+00:00",
+ "generated_at": "2026-10-02T04:42:15.997412+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -2639,15 +2639,6 @@
       "news": ""
      },
      {
-      "id": 233,
-      "name": "Mykolenko",
-      "code": 224967,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 649,
       "name": "Maitland-Niles",
       "code": 154043,
@@ -2655,6 +2646,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 233,
+      "name": "Mykolenko",
+      "code": 224967,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Leg injury - 75% chance of playing"
      },
      {
       "id": 236,
@@ -3319,15 +3319,6 @@
       "news": ""
      },
      {
-      "id": 459,
-      "name": "L.Miley",
-      "code": 547719,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 457,
       "name": "J.Murphy",
       "code": 114243,
@@ -3344,6 +3335,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 459,
+      "name": "L.Miley",
+      "code": 547719,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 462,
