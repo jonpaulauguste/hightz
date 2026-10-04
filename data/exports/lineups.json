@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-03T04:42:44.089924+00:00",
+ "generated_at": "2026-10-04T06:05:34.163962+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -652,9 +652,9 @@
       "name": "Damsgaard",
       "code": 440089,
       "position": "MID",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
+      "p": 0.56,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 106,
@@ -667,7 +667,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 96,
+      "name": "Damsgaard",
+      "code": 440089,
+      "position": "MID",
+      "p": 0.56,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
+     }
+    ],
     "pushing": [
      {
       "id": 565,
