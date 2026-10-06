@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-05T05:05:29.172386+00:00",
+ "generated_at": "2026-10-06T03:20:20.917508+00:00",
  "gameweek": 6,
  "haulLine": 10,
  "options": [
@@ -62,8 +62,8 @@
    "team": "ARS",
    "teamCode": 3,
    "position": "MID",
-   "price": 9.5,
-   "ownership": 13.9,
+   "price": 9.6,
+   "ownership": 14.1,
    "xp": 5.63,
    "pHaul": 0.165,
    "pBlank": 0.334,
@@ -168,16 +168,16 @@
    "position": "MID",
    "price": 8.0,
    "ownership": 15.7,
-   "xp": 4.98,
+   "xp": 5.0,
    "pHaul": 0.104,
-   "pBlank": 0.399,
+   "pBlank": 0.395,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.6,
+     "teamGoals": 1.61,
      "cleanSheet": 0.23
     }
    ],
@@ -219,7 +219,7 @@
    "teamCode": 56,
    "position": "MID",
    "price": 5.7,
-   "ownership": 3.4,
+   "ownership": 3.3,
    "xp": 4.66,
    "pHaul": 0.09,
    "pBlank": 0.417,
@@ -245,18 +245,18 @@
    "teamCode": 11,
    "position": "DEF",
    "price": 6.2,
-   "ownership": 16.7,
-   "xp": 4.65,
-   "pHaul": 0.059,
-   "pBlank": 0.284,
+   "ownership": 16.8,
+   "xp": 4.66,
+   "pHaul": 0.057,
+   "pBlank": 0.277,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.35,
-     "cleanSheet": 0.27
+     "teamGoals": 1.36,
+     "cleanSheet": 0.28
     }
    ],
    "p60": 0.97,
