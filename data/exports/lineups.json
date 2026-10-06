@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-06T03:20:23.155224+00:00",
+ "generated_at": "2026-10-06T04:42:40.847211+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -2261,7 +2261,7 @@
       "name": "Richards",
       "code": 427623,
       "position": "DEF",
-      "xp": 3.7
+      "xp": 3.8
      },
      {
       "id": 210,
@@ -2418,18 +2418,18 @@
       "name": "Murillo",
       "code": 575476,
       "position": "DEF",
-      "xp": 3.7
+      "xp": 3.6
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.46,
-    "awayGoals": 1.61,
-    "homeWin": 0.347,
+    "homeGoals": 1.47,
+    "awayGoals": 1.6,
+    "homeWin": 0.352,
     "draw": 0.239,
-    "awayWin": 0.414,
-    "homeCleanSheet": 0.199,
-    "awayCleanSheet": 0.232,
+    "awayWin": 0.409,
+    "homeCleanSheet": 0.201,
+    "awayCleanSheet": 0.229,
     "btts": 0.615,
     "scores": [
      {
@@ -2440,12 +2440,12 @@
      {
       "home": 1,
       "away": 2,
-      "p": 0.088
+      "p": 0.087
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.079
+      "p": 0.08
      }
     ]
    }
@@ -2606,21 +2606,21 @@
       "name": "Egan",
       "code": 108416,
       "position": "DEF",
-      "xp": 3.7
+      "xp": 3.8
      },
      {
       "id": 295,
       "name": "McBurnie",
       "code": 169432,
       "position": "FWD",
-      "xp": 3.6
+      "xp": 3.7
      },
      {
       "id": 279,
       "name": "Ajayi",
       "code": 146426,
       "position": "DEF",
-      "xp": 3.4
+      "xp": 3.5
      }
     ]
    },
@@ -2759,7 +2759,7 @@
       "name": "Tarkowski",
       "code": 17761,
       "position": "DEF",
-      "xp": 4.7
+      "xp": 4.6
      },
      {
       "id": 236,
@@ -2778,13 +2778,13 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.28,
-    "awayGoals": 1.37,
-    "homeWin": 0.349,
+    "homeGoals": 1.29,
+    "awayGoals": 1.36,
+    "homeWin": 0.355,
     "draw": 0.261,
-    "awayWin": 0.39,
-    "homeCleanSheet": 0.254,
-    "awayCleanSheet": 0.278,
+    "awayWin": 0.384,
+    "homeCleanSheet": 0.258,
+    "awayCleanSheet": 0.275,
     "btts": 0.538,
     "scores": [
      {
@@ -2795,7 +2795,7 @@
      {
       "home": 0,
       "away": 1,
-      "p": 0.097
+      "p": 0.096
      },
      {
       "home": 1,
