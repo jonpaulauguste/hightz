@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-08T04:44:23.470190+00:00",
+ "generated_at": "2026-10-09T04:45:14.429905+00:00",
  "gameweek": 6,
  "evidence": {
   "odds": {
@@ -1021,13 +1021,13 @@
       "news": ""
      },
      {
-      "id": 69,
-      "name": "Scott",
-      "code": 503139,
+      "id": 71,
+      "name": "Cook",
+      "code": 155408,
       "position": "MID",
-      "p": 0.5,
-      "flag": true,
-      "news": "Thigh injury - 50% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 79,
@@ -1039,7 +1039,30 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 69,
+       "name": "Scott",
+       "code": 503139,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Thigh injury - Unknown return date"
+      },
+      "reason": "Thigh injury - Unknown return date",
+      "in": {
+       "id": 71,
+       "name": "Cook",
+       "code": 155408,
+       "position": "MID",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 75,
@@ -1051,13 +1074,13 @@
       "news": ""
      },
      {
-      "id": 69,
-      "name": "Scott",
-      "code": 503139,
+      "id": 71,
+      "name": "Cook",
+      "code": 155408,
       "position": "MID",
-      "p": 0.5,
-      "flag": true,
-      "news": "Thigh injury - 50% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [],
@@ -1526,20 +1549,20 @@
       "news": ""
      },
      {
-      "id": 532,
-      "name": "Ballard",
-      "code": 223827,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
-     },
-     {
       "id": 612,
       "name": "Methalie",
       "code": 638411,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 536,
+      "name": "Reinildo",
+      "code": 434399,
+      "position": "DEF",
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -1584,12 +1607,35 @@
       "name": "Brobbey",
       "code": 441264,
       "position": "FWD",
-      "p": 0.75,
+      "p": 0.0,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Hamstring injury - Expected back 25 Oct"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 532,
+       "name": "Ballard",
+       "code": 223827,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Unknown return date"
+      },
+      "reason": "Hamstring injury - Unknown return date",
+      "in": {
+       "id": 536,
+       "name": "Reinildo",
+       "code": 434399,
+       "position": "DEF",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 612,
@@ -1599,9 +1645,7 @@
       "p": 0.6,
       "flag": false,
       "news": ""
-     }
-    ],
-    "pushing": [
+     },
      {
       "id": 536,
       "name": "Reinildo",
@@ -1610,8 +1654,18 @@
       "p": 0.4,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 552,
+      "name": "Brobbey",
+      "code": 441264,
+      "position": "FWD",
+      "p": 0.0,
+      "flag": true,
+      "news": "Hamstring injury - Expected back 25 Oct"
      }
     ],
+    "pushing": [],
     "picks": [
      {
       "id": 542,
