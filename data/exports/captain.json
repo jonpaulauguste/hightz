@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-09T04:45:11.867071+00:00",
+ "generated_at": "2026-10-10T04:42:14.441633+00:00",
  "gameweek": 6,
  "haulLine": 10,
  "options": [
@@ -11,7 +11,7 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.6,
-   "ownership": 74.0,
+   "ownership": 74.2,
    "xp": 6.12,
    "pHaul": 0.167,
    "pBlank": 0.364,
@@ -37,7 +37,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.9,
-   "ownership": 38.3,
+   "ownership": 37.8,
    "xp": 5.8,
    "pHaul": 0.196,
    "pBlank": 0.267,
@@ -63,7 +63,7 @@
    "teamCode": 3,
    "position": "MID",
    "price": 9.6,
-   "ownership": 14.9,
+   "ownership": 16.6,
    "xp": 5.63,
    "pHaul": 0.165,
    "pBlank": 0.334,
@@ -89,7 +89,7 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.0,
-   "ownership": 22.7,
+   "ownership": 22.6,
    "xp": 5.2,
    "pHaul": 0.104,
    "pBlank": 0.3,
@@ -115,7 +115,7 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.1,
-   "ownership": 6.9,
+   "ownership": 7.1,
    "xp": 5.06,
    "pHaul": 0.128,
    "pBlank": 0.356,
@@ -141,7 +141,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.9,
-   "ownership": 20.4,
+   "ownership": 20.1,
    "xp": 5.02,
    "pHaul": 0.104,
    "pBlank": 0.378,
@@ -167,7 +167,7 @@
    "teamCode": 17,
    "position": "MID",
    "price": 8.0,
-   "ownership": 15.7,
+   "ownership": 15.8,
    "xp": 4.98,
    "pHaul": 0.104,
    "pBlank": 0.399,
@@ -186,6 +186,32 @@
    "xa90": 0.16
   },
   {
+   "id": 154,
+   "code": 244851,
+   "name": "Palmer",
+   "team": "CHE",
+   "teamCode": 8,
+   "position": "MID",
+   "price": 9.7,
+   "ownership": 24.2,
+   "xp": 4.89,
+   "pHaul": 0.108,
+   "pBlank": 0.443,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "BOU",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.35,
+     "cleanSheet": 0.22
+    }
+   ],
+   "p60": 0.87,
+   "xg90": 0.4,
+   "xa90": 0.13
+  },
+  {
    "id": 106,
    "code": 502500,
    "name": "Thiago",
@@ -193,7 +219,7 @@
    "teamCode": 94,
    "position": "FWD",
    "price": 7.8,
-   "ownership": 9.3,
+   "ownership": 9.5,
    "xp": 4.72,
    "pHaul": 0.118,
    "pBlank": 0.502,
@@ -219,7 +245,7 @@
    "teamCode": 56,
    "position": "MID",
    "price": 5.7,
-   "ownership": 3.3,
+   "ownership": 3.2,
    "xp": 4.66,
    "pHaul": 0.09,
    "pBlank": 0.417,
@@ -236,32 +262,6 @@
    "p60": 0.95,
    "xg90": 0.26,
    "xa90": 0.22
-  },
-  {
-   "id": 229,
-   "code": 17761,
-   "name": "Tarkowski",
-   "team": "EVE",
-   "teamCode": 11,
-   "position": "DEF",
-   "price": 6.2,
-   "ownership": 17.3,
-   "xp": 4.65,
-   "pHaul": 0.059,
-   "pBlank": 0.284,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.35,
-     "cleanSheet": 0.27
-    }
-   ],
-   "p60": 0.97,
-   "xg90": 0.06,
-   "xa90": 0.04
   }
  ],
  "record": [
