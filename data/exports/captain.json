@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-11T04:43:51.516065+00:00",
+ "generated_at": "2026-10-12T04:54:03.111201+00:00",
  "gameweek": 6,
  "haulLine": 10,
  "options": [
@@ -11,22 +11,22 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.6,
-   "ownership": 74.6,
-   "xp": 6.12,
-   "pHaul": 0.167,
-   "pBlank": 0.364,
+   "ownership": 74.8,
+   "xp": 6.0,
+   "pHaul": 0.16,
+   "pBlank": 0.376,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "LIV",
      "isHome": false,
      "difficulty": 4,
-     "teamGoals": 1.73,
-     "cleanSheet": 0.21
+     "teamGoals": 1.68,
+     "cleanSheet": 0.22
     }
    ],
    "p60": 0.96,
-   "xg90": 0.82,
+   "xg90": 0.79,
    "xa90": 0.09
   },
   {
@@ -37,7 +37,7 @@
    "teamCode": 3,
    "position": "MID",
    "price": 9.6,
-   "ownership": 17.1,
+   "ownership": 16.9,
    "xp": 5.69,
    "pHaul": 0.169,
    "pBlank": 0.317,
@@ -63,7 +63,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.9,
-   "ownership": 36.8,
+   "ownership": 35.8,
    "xp": 5.61,
    "pHaul": 0.178,
    "pBlank": 0.278,
@@ -89,7 +89,7 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 7.9,
-   "ownership": 22.3,
+   "ownership": 22.1,
    "xp": 5.18,
    "pHaul": 0.102,
    "pBlank": 0.297,
@@ -115,7 +115,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.9,
-   "ownership": 19.9,
+   "ownership": 20.0,
    "xp": 4.99,
    "pHaul": 0.101,
    "pBlank": 0.379,
@@ -141,23 +141,23 @@
    "teamCode": 17,
    "position": "MID",
    "price": 8.0,
-   "ownership": 15.7,
-   "xp": 4.98,
-   "pHaul": 0.104,
-   "pBlank": 0.399,
+   "ownership": 15.3,
+   "xp": 4.93,
+   "pHaul": 0.101,
+   "pBlank": 0.412,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.6,
-     "cleanSheet": 0.23
+     "teamGoals": 1.78,
+     "cleanSheet": 0.2
     }
    ],
    "p60": 0.97,
-   "xg90": 0.31,
-   "xa90": 0.16
+   "xg90": 0.3,
+   "xa90": 0.18
   },
   {
    "id": 68,
@@ -192,8 +192,8 @@
    "team": "CHE",
    "teamCode": 8,
    "position": "FWD",
-   "price": 7.7,
-   "ownership": 67.3,
+   "price": 7.8,
+   "ownership": 68.4,
    "xp": 4.81,
    "pHaul": 0.113,
    "pBlank": 0.498,
@@ -219,7 +219,7 @@
    "teamCode": 8,
    "position": "MID",
    "price": 9.7,
-   "ownership": 24.5,
+   "ownership": 24.9,
    "xp": 4.8,
    "pHaul": 0.103,
    "pBlank": 0.444,
@@ -245,22 +245,22 @@
    "teamCode": 11,
    "position": "DEF",
    "price": 6.2,
-   "ownership": 18.2,
-   "xp": 4.65,
-   "pHaul": 0.059,
-   "pBlank": 0.284,
+   "ownership": 18.3,
+   "xp": 4.66,
+   "pHaul": 0.054,
+   "pBlank": 0.267,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.35,
+     "teamGoals": 1.39,
      "cleanSheet": 0.27
     }
    ],
    "p60": 0.97,
-   "xg90": 0.06,
+   "xg90": 0.05,
    "xa90": 0.04
   }
  ],
