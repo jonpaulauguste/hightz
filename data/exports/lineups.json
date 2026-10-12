@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-11T04:43:54.079018+00:00",
+ "generated_at": "2026-10-12T04:54:05.152950+00:00",
  "gameweek": 7,
  "evidence": {
   "odds": {
@@ -567,15 +567,6 @@
       "news": ""
      },
      {
-      "id": 368,
-      "name": "Szoboszlai",
-      "code": 424876,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 627,
       "name": "Barcola",
       "code": 482616,
@@ -583,6 +574,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 368,
+      "name": "Szoboszlai",
+      "code": 424876,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 372,
@@ -981,9 +981,9 @@
       "news": ""
      },
      {
-      "id": 481,
-      "name": "Anderson",
-      "code": 215379,
+      "id": 397,
+      "name": "Semenyo",
+      "code": 437730,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -999,6 +999,15 @@
       "news": ""
      },
      {
+      "id": 481,
+      "name": "Anderson",
+      "code": 215379,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 155,
       "name": "Enzo",
       "code": 448047,
@@ -1006,15 +1015,6 @@
       "p": 0.95,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 397,
-      "name": "Semenyo",
-      "code": 437730,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 237,
@@ -2354,6 +2354,15 @@
       "news": ""
      },
      {
+      "id": 469,
+      "name": "N.Williams",
+      "code": 215136,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 472,
       "name": "Murillo",
       "code": 575476,
@@ -2388,15 +2397,6 @@
       "p": 0.75,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 469,
-      "name": "N.Williams",
-      "code": 215136,
-      "position": "DEF",
-      "p": 0.5,
-      "flag": true,
-      "news": "Illness - 50% chance of playing"
      },
      {
       "id": 480,
@@ -2445,17 +2445,7 @@
      }
     ],
     "changes": [],
-    "risks": [
-     {
-      "id": 469,
-      "name": "N.Williams",
-      "code": 215136,
-      "position": "DEF",
-      "p": 0.5,
-      "flag": true,
-      "news": "Illness - 50% chance of playing"
-     }
-    ],
+    "risks": [],
     "pushing": [
      {
       "id": 473,
