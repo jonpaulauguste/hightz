@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-13T03:25:15.333937+00:00",
+ "generated_at": "2026-10-13T04:47:45.934752+00:00",
  "horizon": 5,
  "gameweeks": [
   6,
@@ -190,12 +190,12 @@
    "ownership": 16.8,
    "status": "a",
    "news": "",
-   "xp": 27.51,
-   "xpPerMatch": 5.5,
+   "xp": 27.53,
+   "xpPerMatch": 5.51,
    "sources": {
     "appearance": 9.43,
-    "goals": 9.42,
-    "assists": 3.16,
+    "goals": 9.44,
+    "assists": 3.17,
     "cleanSheet": 1.58,
     "defensive": 0.67
    },
@@ -242,7 +242,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 5.56,
+     "xp": 5.59,
      "cleanSheet": 0.37
     },
     {
@@ -356,13 +356,13 @@
    "ownership": 22.0,
    "status": "a",
    "news": "",
-   "xp": 25.28,
+   "xp": 25.3,
    "xpPerMatch": 5.06,
    "sources": {
     "appearance": 9.71,
     "goals": 2.48,
     "assists": 0.65,
-    "cleanSheet": 6.69,
+    "cleanSheet": 6.71,
     "defensive": 3.36
    },
    "evidence": {
@@ -406,7 +406,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 5.14,
+     "xp": 5.16,
      "cleanSheet": 0.37
     },
     {
@@ -520,14 +520,14 @@
    "teamCode": 8,
    "position": "FWD",
    "price": 7.8,
-   "ownership": 69.0,
+   "ownership": 69.1,
    "status": "a",
    "news": "",
-   "xp": 23.55,
+   "xp": 23.56,
    "xpPerMatch": 4.71,
    "sources": {
     "appearance": 8.85,
-    "goals": 8.97,
+    "goals": 8.99,
     "assists": 0.81,
     "cleanSheet": 0.0,
     "defensive": 0.01
@@ -544,7 +544,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
     "defconMatches": 5,
@@ -565,7 +565,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.63,
+     "xp": 4.64,
      "cleanSheet": 0.2
     },
     {
@@ -605,12 +605,12 @@
    "ownership": 15.1,
    "status": "a",
    "news": "",
-   "xp": 23.48,
-   "xpPerMatch": 4.7,
+   "xp": 23.46,
+   "xpPerMatch": 4.69,
    "sources": {
     "appearance": 9.8,
-    "goals": 6.97,
-    "assists": 2.53,
+    "goals": 6.96,
+    "assists": 2.52,
     "cleanSheet": 0.95,
     "defensive": 0.08
    },
@@ -642,7 +642,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.94,
+     "xp": 4.93,
      "cleanSheet": 0.2
     },
     {
@@ -690,12 +690,12 @@
    "ownership": 25.1,
    "status": "a",
    "news": "",
-   "xp": 23.41,
-   "xpPerMatch": 4.68,
+   "xp": 23.43,
+   "xpPerMatch": 4.69,
    "sources": {
     "appearance": 9.39,
-    "goals": 8.72,
-    "assists": 1.77,
+    "goals": 8.73,
+    "assists": 1.78,
     "cleanSheet": 0.95,
     "defensive": 0.33
    },
@@ -711,7 +711,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
     "defconMatches": 6,
@@ -734,7 +734,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.58,
+     "xp": 4.6,
      "cleanSheet": 0.2
     },
     {
@@ -774,13 +774,13 @@
    "ownership": 6.3,
    "status": "a",
    "news": "",
-   "xp": 23.34,
-   "xpPerMatch": 4.67,
+   "xp": 23.31,
+   "xpPerMatch": 4.66,
    "sources": {
     "appearance": 9.8,
     "goals": 3.51,
     "assists": 0.98,
-    "cleanSheet": 5.77,
+    "cleanSheet": 5.75,
     "defensive": 3.92
    },
    "evidence": {
@@ -816,7 +816,7 @@
      "opponent": "COV",
      "isHome": true,
      "difficulty": 2,
-     "xp": 5.2,
+     "xp": 5.19,
      "cleanSheet": 0.38
     },
     {
@@ -832,8 +832,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 4.9,
-     "cleanSheet": 0.31
+     "xp": 4.88,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -842,88 +842,6 @@
      "difficulty": 3,
      "xp": 4.46,
      "cleanSheet": 0.27
-    }
-   ]
-  },
-  {
-   "id": 229,
-   "code": 17761,
-   "name": "Tarkowski",
-   "team": "EVE",
-   "teamCode": 11,
-   "position": "DEF",
-   "price": 6.2,
-   "ownership": 18.3,
-   "status": "a",
-   "news": "",
-   "xp": 23.07,
-   "xpPerMatch": 4.61,
-   "sources": {
-    "appearance": 9.8,
-    "goals": 1.53,
-    "assists": 0.53,
-    "cleanSheet": 5.04,
-    "defensive": 5.72
-   },
-   "evidence": {
-    "p60": 0.97,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.05,
-    "xa90": 0.04,
-    "dc90": 10.7,
-    "minutes": 540,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
-    "unbeaten": 6,
-    "winless": 1,
-    "cleanSheetChance": 0.26,
-    "cleanSheetRank": 4,
-    "defconHits": 4,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "popular",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 4.68,
-     "cleanSheet": 0.27
-    },
-    {
-     "round": 7,
-     "opponent": "CHE",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 4.88,
-     "cleanSheet": 0.3
-    },
-    {
-     "round": 8,
-     "opponent": "ARS",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 4.0,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 9,
-     "opponent": "NEW",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 4.46,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 10,
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 5.05,
-     "cleanSheet": 0.32
     }
    ]
   },
@@ -1096,6 +1014,88 @@
    ]
   },
   {
+   "id": 229,
+   "code": 17761,
+   "name": "Tarkowski",
+   "team": "EVE",
+   "teamCode": 11,
+   "position": "DEF",
+   "price": 6.2,
+   "ownership": 18.3,
+   "status": "a",
+   "news": "",
+   "xp": 22.99,
+   "xpPerMatch": 4.6,
+   "sources": {
+    "appearance": 9.8,
+    "goals": 1.54,
+    "assists": 0.54,
+    "cleanSheet": 4.97,
+    "defensive": 5.72
+   },
+   "evidence": {
+    "p60": 0.97,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.05,
+    "xa90": 0.04,
+    "dc90": 10.7,
+    "minutes": 540,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
+    "unbeaten": 6,
+    "winless": 1,
+    "cleanSheetChance": 0.26,
+    "cleanSheetRank": 4,
+    "defconHits": 4,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "popular",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "HUL",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 4.66,
+     "cleanSheet": 0.27
+    },
+    {
+     "round": 7,
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 4.87,
+     "cleanSheet": 0.29
+    },
+    {
+     "round": 8,
+     "opponent": "ARS",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 3.99,
+     "cleanSheet": 0.17
+    },
+    {
+     "round": 9,
+     "opponent": "NEW",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 4.45,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 10,
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 5.03,
+     "cleanSheet": 0.32
+    }
+   ]
+  },
+  {
    "id": 236,
    "code": 215413,
    "name": "Dewsbury-Hall",
@@ -1106,13 +1106,13 @@
    "ownership": 5.7,
    "status": "a",
    "news": "",
-   "xp": 22.29,
+   "xp": 22.32,
    "xpPerMatch": 4.46,
    "sources": {
     "appearance": 9.66,
-    "goals": 4.34,
-    "assists": 2.39,
-    "cleanSheet": 1.22,
+    "goals": 4.37,
+    "assists": 2.4,
+    "cleanSheet": 1.21,
     "defensive": 1.3
    },
    "evidence": {
@@ -1123,8 +1123,8 @@
     "xa90": 0.17,
     "dc90": 8.2,
     "minutes": 540,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
     "unbeaten": 6,
     "winless": 1,
     "cleanSheetChance": 0.26,
@@ -1149,7 +1149,7 @@
      "isHome": true,
      "difficulty": 4,
      "xp": 4.67,
-     "cleanSheet": 0.3
+     "cleanSheet": 0.29
     },
     {
      "round": 8,
@@ -1157,7 +1157,7 @@
      "isHome": false,
      "difficulty": 5,
      "xp": 3.97,
-     "cleanSheet": 0.18
+     "cleanSheet": 0.17
     },
     {
      "round": 9,
@@ -1188,11 +1188,11 @@
    "ownership": 44.6,
    "status": "a",
    "news": "",
-   "xp": 22.15,
+   "xp": 22.16,
    "xpPerMatch": 4.43,
    "sources": {
     "appearance": 9.8,
-    "goals": 6.2,
+    "goals": 6.21,
     "assists": 2.46,
     "cleanSheet": 1.04,
     "defensive": 0.53
@@ -1209,7 +1209,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 1,
     "defconMatches": 6,
@@ -1230,7 +1230,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.34,
+     "xp": 4.35,
      "cleanSheet": 0.2
     },
     {
@@ -1354,13 +1354,13 @@
    "ownership": 52.1,
    "status": "a",
    "news": "",
-   "xp": 21.58,
+   "xp": 21.6,
    "xpPerMatch": 4.32,
    "sources": {
     "appearance": 9.22,
-    "goals": 4.74,
+    "goals": 4.75,
     "assists": 0.89,
-    "cleanSheet": 6.01,
+    "cleanSheet": 6.02,
     "defensive": 0.44
    },
    "evidence": {
@@ -1404,7 +1404,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 4.41,
+     "xp": 4.43,
      "cleanSheet": 0.37
     },
     {
@@ -1518,13 +1518,13 @@
    "ownership": 10.8,
    "status": "a",
    "news": "",
-   "xp": 21.46,
+   "xp": 21.47,
    "xpPerMatch": 4.29,
    "sources": {
     "appearance": 9.74,
-    "goals": 1.44,
-    "assists": 2.49,
-    "cleanSheet": 1.68,
+    "goals": 1.45,
+    "assists": 2.5,
+    "cleanSheet": 1.69,
     "defensive": 3.27
    },
    "evidence": {
@@ -1571,7 +1571,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 4.32,
+     "xp": 4.33,
      "cleanSheet": 0.37
     },
     {
@@ -1603,12 +1603,12 @@
    "ownership": 8.6,
    "status": "a",
    "news": "",
-   "xp": 20.98,
-   "xpPerMatch": 4.2,
+   "xp": 21.05,
+   "xpPerMatch": 4.21,
    "sources": {
     "appearance": 9.3,
-    "goals": 9.58,
-    "assists": 0.31,
+    "goals": 9.64,
+    "assists": 0.32,
     "cleanSheet": 0.0,
     "defensive": 0.01
    },
@@ -1620,8 +1620,8 @@
     "xa90": 0.02,
     "dc90": 3.5,
     "minutes": 502,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
     "unbeaten": 6,
     "winless": 1,
     "cleanSheetChance": 0.26,
@@ -1639,7 +1639,7 @@
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 2,
-     "xp": 4.14,
+     "xp": 4.15,
      "cleanSheet": 0.27
     },
     {
@@ -1647,23 +1647,23 @@
      "opponent": "CHE",
      "isHome": true,
      "difficulty": 4,
-     "xp": 4.45,
-     "cleanSheet": 0.3
+     "xp": 4.47,
+     "cleanSheet": 0.29
     },
     {
      "round": 8,
      "opponent": "ARS",
      "isHome": false,
      "difficulty": 5,
-     "xp": 3.59,
-     "cleanSheet": 0.18
+     "xp": 3.6,
+     "cleanSheet": 0.17
     },
     {
      "round": 9,
      "opponent": "NEW",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.22,
+     "xp": 4.24,
      "cleanSheet": 0.23
     },
     {
@@ -1671,7 +1671,7 @@
      "opponent": "COV",
      "isHome": true,
      "difficulty": 2,
-     "xp": 4.58,
+     "xp": 4.6,
      "cleanSheet": 0.32
     }
    ]
@@ -1762,88 +1762,6 @@
    ]
   },
   {
-   "id": 115,
-   "code": 465730,
-   "name": "De Cuyper",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "DEF",
-   "price": 5.1,
-   "ownership": 34.5,
-   "status": "a",
-   "news": "",
-   "xp": 20.81,
-   "xpPerMatch": 4.16,
-   "sources": {
-    "appearance": 9.03,
-    "goals": 4.6,
-    "assists": 2.44,
-    "cleanSheet": 3.52,
-    "defensive": 0.17
-   },
-   "evidence": {
-    "p60": 0.83,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.2,
-    "xa90": 0.21,
-    "dc90": 3.9,
-    "minutes": 490,
-    "teamXg": 1.91,
-    "teamXgc": 1.41,
-    "unbeaten": 4,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 12,
-    "defconHits": 0,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "popular",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 4.09,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 7,
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 4.68,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 8,
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 4.02,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "MCI",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 3.64,
-     "cleanSheet": 0.15
-    },
-    {
-     "round": 10,
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 4.38,
-     "cleanSheet": 0.23
-    }
-   ]
-  },
-  {
    "id": 569,
    "code": 551466,
    "name": "Gonzalo",
@@ -1906,7 +1824,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 4.12,
+     "xp": 4.13,
      "cleanSheet": 0.26
     },
     {
@@ -1928,6 +1846,88 @@
    ]
   },
   {
+   "id": 115,
+   "code": 465730,
+   "name": "De Cuyper",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "DEF",
+   "price": 5.1,
+   "ownership": 34.6,
+   "status": "a",
+   "news": "",
+   "xp": 20.78,
+   "xpPerMatch": 4.16,
+   "sources": {
+    "appearance": 9.03,
+    "goals": 4.59,
+    "assists": 2.43,
+    "cleanSheet": 3.51,
+    "defensive": 0.17
+   },
+   "evidence": {
+    "p60": 0.83,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.2,
+    "xa90": 0.21,
+    "dc90": 3.9,
+    "minutes": 490,
+    "teamXg": 1.91,
+    "teamXgc": 1.41,
+    "unbeaten": 4,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 12,
+    "defconHits": 0,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "popular",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 4.09,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 7,
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 4.66,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 8,
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 4.02,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "MCI",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 3.64,
+     "cleanSheet": 0.15
+    },
+    {
+     "round": 10,
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 4.38,
+     "cleanSheet": 0.23
+    }
+   ]
+  },
+  {
    "id": 124,
    "code": 60307,
    "name": "Gro\u00df",
@@ -1938,7 +1938,7 @@
    "ownership": 38.7,
    "status": "a",
    "news": "",
-   "xp": 20.61,
+   "xp": 20.59,
    "xpPerMatch": 4.12,
    "sources": {
     "appearance": 9.3,
@@ -1984,7 +1984,7 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 4.44,
+     "xp": 4.43,
      "cleanSheet": 0.25
     },
     {
@@ -2024,11 +2024,11 @@
    "ownership": 5.3,
    "status": "a",
    "news": "",
-   "xp": 20.59,
+   "xp": 20.58,
    "xpPerMatch": 4.12,
    "sources": {
     "appearance": 9.39,
-    "goals": 5.39,
+    "goals": 5.38,
     "assists": 2.17,
     "cleanSheet": 0.88,
     "defensive": 0.58
@@ -2090,7 +2090,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.34,
+     "xp": 4.33,
      "cleanSheet": 0.21
     }
    ]
@@ -2106,8 +2106,8 @@
    "ownership": 8.2,
    "status": "a",
    "news": "",
-   "xp": 20.53,
-   "xpPerMatch": 4.11,
+   "xp": 20.52,
+   "xpPerMatch": 4.1,
    "sources": {
     "appearance": 9.41,
     "goals": 6.13,
@@ -2124,7 +2124,7 @@
     "dc90": 5.5,
     "minutes": 540,
     "teamXg": 1.37,
-    "teamXgc": 1.62,
+    "teamXgc": 1.63,
     "unbeaten": 0,
     "winless": 1,
     "cleanSheetChance": 0.22,
@@ -2156,7 +2156,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.18,
+     "xp": 4.17,
      "cleanSheet": 0.18
     },
     {
@@ -2164,7 +2164,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 4.08,
+     "xp": 4.09,
      "cleanSheet": 0.23
     },
     {
@@ -2342,88 +2342,6 @@
    ]
   },
   {
-   "id": 127,
-   "code": 514254,
-   "name": "Gomez",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "MID",
-   "price": 5.0,
-   "ownership": 3.6,
-   "status": "a",
-   "news": "",
-   "xp": 20.41,
-   "xpPerMatch": 4.08,
-   "sources": {
-    "appearance": 9.43,
-    "goals": 4.86,
-    "assists": 1.26,
-    "cleanSheet": 0.95,
-    "defensive": 2.64
-   },
-   "evidence": {
-    "p60": 0.9,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.23,
-    "xa90": 0.1,
-    "dc90": 9.9,
-    "minutes": 520,
-    "teamXg": 1.91,
-    "teamXgc": 1.41,
-    "unbeaten": 4,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 12,
-    "defconHits": 2,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 4.0,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 7,
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 4.4,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 8,
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 3.95,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "MCI",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 3.86,
-     "cleanSheet": 0.15
-    },
-    {
-     "round": 10,
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 4.2,
-     "cleanSheet": 0.23
-    }
-   ]
-  },
-  {
    "id": 566,
    "code": 483067,
    "name": "Silva",
@@ -2484,7 +2402,7 @@
      "opponent": "MUN",
      "isHome": false,
      "difficulty": 4,
-     "xp": 3.65,
+     "xp": 3.64,
      "cleanSheet": 0.18
     },
     {
@@ -2506,6 +2424,88 @@
    ]
   },
   {
+   "id": 127,
+   "code": 514254,
+   "name": "Gomez",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "MID",
+   "price": 5.0,
+   "ownership": 3.6,
+   "status": "a",
+   "news": "",
+   "xp": 20.4,
+   "xpPerMatch": 4.08,
+   "sources": {
+    "appearance": 9.43,
+    "goals": 4.85,
+    "assists": 1.26,
+    "cleanSheet": 0.95,
+    "defensive": 2.64
+   },
+   "evidence": {
+    "p60": 0.9,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.23,
+    "xa90": 0.1,
+    "dc90": 9.9,
+    "minutes": 520,
+    "teamXg": 1.91,
+    "teamXgc": 1.41,
+    "unbeaten": 4,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 12,
+    "defconHits": 2,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 4.0,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 7,
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 4.38,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 8,
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 3.95,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "MCI",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 3.86,
+     "cleanSheet": 0.15
+    },
+    {
+     "round": 10,
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 4.2,
+     "cleanSheet": 0.23
+    }
+   ]
+  },
+  {
    "id": 368,
    "code": 424876,
    "name": "Szoboszlai",
@@ -2516,12 +2516,12 @@
    "ownership": 28.6,
    "status": "d",
    "news": "Hamstring injury - 75% chance of playing",
-   "xp": 20.38,
-   "xpPerMatch": 4.08,
+   "xp": 20.37,
+   "xpPerMatch": 4.07,
    "sources": {
     "appearance": 9.23,
     "goals": 4.05,
-    "assists": 2.32,
+    "assists": 2.31,
     "cleanSheet": 0.85,
     "defensive": 1.79
    },
@@ -2586,7 +2586,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 4.26,
+     "xp": 4.25,
      "cleanSheet": 0.21
     }
    ]
@@ -2855,8 +2855,8 @@
    "xpPerMatch": 4.03,
    "sources": {
     "appearance": 9.21,
-    "goals": 2.29,
-    "assists": 0.82,
+    "goals": 2.28,
+    "assists": 0.81,
     "cleanSheet": 3.61,
     "defensive": 5.24
    },
@@ -2868,7 +2868,7 @@
     "xa90": 0.05,
     "dc90": 10.9,
     "minutes": 527,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -2885,7 +2885,7 @@
      "opponent": "NEW",
      "isHome": true,
      "difficulty": 3,
-     "xp": 4.19,
+     "xp": 4.18,
      "cleanSheet": 0.23
     },
     {
@@ -2893,7 +2893,7 @@
      "opponent": "TOT",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.94,
+     "xp": 3.93,
      "cleanSheet": 0.22
     },
     {
@@ -2917,7 +2917,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.79,
+     "xp": 3.81,
      "cleanSheet": 0.18
     }
    ]
@@ -3102,7 +3102,7 @@
    "sources": {
     "appearance": 9.76,
     "goals": 0.72,
-    "assists": 2.45,
+    "assists": 2.46,
     "cleanSheet": 1.12,
     "defensive": 3.89
    },
@@ -3179,7 +3179,7 @@
    "ownership": 1.8,
    "status": "a",
    "news": "",
-   "xp": 19.77,
+   "xp": 19.76,
    "xpPerMatch": 3.95,
    "sources": {
     "appearance": 9.04,
@@ -3237,7 +3237,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 4.12,
+     "xp": 4.11,
      "cleanSheet": 0.26
     },
     {
@@ -3261,13 +3261,13 @@
    "ownership": 2.2,
    "status": "a",
    "news": "",
-   "xp": 19.7,
-   "xpPerMatch": 3.94,
+   "xp": 19.67,
+   "xpPerMatch": 3.93,
    "sources": {
     "appearance": 9.78,
     "goals": 2.69,
     "assists": 0.38,
-    "cleanSheet": 4.26,
+    "cleanSheet": 4.24,
     "defensive": 3.82
    },
    "evidence": {
@@ -3279,7 +3279,7 @@
     "dc90": 8.9,
     "minutes": 540,
     "teamXg": 1.37,
-    "teamXgc": 1.62,
+    "teamXgc": 1.63,
     "unbeaten": 0,
     "winless": 1,
     "cleanSheetChance": 0.22,
@@ -3295,7 +3295,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 4.11,
+     "xp": 4.09,
      "cleanSheet": 0.25
     },
     {
@@ -3311,7 +3311,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.76,
+     "xp": 3.73,
      "cleanSheet": 0.18
     },
     {
@@ -3319,7 +3319,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.99,
+     "xp": 4.01,
      "cleanSheet": 0.23
     },
     {
@@ -3343,13 +3343,13 @@
    "ownership": 0.8,
    "status": "a",
    "news": "",
-   "xp": 19.59,
-   "xpPerMatch": 3.92,
+   "xp": 19.57,
+   "xpPerMatch": 3.91,
    "sources": {
     "appearance": 9.37,
     "goals": 1.63,
     "assists": 0.55,
-    "cleanSheet": 3.9,
+    "cleanSheet": 3.88,
     "defensive": 5.5
    },
    "evidence": {
@@ -3361,7 +3361,7 @@
     "dc90": 11.0,
     "minutes": 540,
     "teamXg": 1.37,
-    "teamXgc": 1.62,
+    "teamXgc": 1.63,
     "unbeaten": 0,
     "winless": 1,
     "cleanSheetChance": 0.22,
@@ -3377,7 +3377,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 4.07,
+     "xp": 4.06,
      "cleanSheet": 0.25
     },
     {
@@ -3393,7 +3393,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.74,
+     "xp": 3.72,
      "cleanSheet": 0.18
     },
     {
@@ -3401,7 +3401,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.97,
+     "xp": 3.99,
      "cleanSheet": 0.23
     },
     {
@@ -3409,8 +3409,90 @@
      "opponent": "FUL",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.76,
+     "xp": 3.75,
      "cleanSheet": 0.2
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "code": 184029,
+   "name": "\u00d8degaard",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "MID",
+   "price": 6.8,
+   "ownership": 19.9,
+   "status": "a",
+   "news": "",
+   "xp": 19.41,
+   "xpPerMatch": 3.88,
+   "sources": {
+    "appearance": 8.89,
+    "goals": 3.7,
+    "assists": 2.96,
+    "cleanSheet": 1.43,
+    "defensive": 0.28
+   },
+   "evidence": {
+    "p60": 0.81,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.19,
+    "xa90": 0.26,
+    "dc90": 6.3,
+    "minutes": 466,
+    "teamXg": 1.78,
+    "teamXgc": 0.81,
+    "unbeaten": 1,
+    "winless": 0,
+    "cleanSheetChance": 0.35,
+    "cleanSheetRank": 1,
+    "defconHits": 0,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "popular",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "LEE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.99,
+     "cleanSheet": 0.37
+    },
+    {
+     "round": 7,
+     "opponent": "NFO",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.73,
+     "cleanSheet": 0.29
+    },
+    {
+     "round": 8,
+     "opponent": "EVE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.93,
+     "cleanSheet": 0.37
+    },
+    {
+     "round": 9,
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 3.73,
+     "cleanSheet": 0.31
+    },
+    {
+     "round": 10,
+     "opponent": "HUL",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 4.02,
+     "cleanSheet": 0.42
     }
    ]
   },
@@ -3493,88 +3575,6 @@
      "difficulty": 2,
      "xp": 3.81,
      "cleanSheet": 0.22
-    }
-   ]
-  },
-  {
-   "id": 15,
-   "code": 184029,
-   "name": "\u00d8degaard",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "MID",
-   "price": 6.8,
-   "ownership": 19.9,
-   "status": "a",
-   "news": "",
-   "xp": 19.39,
-   "xpPerMatch": 3.88,
-   "sources": {
-    "appearance": 8.89,
-    "goals": 3.7,
-    "assists": 2.96,
-    "cleanSheet": 1.43,
-    "defensive": 0.28
-   },
-   "evidence": {
-    "p60": 0.81,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.19,
-    "xa90": 0.26,
-    "dc90": 6.3,
-    "minutes": 466,
-    "teamXg": 1.78,
-    "teamXgc": 0.81,
-    "unbeaten": 1,
-    "winless": 0,
-    "cleanSheetChance": 0.35,
-    "cleanSheetRank": 1,
-    "defconHits": 0,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "popular",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "LEE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.99,
-     "cleanSheet": 0.37
-    },
-    {
-     "round": 7,
-     "opponent": "NFO",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.73,
-     "cleanSheet": 0.29
-    },
-    {
-     "round": 8,
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.92,
-     "cleanSheet": 0.37
-    },
-    {
-     "round": 9,
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 3.73,
-     "cleanSheet": 0.31
-    },
-    {
-     "round": 10,
-     "opponent": "HUL",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 4.02,
-     "cleanSheet": 0.42
     }
    ]
   },
@@ -3671,13 +3671,13 @@
    "ownership": 0.2,
    "status": "a",
    "news": "",
-   "xp": 19.22,
-   "xpPerMatch": 3.84,
+   "xp": 19.23,
+   "xpPerMatch": 3.85,
    "sources": {
     "appearance": 9.24,
-    "goals": 1.16,
-    "assists": 1.83,
-    "cleanSheet": 1.11,
+    "goals": 1.17,
+    "assists": 1.84,
+    "cleanSheet": 1.1,
     "defensive": 4.72
    },
    "evidence": {
@@ -3688,8 +3688,8 @@
     "xa90": 0.14,
     "dc90": 12.1,
     "minutes": 418,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
     "unbeaten": 6,
     "winless": 1,
     "cleanSheetChance": 0.26,
@@ -3717,7 +3717,7 @@
      "isHome": true,
      "difficulty": 4,
      "xp": 3.95,
-     "cleanSheet": 0.3
+     "cleanSheet": 0.29
     },
     {
      "round": 8,
@@ -3725,7 +3725,7 @@
      "isHome": false,
      "difficulty": 5,
      "xp": 3.59,
-     "cleanSheet": 0.18
+     "cleanSheet": 0.17
     },
     {
      "round": 9,
@@ -3756,13 +3756,13 @@
    "ownership": 6.5,
    "status": "a",
    "news": "",
-   "xp": 18.72,
-   "xpPerMatch": 3.74,
+   "xp": 18.74,
+   "xpPerMatch": 3.75,
    "sources": {
     "appearance": 9.21,
     "goals": 1.49,
     "assists": 0.42,
-    "cleanSheet": 3.66,
+    "cleanSheet": 3.67,
     "defensive": 5.18
    },
    "evidence": {
@@ -3777,7 +3777,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 3,
     "defconMatches": 6,
@@ -3798,7 +3798,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.63,
+     "xp": 3.64,
      "cleanSheet": 0.2
     },
     {
@@ -3917,7 +3917,7 @@
    "teamCode": 43,
    "position": "MID",
    "price": 7.8,
-   "ownership": 30.8,
+   "ownership": 30.9,
    "status": "a",
    "news": "",
    "xp": 18.66,
@@ -4077,91 +4077,6 @@
    ]
   },
   {
-   "id": 449,
-   "code": 487838,
-   "name": "Hall",
-   "team": "NEW",
-   "teamCode": 4,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 20.9,
-   "status": "a",
-   "news": "",
-   "xp": 18.57,
-   "xpPerMatch": 3.71,
-   "sources": {
-    "appearance": 9.49,
-    "goals": 1.29,
-    "assists": 1.86,
-    "cleanSheet": 4.0,
-    "defensive": 2.54
-   },
-   "evidence": {
-    "p60": 0.91,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.04,
-    "xa90": 0.12,
-    "dc90": 7.8,
-    "minutes": 539,
-    "teamXg": 1.37,
-    "teamXgc": 1.62,
-    "unbeaten": 0,
-    "winless": 1,
-    "cleanSheetChance": 0.22,
-    "cleanSheetRank": 9,
-    "defconHits": 3,
-    "defconMatches": 6,
-    "setPieces": [
-     "free kicks",
-     "corners"
-    ]
-   },
-   "band": "popular",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "COV",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 3.87,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 7,
-     "opponent": "AVL",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.86,
-     "cleanSheet": 0.24
-    },
-    {
-     "round": 8,
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.55,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 9,
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.76,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 10,
-     "opponent": "FUL",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.53,
-     "cleanSheet": 0.2
-    }
-   ]
-  },
-  {
    "id": 45,
    "code": 122806,
    "name": "McGinn",
@@ -4176,7 +4091,7 @@
    "xpPerMatch": 3.71,
    "sources": {
     "appearance": 9.44,
-    "goals": 4.53,
+    "goals": 4.54,
     "assists": 1.77,
     "cleanSheet": 0.88,
     "defensive": 0.3
@@ -4216,7 +4131,7 @@
      "opponent": "NEW",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.69,
+     "xp": 3.7,
      "cleanSheet": 0.21
     },
     {
@@ -4246,6 +4161,91 @@
    ]
   },
   {
+   "id": 449,
+   "code": 487838,
+   "name": "Hall",
+   "team": "NEW",
+   "teamCode": 4,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 20.9,
+   "status": "a",
+   "news": "",
+   "xp": 18.54,
+   "xpPerMatch": 3.71,
+   "sources": {
+    "appearance": 9.49,
+    "goals": 1.29,
+    "assists": 1.86,
+    "cleanSheet": 3.99,
+    "defensive": 2.54
+   },
+   "evidence": {
+    "p60": 0.91,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.04,
+    "xa90": 0.12,
+    "dc90": 7.8,
+    "minutes": 539,
+    "teamXg": 1.37,
+    "teamXgc": 1.63,
+    "unbeaten": 0,
+    "winless": 1,
+    "cleanSheetChance": 0.22,
+    "cleanSheetRank": 9,
+    "defconHits": 3,
+    "defconMatches": 6,
+    "setPieces": [
+     "free kicks",
+     "corners"
+    ]
+   },
+   "band": "popular",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "COV",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 3.86,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 7,
+     "opponent": "AVL",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.85,
+     "cleanSheet": 0.24
+    },
+    {
+     "round": 8,
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.52,
+     "cleanSheet": 0.18
+    },
+    {
+     "round": 9,
+     "opponent": "EVE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.78,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 10,
+     "opponent": "FUL",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.53,
+     "cleanSheet": 0.2
+    }
+   ]
+  },
+  {
    "id": 532,
    "code": 223827,
    "name": "Ballard",
@@ -4256,7 +4256,7 @@
    "ownership": 1.7,
    "status": "i",
    "news": "Hamstring injury - Unknown return date",
-   "xp": 18.45,
+   "xp": 18.44,
    "xpPerMatch": 3.69,
    "sources": {
     "appearance": 8.57,
@@ -4314,7 +4314,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.84,
+     "xp": 3.83,
      "cleanSheet": 0.26
     },
     {
@@ -4338,13 +4338,13 @@
    "ownership": 15.9,
    "status": "a",
    "news": "",
-   "xp": 18.41,
+   "xp": 18.39,
    "xpPerMatch": 3.68,
    "sources": {
     "appearance": 9.8,
-    "goals": 2.17,
+    "goals": 2.16,
     "assists": 0.41,
-    "cleanSheet": 3.85,
+    "cleanSheet": 3.84,
     "defensive": 4.0
    },
    "evidence": {
@@ -4404,7 +4404,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.82,
+     "xp": 3.8,
      "cleanSheet": 0.21
     }
    ]
@@ -4420,13 +4420,13 @@
    "ownership": 0.7,
    "status": "a",
    "news": "",
-   "xp": 18.38,
-   "xpPerMatch": 3.68,
+   "xp": 18.37,
+   "xpPerMatch": 3.67,
    "sources": {
     "appearance": 9.6,
     "goals": 0.96,
-    "assists": 3.1,
-    "cleanSheet": 0.79,
+    "assists": 3.09,
+    "cleanSheet": 0.8,
     "defensive": 2.54
    },
    "evidence": {
@@ -4437,8 +4437,8 @@
     "xa90": 0.23,
     "dc90": 9.7,
     "minutes": 526,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
     "unbeaten": 2,
     "winless": 0,
     "cleanSheetChance": 0.17,
@@ -4479,7 +4479,7 @@
      "isHome": false,
      "difficulty": 3,
      "xp": 3.53,
-     "cleanSheet": 0.19
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
@@ -4502,13 +4502,13 @@
    "ownership": 43.8,
    "status": "a",
    "news": "",
-   "xp": 18.29,
+   "xp": 18.31,
    "xpPerMatch": 3.66,
    "sources": {
     "appearance": 9.8,
     "goals": 0.0,
     "assists": 0.02,
-    "cleanSheet": 6.83,
+    "cleanSheet": 6.84,
     "defensive": 0.0
    },
    "evidence": {
@@ -4552,7 +4552,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.74,
+     "xp": 3.75,
      "cleanSheet": 0.37
     },
     {
@@ -4584,7 +4584,7 @@
    "ownership": 0.7,
    "status": "a",
    "news": "",
-   "xp": 18.28,
+   "xp": 18.29,
    "xpPerMatch": 3.66,
    "sources": {
     "appearance": 9.47,
@@ -4673,7 +4673,7 @@
    "xpPerMatch": 3.63,
    "sources": {
     "appearance": 8.52,
-    "goals": 8.5,
+    "goals": 8.49,
     "assists": 0.77,
     "cleanSheet": 0.0,
     "defensive": 0.02
@@ -4687,7 +4687,7 @@
     "dc90": 4.2,
     "minutes": 518,
     "teamXg": 1.37,
-    "teamXgc": 1.62,
+    "teamXgc": 1.63,
     "unbeaten": 0,
     "winless": 1,
     "cleanSheetChance": 0.22,
@@ -4703,7 +4703,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.61,
+     "xp": 3.62,
      "cleanSheet": 0.25
     },
     {
@@ -4719,7 +4719,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.76,
+     "xp": 3.75,
      "cleanSheet": 0.18
     },
     {
@@ -4727,7 +4727,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.59,
+     "xp": 3.61,
      "cleanSheet": 0.23
     },
     {
@@ -4737,90 +4737,6 @@
      "difficulty": 3,
      "xp": 3.47,
      "cleanSheet": 0.2
-    }
-   ]
-  },
-  {
-   "id": 183,
-   "code": 480457,
-   "name": "Rudoni",
-   "team": "COV",
-   "teamCode": 9,
-   "position": "MID",
-   "price": 4.9,
-   "ownership": 0.1,
-   "status": "a",
-   "news": "",
-   "xp": 17.94,
-   "xpPerMatch": 3.59,
-   "sources": {
-    "appearance": 7.61,
-    "goals": 5.33,
-    "assists": 2.32,
-    "cleanSheet": 0.72,
-    "defensive": 1.01
-   },
-   "evidence": {
-    "p60": 0.69,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.27,
-    "xa90": 0.19,
-    "dc90": 8.3,
-    "minutes": 379,
-    "teamXg": 1.06,
-    "teamXgc": 1.74,
-    "unbeaten": 2,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 13,
-    "defconHits": 1,
-    "defconMatches": 6,
-    "setPieces": [
-     "free kicks"
-    ]
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "NEW",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.79,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 7,
-     "opponent": "TOT",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.27,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 8,
-     "opponent": "FUL",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.73,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 9,
-     "opponent": "SUN",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.72,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 10,
-     "opponent": "EVE",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.44,
-     "cleanSheet": 0.18
     }
    ]
   },
@@ -4835,12 +4751,12 @@
    "ownership": 1.8,
    "status": "a",
    "news": "",
-   "xp": 17.92,
-   "xpPerMatch": 3.58,
+   "xp": 17.93,
+   "xpPerMatch": 3.59,
    "sources": {
     "appearance": 9.0,
-    "goals": 6.3,
-    "assists": 0.69,
+    "goals": 6.31,
+    "assists": 0.7,
     "cleanSheet": 0.0,
     "defensive": 0.02
    },
@@ -4856,7 +4772,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
     "defconMatches": 6,
@@ -4871,7 +4787,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.62,
+     "xp": 3.63,
      "cleanSheet": 0.25
     },
     {
@@ -4905,6 +4821,90 @@
      "difficulty": 5,
      "xp": 3.14,
      "cleanSheet": 0.16
+    }
+   ]
+  },
+  {
+   "id": 183,
+   "code": 480457,
+   "name": "Rudoni",
+   "team": "COV",
+   "teamCode": 9,
+   "position": "MID",
+   "price": 4.9,
+   "ownership": 0.1,
+   "status": "a",
+   "news": "",
+   "xp": 17.92,
+   "xpPerMatch": 3.58,
+   "sources": {
+    "appearance": 7.61,
+    "goals": 5.32,
+    "assists": 2.31,
+    "cleanSheet": 0.72,
+    "defensive": 1.01
+   },
+   "evidence": {
+    "p60": 0.69,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.27,
+    "xa90": 0.19,
+    "dc90": 8.3,
+    "minutes": 379,
+    "teamXg": 1.07,
+    "teamXgc": 1.74,
+    "unbeaten": 2,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 13,
+    "defconHits": 1,
+    "defconMatches": 6,
+    "setPieces": [
+     "free kicks"
+    ]
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "NEW",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.79,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 7,
+     "opponent": "TOT",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.26,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 8,
+     "opponent": "FUL",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.72,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 9,
+     "opponent": "SUN",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.71,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 10,
+     "opponent": "EVE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.44,
+     "cleanSheet": 0.18
     }
    ]
   },
@@ -4991,40 +4991,40 @@
    ]
   },
   {
-   "id": 472,
-   "code": 575476,
-   "name": "Murillo",
-   "team": "NFO",
-   "teamCode": 17,
+   "id": 202,
+   "code": 427623,
+   "name": "Richards",
+   "team": "CRY",
+   "teamCode": 31,
    "position": "DEF",
-   "price": 5.5,
-   "ownership": 2.1,
+   "price": 4.9,
+   "ownership": 0.6,
    "status": "a",
    "news": "",
-   "xp": 17.7,
-   "xpPerMatch": 3.54,
+   "xp": 17.74,
+   "xpPerMatch": 3.55,
    "sources": {
-    "appearance": 9.48,
-    "goals": 1.75,
-    "assists": 0.5,
-    "cleanSheet": 3.55,
-    "defensive": 4.6
+    "appearance": 9.73,
+    "goals": 1.53,
+    "assists": 0.49,
+    "cleanSheet": 3.3,
+    "defensive": 5.22
    },
    "evidence": {
-    "p60": 0.91,
+    "p60": 0.96,
     "startedLast": true,
     "teamMatches": 6,
-    "xg90": 0.07,
+    "xg90": 0.05,
     "xa90": 0.04,
-    "dc90": 9.9,
-    "minutes": 539,
-    "teamXg": 1.64,
-    "teamXgc": 1.47,
-    "unbeaten": 0,
-    "winless": 2,
-    "cleanSheetChance": 0.2,
-    "cleanSheetRank": 18,
-    "defconHits": 5,
+    "dc90": 10.2,
+    "minutes": 540,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
+    "unbeaten": 2,
+    "winless": 0,
+    "cleanSheetChance": 0.17,
+    "cleanSheetRank": 20,
+    "defconHits": 4,
     "defconMatches": 6,
     "setPieces": []
    },
@@ -5032,43 +5032,43 @@
    "fixtures": [
     {
      "round": 6,
-     "opponent": "CRY",
-     "isHome": false,
+     "opponent": "NFO",
+     "isHome": true,
      "difficulty": 3,
-     "xp": 3.64,
-     "cleanSheet": 0.2
+     "xp": 3.56,
+     "cleanSheet": 0.17
     },
     {
      "round": 7,
-     "opponent": "ARS",
-     "isHome": true,
+     "opponent": "BHA",
+     "isHome": false,
      "difficulty": 4,
-     "xp": 3.5,
-     "cleanSheet": 0.21
+     "xp": 3.07,
+     "cleanSheet": 0.11
     },
     {
      "round": 8,
-     "opponent": "IPS",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 3.64,
-     "cleanSheet": 0.21
+     "opponent": "NEW",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.81,
+     "cleanSheet": 0.2
     },
     {
      "round": 9,
-     "opponent": "BRE",
+     "opponent": "TOT",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.47,
-     "cleanSheet": 0.18
+     "xp": 3.62,
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
-     "opponent": "MCI",
+     "opponent": "LIV",
      "isHome": true,
      "difficulty": 4,
-     "xp": 3.45,
-     "cleanSheet": 0.18
+     "xp": 3.68,
+     "cleanSheet": 0.19
     }
    ]
   },
@@ -5083,13 +5083,13 @@
    "ownership": 7.3,
    "status": "a",
    "news": "",
-   "xp": 17.69,
+   "xp": 17.7,
    "xpPerMatch": 3.54,
    "sources": {
     "appearance": 9.21,
     "goals": 1.23,
     "assists": 0.61,
-    "cleanSheet": 3.66,
+    "cleanSheet": 3.67,
     "defensive": 4.34
    },
    "evidence": {
@@ -5104,7 +5104,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 3,
     "defconMatches": 6,
@@ -5117,7 +5117,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.71,
+     "xp": 3.73,
      "cleanSheet": 0.25
     },
     {
@@ -5155,40 +5155,40 @@
    ]
   },
   {
-   "id": 202,
-   "code": 427623,
-   "name": "Richards",
-   "team": "CRY",
-   "teamCode": 31,
+   "id": 472,
+   "code": 575476,
+   "name": "Murillo",
+   "team": "NFO",
+   "teamCode": 17,
    "position": "DEF",
-   "price": 4.9,
-   "ownership": 0.6,
+   "price": 5.5,
+   "ownership": 2.1,
    "status": "a",
    "news": "",
    "xp": 17.68,
    "xpPerMatch": 3.54,
    "sources": {
-    "appearance": 9.73,
-    "goals": 1.54,
+    "appearance": 9.48,
+    "goals": 1.75,
     "assists": 0.5,
-    "cleanSheet": 3.26,
-    "defensive": 5.22
+    "cleanSheet": 3.54,
+    "defensive": 4.6
    },
    "evidence": {
-    "p60": 0.96,
+    "p60": 0.91,
     "startedLast": true,
     "teamMatches": 6,
-    "xg90": 0.05,
+    "xg90": 0.07,
     "xa90": 0.04,
-    "dc90": 10.2,
-    "minutes": 540,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
-    "unbeaten": 2,
-    "winless": 0,
-    "cleanSheetChance": 0.17,
-    "cleanSheetRank": 20,
-    "defconHits": 4,
+    "dc90": 9.9,
+    "minutes": 539,
+    "teamXg": 1.64,
+    "teamXgc": 1.47,
+    "unbeaten": 0,
+    "winless": 2,
+    "cleanSheetChance": 0.2,
+    "cleanSheetRank": 18,
+    "defconHits": 5,
     "defconMatches": 6,
     "setPieces": []
    },
@@ -5196,92 +5196,10 @@
    "fixtures": [
     {
      "round": 6,
-     "opponent": "NFO",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.55,
-     "cleanSheet": 0.17
-    },
-    {
-     "round": 7,
-     "opponent": "BHA",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 3.06,
-     "cleanSheet": 0.11
-    },
-    {
-     "round": 8,
-     "opponent": "NEW",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.8,
-     "cleanSheet": 0.2
-    },
-    {
-     "round": 9,
-     "opponent": "TOT",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.61,
-     "cleanSheet": 0.19
-    },
-    {
-     "round": 10,
-     "opponent": "LIV",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 3.66,
-     "cleanSheet": 0.19
-    }
-   ]
-  },
-  {
-   "id": 469,
-   "code": 215136,
-   "name": "N.Williams",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "DEF",
-   "price": 5.0,
-   "ownership": 6.9,
-   "status": "a",
-   "news": "",
-   "xp": 17.67,
-   "xpPerMatch": 3.53,
-   "sources": {
-    "appearance": 9.8,
-    "goals": 2.06,
-    "assists": 1.8,
-    "cleanSheet": 3.8,
-    "defensive": 1.29
-   },
-   "evidence": {
-    "p60": 0.97,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.07,
-    "xa90": 0.13,
-    "dc90": 6.2,
-    "minutes": 540,
-    "teamXg": 1.64,
-    "teamXgc": 1.47,
-    "unbeaten": 0,
-    "winless": 2,
-    "cleanSheetChance": 0.2,
-    "cleanSheetRank": 18,
-    "defconHits": 1,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "spicy",
-   "fixtures": [
-    {
-     "round": 6,
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.68,
+     "xp": 3.62,
      "cleanSheet": 0.2
     },
     {
@@ -5289,7 +5207,7 @@
      "opponent": "ARS",
      "isHome": true,
      "difficulty": 4,
-     "xp": 3.43,
+     "xp": 3.5,
      "cleanSheet": 0.21
     },
     {
@@ -5297,7 +5215,7 @@
      "opponent": "IPS",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.67,
+     "xp": 3.64,
      "cleanSheet": 0.21
     },
     {
@@ -5305,7 +5223,7 @@
      "opponent": "BRE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.45,
+     "xp": 3.47,
      "cleanSheet": 0.18
     },
     {
@@ -5313,7 +5231,7 @@
      "opponent": "MCI",
      "isHome": true,
      "difficulty": 4,
-     "xp": 3.44,
+     "xp": 3.45,
      "cleanSheet": 0.18
     }
    ]
@@ -5401,6 +5319,88 @@
    ]
   },
   {
+   "id": 469,
+   "code": 215136,
+   "name": "N.Williams",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "DEF",
+   "price": 5.0,
+   "ownership": 6.9,
+   "status": "a",
+   "news": "",
+   "xp": 17.65,
+   "xpPerMatch": 3.53,
+   "sources": {
+    "appearance": 9.8,
+    "goals": 2.06,
+    "assists": 1.79,
+    "cleanSheet": 3.79,
+    "defensive": 1.29
+   },
+   "evidence": {
+    "p60": 0.97,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.07,
+    "xa90": 0.13,
+    "dc90": 6.2,
+    "minutes": 540,
+    "teamXg": 1.64,
+    "teamXgc": 1.47,
+    "unbeaten": 0,
+    "winless": 2,
+    "cleanSheetChance": 0.2,
+    "cleanSheetRank": 18,
+    "defconHits": 1,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "spicy",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.66,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 7,
+     "opponent": "ARS",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.43,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 8,
+     "opponent": "IPS",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 3.67,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "BRE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.45,
+     "cleanSheet": 0.18
+    },
+    {
+     "round": 10,
+     "opponent": "MCI",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.44,
+     "cleanSheet": 0.18
+    }
+   ]
+  },
+  {
    "id": 26,
    "code": 219847,
    "name": "Havertz",
@@ -5411,11 +5411,11 @@
    "ownership": 6.6,
    "status": "a",
    "news": "",
-   "xp": 17.61,
+   "xp": 17.62,
    "xpPerMatch": 3.52,
    "sources": {
     "appearance": 8.47,
-    "goals": 6.45,
+    "goals": 6.46,
     "assists": 0.97,
     "cleanSheet": 0.0,
     "defensive": 0.01
@@ -5461,7 +5461,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.55,
+     "xp": 3.56,
      "cleanSheet": 0.37
     },
     {
@@ -5499,7 +5499,7 @@
     "appearance": 9.0,
     "goals": 4.84,
     "assists": 1.1,
-    "cleanSheet": 1.01,
+    "cleanSheet": 1.0,
     "defensive": 0.41
    },
    "evidence": {
@@ -5821,12 +5821,12 @@
    "ownership": 1.7,
    "status": "a",
    "news": "",
-   "xp": 17.04,
+   "xp": 17.03,
    "xpPerMatch": 3.41,
    "sources": {
     "appearance": 9.57,
     "goals": 1.49,
-    "assists": 2.03,
+    "assists": 2.02,
     "cleanSheet": 1.37,
     "defensive": 1.93
    },
@@ -5879,8 +5879,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 3.56,
-     "cleanSheet": 0.31
+     "xp": 3.55,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -6067,13 +6067,13 @@
    "ownership": 1.0,
    "status": "a",
    "news": "",
-   "xp": 16.81,
+   "xp": 16.8,
    "xpPerMatch": 3.36,
    "sources": {
     "appearance": 9.63,
-    "goals": 1.36,
+    "goals": 1.37,
     "assists": 0.22,
-    "cleanSheet": 4.56,
+    "cleanSheet": 4.55,
     "defensive": 1.96
    },
    "evidence": {
@@ -6117,7 +6117,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.46,
+     "xp": 3.45,
      "cleanSheet": 0.26
     },
     {
@@ -6221,88 +6221,6 @@
    ]
   },
   {
-   "id": 226,
-   "code": 111234,
-   "name": "Pickford",
-   "team": "EVE",
-   "teamCode": 11,
-   "position": "GKP",
-   "price": 5.5,
-   "ownership": 9.0,
-   "status": "a",
-   "news": "",
-   "xp": 16.72,
-   "xpPerMatch": 3.34,
-   "sources": {
-    "appearance": 9.8,
-    "goals": 0.0,
-    "assists": 0.07,
-    "cleanSheet": 5.04,
-    "defensive": 0.0
-   },
-   "evidence": {
-    "p60": 0.97,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.0,
-    "xa90": 0.0,
-    "dc90": 0.0,
-    "minutes": 540,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
-    "unbeaten": 6,
-    "winless": 1,
-    "cleanSheetChance": 0.26,
-    "cleanSheetRank": 4,
-    "defconHits": 0,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "spicy",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 3.42,
-     "cleanSheet": 0.27
-    },
-    {
-     "round": 7,
-     "opponent": "CHE",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 3.56,
-     "cleanSheet": 0.3
-    },
-    {
-     "round": 8,
-     "opponent": "ARS",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.85,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 9,
-     "opponent": "NEW",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.19,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 10,
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.7,
-     "cleanSheet": 0.32
-    }
-   ]
-  },
-  {
    "id": 305,
    "code": 455084,
    "name": "Davis",
@@ -6320,7 +6238,7 @@
     "goals": 4.55,
     "assists": 0.88,
     "cleanSheet": 3.05,
-    "defensive": 0.8
+    "defensive": 0.79
    },
    "evidence": {
     "p60": 0.86,
@@ -6477,12 +6395,12 @@
    "ownership": 1.4,
    "status": "a",
    "news": "",
-   "xp": 16.63,
+   "xp": 16.65,
    "xpPerMatch": 3.33,
    "sources": {
     "appearance": 8.75,
-    "goals": 3.46,
-    "assists": 2.5,
+    "goals": 3.47,
+    "assists": 2.51,
     "cleanSheet": 0.86,
     "defensive": 0.1
    },
@@ -6498,7 +6416,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
     "defconMatches": 6,
@@ -6519,7 +6437,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.26,
+     "xp": 3.27,
      "cleanSheet": 0.2
     },
     {
@@ -6549,6 +6467,88 @@
    ]
   },
   {
+   "id": 226,
+   "code": 111234,
+   "name": "Pickford",
+   "team": "EVE",
+   "teamCode": 11,
+   "position": "GKP",
+   "price": 5.5,
+   "ownership": 9.0,
+   "status": "a",
+   "news": "",
+   "xp": 16.62,
+   "xpPerMatch": 3.32,
+   "sources": {
+    "appearance": 9.8,
+    "goals": 0.0,
+    "assists": 0.07,
+    "cleanSheet": 4.97,
+    "defensive": 0.0
+   },
+   "evidence": {
+    "p60": 0.97,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.0,
+    "xa90": 0.0,
+    "dc90": 0.0,
+    "minutes": 540,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
+    "unbeaten": 6,
+    "winless": 1,
+    "cleanSheetChance": 0.26,
+    "cleanSheetRank": 4,
+    "defconHits": 0,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "spicy",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "HUL",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 3.4,
+     "cleanSheet": 0.27
+    },
+    {
+     "round": 7,
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.54,
+     "cleanSheet": 0.29
+    },
+    {
+     "round": 8,
+     "opponent": "ARS",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.84,
+     "cleanSheet": 0.17
+    },
+    {
+     "round": 9,
+     "opponent": "NEW",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.17,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 10,
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.68,
+     "cleanSheet": 0.32
+    }
+   ]
+  },
+  {
    "id": 367,
    "code": 243298,
    "name": "Gakpo",
@@ -6559,7 +6559,7 @@
    "ownership": 8.0,
    "status": "i",
    "news": "Ankle injury - Unknown return date",
-   "xp": 16.61,
+   "xp": 16.6,
    "xpPerMatch": 3.32,
    "sources": {
     "appearance": 7.8,
@@ -6625,7 +6625,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.52,
+     "xp": 3.5,
      "cleanSheet": 0.21
     }
    ]
@@ -6781,7 +6781,7 @@
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.47,
+     "xp": 3.46,
      "cleanSheet": 0.21
     },
     {
@@ -6805,11 +6805,11 @@
    "ownership": 14.9,
    "status": "i",
    "news": "Thigh injury - Unknown return date",
-   "xp": 16.43,
-   "xpPerMatch": 3.29,
+   "xp": 16.42,
+   "xpPerMatch": 3.28,
    "sources": {
     "appearance": 7.33,
-    "goals": 6.4,
+    "goals": 6.39,
     "assists": 0.13,
     "cleanSheet": 0.0,
     "defensive": 0.0
@@ -6871,8 +6871,90 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.47,
+     "xp": 3.46,
      "cleanSheet": 0.21
+    }
+   ]
+  },
+  {
+   "id": 204,
+   "code": 244723,
+   "name": "Mitchell",
+   "team": "CRY",
+   "teamCode": 31,
+   "position": "DEF",
+   "price": 4.5,
+   "ownership": 6.0,
+   "status": "a",
+   "news": "",
+   "xp": 16.4,
+   "xpPerMatch": 3.28,
+   "sources": {
+    "appearance": 9.8,
+    "goals": 2.34,
+    "assists": 0.87,
+    "cleanSheet": 3.35,
+    "defensive": 1.73
+   },
+   "evidence": {
+    "p60": 0.97,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.08,
+    "xa90": 0.06,
+    "dc90": 6.8,
+    "minutes": 509,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
+    "unbeaten": 2,
+    "winless": 0,
+    "cleanSheetChance": 0.17,
+    "cleanSheetRank": 20,
+    "defconHits": 1,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "spicy",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "NFO",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.31,
+     "cleanSheet": 0.17
+    },
+    {
+     "round": 7,
+     "opponent": "BHA",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 2.78,
+     "cleanSheet": 0.11
+    },
+    {
+     "round": 8,
+     "opponent": "NEW",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.58,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 9,
+     "opponent": "TOT",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.31,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 10,
+     "opponent": "LIV",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.42,
+     "cleanSheet": 0.19
     }
    ]
   },
@@ -6887,13 +6969,13 @@
    "ownership": 4.1,
    "status": "a",
    "news": "",
-   "xp": 16.35,
+   "xp": 16.34,
    "xpPerMatch": 3.27,
    "sources": {
     "appearance": 9.8,
     "goals": 0.0,
     "assists": 0.0,
-    "cleanSheet": 4.73,
+    "cleanSheet": 4.72,
     "defensive": 0.0
    },
    "evidence": {
@@ -6959,88 +7041,6 @@
    ]
   },
   {
-   "id": 204,
-   "code": 244723,
-   "name": "Mitchell",
-   "team": "CRY",
-   "teamCode": 31,
-   "position": "DEF",
-   "price": 4.5,
-   "ownership": 6.0,
-   "status": "a",
-   "news": "",
-   "xp": 16.34,
-   "xpPerMatch": 3.27,
-   "sources": {
-    "appearance": 9.8,
-    "goals": 2.35,
-    "assists": 0.87,
-    "cleanSheet": 3.31,
-    "defensive": 1.73
-   },
-   "evidence": {
-    "p60": 0.97,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.08,
-    "xa90": 0.06,
-    "dc90": 6.8,
-    "minutes": 509,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
-    "unbeaten": 2,
-    "winless": 0,
-    "cleanSheetChance": 0.17,
-    "cleanSheetRank": 20,
-    "defconHits": 1,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "spicy",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "NFO",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.3,
-     "cleanSheet": 0.17
-    },
-    {
-     "round": 7,
-     "opponent": "BHA",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 2.77,
-     "cleanSheet": 0.11
-    },
-    {
-     "round": 8,
-     "opponent": "NEW",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.57,
-     "cleanSheet": 0.2
-    },
-    {
-     "round": 9,
-     "opponent": "TOT",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.3,
-     "cleanSheet": 0.19
-    },
-    {
-     "round": 10,
-     "opponent": "LIV",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 3.41,
-     "cleanSheet": 0.19
-    }
-   ]
-  },
-  {
    "id": 503,
    "code": 491279,
    "name": "Van de Ven",
@@ -7051,13 +7051,13 @@
    "ownership": 3.7,
    "status": "a",
    "news": "",
-   "xp": 16.33,
-   "xpPerMatch": 3.27,
+   "xp": 16.3,
+   "xpPerMatch": 3.26,
    "sources": {
     "appearance": 8.05,
     "goals": 2.66,
     "assists": 0.15,
-    "cleanSheet": 4.34,
+    "cleanSheet": 4.33,
     "defensive": 1.14
    },
    "evidence": {
@@ -7109,8 +7109,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 3.42,
-     "cleanSheet": 0.31
+     "xp": 3.4,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -7133,13 +7133,13 @@
    "ownership": 13.8,
    "status": "a",
    "news": "",
-   "xp": 16.13,
+   "xp": 16.14,
    "xpPerMatch": 3.23,
    "sources": {
     "appearance": 9.18,
     "goals": 2.71,
     "assists": 0.45,
-    "cleanSheet": 3.63,
+    "cleanSheet": 3.64,
     "defensive": 1.33
    },
    "evidence": {
@@ -7154,7 +7154,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
     "defconMatches": 6,
@@ -7167,7 +7167,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.4,
+     "xp": 3.42,
      "cleanSheet": 0.25
     },
     {
@@ -7215,13 +7215,13 @@
    "ownership": 3.7,
    "status": "a",
    "news": "",
-   "xp": 16.12,
+   "xp": 16.1,
    "xpPerMatch": 3.22,
    "sources": {
     "appearance": 9.15,
     "goals": 1.48,
     "assists": 0.51,
-    "cleanSheet": 3.34,
+    "cleanSheet": 3.33,
     "defensive": 2.74
    },
    "evidence": {
@@ -7281,90 +7281,8 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.33,
+     "xp": 3.32,
      "cleanSheet": 0.21
-    }
-   ]
-  },
-  {
-   "id": 230,
-   "code": 480455,
-   "name": "Branthwaite",
-   "team": "EVE",
-   "teamCode": 11,
-   "position": "DEF",
-   "price": 5.5,
-   "ownership": 2.6,
-   "status": "a",
-   "news": "",
-   "xp": 16.08,
-   "xpPerMatch": 3.22,
-   "sources": {
-    "appearance": 8.75,
-    "goals": 1.0,
-    "assists": 0.14,
-    "cleanSheet": 4.15,
-    "defensive": 3.85
-   },
-   "evidence": {
-    "p60": 0.8,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.04,
-    "xa90": 0.01,
-    "dc90": 9.6,
-    "minutes": 540,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
-    "unbeaten": 6,
-    "winless": 1,
-    "cleanSheetChance": 0.26,
-    "cleanSheetRank": 4,
-    "defconHits": 4,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 3.27,
-     "cleanSheet": 0.27
-    },
-    {
-     "round": 7,
-     "opponent": "CHE",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 3.42,
-     "cleanSheet": 0.3
-    },
-    {
-     "round": 8,
-     "opponent": "ARS",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.75,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 9,
-     "opponent": "NEW",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.09,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 10,
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.55,
-     "cleanSheet": 0.32
     }
    ]
   },
@@ -7451,6 +7369,88 @@
    ]
   },
   {
+   "id": 230,
+   "code": 480455,
+   "name": "Branthwaite",
+   "team": "EVE",
+   "teamCode": 11,
+   "position": "DEF",
+   "price": 5.5,
+   "ownership": 2.6,
+   "status": "a",
+   "news": "",
+   "xp": 16.01,
+   "xpPerMatch": 3.2,
+   "sources": {
+    "appearance": 8.75,
+    "goals": 1.01,
+    "assists": 0.14,
+    "cleanSheet": 4.1,
+    "defensive": 3.85
+   },
+   "evidence": {
+    "p60": 0.8,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.04,
+    "xa90": 0.01,
+    "dc90": 9.6,
+    "minutes": 540,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
+    "unbeaten": 6,
+    "winless": 1,
+    "cleanSheetChance": 0.26,
+    "cleanSheetRank": 4,
+    "defconHits": 4,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "HUL",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 3.26,
+     "cleanSheet": 0.27
+    },
+    {
+     "round": 7,
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.41,
+     "cleanSheet": 0.29
+    },
+    {
+     "round": 8,
+     "opponent": "ARS",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.73,
+     "cleanSheet": 0.17
+    },
+    {
+     "round": 9,
+     "opponent": "NEW",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.08,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 10,
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.53,
+     "cleanSheet": 0.32
+    }
+   ]
+  },
+  {
    "id": 214,
    "code": 209400,
    "name": "Kamada",
@@ -7461,13 +7461,13 @@
    "ownership": 0.6,
    "status": "a",
    "news": "",
-   "xp": 16.0,
+   "xp": 15.99,
    "xpPerMatch": 3.2,
    "sources": {
     "appearance": 9.37,
-    "goals": 2.23,
-    "assists": 1.56,
-    "cleanSheet": 0.75,
+    "goals": 2.22,
+    "assists": 1.55,
+    "cleanSheet": 0.76,
     "defensive": 1.89
    },
    "evidence": {
@@ -7478,8 +7478,8 @@
     "xa90": 0.12,
     "dc90": 9.1,
     "minutes": 530,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
     "unbeaten": 2,
     "winless": 0,
     "cleanSheetChance": 0.17,
@@ -7520,7 +7520,7 @@
      "isHome": false,
      "difficulty": 3,
      "xp": 3.07,
-     "cleanSheet": 0.19
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
@@ -7543,11 +7543,11 @@
    "ownership": 0.9,
    "status": "a",
    "news": "",
-   "xp": 15.95,
+   "xp": 15.94,
    "xpPerMatch": 3.19,
    "sources": {
     "appearance": 9.23,
-    "goals": 2.31,
+    "goals": 2.3,
     "assists": 1.11,
     "cleanSheet": 3.62,
     "defensive": 0.7
@@ -7560,7 +7560,7 @@
     "xa90": 0.07,
     "dc90": 5.4,
     "minutes": 534,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -7577,7 +7577,7 @@
      "opponent": "NEW",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.36,
+     "xp": 3.35,
      "cleanSheet": 0.23
     },
     {
@@ -7593,7 +7593,7 @@
      "opponent": "FUL",
      "isHome": true,
      "difficulty": 2,
-     "xp": 3.31,
+     "xp": 3.3,
      "cleanSheet": 0.22
     },
     {
@@ -7601,7 +7601,7 @@
      "opponent": "SUN",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.26,
+     "xp": 3.25,
      "cleanSheet": 0.21
     },
     {
@@ -7609,7 +7609,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.95,
+     "xp": 2.96,
      "cleanSheet": 0.18
     }
    ]
@@ -7625,13 +7625,13 @@
    "ownership": 4.5,
    "status": "a",
    "news": "",
-   "xp": 15.87,
+   "xp": 15.86,
    "xpPerMatch": 3.17,
    "sources": {
     "appearance": 8.19,
-    "goals": 2.08,
+    "goals": 2.07,
     "assists": 0.37,
-    "cleanSheet": 3.16,
+    "cleanSheet": 3.15,
     "defensive": 3.14
    },
    "evidence": {
@@ -7667,7 +7667,7 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 3.47,
+     "xp": 3.45,
      "cleanSheet": 0.25
     },
     {
@@ -7707,11 +7707,11 @@
    "ownership": 0.3,
    "status": "a",
    "news": "",
-   "xp": 15.77,
-   "xpPerMatch": 3.15,
+   "xp": 15.78,
+   "xpPerMatch": 3.16,
    "sources": {
     "appearance": 8.41,
-    "goals": 3.39,
+    "goals": 3.4,
     "assists": 2.63,
     "cleanSheet": 0.93,
     "defensive": 0.41
@@ -7871,12 +7871,12 @@
    "ownership": 5.0,
    "status": "a",
    "news": "",
-   "xp": 15.74,
+   "xp": 15.75,
    "xpPerMatch": 3.15,
    "sources": {
     "appearance": 9.06,
     "goals": 2.37,
-    "assists": 1.72,
+    "assists": 1.73,
     "cleanSheet": 0.89,
     "defensive": 0.63
    },
@@ -7892,7 +7892,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
     "defconMatches": 6,
@@ -7907,7 +7907,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.19,
+     "xp": 3.2,
      "cleanSheet": 0.25
     },
     {
@@ -8027,6 +8027,88 @@
    ]
   },
   {
+   "id": 588,
+   "code": 570794,
+   "name": "Khalaili",
+   "team": "CRY",
+   "teamCode": 31,
+   "position": "DEF",
+   "price": 5.0,
+   "ownership": 0.3,
+   "status": "a",
+   "news": "",
+   "xp": 15.7,
+   "xpPerMatch": 3.14,
+   "sources": {
+    "appearance": 8.18,
+    "goals": 3.14,
+    "assists": 0.85,
+    "cleanSheet": 2.57,
+    "defensive": 2.72
+   },
+   "evidence": {
+    "p60": 0.74,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.14,
+    "xa90": 0.08,
+    "dc90": 8.6,
+    "minutes": 469,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
+    "unbeaten": 2,
+    "winless": 0,
+    "cleanSheetChance": 0.17,
+    "cleanSheetRank": 20,
+    "defconHits": 2,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "NFO",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.19,
+     "cleanSheet": 0.17
+    },
+    {
+     "round": 7,
+     "opponent": "BHA",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 2.73,
+     "cleanSheet": 0.11
+    },
+    {
+     "round": 8,
+     "opponent": "NEW",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.41,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 9,
+     "opponent": "TOT",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.1,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 10,
+     "opponent": "LIV",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.27,
+     "cleanSheet": 0.19
+    }
+   ]
+  },
+  {
    "id": 82,
    "code": 200720,
    "name": "Kelleher",
@@ -8105,88 +8187,6 @@
      "difficulty": 4,
      "xp": 2.72,
      "cleanSheet": 0.14
-    }
-   ]
-  },
-  {
-   "id": 588,
-   "code": 570794,
-   "name": "Khalaili",
-   "team": "CRY",
-   "teamCode": 31,
-   "position": "DEF",
-   "price": 5.0,
-   "ownership": 0.3,
-   "status": "a",
-   "news": "",
-   "xp": 15.67,
-   "xpPerMatch": 3.13,
-   "sources": {
-    "appearance": 8.18,
-    "goals": 3.16,
-    "assists": 0.85,
-    "cleanSheet": 2.54,
-    "defensive": 2.72
-   },
-   "evidence": {
-    "p60": 0.74,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.14,
-    "xa90": 0.08,
-    "dc90": 8.6,
-    "minutes": 469,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
-    "unbeaten": 2,
-    "winless": 0,
-    "cleanSheetChance": 0.17,
-    "cleanSheetRank": 20,
-    "defconHits": 2,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "NFO",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.18,
-     "cleanSheet": 0.17
-    },
-    {
-     "round": 7,
-     "opponent": "BHA",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 2.73,
-     "cleanSheet": 0.11
-    },
-    {
-     "round": 8,
-     "opponent": "NEW",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.41,
-     "cleanSheet": 0.2
-    },
-    {
-     "round": 9,
-     "opponent": "TOT",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.09,
-     "cleanSheet": 0.19
-    },
-    {
-     "round": 10,
-     "opponent": "LIV",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 3.26,
-     "cleanSheet": 0.19
     }
    ]
   },
@@ -8283,13 +8283,13 @@
    "ownership": 0.2,
    "status": "a",
    "news": "",
-   "xp": 15.54,
-   "xpPerMatch": 3.11,
+   "xp": 15.59,
+   "xpPerMatch": 3.12,
    "sources": {
     "appearance": 7.97,
     "goals": 1.41,
     "assists": 0.26,
-    "cleanSheet": 2.46,
+    "cleanSheet": 2.49,
     "defensive": 4.1
    },
    "evidence": {
@@ -8300,8 +8300,8 @@
     "xa90": 0.02,
     "dc90": 10.4,
     "minutes": 450,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
     "unbeaten": 2,
     "winless": 0,
     "cleanSheetChance": 0.17,
@@ -8317,7 +8317,7 @@
      "opponent": "NFO",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.12,
+     "xp": 3.13,
      "cleanSheet": 0.17
     },
     {
@@ -8333,7 +8333,7 @@
      "opponent": "NEW",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.31,
+     "xp": 3.32,
      "cleanSheet": 0.2
     },
     {
@@ -8341,8 +8341,8 @@
      "opponent": "TOT",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.16,
-     "cleanSheet": 0.19
+     "xp": 3.17,
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
@@ -8439,6 +8439,88 @@
    ]
   },
   {
+   "id": 572,
+   "code": 473284,
+   "name": "Tzolakis",
+   "team": "HUL",
+   "teamCode": 88,
+   "position": "GKP",
+   "price": 4.7,
+   "ownership": 13.5,
+   "status": "a",
+   "news": "",
+   "xp": 15.38,
+   "xpPerMatch": 3.08,
+   "sources": {
+    "appearance": 9.13,
+    "goals": 0.0,
+    "assists": 0.02,
+    "cleanSheet": 3.61,
+    "defensive": 0.0
+   },
+   "evidence": {
+    "p60": 0.84,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.0,
+    "xa90": 0.0,
+    "dc90": 0.0,
+    "minutes": 540,
+    "teamXg": 1.11,
+    "teamXgc": 1.52,
+    "unbeaten": 1,
+    "winless": 4,
+    "cleanSheetChance": 0.22,
+    "cleanSheetRank": 10,
+    "defconHits": 0,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "popular",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "EVE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.25,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 7,
+     "opponent": "FUL",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.06,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 8,
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.08,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 9,
+     "opponent": "IPS",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.2,
+     "cleanSheet": 0.24
+    },
+    {
+     "round": 10,
+     "opponent": "ARS",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.79,
+     "cleanSheet": 0.16
+    }
+   ]
+  },
+  {
    "id": 86,
    "code": 249231,
    "name": "Lewis-Potter",
@@ -8523,88 +8605,6 @@
    ]
   },
   {
-   "id": 572,
-   "code": 473284,
-   "name": "Tzolakis",
-   "team": "HUL",
-   "teamCode": 88,
-   "position": "GKP",
-   "price": 4.7,
-   "ownership": 13.5,
-   "status": "a",
-   "news": "",
-   "xp": 15.36,
-   "xpPerMatch": 3.07,
-   "sources": {
-    "appearance": 9.13,
-    "goals": 0.0,
-    "assists": 0.02,
-    "cleanSheet": 3.6,
-    "defensive": 0.0
-   },
-   "evidence": {
-    "p60": 0.84,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.0,
-    "xa90": 0.0,
-    "dc90": 0.0,
-    "minutes": 540,
-    "teamXg": 1.11,
-    "teamXgc": 1.52,
-    "unbeaten": 1,
-    "winless": 4,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 10,
-    "defconHits": 0,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "popular",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.23,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 7,
-     "opponent": "FUL",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.06,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 8,
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.08,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 9,
-     "opponent": "IPS",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.2,
-     "cleanSheet": 0.24
-    },
-    {
-     "round": 10,
-     "opponent": "ARS",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.79,
-     "cleanSheet": 0.16
-    }
-   ]
-  },
-  {
    "id": 529,
    "code": 498016,
    "name": "Roefs",
@@ -8615,13 +8615,13 @@
    "ownership": 2.3,
    "status": "a",
    "news": "",
-   "xp": 15.36,
+   "xp": 15.35,
    "xpPerMatch": 3.07,
    "sources": {
     "appearance": 9.8,
     "goals": 0.0,
     "assists": 0.04,
-    "cleanSheet": 4.51,
+    "cleanSheet": 4.5,
     "defensive": 0.0
    },
    "evidence": {
@@ -8673,7 +8673,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.25,
+     "xp": 3.24,
      "cleanSheet": 0.26
     },
     {
@@ -8697,13 +8697,13 @@
    "ownership": 1.4,
    "status": "d",
    "news": "Ankle injury - 75% chance of playing",
-   "xp": 15.31,
+   "xp": 15.3,
    "xpPerMatch": 3.06,
    "sources": {
     "appearance": 7.98,
     "goals": 1.45,
     "assists": 1.0,
-    "cleanSheet": 3.53,
+    "cleanSheet": 3.52,
     "defensive": 1.88
    },
    "evidence": {
@@ -8747,7 +8747,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.13,
+     "xp": 3.12,
      "cleanSheet": 0.26
     },
     {
@@ -8765,88 +8765,6 @@
      "difficulty": 3,
      "xp": 3.14,
      "cleanSheet": 0.25
-    }
-   ]
-  },
-  {
-   "id": 233,
-   "code": 224967,
-   "name": "Mykolenko",
-   "team": "EVE",
-   "teamCode": 11,
-   "position": "DEF",
-   "price": 4.6,
-   "ownership": 3.3,
-   "status": "d",
-   "news": "Leg injury - 75% chance of playing",
-   "xp": 15.3,
-   "xpPerMatch": 3.06,
-   "sources": {
-    "appearance": 9.16,
-    "goals": 0.21,
-    "assists": 0.74,
-    "cleanSheet": 4.37,
-    "defensive": 1.94
-   },
-   "evidence": {
-    "p60": 0.84,
-    "startedLast": false,
-    "teamMatches": 6,
-    "xg90": 0.01,
-    "xa90": 0.06,
-    "dc90": 7.3,
-    "minutes": 450,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
-    "unbeaten": 6,
-    "winless": 1,
-    "cleanSheetChance": 0.26,
-    "cleanSheetRank": 4,
-    "defconHits": 2,
-    "defconMatches": 5,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 3.12,
-     "cleanSheet": 0.27
-    },
-    {
-     "round": 7,
-     "opponent": "CHE",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 3.27,
-     "cleanSheet": 0.3
-    },
-    {
-     "round": 8,
-     "opponent": "ARS",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.58,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 9,
-     "opponent": "NEW",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.93,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 10,
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.41,
-     "cleanSheet": 0.32
     }
    ]
   },
@@ -9015,6 +8933,88 @@
    ]
   },
   {
+   "id": 233,
+   "code": 224967,
+   "name": "Mykolenko",
+   "team": "EVE",
+   "teamCode": 11,
+   "position": "DEF",
+   "price": 4.6,
+   "ownership": 3.3,
+   "status": "d",
+   "news": "Leg injury - 75% chance of playing",
+   "xp": 15.22,
+   "xpPerMatch": 3.04,
+   "sources": {
+    "appearance": 9.16,
+    "goals": 0.21,
+    "assists": 0.75,
+    "cleanSheet": 4.31,
+    "defensive": 1.94
+   },
+   "evidence": {
+    "p60": 0.84,
+    "startedLast": false,
+    "teamMatches": 6,
+    "xg90": 0.01,
+    "xa90": 0.06,
+    "dc90": 7.3,
+    "minutes": 450,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
+    "unbeaten": 6,
+    "winless": 1,
+    "cleanSheetChance": 0.26,
+    "cleanSheetRank": 4,
+    "defconHits": 2,
+    "defconMatches": 5,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "HUL",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 3.1,
+     "cleanSheet": 0.27
+    },
+    {
+     "round": 7,
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 3.25,
+     "cleanSheet": 0.29
+    },
+    {
+     "round": 8,
+     "opponent": "ARS",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.57,
+     "cleanSheet": 0.17
+    },
+    {
+     "round": 9,
+     "opponent": "NEW",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.91,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 10,
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.39,
+     "cleanSheet": 0.32
+    }
+   ]
+  },
+  {
    "id": 184,
    "code": 168144,
    "name": "Grimes",
@@ -9025,12 +9025,12 @@
    "ownership": 0.1,
    "status": "a",
    "news": "",
-   "xp": 15.21,
+   "xp": 15.2,
    "xpPerMatch": 3.04,
    "sources": {
     "appearance": 9.13,
-    "goals": 2.2,
-    "assists": 1.14,
+    "goals": 2.19,
+    "assists": 1.13,
     "cleanSheet": 0.89,
     "defensive": 0.8
    },
@@ -9042,7 +9042,7 @@
     "xa90": 0.08,
     "dc90": 7.6,
     "minutes": 525,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -9069,7 +9069,7 @@
      "opponent": "TOT",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.91,
+     "xp": 2.9,
      "cleanSheet": 0.22
     },
     {
@@ -9109,11 +9109,11 @@
    "ownership": 8.6,
    "status": "a",
    "news": "",
-   "xp": 15.19,
+   "xp": 15.18,
    "xpPerMatch": 3.04,
    "sources": {
     "appearance": 6.26,
-    "goals": 4.77,
+    "goals": 4.76,
     "assists": 0.74,
     "cleanSheet": 0.0,
     "defensive": 1.36
@@ -9151,7 +9151,7 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 3.29,
+     "xp": 3.28,
      "cleanSheet": 0.25
     },
     {
@@ -9181,88 +9181,6 @@
    ]
   },
   {
-   "id": 109,
-   "code": 489639,
-   "name": "Verbruggen",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "GKP",
-   "price": 4.5,
-   "ownership": 21.7,
-   "status": "a",
-   "news": "",
-   "xp": 15.18,
-   "xpPerMatch": 3.04,
-   "sources": {
-    "appearance": 9.8,
-    "goals": 0.0,
-    "assists": 0.21,
-    "cleanSheet": 4.12,
-    "defensive": 0.0
-   },
-   "evidence": {
-    "p60": 0.97,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.0,
-    "xa90": 0.01,
-    "dc90": 0.0,
-    "minutes": 540,
-    "teamXg": 1.91,
-    "teamXgc": 1.41,
-    "unbeaten": 4,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 12,
-    "defconHits": 0,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "popular",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 3.07,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 7,
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.28,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 8,
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 3.04,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "MCI",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.64,
-     "cleanSheet": 0.15
-    },
-    {
-     "round": 10,
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 3.15,
-     "cleanSheet": 0.23
-    }
-   ]
-  },
-  {
    "id": 258,
    "code": 166477,
    "name": "Castagne",
@@ -9273,7 +9191,7 @@
    "ownership": 1.2,
    "status": "a",
    "news": "",
-   "xp": 15.17,
+   "xp": 15.16,
    "xpPerMatch": 3.03,
    "sources": {
     "appearance": 8.14,
@@ -9341,6 +9259,88 @@
      "difficulty": 3,
      "xp": 3.12,
      "cleanSheet": 0.25
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "code": 489639,
+   "name": "Verbruggen",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "GKP",
+   "price": 4.5,
+   "ownership": 21.8,
+   "status": "a",
+   "news": "",
+   "xp": 15.16,
+   "xpPerMatch": 3.03,
+   "sources": {
+    "appearance": 9.8,
+    "goals": 0.0,
+    "assists": 0.2,
+    "cleanSheet": 4.11,
+    "defensive": 0.0
+   },
+   "evidence": {
+    "p60": 0.97,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.0,
+    "xa90": 0.01,
+    "dc90": 0.0,
+    "minutes": 540,
+    "teamXg": 1.91,
+    "teamXgc": 1.41,
+    "unbeaten": 4,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 12,
+    "defconHits": 0,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "popular",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 3.07,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 7,
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.26,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 8,
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 3.04,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "MCI",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.64,
+     "cleanSheet": 0.15
+    },
+    {
+     "round": 10,
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 3.15,
+     "cleanSheet": 0.23
     }
    ]
   },
@@ -9519,11 +9519,11 @@
    "ownership": 0.1,
    "status": "a",
    "news": "",
-   "xp": 14.99,
+   "xp": 14.98,
    "xpPerMatch": 3.0,
    "sources": {
     "appearance": 7.91,
-    "goals": 2.02,
+    "goals": 2.01,
     "assists": 0.99,
     "cleanSheet": 0.7,
     "defensive": 2.42
@@ -9553,7 +9553,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.08,
+     "xp": 3.07,
      "cleanSheet": 0.2
     },
     {
@@ -9601,13 +9601,13 @@
    "ownership": 4.7,
    "status": "a",
    "news": "",
-   "xp": 14.96,
-   "xpPerMatch": 2.99,
+   "xp": 14.98,
+   "xpPerMatch": 3.0,
    "sources": {
     "appearance": 9.07,
     "goals": 0.0,
     "assists": 0.03,
-    "cleanSheet": 3.57,
+    "cleanSheet": 3.58,
     "defensive": 0.0
    },
    "evidence": {
@@ -9622,7 +9622,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
     "defconMatches": 5,
@@ -9643,7 +9643,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.89,
+     "xp": 2.91,
      "cleanSheet": 0.2
     },
     {
@@ -9683,12 +9683,12 @@
    "ownership": 0.3,
    "status": "a",
    "news": "",
-   "xp": 14.86,
+   "xp": 14.84,
    "xpPerMatch": 2.97,
    "sources": {
     "appearance": 7.41,
-    "goals": 3.25,
-    "assists": 2.28,
+    "goals": 3.23,
+    "assists": 2.27,
     "cleanSheet": 0.57,
     "defensive": 0.55
    },
@@ -9700,8 +9700,8 @@
     "xa90": 0.23,
     "dc90": 7.4,
     "minutes": 389,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
     "unbeaten": 2,
     "winless": 0,
     "cleanSheetChance": 0.17,
@@ -9745,7 +9745,7 @@
      "isHome": false,
      "difficulty": 3,
      "xp": 2.76,
-     "cleanSheet": 0.19
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
@@ -9932,13 +9932,13 @@
    "ownership": 4.3,
    "status": "a",
    "news": "",
-   "xp": 14.69,
-   "xpPerMatch": 2.94,
+   "xp": 14.67,
+   "xpPerMatch": 2.93,
    "sources": {
     "appearance": 9.56,
     "goals": 0.0,
     "assists": 0.01,
-    "cleanSheet": 3.65,
+    "cleanSheet": 3.64,
     "defensive": 0.0
    },
    "evidence": {
@@ -9998,7 +9998,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 3.0,
+     "xp": 2.98,
      "cleanSheet": 0.21
     }
    ]
@@ -10014,12 +10014,12 @@
    "ownership": 7.0,
    "status": "a",
    "news": "",
-   "xp": 14.58,
+   "xp": 14.59,
    "xpPerMatch": 2.92,
    "sources": {
     "appearance": 6.99,
     "goals": 3.14,
-    "assists": 1.27,
+    "assists": 1.28,
     "cleanSheet": 0.67,
     "defensive": 1.37
    },
@@ -10035,7 +10035,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 1,
     "defconMatches": 6,
@@ -10048,7 +10048,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.96,
+     "xp": 2.97,
      "cleanSheet": 0.25
     },
     {
@@ -10178,13 +10178,13 @@
    "ownership": 17.3,
    "status": "a",
    "news": "",
-   "xp": 14.49,
+   "xp": 14.5,
    "xpPerMatch": 2.9,
    "sources": {
     "appearance": 8.02,
-    "goals": 0.9,
+    "goals": 0.91,
     "assists": 0.14,
-    "cleanSheet": 5.12,
+    "cleanSheet": 5.13,
     "defensive": 1.16
    },
    "evidence": {
@@ -10228,7 +10228,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.96,
+     "xp": 2.97,
      "cleanSheet": 0.37
     },
     {
@@ -10260,13 +10260,13 @@
    "ownership": 1.5,
    "status": "a",
    "news": "",
-   "xp": 14.4,
+   "xp": 14.38,
    "xpPerMatch": 2.88,
    "sources": {
     "appearance": 9.13,
     "goals": 0.0,
     "assists": 0.02,
-    "cleanSheet": 3.69,
+    "cleanSheet": 3.68,
     "defensive": 0.0
    },
    "evidence": {
@@ -10278,7 +10278,7 @@
     "dc90": 0.0,
     "minutes": 540,
     "teamXg": 1.37,
-    "teamXgc": 1.62,
+    "teamXgc": 1.63,
     "unbeaten": 0,
     "winless": 1,
     "cleanSheetChance": 0.22,
@@ -10294,7 +10294,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 3.03,
+     "xp": 3.02,
      "cleanSheet": 0.25
     },
     {
@@ -10302,7 +10302,7 @@
      "opponent": "AVL",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.99,
+     "xp": 2.98,
      "cleanSheet": 0.24
     },
     {
@@ -10310,7 +10310,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.69,
+     "xp": 2.67,
      "cleanSheet": 0.18
     },
     {
@@ -10318,7 +10318,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.94,
+     "xp": 2.95,
      "cleanSheet": 0.23
     },
     {
@@ -10360,7 +10360,7 @@
     "dc90": 10.2,
     "minutes": 454,
     "teamXg": 1.37,
-    "teamXgc": 1.62,
+    "teamXgc": 1.63,
     "unbeaten": 0,
     "winless": 1,
     "cleanSheetChance": 0.22,
@@ -10392,7 +10392,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.88,
+     "xp": 2.87,
      "cleanSheet": 0.18
     },
     {
@@ -10400,7 +10400,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.87,
+     "xp": 2.88,
      "cleanSheet": 0.23
     },
     {
@@ -10410,88 +10410,6 @@
      "difficulty": 3,
      "xp": 2.82,
      "cleanSheet": 0.2
-    }
-   ]
-  },
-  {
-   "id": 129,
-   "code": 509416,
-   "name": "Ayari",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "MID",
-   "price": 5.4,
-   "ownership": 0.4,
-   "status": "a",
-   "news": "",
-   "xp": 14.34,
-   "xpPerMatch": 2.87,
-   "sources": {
-    "appearance": 8.26,
-    "goals": 2.57,
-    "assists": 0.53,
-    "cleanSheet": 0.8,
-    "defensive": 1.23
-   },
-   "evidence": {
-    "p60": 0.75,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.14,
-    "xa90": 0.05,
-    "dc90": 8.5,
-    "minutes": 420,
-    "teamXg": 1.91,
-    "teamXgc": 1.41,
-    "unbeaten": 4,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 12,
-    "defconHits": 0,
-    "defconMatches": 5,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.83,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 7,
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.04,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 8,
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 2.8,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "MCI",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.74,
-     "cleanSheet": 0.15
-    },
-    {
-     "round": 10,
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 2.93,
-     "cleanSheet": 0.23
     }
    ]
   },
@@ -10506,13 +10424,13 @@
    "ownership": 2.9,
    "status": "a",
    "news": "",
-   "xp": 14.32,
-   "xpPerMatch": 2.86,
+   "xp": 14.33,
+   "xpPerMatch": 2.87,
    "sources": {
     "appearance": 9.17,
     "goals": 1.06,
     "assists": 0.97,
-    "cleanSheet": 3.62,
+    "cleanSheet": 3.63,
     "defensive": 0.67
    },
    "evidence": {
@@ -10527,7 +10445,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
     "defconMatches": 6,
@@ -10542,7 +10460,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 3.03,
+     "xp": 3.05,
      "cleanSheet": 0.25
     },
     {
@@ -10580,6 +10498,88 @@
    ]
   },
   {
+   "id": 129,
+   "code": 509416,
+   "name": "Ayari",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "MID",
+   "price": 5.4,
+   "ownership": 0.4,
+   "status": "a",
+   "news": "",
+   "xp": 14.33,
+   "xpPerMatch": 2.87,
+   "sources": {
+    "appearance": 8.26,
+    "goals": 2.56,
+    "assists": 0.52,
+    "cleanSheet": 0.8,
+    "defensive": 1.23
+   },
+   "evidence": {
+    "p60": 0.75,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.14,
+    "xa90": 0.05,
+    "dc90": 8.5,
+    "minutes": 420,
+    "teamXg": 1.91,
+    "teamXgc": 1.41,
+    "unbeaten": 4,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 12,
+    "defconHits": 0,
+    "defconMatches": 5,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.83,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 7,
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.03,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 8,
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 2.8,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "MCI",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.74,
+     "cleanSheet": 0.15
+    },
+    {
+     "round": 10,
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 2.93,
+     "cleanSheet": 0.23
+    }
+   ]
+  },
+  {
    "id": 114,
    "code": 204120,
    "name": "Boscagli",
@@ -10590,13 +10590,13 @@
    "ownership": 0.3,
    "status": "a",
    "news": "",
-   "xp": 14.3,
+   "xp": 14.29,
    "xpPerMatch": 2.86,
    "sources": {
     "appearance": 8.66,
     "goals": 0.19,
     "assists": 0.83,
-    "cleanSheet": 3.36,
+    "cleanSheet": 3.35,
     "defensive": 2.07
    },
    "evidence": {
@@ -10632,7 +10632,7 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 3.1,
+     "xp": 3.08,
      "cleanSheet": 0.25
     },
     {
@@ -10731,7 +10731,7 @@
      "isHome": true,
      "difficulty": 2,
      "xp": 2.87,
-     "cleanSheet": 0.31
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -10754,13 +10754,13 @@
    "ownership": 1.5,
    "status": "a",
    "news": "",
-   "xp": 14.03,
-   "xpPerMatch": 2.81,
+   "xp": 14.02,
+   "xpPerMatch": 2.8,
    "sources": {
     "appearance": 9.67,
     "goals": 0.0,
     "assists": 0.03,
-    "cleanSheet": 3.7,
+    "cleanSheet": 3.69,
     "defensive": 0.0
    },
    "evidence": {
@@ -10788,7 +10788,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.85,
+     "xp": 2.84,
      "cleanSheet": 0.2
     },
     {
@@ -10918,12 +10918,12 @@
    "ownership": 0.1,
    "status": "a",
    "news": "",
-   "xp": 13.94,
+   "xp": 13.93,
    "xpPerMatch": 2.79,
    "sources": {
     "appearance": 8.3,
     "goals": 1.16,
-    "assists": 1.55,
+    "assists": 1.54,
     "cleanSheet": 0.74,
     "defensive": 2.2
    },
@@ -11084,13 +11084,13 @@
    "ownership": 0.4,
    "status": "a",
    "news": "",
-   "xp": 13.79,
+   "xp": 13.8,
    "xpPerMatch": 2.76,
    "sources": {
     "appearance": 8.55,
-    "goals": 2.13,
+    "goals": 2.15,
     "assists": 0.73,
-    "cleanSheet": 1.01,
+    "cleanSheet": 1.0,
     "defensive": 1.37
    },
    "evidence": {
@@ -11101,8 +11101,8 @@
     "xa90": 0.06,
     "dc90": 8.7,
     "minutes": 523,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
     "unbeaten": 6,
     "winless": 1,
     "cleanSheetChance": 0.26,
@@ -11127,7 +11127,7 @@
      "isHome": true,
      "difficulty": 4,
      "xp": 2.86,
-     "cleanSheet": 0.3
+     "cleanSheet": 0.29
     },
     {
      "round": 8,
@@ -11135,7 +11135,7 @@
      "isHome": false,
      "difficulty": 5,
      "xp": 2.52,
-     "cleanSheet": 0.18
+     "cleanSheet": 0.17
     },
     {
      "round": 9,
@@ -11254,7 +11254,7 @@
     "appearance": 8.09,
     "goals": 0.94,
     "assists": 0.76,
-    "cleanSheet": 3.1,
+    "cleanSheet": 3.11,
     "defensive": 2.17
    },
    "evidence": {
@@ -11265,7 +11265,7 @@
     "xa90": 0.06,
     "dc90": 7.9,
     "minutes": 450,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -11282,7 +11282,7 @@
      "opponent": "NEW",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.86,
+     "xp": 2.85,
      "cleanSheet": 0.23
     },
     {
@@ -11290,7 +11290,7 @@
      "opponent": "TOT",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.71,
+     "xp": 2.7,
      "cleanSheet": 0.22
     },
     {
@@ -11298,7 +11298,7 @@
      "opponent": "FUL",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.83,
+     "xp": 2.82,
      "cleanSheet": 0.22
     },
     {
@@ -11314,7 +11314,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.56,
+     "xp": 2.57,
      "cleanSheet": 0.18
     }
    ]
@@ -11402,88 +11402,6 @@
    ]
   },
   {
-   "id": 113,
-   "code": 231416,
-   "name": "F.Kad\u0131o\u011flu",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "DEF",
-   "price": 4.4,
-   "ownership": 1.6,
-   "status": "a",
-   "news": "",
-   "xp": 13.71,
-   "xpPerMatch": 2.74,
-   "sources": {
-    "appearance": 9.15,
-    "goals": 1.13,
-    "assists": 0.86,
-    "cleanSheet": 3.57,
-    "defensive": 0.43
-   },
-   "evidence": {
-    "p60": 0.84,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.05,
-    "xa90": 0.07,
-    "dc90": 4.8,
-    "minutes": 422,
-    "teamXg": 1.91,
-    "teamXgc": 1.41,
-    "unbeaten": 4,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 12,
-    "defconHits": 1,
-    "defconMatches": 5,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.74,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 7,
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 3.04,
-     "cleanSheet": 0.25
-    },
-    {
-     "round": 8,
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 2.71,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "MCI",
-     "isHome": false,
-     "difficulty": 5,
-     "xp": 2.35,
-     "cleanSheet": 0.15
-    },
-    {
-     "round": 10,
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 2.87,
-     "cleanSheet": 0.23
-    }
-   ]
-  },
-  {
    "id": 372,
    "code": 243016,
    "name": "Mac Allister",
@@ -11494,13 +11412,13 @@
    "ownership": 1.3,
    "status": "a",
    "news": "",
-   "xp": 13.7,
+   "xp": 13.69,
    "xpPerMatch": 2.74,
    "sources": {
     "appearance": 7.87,
-    "goals": 2.04,
+    "goals": 2.03,
     "assists": 0.81,
-    "cleanSheet": 0.71,
+    "cleanSheet": 0.7,
     "defensive": 1.42
    },
    "evidence": {
@@ -11560,8 +11478,90 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.83,
+     "xp": 2.82,
      "cleanSheet": 0.21
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "code": 231416,
+   "name": "F.Kad\u0131o\u011flu",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "DEF",
+   "price": 4.4,
+   "ownership": 1.6,
+   "status": "a",
+   "news": "",
+   "xp": 13.69,
+   "xpPerMatch": 2.74,
+   "sources": {
+    "appearance": 9.15,
+    "goals": 1.13,
+    "assists": 0.86,
+    "cleanSheet": 3.56,
+    "defensive": 0.43
+   },
+   "evidence": {
+    "p60": 0.84,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.05,
+    "xa90": 0.07,
+    "dc90": 4.8,
+    "minutes": 422,
+    "teamXg": 1.91,
+    "teamXgc": 1.41,
+    "unbeaten": 4,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 12,
+    "defconHits": 1,
+    "defconMatches": 5,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.74,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 7,
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 3.02,
+     "cleanSheet": 0.25
+    },
+    {
+     "round": 8,
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 2.71,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "MCI",
+     "isHome": false,
+     "difficulty": 5,
+     "xp": 2.35,
+     "cleanSheet": 0.15
+    },
+    {
+     "round": 10,
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 2.87,
+     "cleanSheet": 0.23
     }
    ]
   },
@@ -11662,7 +11662,7 @@
    "xpPerMatch": 2.71,
    "sources": {
     "appearance": 7.47,
-    "goals": 1.93,
+    "goals": 1.92,
     "assists": 1.99,
     "cleanSheet": 0.6,
     "defensive": 0.62
@@ -11740,8 +11740,8 @@
    "ownership": 0.1,
    "status": "a",
    "news": "",
-   "xp": 13.53,
-   "xpPerMatch": 2.71,
+   "xp": 13.52,
+   "xpPerMatch": 2.7,
    "sources": {
     "appearance": 6.76,
     "goals": 1.78,
@@ -11822,12 +11822,12 @@
    "ownership": 0.2,
    "status": "a",
    "news": "",
-   "xp": 13.4,
+   "xp": 13.39,
    "xpPerMatch": 2.68,
    "sources": {
     "appearance": 7.82,
     "goals": 1.63,
-    "assists": 0.74,
+    "assists": 0.73,
     "cleanSheet": 1.05,
     "defensive": 1.14
    },
@@ -11881,7 +11881,7 @@
      "isHome": true,
      "difficulty": 2,
      "xp": 2.78,
-     "cleanSheet": 0.31
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -11962,7 +11962,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 2.8,
+     "xp": 2.79,
      "cleanSheet": 0.26
     },
     {
@@ -12140,88 +12140,6 @@
    ]
   },
   {
-   "id": 403,
-   "code": 510281,
-   "name": "S\u00e1vio",
-   "team": "TOT",
-   "teamCode": 6,
-   "position": "MID",
-   "price": 6.5,
-   "ownership": 0.7,
-   "status": "a",
-   "news": "",
-   "xp": 13.13,
-   "xpPerMatch": 2.63,
-   "sources": {
-    "appearance": 6.2,
-    "goals": 3.81,
-    "assists": 1.94,
-    "cleanSheet": 0.81,
-    "defensive": 0.12
-   },
-   "evidence": {
-    "p60": 0.55,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.24,
-    "xa90": 0.2,
-    "dc90": 5.8,
-    "minutes": 330,
-    "teamXg": 1.15,
-    "teamXgc": 1.07,
-    "unbeaten": 1,
-    "winless": 6,
-    "cleanSheetChance": 0.3,
-    "cleanSheetRank": 2,
-    "defconHits": 0,
-    "defconMatches": 4,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "MUN",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 2.41,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 7,
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 2.8,
-     "cleanSheet": 0.38
-    },
-    {
-     "round": 8,
-     "opponent": "CHE",
-     "isHome": false,
-     "difficulty": 4,
-     "xp": 2.55,
-     "cleanSheet": 0.31
-    },
-    {
-     "round": 9,
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 2.86,
-     "cleanSheet": 0.31
-    },
-    {
-     "round": 10,
-     "opponent": "LEE",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.51,
-     "cleanSheet": 0.27
-    }
-   ]
-  },
-  {
    "id": 105,
    "code": 444180,
    "name": "Anthony",
@@ -12386,6 +12304,88 @@
    ]
   },
   {
+   "id": 403,
+   "code": 510281,
+   "name": "S\u00e1vio",
+   "team": "TOT",
+   "teamCode": 6,
+   "position": "MID",
+   "price": 6.5,
+   "ownership": 0.7,
+   "status": "a",
+   "news": "",
+   "xp": 13.12,
+   "xpPerMatch": 2.62,
+   "sources": {
+    "appearance": 6.2,
+    "goals": 3.8,
+    "assists": 1.94,
+    "cleanSheet": 0.81,
+    "defensive": 0.12
+   },
+   "evidence": {
+    "p60": 0.55,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.24,
+    "xa90": 0.2,
+    "dc90": 5.8,
+    "minutes": 330,
+    "teamXg": 1.15,
+    "teamXgc": 1.07,
+    "unbeaten": 1,
+    "winless": 6,
+    "cleanSheetChance": 0.3,
+    "cleanSheetRank": 2,
+    "defconHits": 0,
+    "defconMatches": 4,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "MUN",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 2.41,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 7,
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 2.8,
+     "cleanSheet": 0.38
+    },
+    {
+     "round": 8,
+     "opponent": "CHE",
+     "isHome": false,
+     "difficulty": 4,
+     "xp": 2.55,
+     "cleanSheet": 0.31
+    },
+    {
+     "round": 9,
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 2.85,
+     "cleanSheet": 0.3
+    },
+    {
+     "round": 10,
+     "opponent": "LEE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.51,
+     "cleanSheet": 0.27
+    }
+   ]
+  },
+  {
    "id": 496,
    "code": 485055,
    "name": "Kinsky",
@@ -12396,13 +12396,13 @@
    "ownership": 15.7,
    "status": "a",
    "news": "",
-   "xp": 13.11,
+   "xp": 13.09,
    "xpPerMatch": 2.62,
    "sources": {
     "appearance": 8.71,
     "goals": 0.0,
     "assists": 0.0,
-    "cleanSheet": 4.74,
+    "cleanSheet": 4.72,
     "defensive": 0.0
    },
    "evidence": {
@@ -12438,7 +12438,7 @@
      "opponent": "COV",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.98,
+     "xp": 2.97,
      "cleanSheet": 0.38
     },
     {
@@ -12454,8 +12454,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.67,
-     "cleanSheet": 0.31
+     "xp": 2.65,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -12478,13 +12478,13 @@
    "ownership": 3.3,
    "status": "a",
    "news": "",
-   "xp": 13.11,
+   "xp": 13.09,
    "xpPerMatch": 2.62,
    "sources": {
     "appearance": 5.64,
     "goals": 0.59,
-    "assists": 0.97,
-    "cleanSheet": 2.91,
+    "assists": 0.96,
+    "cleanSheet": 2.9,
     "defensive": 3.11
    },
    "evidence": {
@@ -12536,8 +12536,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.71,
-     "cleanSheet": 0.31
+     "xp": 2.7,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -12560,7 +12560,7 @@
    "ownership": 4.4,
    "status": "a",
    "news": "",
-   "xp": 13.08,
+   "xp": 13.09,
    "xpPerMatch": 2.62,
    "sources": {
     "appearance": 6.34,
@@ -12610,7 +12610,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.67,
+     "xp": 2.68,
      "cleanSheet": 0.37
     },
     {
@@ -12642,13 +12642,13 @@
    "ownership": 0.2,
    "status": "a",
    "news": "",
-   "xp": 13.0,
+   "xp": 13.01,
    "xpPerMatch": 2.6,
    "sources": {
     "appearance": 6.77,
     "goals": 0.5,
     "assists": 0.27,
-    "cleanSheet": 2.58,
+    "cleanSheet": 2.59,
     "defensive": 4.09
    },
    "evidence": {
@@ -12663,7 +12663,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 2,
     "defconMatches": 4,
@@ -12684,7 +12684,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.52,
+     "xp": 2.53,
      "cleanSheet": 0.2
     },
     {
@@ -12888,13 +12888,13 @@
    "ownership": 0.6,
    "status": "a",
    "news": "",
-   "xp": 12.91,
+   "xp": 12.9,
    "xpPerMatch": 2.58,
    "sources": {
     "appearance": 6.73,
     "goals": 2.99,
     "assists": 1.33,
-    "cleanSheet": 0.59,
+    "cleanSheet": 0.58,
     "defensive": 0.24
    },
    "evidence": {
@@ -12922,7 +12922,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.7,
+     "xp": 2.69,
      "cleanSheet": 0.2
     },
     {
@@ -12970,13 +12970,13 @@
    "ownership": 6.2,
    "status": "a",
    "news": "",
-   "xp": 12.84,
+   "xp": 12.85,
    "xpPerMatch": 2.57,
    "sources": {
     "appearance": 5.93,
-    "goals": 1.92,
+    "goals": 1.93,
     "assists": 0.3,
-    "cleanSheet": 2.22,
+    "cleanSheet": 2.23,
     "defensive": 3.24
    },
    "evidence": {
@@ -12991,7 +12991,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 3,
     "defconMatches": 5,
@@ -13004,7 +13004,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.68,
+     "xp": 2.69,
      "cleanSheet": 0.25
     },
     {
@@ -13052,7 +13052,7 @@
    "ownership": 5.3,
    "status": "a",
    "news": "",
-   "xp": 12.82,
+   "xp": 12.81,
    "xpPerMatch": 2.56,
    "sources": {
     "appearance": 6.63,
@@ -13086,7 +13086,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.69,
+     "xp": 2.67,
      "cleanSheet": 0.2
     },
     {
@@ -13233,7 +13233,7 @@
     "xa90": 0.0,
     "dc90": 0.0,
     "minutes": 540,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -13282,7 +13282,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.38,
+     "xp": 2.39,
      "cleanSheet": 0.18
     }
    ]
@@ -13380,13 +13380,13 @@
    "ownership": 2.4,
    "status": "a",
    "news": "",
-   "xp": 12.62,
+   "xp": 12.6,
    "xpPerMatch": 2.52,
    "sources": {
     "appearance": 6.63,
     "goals": 1.41,
     "assists": 1.12,
-    "cleanSheet": 3.5,
+    "cleanSheet": 3.49,
     "defensive": 0.22
    },
    "evidence": {
@@ -13438,8 +13438,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.66,
-     "cleanSheet": 0.31
+     "xp": 2.64,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -13544,8 +13544,8 @@
    "ownership": 0.2,
    "status": "a",
    "news": "",
-   "xp": 12.53,
-   "xpPerMatch": 2.51,
+   "xp": 12.52,
+   "xpPerMatch": 2.5,
    "sources": {
     "appearance": 6.84,
     "goals": 0.89,
@@ -13626,13 +13626,13 @@
    "ownership": 2.1,
    "status": "a",
    "news": "",
-   "xp": 12.43,
-   "xpPerMatch": 2.49,
+   "xp": 12.41,
+   "xpPerMatch": 2.48,
    "sources": {
     "appearance": 8.77,
     "goals": 1.0,
     "assists": 0.29,
-    "cleanSheet": 3.18,
+    "cleanSheet": 3.17,
     "defensive": 0.99
    },
    "evidence": {
@@ -13692,7 +13692,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.57,
+     "xp": 2.56,
      "cleanSheet": 0.21
     }
    ]
@@ -13794,9 +13794,9 @@
    "xpPerMatch": 2.46,
    "sources": {
     "appearance": 6.62,
-    "goals": 1.99,
+    "goals": 1.98,
     "assists": 0.82,
-    "cleanSheet": 0.5,
+    "cleanSheet": 0.51,
     "defensive": 1.54
    },
    "evidence": {
@@ -13807,8 +13807,8 @@
     "xa90": 0.09,
     "dc90": 9.6,
     "minutes": 343,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
     "unbeaten": 2,
     "winless": 0,
     "cleanSheetChance": 0.17,
@@ -13824,7 +13824,7 @@
      "opponent": "NFO",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.5,
+     "xp": 2.49,
      "cleanSheet": 0.17
     },
     {
@@ -13849,14 +13849,14 @@
      "isHome": false,
      "difficulty": 3,
      "xp": 2.36,
-     "cleanSheet": 0.19
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
      "opponent": "LIV",
      "isHome": true,
      "difficulty": 4,
-     "xp": 2.5,
+     "xp": 2.49,
      "cleanSheet": 0.19
     }
    ]
@@ -13872,11 +13872,11 @@
    "ownership": 0.7,
    "status": "a",
    "news": "",
-   "xp": 12.23,
-   "xpPerMatch": 2.45,
+   "xp": 12.21,
+   "xpPerMatch": 2.44,
    "sources": {
     "appearance": 7.53,
-    "goals": 3.33,
+    "goals": 3.32,
     "assists": 0.71,
     "cleanSheet": 0.0,
     "defensive": 0.01
@@ -13889,8 +13889,8 @@
     "xa90": 0.07,
     "dc90": 4.1,
     "minutes": 380,
-    "teamXg": 1.5,
-    "teamXgc": 1.96,
+    "teamXg": 1.52,
+    "teamXgc": 1.94,
     "unbeaten": 2,
     "winless": 0,
     "cleanSheetChance": 0.17,
@@ -13906,7 +13906,7 @@
      "opponent": "NFO",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.51,
+     "xp": 2.5,
      "cleanSheet": 0.17
     },
     {
@@ -13931,7 +13931,7 @@
      "isHome": false,
      "difficulty": 3,
      "xp": 2.28,
-     "cleanSheet": 0.19
+     "cleanSheet": 0.2
     },
     {
      "round": 10,
@@ -13954,13 +13954,13 @@
    "ownership": 1.5,
    "status": "a",
    "news": "",
-   "xp": 12.2,
+   "xp": 12.19,
    "xpPerMatch": 2.44,
    "sources": {
     "appearance": 7.97,
     "goals": 0.83,
     "assists": 0.19,
-    "cleanSheet": 3.07,
+    "cleanSheet": 3.06,
     "defensive": 1.47
    },
    "evidence": {
@@ -13996,7 +13996,7 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.66,
+     "xp": 2.65,
      "cleanSheet": 0.25
     },
     {
@@ -14036,11 +14036,11 @@
    "ownership": 2.1,
    "status": "a",
    "news": "",
-   "xp": 12.12,
+   "xp": 12.11,
    "xpPerMatch": 2.42,
    "sources": {
     "appearance": 6.27,
-    "goals": 3.59,
+    "goals": 3.58,
     "assists": 0.78,
     "cleanSheet": 0.0,
     "defensive": 0.03
@@ -14094,8 +14094,8 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.6,
-     "cleanSheet": 0.31
+     "xp": 2.59,
+     "cleanSheet": 0.3
     },
     {
      "round": 10,
@@ -14104,88 +14104,6 @@
      "difficulty": 3,
      "xp": 2.34,
      "cleanSheet": 0.27
-    }
-   ]
-  },
-  {
-   "id": 91,
-   "code": 231065,
-   "name": "Pinnock",
-   "team": "COV",
-   "teamCode": 9,
-   "position": "DEF",
-   "price": 4.5,
-   "ownership": 0.1,
-   "status": "a",
-   "news": "",
-   "xp": 12.09,
-   "xpPerMatch": 2.42,
-   "sources": {
-    "appearance": 6.04,
-    "goals": 0.21,
-    "assists": 0.1,
-    "cleanSheet": 2.24,
-    "defensive": 3.72
-   },
-   "evidence": {
-    "p60": 0.53,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.01,
-    "xa90": 0.01,
-    "dc90": 11.9,
-    "minutes": 372,
-    "teamXg": 1.06,
-    "teamXgc": 1.74,
-    "unbeaten": 2,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 13,
-    "defconHits": 3,
-    "defconMatches": 5,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "NEW",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 2.47,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 7,
-     "opponent": "TOT",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.43,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 8,
-     "opponent": "FUL",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 2.46,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 9,
-     "opponent": "SUN",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 2.43,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 10,
-     "opponent": "EVE",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.3,
-     "cleanSheet": 0.18
     }
    ]
   },
@@ -14268,6 +14186,88 @@
      "difficulty": 2,
      "xp": 2.41,
      "cleanSheet": 0.22
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "code": 231065,
+   "name": "Pinnock",
+   "team": "COV",
+   "teamCode": 9,
+   "position": "DEF",
+   "price": 4.5,
+   "ownership": 0.1,
+   "status": "a",
+   "news": "",
+   "xp": 12.05,
+   "xpPerMatch": 2.41,
+   "sources": {
+    "appearance": 6.04,
+    "goals": 0.21,
+    "assists": 0.1,
+    "cleanSheet": 2.24,
+    "defensive": 3.69
+   },
+   "evidence": {
+    "p60": 0.53,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.01,
+    "xa90": 0.01,
+    "dc90": 11.8,
+    "minutes": 372,
+    "teamXg": 1.07,
+    "teamXgc": 1.74,
+    "unbeaten": 2,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 13,
+    "defconHits": 3,
+    "defconMatches": 5,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "NEW",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 2.47,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 7,
+     "opponent": "TOT",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.42,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 8,
+     "opponent": "FUL",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 2.45,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 9,
+     "opponent": "SUN",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 2.42,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 10,
+     "opponent": "EVE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.3,
+     "cleanSheet": 0.18
     }
    ]
   },
@@ -14528,13 +14528,13 @@
    "ownership": 0.7,
    "status": "a",
    "news": "",
-   "xp": 11.85,
+   "xp": 11.86,
    "xpPerMatch": 2.37,
    "sources": {
     "appearance": 8.03,
-    "goals": 1.24,
-    "assists": 0.46,
-    "cleanSheet": 3.13,
+    "goals": 1.25,
+    "assists": 0.47,
+    "cleanSheet": 3.14,
     "defensive": 0.28
    },
    "evidence": {
@@ -14549,7 +14549,7 @@
     "teamXgc": 1.52,
     "unbeaten": 1,
     "winless": 4,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 10,
     "defconHits": 0,
     "defconMatches": 6,
@@ -14562,7 +14562,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.52,
+     "xp": 2.53,
      "cleanSheet": 0.25
     },
     {
@@ -14610,7 +14610,7 @@
    "ownership": 6.7,
    "status": "i",
    "news": "Hamstring injury - Expected back 24 Oct",
-   "xp": 11.79,
+   "xp": 11.8,
    "xpPerMatch": 2.36,
    "sources": {
     "appearance": 6.71,
@@ -14660,7 +14660,7 @@
      "opponent": "EVE",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.38,
+     "xp": 2.39,
      "cleanSheet": 0.37
     },
     {
@@ -14682,88 +14682,6 @@
    ]
   },
   {
-   "id": 575,
-   "code": 661888,
-   "name": "Yirenkyi",
-   "team": "COV",
-   "teamCode": 9,
-   "position": "MID",
-   "price": 4.8,
-   "ownership": 0.1,
-   "status": "a",
-   "news": "",
-   "xp": 11.72,
-   "xpPerMatch": 2.34,
-   "sources": {
-    "appearance": 6.61,
-    "goals": 1.71,
-    "assists": 0.99,
-    "cleanSheet": 0.62,
-    "defensive": 0.97
-   },
-   "evidence": {
-    "p60": 0.59,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.1,
-    "xa90": 0.1,
-    "dc90": 8.5,
-    "minutes": 342,
-    "teamXg": 1.06,
-    "teamXgc": 1.74,
-    "unbeaten": 2,
-    "winless": 0,
-    "cleanSheetChance": 0.21,
-    "cleanSheetRank": 13,
-    "defconHits": 1,
-    "defconMatches": 6,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "NEW",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 2.42,
-     "cleanSheet": 0.23
-    },
-    {
-     "round": 7,
-     "opponent": "TOT",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.23,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 8,
-     "opponent": "FUL",
-     "isHome": true,
-     "difficulty": 2,
-     "xp": 2.4,
-     "cleanSheet": 0.22
-    },
-    {
-     "round": 9,
-     "opponent": "SUN",
-     "isHome": true,
-     "difficulty": 3,
-     "xp": 2.39,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 10,
-     "opponent": "EVE",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.28,
-     "cleanSheet": 0.18
-    }
-   ]
-  },
-  {
    "id": 598,
    "code": 173774,
    "name": "Elvedi",
@@ -14781,7 +14699,7 @@
     "goals": 0.86,
     "assists": 0.76,
     "cleanSheet": 2.63,
-    "defensive": 1.57
+    "defensive": 1.56
    },
    "evidence": {
     "p60": 0.63,
@@ -14846,6 +14764,88 @@
    ]
   },
   {
+   "id": 575,
+   "code": 661888,
+   "name": "Yirenkyi",
+   "team": "COV",
+   "teamCode": 9,
+   "position": "MID",
+   "price": 4.8,
+   "ownership": 0.1,
+   "status": "a",
+   "news": "",
+   "xp": 11.72,
+   "xpPerMatch": 2.34,
+   "sources": {
+    "appearance": 6.61,
+    "goals": 1.7,
+    "assists": 0.99,
+    "cleanSheet": 0.62,
+    "defensive": 0.97
+   },
+   "evidence": {
+    "p60": 0.59,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.1,
+    "xa90": 0.1,
+    "dc90": 8.5,
+    "minutes": 342,
+    "teamXg": 1.07,
+    "teamXgc": 1.74,
+    "unbeaten": 2,
+    "winless": 0,
+    "cleanSheetChance": 0.21,
+    "cleanSheetRank": 13,
+    "defconHits": 1,
+    "defconMatches": 6,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "NEW",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 2.42,
+     "cleanSheet": 0.23
+    },
+    {
+     "round": 7,
+     "opponent": "TOT",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.23,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 8,
+     "opponent": "FUL",
+     "isHome": true,
+     "difficulty": 2,
+     "xp": 2.39,
+     "cleanSheet": 0.22
+    },
+    {
+     "round": 9,
+     "opponent": "SUN",
+     "isHome": true,
+     "difficulty": 3,
+     "xp": 2.39,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 10,
+     "opponent": "EVE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.28,
+     "cleanSheet": 0.18
+    }
+   ]
+  },
+  {
    "id": 209,
    "code": 242898,
    "name": "Johnson",
@@ -14856,13 +14856,13 @@
    "ownership": 0.1,
    "status": "a",
    "news": "",
-   "xp": 11.67,
-   "xpPerMatch": 2.33,
+   "xp": 11.69,
+   "xpPerMatch": 2.34,
    "sources": {
     "appearance": 6.72,
-    "goals": 2.75,
-    "assists": 0.74,
-    "cleanSheet": 0.78,
+    "goals": 2.76,
+    "assists": 0.75,
+    "cleanSheet": 0.77,
     "defensive": 0.43
    },
    "evidence": {
@@ -14873,8 +14873,8 @@
     "xa90": 0.08,
     "dc90": 7.2,
     "minutes": 303,
-    "teamXg": 1.44,
-    "teamXgc": 1.41,
+    "teamXg": 1.42,
+    "teamXgc": 1.43,
     "unbeaten": 6,
     "winless": 1,
     "cleanSheetChance": 0.26,
@@ -14899,7 +14899,7 @@
      "isHome": true,
      "difficulty": 4,
      "xp": 2.45,
-     "cleanSheet": 0.3
+     "cleanSheet": 0.29
     },
     {
      "round": 8,
@@ -14907,7 +14907,7 @@
      "isHome": false,
      "difficulty": 5,
      "xp": 2.07,
-     "cleanSheet": 0.18
+     "cleanSheet": 0.17
     },
     {
      "round": 9,
@@ -15010,88 +15010,6 @@
    ]
   },
   {
-   "id": 167,
-   "code": 463034,
-   "name": "Delap",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "FWD",
-   "price": 5.6,
-   "ownership": 2.3,
-   "status": "a",
-   "news": "",
-   "xp": 11.64,
-   "xpPerMatch": 2.33,
-   "sources": {
-    "appearance": 6.49,
-    "goals": 4.56,
-    "assists": 0.39,
-    "cleanSheet": 0.0,
-    "defensive": 0.01
-   },
-   "evidence": {
-    "p60": 0.57,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.41,
-    "xa90": 0.05,
-    "dc90": 3.8,
-    "minutes": 348,
-    "teamXg": 1.64,
-    "teamXgc": 1.47,
-    "unbeaten": 0,
-    "winless": 2,
-    "cleanSheetChance": 0.2,
-    "cleanSheetRank": 18,
-    "defconHits": 0,
-    "defconMatches": 5,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.45,
-     "cleanSheet": 0.2
-    },
-    {
-     "round": 7,
-     "opponent": "ARS",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 2.1,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 8,
-     "opponent": "IPS",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 2.42,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "BRE",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.33,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 10,
-     "opponent": "MCI",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 2.34,
-     "cleanSheet": 0.18
-    }
-   ]
-  },
-  {
    "id": 46,
    "code": 88894,
    "name": "Barkley",
@@ -15102,7 +15020,7 @@
    "ownership": 0.2,
    "status": "a",
    "news": "",
-   "xp": 11.63,
+   "xp": 11.64,
    "xpPerMatch": 2.33,
    "sources": {
     "appearance": 6.13,
@@ -15170,6 +15088,88 @@
      "difficulty": 4,
      "xp": 2.23,
      "cleanSheet": 0.15
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "code": 463034,
+   "name": "Delap",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "FWD",
+   "price": 5.6,
+   "ownership": 2.3,
+   "status": "a",
+   "news": "",
+   "xp": 11.63,
+   "xpPerMatch": 2.33,
+   "sources": {
+    "appearance": 6.49,
+    "goals": 4.56,
+    "assists": 0.39,
+    "cleanSheet": 0.0,
+    "defensive": 0.01
+   },
+   "evidence": {
+    "p60": 0.57,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.41,
+    "xa90": 0.05,
+    "dc90": 3.8,
+    "minutes": 348,
+    "teamXg": 1.64,
+    "teamXgc": 1.47,
+    "unbeaten": 0,
+    "winless": 2,
+    "cleanSheetChance": 0.2,
+    "cleanSheetRank": 18,
+    "defconHits": 0,
+    "defconMatches": 5,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.45,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 7,
+     "opponent": "ARS",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 2.1,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 8,
+     "opponent": "IPS",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 2.42,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "BRE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.33,
+     "cleanSheet": 0.18
+    },
+    {
+     "round": 10,
+     "opponent": "MCI",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 2.34,
+     "cleanSheet": 0.18
     }
    ]
   },
@@ -15270,7 +15270,7 @@
    "xpPerMatch": 2.31,
    "sources": {
     "appearance": 6.79,
-    "goals": 1.39,
+    "goals": 1.4,
     "assists": 1.26,
     "cleanSheet": 2.37,
     "defensive": 1.21
@@ -15512,11 +15512,11 @@
    "ownership": 3.8,
    "status": "a",
    "news": "",
-   "xp": 11.42,
+   "xp": 11.41,
    "xpPerMatch": 2.28,
    "sources": {
     "appearance": 5.39,
-    "goals": 3.1,
+    "goals": 3.09,
     "assists": 0.94,
     "cleanSheet": 0.49,
     "defensive": 0.7
@@ -15554,7 +15554,7 @@
      "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "xp": 2.49,
+     "xp": 2.48,
      "cleanSheet": 0.25
     },
     {
@@ -15734,7 +15734,7 @@
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "xp": 2.36,
+     "xp": 2.35,
      "cleanSheet": 0.26
     },
     {
@@ -15844,7 +15844,7 @@
    "xpPerMatch": 2.22,
    "sources": {
     "appearance": 6.67,
-    "goals": 1.44,
+    "goals": 1.45,
     "assists": 0.2,
     "cleanSheet": 2.32,
     "defensive": 1.52
@@ -15922,7 +15922,7 @@
    "ownership": 0.9,
    "status": "a",
    "news": "",
-   "xp": 11.07,
+   "xp": 11.06,
    "xpPerMatch": 2.21,
    "sources": {
     "appearance": 5.52,
@@ -15939,7 +15939,7 @@
     "xa90": 0.05,
     "dc90": 7.2,
     "minutes": 317,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -15956,7 +15956,7 @@
      "opponent": "NEW",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.32,
+     "xp": 2.31,
      "cleanSheet": 0.23
     },
     {
@@ -16009,7 +16009,7 @@
    "sources": {
     "appearance": 6.84,
     "goals": 0.91,
-    "assists": 0.79,
+    "assists": 0.78,
     "cleanSheet": 2.58,
     "defensive": 1.03
    },
@@ -16021,7 +16021,7 @@
     "xa90": 0.07,
     "dc90": 6.7,
     "minutes": 360,
-    "teamXg": 1.06,
+    "teamXg": 1.07,
     "teamXgc": 1.74,
     "unbeaten": 2,
     "winless": 0,
@@ -16046,7 +16046,7 @@
      "opponent": "TOT",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.17,
+     "xp": 2.16,
      "cleanSheet": 0.22
     },
     {
@@ -16062,7 +16062,7 @@
      "opponent": "SUN",
      "isHome": true,
      "difficulty": 3,
-     "xp": 2.25,
+     "xp": 2.24,
      "cleanSheet": 0.21
     },
     {
@@ -16070,89 +16070,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.05,
-     "cleanSheet": 0.18
-    }
-   ]
-  },
-  {
-   "id": 473,
-   "code": 159506,
-   "name": "Aina",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "DEF",
-   "price": 4.4,
-   "ownership": 2.1,
-   "status": "a",
-   "news": "",
-   "xp": 10.9,
-   "xpPerMatch": 2.18,
-   "sources": {
-    "appearance": 7.05,
-    "goals": 0.37,
-    "assists": 0.68,
-    "cleanSheet": 2.47,
-    "defensive": 1.45
-   },
-   "evidence": {
-    "p60": 0.63,
-    "startedLast": true,
-    "teamMatches": 6,
-    "xg90": 0.02,
-    "xa90": 0.07,
-    "dc90": 7.3,
-    "minutes": 388,
-    "teamXg": 1.64,
-    "teamXgc": 1.47,
-    "unbeaten": 0,
-    "winless": 2,
-    "cleanSheetChance": 0.2,
-    "cleanSheetRank": 18,
-    "defconHits": 0,
-    "defconMatches": 5,
-    "setPieces": []
-   },
-   "band": "differential",
-   "fixtures": [
-    {
-     "round": 6,
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.24,
-     "cleanSheet": 0.2
-    },
-    {
-     "round": 7,
-     "opponent": "ARS",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 2.18,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 8,
-     "opponent": "IPS",
-     "isHome": false,
-     "difficulty": 2,
-     "xp": 2.24,
-     "cleanSheet": 0.21
-    },
-    {
-     "round": 9,
-     "opponent": "BRE",
-     "isHome": false,
-     "difficulty": 3,
-     "xp": 2.13,
-     "cleanSheet": 0.18
-    },
-    {
-     "round": 10,
-     "opponent": "MCI",
-     "isHome": true,
-     "difficulty": 4,
-     "xp": 2.12,
+     "xp": 2.06,
      "cleanSheet": 0.18
     }
    ]
@@ -16240,6 +16158,88 @@
    ]
   },
   {
+   "id": 473,
+   "code": 159506,
+   "name": "Aina",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "DEF",
+   "price": 4.4,
+   "ownership": 2.1,
+   "status": "a",
+   "news": "",
+   "xp": 10.89,
+   "xpPerMatch": 2.18,
+   "sources": {
+    "appearance": 7.05,
+    "goals": 0.37,
+    "assists": 0.68,
+    "cleanSheet": 2.46,
+    "defensive": 1.45
+   },
+   "evidence": {
+    "p60": 0.63,
+    "startedLast": true,
+    "teamMatches": 6,
+    "xg90": 0.02,
+    "xa90": 0.07,
+    "dc90": 7.3,
+    "minutes": 388,
+    "teamXg": 1.64,
+    "teamXgc": 1.47,
+    "unbeaten": 0,
+    "winless": 2,
+    "cleanSheetChance": 0.2,
+    "cleanSheetRank": 18,
+    "defconHits": 0,
+    "defconMatches": 5,
+    "setPieces": []
+   },
+   "band": "differential",
+   "fixtures": [
+    {
+     "round": 6,
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.23,
+     "cleanSheet": 0.2
+    },
+    {
+     "round": 7,
+     "opponent": "ARS",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 2.18,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 8,
+     "opponent": "IPS",
+     "isHome": false,
+     "difficulty": 2,
+     "xp": 2.24,
+     "cleanSheet": 0.21
+    },
+    {
+     "round": 9,
+     "opponent": "BRE",
+     "isHome": false,
+     "difficulty": 3,
+     "xp": 2.13,
+     "cleanSheet": 0.18
+    },
+    {
+     "round": 10,
+     "opponent": "MCI",
+     "isHome": true,
+     "difficulty": 4,
+     "xp": 2.12,
+     "cleanSheet": 0.18
+    }
+   ]
+  },
+  {
    "id": 579,
    "code": 445087,
    "name": "Araujo",
@@ -16250,7 +16250,7 @@
    "ownership": 3.1,
    "status": "a",
    "news": "",
-   "xp": 10.86,
+   "xp": 10.85,
    "xpPerMatch": 2.17,
    "sources": {
     "appearance": 6.83,
@@ -16316,7 +16316,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.24,
+     "xp": 2.23,
      "cleanSheet": 0.21
     }
    ]
@@ -16332,13 +16332,13 @@
    "ownership": 0.8,
    "status": "a",
    "news": "",
-   "xp": 10.84,
+   "xp": 10.85,
    "xpPerMatch": 2.17,
    "sources": {
     "appearance": 7.07,
     "goals": 0.02,
     "assists": 0.34,
-    "cleanSheet": 2.71,
+    "cleanSheet": 2.72,
     "defensive": 2.4
    },
    "evidence": {
@@ -16353,7 +16353,7 @@
     "teamXgc": 1.6,
     "unbeaten": 1,
     "winless": 0,
-    "cleanSheetChance": 0.21,
+    "cleanSheetChance": 0.22,
     "cleanSheetRank": 11,
     "defconHits": 0,
     "defconMatches": 5,
@@ -16374,7 +16374,7 @@
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.09,
+     "xp": 2.1,
      "cleanSheet": 0.2
     },
     {
@@ -16414,13 +16414,13 @@
    "ownership": 0.9,
    "status": "i",
    "news": "Knee injury - Unknown return date",
-   "xp": 10.81,
+   "xp": 10.8,
    "xpPerMatch": 2.16,
    "sources": {
     "appearance": 6.97,
     "goals": 0.47,
     "assists": 0.14,
-    "cleanSheet": 2.44,
+    "cleanSheet": 2.43,
     "defensive": 2.44
    },
    "evidence": {
@@ -16448,7 +16448,7 @@
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "xp": 2.21,
+     "xp": 2.2,
      "cleanSheet": 0.2
     },
     {

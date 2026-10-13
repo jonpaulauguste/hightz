@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-13T03:25:17.490491+00:00",
+ "generated_at": "2026-10-13T04:47:48.749106+00:00",
  "gameweek": 6,
  "haulLine": 10,
  "options": [
@@ -142,16 +142,16 @@
    "position": "MID",
    "price": 8.0,
    "ownership": 15.1,
-   "xp": 4.94,
-   "pHaul": 0.103,
-   "pBlank": 0.411,
+   "xp": 4.93,
+   "pHaul": 0.101,
+   "pBlank": 0.412,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.79,
+     "teamGoals": 1.78,
      "cleanSheet": 0.2
     }
    ],
@@ -193,7 +193,7 @@
    "teamCode": 8,
    "position": "FWD",
    "price": 7.8,
-   "ownership": 69.0,
+   "ownership": 69.1,
    "xp": 4.81,
    "pHaul": 0.113,
    "pBlank": 0.498,
@@ -246,16 +246,16 @@
    "position": "DEF",
    "price": 6.2,
    "ownership": 18.3,
-   "xp": 4.68,
-   "pHaul": 0.054,
-   "pBlank": 0.261,
+   "xp": 4.66,
+   "pHaul": 0.055,
+   "pBlank": 0.264,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.4,
+     "teamGoals": 1.39,
      "cleanSheet": 0.27
     }
    ],
