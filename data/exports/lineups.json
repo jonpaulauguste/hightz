@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-12T04:54:05.152950+00:00",
+ "generated_at": "2026-10-13T03:25:19.427520+00:00",
  "gameweek": 7,
  "evidence": {
   "odds": {
@@ -1246,6 +1246,15 @@
       "news": ""
      },
      {
+      "id": 459,
+      "name": "L.Miley",
+      "code": 547719,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 457,
       "name": "J.Murphy",
       "code": 114243,
@@ -1262,15 +1271,6 @@
       "p": 0.75,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 459,
-      "name": "L.Miley",
-      "code": 547719,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 462,
@@ -1313,6 +1313,15 @@
      }
     ],
     "pushing": [
+     {
+      "id": 593,
+      "name": "Dedi\u0107",
+      "code": 463726,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 405,
       "name": "N.Gonzalez",
@@ -1368,13 +1377,13 @@
       "news": ""
      },
      {
-      "id": 596,
-      "name": "Ruggeri",
-      "code": 487992,
+      "id": 34,
+      "name": "Pau",
+      "code": 244954,
       "position": "DEF",
-      "p": 0.45,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "p": 0.3,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 41,
@@ -1431,16 +1440,39 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 596,
+       "name": "Ruggeri",
+       "code": 487992,
+       "position": "DEF",
+       "p": 0.15,
+       "flag": true,
+       "news": "Hamstring injury - 25% chance of playing"
+      },
+      "reason": "Hamstring injury - 25% chance of playing",
+      "in": {
+       "id": 34,
+       "name": "Pau",
+       "code": 244954,
+       "position": "DEF",
+       "p": 0.3,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
-      "id": 596,
-      "name": "Ruggeri",
-      "code": 487992,
+      "id": 34,
+      "name": "Pau",
+      "code": 244954,
       "position": "DEF",
-      "p": 0.45,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "p": 0.3,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 53,
@@ -2269,9 +2301,9 @@
       "name": "Shaw",
       "code": 106760,
       "position": "DEF",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
+      "p": 0.56,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 43,
@@ -2323,13 +2355,23 @@
       "name": "Mainoo",
       "code": 516895,
       "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 423,
+      "name": "Shaw",
+      "code": 106760,
+      "position": "DEF",
+      "p": 0.56,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": []
    },
@@ -2947,7 +2989,26 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 175,
+      "name": "van Ewijk",
+      "code": 451284,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 492,
+      "name": "Awoniyi",
+      "code": 210156,
+      "position": "FWD",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": []
    },
    "odds": null
