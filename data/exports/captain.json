@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-10-13T04:47:48.749106+00:00",
- "gameweek": 6,
+ "generated_at": "2026-10-14T04:41:06.537868+00:00",
+ "gameweek": 7,
  "haulLine": 10,
  "options": [
   {
@@ -11,49 +11,23 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.6,
-   "ownership": 75.0,
-   "xp": 6.0,
-   "pHaul": 0.16,
-   "pBlank": 0.376,
+   "ownership": 75.2,
+   "xp": 6.92,
+   "pHaul": 0.243,
+   "pBlank": 0.319,
    "p90": 13.0,
    "fixtures": [
     {
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.68,
-     "cleanSheet": 0.22
+     "opponent": "IPS",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 2.25,
+     "cleanSheet": 0.26
     }
    ],
    "p60": 0.96,
    "xg90": 0.79,
    "xa90": 0.09
-  },
-  {
-   "id": 12,
-   "code": 223340,
-   "name": "Saka",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "MID",
-   "price": 9.6,
-   "ownership": 16.8,
-   "xp": 5.69,
-   "pHaul": 0.169,
-   "pBlank": 0.317,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "LEE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.81,
-     "cleanSheet": 0.37
-    }
-   ],
-   "p60": 0.9,
-   "xg90": 0.44,
-   "xa90": 0.25
   },
   {
    "id": 426,
@@ -63,18 +37,18 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.9,
-   "ownership": 35.2,
-   "xp": 5.61,
-   "pHaul": 0.178,
-   "pBlank": 0.278,
-   "p90": 11.0,
+   "ownership": 34.7,
+   "xp": 5.72,
+   "pHaul": 0.173,
+   "pBlank": 0.304,
+   "p90": 12.0,
    "fixtures": [
     {
-     "opponent": "TOT",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.5,
-     "cleanSheet": 0.31
+     "opponent": "LEE",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.23
     }
    ],
    "p60": 0.97,
@@ -82,30 +56,56 @@
    "xa90": 0.31
   },
   {
-   "id": 4,
-   "code": 226597,
-   "name": "Gabriel",
+   "id": 12,
+   "code": 223340,
+   "name": "Saka",
    "team": "ARS",
    "teamCode": 3,
-   "position": "DEF",
-   "price": 7.9,
-   "ownership": 22.0,
-   "xp": 5.18,
-   "pHaul": 0.102,
-   "pBlank": 0.297,
-   "p90": 10.0,
+   "position": "MID",
+   "price": 9.6,
+   "ownership": 16.7,
+   "xp": 5.26,
+   "pHaul": 0.142,
+   "pBlank": 0.362,
+   "p90": 12.0,
    "fixtures": [
     {
-     "opponent": "LEE",
-     "isHome": true,
+     "opponent": "NFO",
+     "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.81,
-     "cleanSheet": 0.37
+     "teamGoals": 1.57,
+     "cleanSheet": 0.29
     }
    ],
-   "p60": 0.95,
-   "xg90": 0.09,
-   "xa90": 0.05
+   "p60": 0.9,
+   "xg90": 0.44,
+   "xa90": 0.25
+  },
+  {
+   "id": 112,
+   "code": 469142,
+   "name": "Van Hecke",
+   "team": "TOT",
+   "teamCode": 6,
+   "position": "DEF",
+   "price": 4.9,
+   "ownership": 6.3,
+   "xp": 5.19,
+   "pHaul": 0.098,
+   "pBlank": 0.305,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.52,
+     "cleanSheet": 0.38
+    }
+   ],
+   "p60": 0.97,
+   "xg90": 0.1,
+   "xa90": 0.06
   },
   {
    "id": 427,
@@ -115,49 +115,23 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.9,
-   "ownership": 20.0,
-   "xp": 4.99,
-   "pHaul": 0.101,
-   "pBlank": 0.379,
+   "ownership": 19.9,
+   "xp": 5.1,
+   "pHaul": 0.108,
+   "pBlank": 0.408,
    "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "TOT",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.5,
-     "cleanSheet": 0.31
+     "opponent": "LEE",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.23
     }
    ],
    "p60": 0.94,
    "xg90": 0.47,
    "xa90": 0.16
-  },
-  {
-   "id": 480,
-   "code": 222531,
-   "name": "Gibbs-White",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "MID",
-   "price": 8.0,
-   "ownership": 15.1,
-   "xp": 4.93,
-   "pHaul": 0.101,
-   "pBlank": 0.412,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.78,
-     "cleanSheet": 0.2
-    }
-   ],
-   "p60": 0.97,
-   "xg90": 0.3,
-   "xa90": 0.18
   },
   {
    "id": 68,
@@ -168,74 +142,22 @@
    "position": "MID",
    "price": 6.1,
    "ownership": 7.3,
-   "xp": 4.91,
-   "pHaul": 0.12,
-   "pBlank": 0.366,
+   "xp": 5.09,
+   "pHaul": 0.128,
+   "pBlank": 0.356,
    "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "CHE",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.5,
-     "cleanSheet": 0.26
+     "opponent": "SUN",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.65,
+     "cleanSheet": 0.27
     }
    ],
    "p60": 0.93,
    "xg90": 0.3,
    "xa90": 0.16
-  },
-  {
-   "id": 165,
-   "code": 475168,
-   "name": "Jo\u00e3o Pedro",
-   "team": "CHE",
-   "teamCode": 8,
-   "position": "FWD",
-   "price": 7.8,
-   "ownership": 69.1,
-   "xp": 4.81,
-   "pHaul": 0.113,
-   "pBlank": 0.498,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "BOU",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.33,
-     "cleanSheet": 0.22
-    }
-   ],
-   "p60": 0.81,
-   "xg90": 0.53,
-   "xa90": 0.06
-  },
-  {
-   "id": 154,
-   "code": 244851,
-   "name": "Palmer",
-   "team": "CHE",
-   "teamCode": 8,
-   "position": "MID",
-   "price": 9.7,
-   "ownership": 25.1,
-   "xp": 4.8,
-   "pHaul": 0.103,
-   "pBlank": 0.444,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "BOU",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.33,
-     "cleanSheet": 0.22
-    }
-   ],
-   "p60": 0.89,
-   "xg90": 0.38,
-   "xa90": 0.13
   },
   {
    "id": 229,
@@ -245,23 +167,101 @@
    "teamCode": 11,
    "position": "DEF",
    "price": 6.2,
-   "ownership": 18.3,
-   "xp": 4.66,
-   "pHaul": 0.055,
-   "pBlank": 0.264,
+   "ownership": 18.4,
+   "xp": 4.87,
+   "pHaul": 0.062,
+   "pBlank": 0.25,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.39,
-     "cleanSheet": 0.27
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.62,
+     "cleanSheet": 0.29
     }
    ],
    "p60": 0.97,
    "xg90": 0.05,
    "xa90": 0.04
+  },
+  {
+   "id": 106,
+   "code": 502500,
+   "name": "Thiago",
+   "team": "BRE",
+   "teamCode": 94,
+   "position": "FWD",
+   "price": 7.8,
+   "ownership": 9.2,
+   "xp": 4.71,
+   "pHaul": 0.119,
+   "pBlank": 0.5,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "LIV",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.66,
+     "cleanSheet": 0.22
+    }
+   ],
+   "p60": 0.97,
+   "xg90": 0.56,
+   "xa90": 0.05
+  },
+  {
+   "id": 4,
+   "code": 226597,
+   "name": "Gabriel",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "DEF",
+   "price": 7.9,
+   "ownership": 21.9,
+   "xp": 4.71,
+   "pHaul": 0.083,
+   "pBlank": 0.344,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "NFO",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.57,
+     "cleanSheet": 0.29
+    }
+   ],
+   "p60": 0.95,
+   "xg90": 0.09,
+   "xa90": 0.05
+  },
+  {
+   "id": 236,
+   "code": 215413,
+   "name": "Dewsbury-Hall",
+   "team": "EVE",
+   "teamCode": 11,
+   "position": "MID",
+   "price": 6.6,
+   "ownership": 5.8,
+   "xp": 4.67,
+   "pHaul": 0.105,
+   "pBlank": 0.346,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.62,
+     "cleanSheet": 0.29
+    }
+   ],
+   "p60": 0.94,
+   "xg90": 0.18,
+   "xa90": 0.17
   }
  ],
  "record": [
@@ -309,6 +309,15 @@
    "crowdPoints": 6,
    "best": "Semenyo",
    "bestPoints": 17
+  },
+  {
+   "round": 6,
+   "pick": "Haaland",
+   "pickPoints": 6,
+   "crowd": "Haaland",
+   "crowdPoints": 6,
+   "best": "Henderson",
+   "bestPoints": 18
   }
  ],
  "evidence": {
