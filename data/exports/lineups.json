@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-14T04:41:09.345222+00:00",
+ "generated_at": "2026-10-15T04:39:55.902889+00:00",
  "gameweek": 7,
  "evidence": {
   "odds": {
@@ -2175,11 +2175,11 @@
       "news": ""
      },
      {
-      "id": 116,
-      "name": "Dunk",
-      "code": 83299,
+      "id": 328,
+      "name": "Struijk",
+      "code": 222694,
       "position": "DEF",
-      "p": 0.15,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -2229,41 +2229,8 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 328,
-       "name": "Struijk",
-       "code": 222694,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 25 Oct"
-      },
-      "reason": "Suspended until 25 Oct",
-      "in": {
-       "id": 116,
-       "name": "Dunk",
-       "code": 83299,
-       "position": "DEF",
-       "p": 0.15,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
-    "risks": [
-     {
-      "id": 116,
-      "name": "Dunk",
-      "code": 83299,
-      "position": "DEF",
-      "p": 0.15,
-      "flag": false,
-      "news": ""
-     }
-    ],
+    "changes": [],
+    "risks": [],
     "pushing": [],
     "picks": [
      {
