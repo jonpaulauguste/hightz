@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-15T04:39:55.902889+00:00",
+ "generated_at": "2026-10-16T04:40:32.930769+00:00",
  "gameweek": 7,
  "evidence": {
   "odds": {
@@ -2037,16 +2037,39 @@
       "news": ""
      },
      {
-      "id": 553,
-      "name": "Isidor",
-      "code": 437505,
+      "id": 552,
+      "name": "Brobbey",
+      "code": 441264,
       "position": "FWD",
-      "p": 0.6,
+      "p": 0.4,
       "flag": false,
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 553,
+       "name": "Isidor",
+       "code": 437505,
+       "position": "FWD",
+       "p": 0.3,
+       "flag": true,
+       "news": "Knock - 50% chance of playing"
+      },
+      "reason": "Knock - 50% chance of playing",
+      "in": {
+       "id": 552,
+       "name": "Brobbey",
+       "code": 441264,
+       "position": "FWD",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 534,
@@ -2058,11 +2081,11 @@
       "news": ""
      },
      {
-      "id": 553,
-      "name": "Isidor",
-      "code": 437505,
+      "id": 552,
+      "name": "Brobbey",
+      "code": 441264,
       "position": "FWD",
-      "p": 0.6,
+      "p": 0.4,
       "flag": false,
       "news": ""
      }
