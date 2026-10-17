@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-16T04:40:32.930769+00:00",
+ "generated_at": "2026-10-17T04:39:32.053198+00:00",
  "gameweek": 7,
  "evidence": {
   "odds": {
@@ -79,15 +79,6 @@
       "news": ""
      },
      {
-      "id": 230,
-      "name": "Branthwaite",
-      "code": 480455,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 649,
       "name": "Maitland-Niles",
       "code": 154043,
@@ -95,6 +86,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 230,
+      "name": "Branthwaite",
+      "code": 480455,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Leg injury - 75% chance of playing"
      },
      {
       "id": 231,
@@ -634,9 +634,9 @@
       "name": "Szoboszlai",
       "code": 424876,
       "position": "MID",
-      "p": 0.3,
+      "p": 0.1,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Hamstring injury - 25% chance of playing"
      }
     ],
     "changes": [
@@ -656,9 +656,9 @@
        "name": "Szoboszlai",
        "code": 424876,
        "position": "MID",
-       "p": 0.3,
+       "p": 0.1,
        "flag": true,
-       "news": "Hamstring injury - 75% chance of playing"
+       "news": "Hamstring injury - 25% chance of playing"
       },
       "why": "next in line in his position"
      }
@@ -678,9 +678,9 @@
       "name": "Szoboszlai",
       "code": 424876,
       "position": "MID",
-      "p": 0.3,
+      "p": 0.1,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Hamstring injury - 25% chance of playing"
      }
     ],
     "pushing": [],
@@ -953,11 +953,11 @@
       "news": ""
      },
      {
-      "id": 586,
-      "name": "Mendy",
-      "code": 606930,
+      "id": 585,
+      "name": "Herrington",
+      "code": 597462,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -1007,8 +1007,40 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 586,
+       "name": "Mendy",
+       "code": 606930,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Groin injury - Expected back 31 Oct"
+      },
+      "reason": "Groin injury - Expected back 31 Oct",
+      "in": {
+       "id": 585,
+       "name": "Herrington",
+       "code": 597462,
+       "position": "DEF",
+       "p": 0.25,
+       "flag": false,
+       "news": ""
+      },
+      "why": "started the last match he missed"
+     }
+    ],
     "risks": [
+     {
+      "id": 585,
+      "name": "Herrington",
+      "code": 597462,
+      "position": "DEF",
+      "p": 0.25,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 340,
       "name": "Gelhardt",
@@ -2202,9 +2234,9 @@
       "name": "Struijk",
       "code": 222694,
       "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
+      "p": 0.64,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 127,
@@ -2253,7 +2285,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 328,
+      "name": "Struijk",
+      "code": 222694,
+      "position": "DEF",
+      "p": 0.64,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": [
      {
@@ -2858,9 +2900,9 @@
       "news": ""
      },
      {
-      "id": 480,
-      "name": "Gibbs-White",
-      "code": 222531,
+      "id": 486,
+      "name": "McAtee",
+      "code": 432714,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2876,15 +2918,6 @@
       "news": ""
      },
      {
-      "id": 486,
-      "name": "McAtee",
-      "code": 432714,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 558,
       "name": "Schlager",
       "code": 204561,
@@ -2892,6 +2925,15 @@
       "p": 1.0,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 480,
+      "name": "Gibbs-White",
+      "code": 222531,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Muscular injury - 75% chance of playing"
      },
      {
       "id": 167,
