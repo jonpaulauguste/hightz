@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-18T04:39:36.557671+00:00",
+ "generated_at": "2026-10-19T04:43:17.788243+00:00",
  "gameweek": 8,
  "evidence": {
   "odds": {
@@ -1392,15 +1392,6 @@
       "news": ""
      },
      {
-      "id": 403,
-      "name": "S\u00e1vio",
-      "code": 510281,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 455,
       "name": "Tonali",
       "code": 432422,
@@ -1437,11 +1428,20 @@
       "news": ""
      },
      {
-      "id": 520,
-      "name": "Bergvall",
-      "code": 570526,
+      "id": 525,
+      "name": "Fernandes",
+      "code": 551226,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 514,
+      "name": "Tel",
+      "code": 511499,
+      "position": "MID",
+      "p": 0.05,
       "flag": false,
       "news": ""
      },
@@ -1455,7 +1455,52 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 403,
+       "name": "S\u00e1vio",
+       "code": 510281,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Muscular injury - Expected back 7 Nov"
+      },
+      "reason": "Muscular injury - Expected back 7 Nov",
+      "in": {
+       "id": 514,
+       "name": "Tel",
+       "code": 511499,
+       "position": "MID",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "started 2 of the matches he missed"
+     },
+     {
+      "out": {
+       "id": 520,
+       "name": "Bergvall",
+       "code": 570526,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Knee injury - Expected back 7 Nov"
+      },
+      "reason": "Knee injury - Expected back 7 Nov",
+      "in": {
+       "id": 525,
+       "name": "Fernandes",
+       "code": 551226,
+       "position": "MID",
+       "p": 0.35,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 506,
@@ -1494,11 +1539,20 @@
       "news": ""
      },
      {
-      "id": 520,
-      "name": "Bergvall",
-      "code": 570526,
+      "id": 525,
+      "name": "Fernandes",
+      "code": 551226,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 514,
+      "name": "Tel",
+      "code": 511499,
+      "position": "MID",
+      "p": 0.05,
       "flag": false,
       "news": ""
      }
@@ -1519,15 +1573,6 @@
       "code": 438234,
       "position": "FWD",
       "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 525,
-      "name": "Fernandes",
-      "code": 551226,
-      "position": "MID",
-      "p": 0.35,
       "flag": false,
       "news": ""
      },
@@ -2423,9 +2468,9 @@
       "name": "Martinez",
       "code": 221820,
       "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Thigh injury - 75% chance of playing"
      },
      {
       "id": 423,
@@ -2694,29 +2739,11 @@
       "news": ""
      },
      {
-      "id": 501,
-      "name": "Danso",
-      "code": 135720,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 533,
       "name": "Mukiele",
       "code": 200834,
       "position": "DEF",
       "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 536,
-      "name": "Reinildo",
-      "code": 434399,
-      "position": "DEF",
-      "p": 0.75,
       "flag": false,
       "news": ""
      },
@@ -2730,11 +2757,29 @@
       "news": "Groin injury - 75% chance of playing"
      },
      {
+      "id": 536,
+      "name": "Reinildo",
+      "code": 434399,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 534,
       "name": "Hume",
       "code": 487676,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 612,
+      "name": "Methalie",
+      "code": 638411,
+      "position": "DEF",
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -2787,6 +2832,28 @@
     "changes": [
      {
       "out": {
+       "id": 501,
+       "name": "Danso",
+       "code": 135720,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 31 Oct"
+      },
+      "reason": "Suspended until 31 Oct",
+      "in": {
+       "id": 612,
+       "name": "Methalie",
+       "code": 638411,
+       "position": "DEF",
+       "p": 0.25,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     },
+     {
+      "out": {
        "id": 553,
        "name": "Isidor",
        "code": 437505,
@@ -2815,6 +2882,15 @@
       "code": 487676,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 612,
+      "name": "Methalie",
+      "code": 638411,
+      "position": "DEF",
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
