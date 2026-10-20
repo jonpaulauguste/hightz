@@ -834,8 +834,8 @@
   "finished":0,
   "home":"TOT",
   "away":"COV",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":3.0,
+  "team_a_score":1.0,
   "team_h_difficulty":2,
   "team_a_difficulty":3
  },
@@ -1440,57 +1440,9 @@
   "team_a_difficulty":5
  },
  {
-  "id":121,
-  "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
-  "finished":0,
-  "home":"AVL",
-  "away":"EVE",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":3
- },
- {
-  "id":122,
-  "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
-  "finished":0,
-  "home":"BOU",
-  "away":"BHA",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":3
- },
- {
-  "id":123,
-  "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
-  "finished":0,
-  "home":"BRE",
-  "away":"ARS",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":4,
-  "team_a_difficulty":3
- },
- {
-  "id":124,
-  "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
-  "finished":0,
-  "home":"CHE",
-  "away":"CRY",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
- },
- {
   "id":125,
   "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
+  "kickoff_time":"2026-12-01T20:00:00Z",
   "finished":0,
   "home":"COV",
   "away":"IPS",
@@ -1500,9 +1452,21 @@
   "team_a_difficulty":2
  },
  {
+  "id":124,
+  "event":13,
+  "kickoff_time":"2026-12-02T19:30:00Z",
+  "finished":0,
+  "home":"CHE",
+  "away":"CRY",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":2,
+  "team_a_difficulty":4
+ },
+ {
   "id":126,
   "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
+  "kickoff_time":"2026-12-02T19:30:00Z",
   "finished":0,
   "home":"HUL",
   "away":"NFO",
@@ -1514,7 +1478,7 @@
  {
   "id":127,
   "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
+  "kickoff_time":"2026-12-02T19:30:00Z",
   "finished":0,
   "home":"LIV",
   "away":"SUN",
@@ -1526,7 +1490,7 @@
  {
   "id":128,
   "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
+  "kickoff_time":"2026-12-02T19:30:00Z",
   "finished":0,
   "home":"MCI",
   "away":"LEE",
@@ -1536,9 +1500,45 @@
   "team_a_difficulty":5
  },
  {
+  "id":121,
+  "event":13,
+  "kickoff_time":"2026-12-02T20:15:00Z",
+  "finished":0,
+  "home":"AVL",
+  "away":"EVE",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
+ },
+ {
+  "id":122,
+  "event":13,
+  "kickoff_time":"2026-12-02T20:15:00Z",
+  "finished":0,
+  "home":"BOU",
+  "away":"BHA",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
+ },
+ {
+  "id":123,
+  "event":13,
+  "kickoff_time":"2026-12-02T20:15:00Z",
+  "finished":0,
+  "home":"BRE",
+  "away":"ARS",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":4,
+  "team_a_difficulty":3
+ },
+ {
   "id":129,
   "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
+  "kickoff_time":"2026-12-02T20:15:00Z",
   "finished":0,
   "home":"NEW",
   "away":"MUN",
@@ -1550,7 +1550,7 @@
  {
   "id":130,
   "event":13,
-  "kickoff_time":"2026-12-02T20:00:00Z",
+  "kickoff_time":"2026-12-03T20:00:00Z",
   "finished":0,
   "home":"TOT",
   "away":"FUL",
@@ -1558,6 +1558,18 @@
   "team_a_score":null,
   "team_h_difficulty":2,
   "team_a_difficulty":3
+ },
+ {
+  "id":134,
+  "event":14,
+  "kickoff_time":"2026-12-05T12:30:00Z",
+  "finished":0,
+  "home":"CHE",
+  "away":"LIV",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":4,
+  "team_a_difficulty":4
  },
  {
   "id":131,
@@ -1578,42 +1590,6 @@
   "finished":0,
   "home":"BOU",
   "away":"HUL",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":3
- },
- {
-  "id":133,
-  "event":14,
-  "kickoff_time":"2026-12-05T15:00:00Z",
-  "finished":0,
-  "home":"BRE",
-  "away":"MCI",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":4,
-  "team_a_difficulty":3
- },
- {
-  "id":134,
-  "event":14,
-  "kickoff_time":"2026-12-05T15:00:00Z",
-  "finished":0,
-  "home":"CHE",
-  "away":"LIV",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":4,
-  "team_a_difficulty":4
- },
- {
-  "id":135,
-  "event":14,
-  "kickoff_time":"2026-12-05T15:00:00Z",
-  "finished":0,
-  "home":"EVE",
-  "away":"FUL",
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":2,
@@ -1644,21 +1620,9 @@
   "team_a_difficulty":4
  },
  {
-  "id":138,
-  "event":14,
-  "kickoff_time":"2026-12-05T15:00:00Z",
-  "finished":0,
-  "home":"NEW",
-  "away":"SUN",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":3
- },
- {
   "id":139,
   "event":14,
-  "kickoff_time":"2026-12-05T15:00:00Z",
+  "kickoff_time":"2026-12-05T17:30:00Z",
   "finished":0,
   "home":"NFO",
   "away":"BHA",
@@ -1668,60 +1632,48 @@
   "team_a_difficulty":3
  },
  {
-  "id":140,
+  "id":133,
   "event":14,
-  "kickoff_time":"2026-12-05T15:00:00Z",
+  "kickoff_time":"2026-12-05T20:00:00Z",
   "finished":0,
-  "home":"TOT",
-  "away":"ARS",
+  "home":"BRE",
+  "away":"MCI",
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
   "team_a_difficulty":3
  },
  {
-  "id":141,
-  "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
+  "id":135,
+  "event":14,
+  "kickoff_time":"2026-12-06T14:00:00Z",
   "finished":0,
-  "home":"ARS",
-  "away":"BOU",
+  "home":"EVE",
+  "away":"FUL",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":2,
+  "team_a_difficulty":3
+ },
+ {
+  "id":138,
+  "event":14,
+  "kickoff_time":"2026-12-06T14:00:00Z",
+  "finished":0,
+  "home":"NEW",
+  "away":"SUN",
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":3,
-  "team_a_difficulty":5
+  "team_a_difficulty":3
  },
  {
-  "id":142,
-  "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
+  "id":140,
+  "event":14,
+  "kickoff_time":"2026-12-06T16:30:00Z",
   "finished":0,
-  "home":"BHA",
-  "away":"EVE",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":4
- },
- {
-  "id":143,
-  "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
-  "finished":0,
-  "home":"COV",
-  "away":"AVL",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":2
- },
- {
-  "id":144,
-  "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
-  "finished":0,
-  "home":"CRY",
-  "away":"MUN",
+  "home":"TOT",
+  "away":"ARS",
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
@@ -1738,18 +1690,6 @@
   "team_a_score":null,
   "team_h_difficulty":3,
   "team_a_difficulty":3
- },
- {
-  "id":146,
-  "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
-  "finished":0,
-  "home":"HUL",
-  "away":"TOT",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":2
  },
  {
   "id":147,
@@ -1778,7 +1718,7 @@
  {
   "id":149,
   "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
+  "kickoff_time":"2026-12-12T17:30:00Z",
   "finished":0,
   "home":"MCI",
   "away":"CHE",
@@ -1788,9 +1728,33 @@
   "team_a_difficulty":5
  },
  {
+  "id":141,
+  "event":15,
+  "kickoff_time":"2026-12-13T14:00:00Z",
+  "finished":0,
+  "home":"ARS",
+  "away":"BOU",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":5
+ },
+ {
+  "id":142,
+  "event":15,
+  "kickoff_time":"2026-12-13T14:00:00Z",
+  "finished":0,
+  "home":"BHA",
+  "away":"EVE",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":4
+ },
+ {
   "id":150,
   "event":15,
-  "kickoff_time":"2026-12-12T15:00:00Z",
+  "kickoff_time":"2026-12-13T14:00:00Z",
   "finished":0,
   "home":"SUN",
   "away":"NFO",
@@ -1800,16 +1764,52 @@
   "team_a_difficulty":3
  },
  {
-  "id":151,
-  "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
+  "id":143,
+  "event":15,
+  "kickoff_time":"2026-12-13T16:30:00Z",
   "finished":0,
-  "home":"ARS",
+  "home":"COV",
+  "away":"AVL",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":2
+ },
+ {
+  "id":144,
+  "event":15,
+  "kickoff_time":"2026-12-13T19:00:00Z",
+  "finished":0,
+  "home":"CRY",
   "away":"MUN",
   "team_h_score":null,
   "team_a_score":null,
   "team_h_difficulty":4,
-  "team_a_difficulty":5
+  "team_a_difficulty":3
+ },
+ {
+  "id":146,
+  "event":15,
+  "kickoff_time":"2026-12-14T20:00:00Z",
+  "finished":0,
+  "home":"HUL",
+  "away":"TOT",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":2,
+  "team_a_difficulty":2
+ },
+ {
+  "id":153,
+  "event":16,
+  "kickoff_time":"2026-12-19T12:30:00Z",
+  "finished":0,
+  "home":"BRE",
+  "away":"NEW",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":3
  },
  {
   "id":152,
@@ -1824,42 +1824,6 @@
   "team_a_difficulty":3
  },
  {
-  "id":153,
-  "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
-  "finished":0,
-  "home":"BRE",
-  "away":"NEW",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":3
- },
- {
-  "id":154,
-  "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
-  "finished":0,
-  "home":"BHA",
-  "away":"IPS",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
- },
- {
-  "id":155,
-  "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
-  "finished":0,
-  "home":"CHE",
-  "away":"AVL",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":4
- },
- {
   "id":156,
   "event":16,
   "kickoff_time":"2026-12-19T15:00:00Z",
@@ -1870,18 +1834,6 @@
   "team_a_score":null,
   "team_h_difficulty":2,
   "team_a_difficulty":3
- },
- {
-  "id":157,
-  "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
-  "finished":0,
-  "home":"LIV",
-  "away":"TOT",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":2,
-  "team_a_difficulty":4
  },
  {
   "id":158,
@@ -1908,9 +1860,33 @@
   "team_a_difficulty":3
  },
  {
+  "id":157,
+  "event":16,
+  "kickoff_time":"2026-12-19T17:30:00Z",
+  "finished":0,
+  "home":"LIV",
+  "away":"TOT",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":2,
+  "team_a_difficulty":4
+ },
+ {
+  "id":154,
+  "event":16,
+  "kickoff_time":"2026-12-20T14:00:00Z",
+  "finished":0,
+  "home":"BHA",
+  "away":"IPS",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":2,
+  "team_a_difficulty":4
+ },
+ {
   "id":160,
   "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
+  "kickoff_time":"2026-12-20T14:00:00Z",
   "finished":0,
   "home":"SUN",
   "away":"CRY",
@@ -1918,6 +1894,30 @@
   "team_a_score":null,
   "team_h_difficulty":2,
   "team_a_difficulty":3
+ },
+ {
+  "id":151,
+  "event":16,
+  "kickoff_time":"2026-12-20T16:30:00Z",
+  "finished":0,
+  "home":"ARS",
+  "away":"MUN",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":4,
+  "team_a_difficulty":5
+ },
+ {
+  "id":155,
+  "event":16,
+  "kickoff_time":"2026-12-21T20:00:00Z",
+  "finished":0,
+  "home":"CHE",
+  "away":"AVL",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":4
  },
  {
   "id":161,
