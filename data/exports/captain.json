@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-21T04:41:26.514251+00:00",
+ "generated_at": "2026-10-22T04:40:56.317544+00:00",
  "gameweek": 8,
  "haulLine": 10,
  "options": [
@@ -11,7 +11,7 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.7,
-   "ownership": 76.8,
+   "ownership": 76.9,
    "xp": 5.98,
    "pHaul": 0.152,
    "pBlank": 0.369,
@@ -37,7 +37,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.8,
-   "ownership": 29.2,
+   "ownership": 28.8,
    "xp": 5.46,
    "pHaul": 0.154,
    "pBlank": 0.327,
@@ -54,32 +54,6 @@
    "p60": 0.97,
    "xg90": 0.35,
    "xa90": 0.29
-  },
-  {
-   "id": 12,
-   "code": 223340,
-   "name": "Saka",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "MID",
-   "price": 9.6,
-   "ownership": 16.7,
-   "xp": 5.43,
-   "pHaul": 0.15,
-   "pBlank": 0.327,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.65,
-     "cleanSheet": 0.36
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.41,
-   "xa90": 0.24
   },
   {
    "id": 4,
@@ -115,7 +89,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.8,
-   "ownership": 20.4,
+   "ownership": 20.6,
    "xp": 5.08,
    "pHaul": 0.106,
    "pBlank": 0.415,
@@ -141,7 +115,7 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.2,
-   "ownership": 9.3,
+   "ownership": 9.6,
    "xp": 4.96,
    "pHaul": 0.124,
    "pBlank": 0.367,
@@ -192,8 +166,8 @@
    "team": "LEE",
    "teamCode": 2,
    "position": "FWD",
-   "price": 6.0,
-   "ownership": 23.3,
+   "price": 6.1,
+   "ownership": 23.5,
    "xp": 4.82,
    "pHaul": 0.11,
    "pBlank": 0.489,
@@ -210,6 +184,32 @@
    "p60": 0.94,
    "xg90": 0.53,
    "xa90": 0.03
+  },
+  {
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "MID",
+   "price": 7.9,
+   "ownership": 11.3,
+   "xp": 4.74,
+   "pHaul": 0.102,
+   "pBlank": 0.462,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "IPS",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 2.03,
+     "cleanSheet": 0.2
+    }
+   ],
+   "p60": 0.87,
+   "xg90": 0.3,
+   "xa90": 0.18
   },
   {
    "id": 106,
