@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-23T04:41:52.869611+00:00",
+ "generated_at": "2026-10-24T04:39:46.385852+00:00",
  "gameweek": 8,
  "haulLine": 10,
  "options": [
@@ -11,7 +11,7 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.7,
-   "ownership": 77.0,
+   "ownership": 77.5,
    "xp": 5.98,
    "pHaul": 0.152,
    "pBlank": 0.369,
@@ -36,8 +36,8 @@
    "team": "MUN",
    "teamCode": 1,
    "position": "MID",
-   "price": 11.8,
-   "ownership": 28.1,
+   "price": 11.7,
+   "ownership": 26.2,
    "xp": 5.46,
    "pHaul": 0.154,
    "pBlank": 0.327,
@@ -89,7 +89,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.9,
-   "ownership": 21.0,
+   "ownership": 21.9,
    "xp": 5.08,
    "pHaul": 0.106,
    "pBlank": 0.415,
@@ -114,8 +114,8 @@
    "team": "BOU",
    "teamCode": 91,
    "position": "MID",
-   "price": 6.2,
-   "ownership": 10.6,
+   "price": 6.3,
+   "ownership": 13.5,
    "xp": 4.96,
    "pHaul": 0.124,
    "pBlank": 0.367,
@@ -141,7 +141,7 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 4.9,
-   "ownership": 6.8,
+   "ownership": 6.7,
    "xp": 4.91,
    "pHaul": 0.078,
    "pBlank": 0.318,
@@ -160,32 +160,6 @@
    "xa90": 0.06
   },
   {
-   "id": 346,
-   "code": 177815,
-   "name": "Calvert-Lewin",
-   "team": "LEE",
-   "teamCode": 2,
-   "position": "FWD",
-   "price": 6.1,
-   "ownership": 23.7,
-   "xp": 4.82,
-   "pHaul": 0.11,
-   "pBlank": 0.489,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.59,
-     "cleanSheet": 0.2
-    }
-   ],
-   "p60": 0.94,
-   "xg90": 0.53,
-   "xa90": 0.03
-  },
-  {
    "id": 480,
    "code": 222531,
    "name": "Gibbs-White",
@@ -193,22 +167,22 @@
    "teamCode": 17,
    "position": "MID",
    "price": 7.9,
-   "ownership": 11.6,
-   "xp": 4.74,
-   "pHaul": 0.102,
-   "pBlank": 0.462,
-   "p90": 10.0,
+   "ownership": 12.3,
+   "xp": 4.64,
+   "pHaul": 0.095,
+   "pBlank": 0.444,
+   "p90": 9.0,
    "fixtures": [
     {
      "opponent": "IPS",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 2.03,
-     "cleanSheet": 0.2
+     "teamGoals": 1.74,
+     "cleanSheet": 0.26
     }
    ],
-   "p60": 0.87,
-   "xg90": 0.3,
+   "p60": 0.88,
+   "xg90": 0.33,
    "xa90": 0.18
   },
   {
@@ -262,6 +236,32 @@
    "p60": 0.96,
    "xg90": 0.23,
    "xa90": 0.21
+  },
+  {
+   "id": 13,
+   "code": 204480,
+   "name": "Rice",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "MID",
+   "price": 7.3,
+   "ownership": 12.1,
+   "xp": 4.48,
+   "pHaul": 0.078,
+   "pBlank": 0.242,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "EVE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.65,
+     "cleanSheet": 0.36
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.07,
+   "xa90": 0.2
   }
  ],
  "record": [
