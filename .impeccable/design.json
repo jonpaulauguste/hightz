@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-26T16:40:00Z",
+  "title": "Design System: Hightz",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Floodlight Lime",
+        "canonical": "#c7f53f",
+        "tonalRamp": [
+          "#1e2a04",
+          "#3a5008",
+          "#587a0d",
+          "#92b82a",
+          "#a9d02f",
+          "#c7f53f",
+          "#dcf88a",
+          "#effbc4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#08090a",
+        "tonalRamp": [
+          "#050607",
+          "#08090a",
+          "#0e1013",
+          "#1a1e22",
+          "#2b3238",
+          "#565d64",
+          "#8b9299",
+          "#f2f3f4"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#f2f3f4",
+        "tonalRamp": [
+          "#08090a",
+          "#1a1e22",
+          "#2b3238",
+          "#565d64",
+          "#8b9299",
+          "#b5bac0",
+          "#d9dcdf",
+          "#f2f3f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One headline per page, broken by hand."
+      },
+      "label": {
+        "displayName": "Kicker",
+        "purpose": "Mono uppercase label above each block."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Countdown and big stats."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every arrival, glide and reorder."
+      },
+      {
+        "name": "colour-fast",
+        "value": "colors 120ms",
+        "purpose": "Hover and pressed colour changes."
+      },
+      {
+        "name": "page",
+        "value": "out 140ms ease-in, in 360ms ease-out after 60ms",
+        "purpose": "Route change; old page goes soft, new page rises out of a slight blur. Sidebar fixed."
+      },
+      {
+        "name": "arrive",
+        "value": "420ms, stagger 16ms per row capped at 300ms",
+        "purpose": "Tables landing on first view only."
+      },
+      {
+        "name": "digit",
+        "value": "280ms",
+        "purpose": "Countdown digit dropping in when its value changes."
+      },
+      {
+        "name": "glide",
+        "value": "340ms",
+        "purpose": "Lime block travelling between options in a data-glide control."
+      },
+      {
+        "name": "flip",
+        "value": "380ms",
+        "purpose": "Sorted rows and swapped planner players moving to their new place."
+      },
+      {
+        "name": "live-pulse",
+        "value": "animate-pulse",
+        "purpose": "Live-match dot only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lime, square, bold. One per view.",
+      "html": "<button class=\"ds-btn-primary\">Connect team</button>",
+      "css": ".ds-btn-primary{background:#c7f53f;color:#08090a;font-family:Archivo,system-ui,sans-serif;font-weight:700;padding:10px 20px;border:0;border-radius:0;cursor:pointer;transition:background-color .12s}.ds-btn-primary:hover{background:#92b82a}.ds-btn-primary:focus-visible{outline:2px solid #c7f53f;outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip-on",
+      "description": "Filter toggle. Lime when pressed.",
+      "html": "<button class=\"ds-chip\">DEF</button> <button class=\"ds-chip ds-chip-on\">MID</button>",
+      "css": ".ds-chip{border:1px solid #2b3238;color:#8b9299;background:transparent;padding:4px 10px;font-family:Archivo,system-ui,sans-serif;font-size:14px;border-radius:0;cursor:pointer;transition:color .12s}.ds-chip:hover{color:#f2f3f4}.ds-chip-on{background:#c7f53f;border-color:#c7f53f;color:#08090a}.ds-chip:focus-visible{outline:2px solid #c7f53f;outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Mono, tabular, lime border on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Team ID\" />",
+      "css": ".ds-input{background:#0e1013;border:1px solid #2b3238;color:#f2f3f4;font-family:'JetBrains Mono',monospace;font-size:18px;font-variant-numeric:tabular-nums;padding:10px 12px;border-radius:0}.ds-input::placeholder{color:#565d64}.ds-input:focus{border-color:#c7f53f;outline:none}"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Dim by default, lime on raised ink when active.",
+      "html": "<a class=\"ds-nav\">Fixtures</a><a class=\"ds-nav ds-nav-active\" aria-current=\"page\">The Scout</a>",
+      "css": ".ds-nav{display:block;padding:6px 8px;color:#8b9299;font-family:Archivo,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:-.01em;transition:color .12s,background-color .12s}.ds-nav:hover{background:#0e1013;color:#f2f3f4}.ds-nav-active{background:#0e1013;color:#c7f53f}"
+    },
+    {
+      "name": "Page Note",
+      "kind": "custom",
+      "refersTo": "colors.lime",
+      "description": "The caveat with the lime rule down its left.",
+      "html": "<p class=\"ds-note\"><b>Fair warning.</b> Early-season numbers are noisy.</p>",
+      "css": ".ds-note{border-left:2px solid #c7f53f;padding-left:16px;color:#8b9299;font-family:Archivo,system-ui,sans-serif;font-size:14px;line-height:1.6;max-width:42rem}.ds-note b{color:#f2f3f4;font-weight:600}"
+    },
+    {
+      "name": "Kicker",
+      "kind": "custom",
+      "refersTo": "typography.label",
+      "description": "Mono uppercase label that stands in for a heading.",
+      "html": "<div class=\"ds-kicker\">The Scout</div>",
+      "css": ".ds-kicker{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#565d64}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Floodlit Scoreboard",
+    "overview": "A Saturday results page read under stadium lights. Near-black surfaces with one lime light source; numbers and fixture grids carry the visual interest. Structure comes from hairlines and alignment. Nothing floats. Colour encodes meaning or it does not appear.",
+    "keyCharacteristics": [
+      "Near-black surfaces, one interactive colour, flat fills only.",
+      "Hairline rules and alignment do the structural work.",
+      "Mono type for labels and figures, heavy grotesque for headlines.",
+      "Square corners throughout.",
+      "Figures never shift width: every number sits in a comparable column."
+    ],
+    "rules": [
+      {
+        "name": "The One Light Rule",
+        "body": "Lime means \"you can act on this\". It never decorates, and it never encodes data.",
+        "section": "colors"
+      },
+      {
+        "name": "The Meaning-Only Rule",
+        "body": "If a colour does not encode meaning, it does not appear.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every table, input, select and figure uses tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Kicker Rule",
+        "body": "A mono, uppercase kicker sits above each block instead of a second heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Nothing Floats Rule",
+        "body": "No drop shadows, no glass, no gradient fills. Depth comes from ink tone and rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use hairlines and alignment for structure.",
+      "Do keep lime for things the reader can act on.",
+      "Do let numbers carry the visual weight, in mono with tabular numerals.",
+      "Do keep motion short and functional. Motion confirms state or reveals data. It never decorates.",
+      "Do respect prefers-reduced-motion.",
+      "Do keep copy witty and reader-facing, and keep source caveats to one small line only where they change how a number reads."
+    ],
+    "donts": [
+      "Don't use shadows, gradients, glass or rounded cards.",
+      "Don't colour anything for decoration, including icons and illustrations.",
+      "Don't put prose inside a bordered card.",
+      "Don't use lime to encode data.",
+      "Don't introduce a new chart or data colour without checking it against the colour-blindness validator."
+    ]
+  }
+}

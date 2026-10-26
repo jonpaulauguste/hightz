@@ -1,0 +1,221 @@
+---
+name: Hightz
+description: Fantasy Premier League research, arranged so you can read it. A dark scoreboard where data is the decoration and lime is the only light.
+colors:
+  ink: "#08090a"
+  ink-raised: "#0e1013"
+  ink-sunk: "#050607"
+  line: "#1a1e22"
+  line-bright: "#2b3238"
+  chalk: "#f2f3f4"
+  dim: "#8b9299"
+  faint: "#565d64"
+  lime: "#c7f53f"
+  lime-sunk: "#92b82a"
+  flare: "#ff5a36"
+  rise: "#2fd97a"
+  caution: "#ff8a3d"
+  fdr-1: "#1ed760"
+  fdr-2: "#5d9e72"
+  fdr-3: "#3d4449"
+  fdr-4: "#e8261c"
+  fdr-5: "#8e0b16"
+  luck-scored: "#e0603a"
+  luck-expected: "#6b8fd6"
+  luck-next: "#7d9f1f"
+  luck-next-line: "#c3c8cd"
+  pitch: "#10391f"
+typography:
+  display:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 6vw, 4.5rem)"
+    fontWeight: 900
+    lineHeight: 0.95
+    letterSpacing: "-0.04em"
+  body:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  label:
+    fontFamily: "JetBrains Mono, ui-monospace, SF Mono, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    letterSpacing: "0.18em"
+  figure:
+    fontFamily: "JetBrains Mono, ui-monospace, SF Mono, monospace"
+    fontWeight: 700
+    lineHeight: 0.85
+    letterSpacing: "-0.04em"
+rounded:
+  none: "0px"
+  sm: "2px"
+spacing:
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+components:
+  button-primary:
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "10px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.lime-sunk}"
+  chip-off:
+    textColor: "{colors.dim}"
+    rounded: "{rounded.none}"
+  chip-on:
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+  input:
+    backgroundColor: "{colors.ink-raised}"
+    textColor: "{colors.chalk}"
+    rounded: "{rounded.none}"
+    padding: "10px 12px"
+  nav-item:
+    textColor: "{colors.dim}"
+    padding: "6px 8px"
+  nav-item-active:
+    backgroundColor: "{colors.ink-raised}"
+    textColor: "{colors.lime}"
+---
+
+# Design System: Hightz
+
+## Overview
+
+**Creative North Star: "The Floodlit Scoreboard"**
+
+A Saturday results page read under stadium lights. The page is near-black with a cold cast, so the one lime accent reads as light rather than paint. Numbers, fixture grids and tables carry the visual interest; nothing is illustrated or ornamented. It is dense where the reader is comparing and quiet everywhere else, and it is built to be scanned on a phone minutes before a deadline.
+
+Structure comes from hairlines and alignment, never from rounded boxes with shadows. Nothing floats. Colour encodes meaning or it does not appear.
+
+**Key Characteristics:**
+- Near-black surfaces, one interactive colour, flat fills only.
+- Hairline rules and alignment do the structural work.
+- Mono type for labels and figures, heavy grotesque for headlines.
+- Square corners throughout.
+- Figures never shift width: every number sits in a comparable column.
+
+## Colors
+
+A restrained dark palette with a single light source. Chromatic colour is spent on meaning: interaction, fixture difficulty, price movement, and chart series.
+
+### Primary
+- **Floodlight Lime** (#c7f53f): the only interactive colour. Links on hover, active nav, selected chips, primary buttons, focus rings, text selection, the note rule. Pressed or hovered fills step to **Turf Lime** (#92b82a).
+
+### Secondary
+- **Rise Green** (#2fd97a): price rises, returns, good news.
+- **Caution Orange** (#ff8a3d): flags, doubtful players, rotation risk.
+- **Flare** (#ff5a36): alerts and price falls.
+
+### Neutral
+- **Ink** (#08090a): page background.
+- **Raised Ink** (#0e1013): inputs, hovered rows, active nav.
+- **Sunk Ink** (#050607): scrollbar tracks, recessed areas.
+- **Hairline** (#1a1e22): default border and rule.
+- **Bright Hairline** (#2b3238): borders on controls and tooltips.
+- **Chalk** (#f2f3f4): primary text.
+- **Dim** (#8b9299): secondary text, body copy under headlines.
+- **Faint** (#565d64): kickers and tertiary labels.
+
+### Data palettes
+- **Fixture difficulty ramp:** #1ed760, #5d9e72, #3d4449, #e8261c, #8e0b16 for 1 (easiest) to 5 (hardest). Green to grey to red to blood red, so hard reads as heavier, not just louder. Kept clear of pinks and of the brand lime.
+- **Luck series:** scored #e0603a, expected #6b8fd6, next #7d9f1f, next-six line #c3c8cd. Validated as a set; change one, recheck all.
+- **Expected goals:** for #6b8fd6, against #e0603a. Blue and orange survive every colour-blindness check; green and orange do not.
+- **Pitch:** #10391f, dark and desaturated so it sits inside the page without becoming the loudest thing on it.
+
+### Named Rules
+**The One Light Rule.** Lime means "you can act on this". It never decorates, and it never encodes data.
+
+**The Meaning-Only Rule.** If a colour does not encode meaning, it does not appear.
+
+## Typography
+
+**Display Font:** Archivo (weights 400-900, with system sans fallback)
+**Label/Mono Font:** JetBrains Mono (weights 400-700, with system mono fallback)
+
+**Character:** A heavy, tightly tracked grotesque for headlines against a monospaced voice for labels and numbers, the way a newspaper pairs its masthead with its results tables.
+
+### Hierarchy
+- **Display** (900, clamp(2.5rem, 6vw, 4.5rem), 0.95, -0.04em): page headlines, one per page, broken by hand across lines.
+- **Body** (400, 1.125rem standfirst, 1.625 line height): the standfirst under the headline, in Dim. Prose blocks stay near 40-48rem wide.
+- **Label** (mono 500, 0.6875rem, 0.18em tracking, uppercase, Faint): the kicker above every block, used in place of a heading.
+- **Figure** (mono 700, -0.04em tracking, line height 0.85): the countdown and big stats. Tight and heavy.
+
+### Named Rules
+**The Tabular Rule.** Every table, input, select and figure uses tabular numerals. A number that changes width breaks a column comparison.
+
+**The Kicker Rule.** A mono, uppercase kicker sits above each block like a newspaper standfirst, instead of a second heading.
+
+## Layout
+
+A persistent left sidebar (15rem, collapsible to a 4rem icon rail, remembered per reader and applied before first paint) beside a scrolling content column. Below md the sidebar becomes a slide-in drawer under a 3.5rem sticky top bar. Page content opens with the standard header block, then the data.
+
+Wide tables and the fixture ticker scroll inside their own container with a frozen first column. The page itself never scrolls sideways. Scrollbars are styled and visible, so more to the right is obvious.
+
+Spacing is a plain 4px-based scale, with generous top margins around headline blocks (mt-4 under kickers, mt-6 under headlines, mt-8 before notes) and tight rhythm inside tables and lists.
+
+## Elevation & Depth
+
+Flat. There are no shadows and no gradients. Depth comes from three ink tones (sunk, base, raised) and bright hairlines. Tooltips and popovers are Ink with a Bright Hairline border, not a shadowed card. The only gradient-like constructs are the pitch markings and mown bands, and they are built from hard stops.
+
+### Named Rules
+**The Nothing Floats Rule.** No drop shadows, no glass, no gradient fills. A thing is above another thing because it is on a lighter ink, or because it has a rule around it.
+
+## Shapes
+
+Square. Controls, chips, inputs, tables and buttons have no radius. The small amount of rounding in the codebase is limited to avatars, status dots and a few small marks. Borders are 1px hairlines, with a 2px lime rule down the left of the page note as the one heavier stroke. Selection and focus use a 2px lime outline with a 2px offset.
+
+## Components
+
+Components are plain and typographic.
+
+### Buttons
+- **Shape:** square, no radius.
+- **Primary:** Floodlight Lime fill, Ink text, bold Archivo, 10px 20px padding.
+- **Hover:** fill steps to Turf Lime over a short colour transition.
+
+### Chips and toggles
+- **Off:** 1px Bright Hairline border, Dim text, text lifts to Chalk on hover.
+- **On:** Lime fill, Ink text, Lime border.
+
+### Inputs
+- **Style:** Raised Ink fill, 1px Bright Hairline border, mono tabular text, Faint placeholder.
+- **Focus:** the border turns lime and the default outline is replaced.
+
+### Navigation
+- 17px line icons at 1.75 stroke beside medium-weight labels. Items are Dim and lift to Chalk on a Raised Ink fill on hover. The active item is Lime on Raised Ink and carries `aria-current="page"`. Groups are headed by kickers. Collapsed rail hides labels to screen readers only.
+
+### Page header and note
+- Kicker, display headline, Dim standfirst. The caveat note sits under it with a 2px lime left rule, a bold Chalk lead-in, and Dim body text.
+
+### Fixture ticker and difficulty cells
+- Team rows by gameweek columns, each cell filled with its difficulty colour. Blank and double gameweeks have explicit cell states.
+
+### Text link
+- Editorial link with a 1px Bright Hairline underline that turns lime on hover.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use hairlines and alignment for structure.
+- **Do** keep lime for things the reader can act on.
+- **Do** let numbers carry the visual weight, in mono with tabular numerals.
+- **Do** keep motion short and functional. Motion confirms state or reveals data. It never decorates. Every animation is one of four jobs, defined under "Motion" in `frontend/app/globals.css`:
+  - **Arrival:** pages cross-fade out of a slight blur (140ms out, 360ms in, sidebar fixed). Table rows rise 6px with a stagger capped at 300ms, on first view only; rows that appear because the reader searched or filtered are there instantly. Ticker cells sweep left to right. Expanded rows unfold with a clip-path.
+  - **Tick:** each countdown digit drops in from a blur when its value changes. This is the one authored moment.
+  - **Glide:** a lime block slides between options in any `data-glide` segmented control.
+  - **Reorder:** sorted rows and swapped planner players travel to their new place (`lib/use-flip.ts`).
+- **Do** use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) and make exits faster than entrances. Colour feedback stays around 120ms.
+- **Do** respect `prefers-reduced-motion`; the global rule collapses durations to near zero.
+- **Do** keep copy witty and reader-facing, and keep source caveats to one small line only where they change how a number reads.
+
+### Don't:
+- **Don't** use shadows, gradients, glass or rounded cards.
+- **Don't** colour anything for decoration, including icons and illustrations.
+- **Don't** put prose inside a bordered card. A card is for discrete items, such as one news item per player.
+- **Don't** use lime to encode data, or put lime next to the difficulty ramp's greens without need.
+- **Don't** introduce a new chart or data colour without checking it against the colour-blindness validator used for the luck palette.
