@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { Badge } from "@/components/crest";
 import { FDR_LABEL, FDR_STYLE, fdrStyle } from "@/lib/fdr";
 import type { TickerCell } from "@/lib/types";
+import { useFlip } from "@/lib/use-flip";
 
 export interface TickerRow {
   short: string;
@@ -54,6 +55,10 @@ export function FixtureTicker({
       return sort === "easiest" ? a.score - b.score : b.score - a.score;
     });
   }, [rows, range, sort]);
+
+  // Reordering slides each club to its new row rather than reshuffling.
+  const body = useRef<HTMLTableSectionElement>(null);
+  useFlip(body, `${sort}|${range}`);
 
   return (
     <section>
@@ -119,9 +124,9 @@ export function FixtureTicker({
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody ref={body}>
             {ranked.map((row) => (
-              <tr key={row.short} className="group">
+              <tr key={row.short} data-flip={row.short} className="group">
                 <th
                   scope="row"
                   className="sticky left-0 z-10 bg-ink group-hover:bg-ink-raised text-left px-3 py-2 border-b border-r border-line transition-colors"
@@ -141,32 +146,37 @@ export function FixtureTicker({
 
                 {row.cells.slice(0, range).map((cells, i) => (
                   <td key={visibleGameweeks[i]} className="border-b border-line p-0.5 align-top">
-                    {cells.length === 0 ? (
-                      <div className="h-9 grid place-items-center border border-dashed border-line-bright">
-                        <span className="font-mono text-[0.625rem] text-faint">BLANK</span>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col gap-0.5">
-                        {cells.map((cell, j) => (
-                          <div
-                            key={j}
-                            className={`${fdrStyle(cell.difficulty)} ${
-                              cells.length > 1 ? "h-[1.0625rem]" : "h-9"
-                            } grid place-items-center px-1`}
-                            title={`${cell.isHome ? "Home" : "Away"} v ${cell.opponent} — ${FDR_LABEL[cell.difficulty]}`}
-                          >
-                            {/* No badge here on purpose: the fill already carries
-                                difficulty, and a crest on top of saturated colour
-                                fights it. Identity lives in the club column. */}
-                            <span className="font-mono text-[0.6875rem] font-bold leading-none tracking-tight">
-                              {cell.isHome
-                                ? cell.opponent.toUpperCase()
-                                : cell.opponent.toLowerCase()}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    {/* Cells sweep in left to right, the way the gameweeks run.
+                        Keyed by gameweek, so widening the range only animates
+                        the new columns. */}
+                    <div className="hz-arrive" style={{ "--i": i * 2 } as React.CSSProperties}>
+                      {cells.length === 0 ? (
+                        <div className="h-9 grid place-items-center border border-dashed border-line-bright">
+                          <span className="font-mono text-[0.625rem] text-faint">BLANK</span>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col gap-0.5">
+                          {cells.map((cell, j) => (
+                            <div
+                              key={j}
+                              className={`${fdrStyle(cell.difficulty)} ${
+                                cells.length > 1 ? "h-[1.0625rem]" : "h-9"
+                              } grid place-items-center px-1`}
+                              title={`${cell.isHome ? "Home" : "Away"} v ${cell.opponent} — ${FDR_LABEL[cell.difficulty]}`}
+                            >
+                              {/* No badge here on purpose: the fill already carries
+                                  difficulty, and a crest on top of saturated colour
+                                  fights it. Identity lives in the club column. */}
+                              <span className="font-mono text-[0.6875rem] font-bold leading-none tracking-tight">
+                                {cell.isHome
+                                  ? cell.opponent.toUpperCase()
+                                  : cell.opponent.toLowerCase()}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </td>
                 ))}
 
@@ -194,7 +204,9 @@ function Control({ label, children }: { label: string; children: React.ReactNode
   return (
     <div className="flex items-center gap-3">
       <span className="kicker">{label}</span>
-      <div className="flex">{children}</div>
+      <div className="flex" data-glide>
+        {children}
+      </div>
     </div>
   );
 }

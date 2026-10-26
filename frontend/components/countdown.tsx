@@ -144,6 +144,26 @@ export function CountdownChip({ gameweeks }: { gameweeks: Deadline[] }) {
 }
 
 /**
+ * A two-digit figure whose digits drop in when they change.
+ *
+ * Each digit is keyed by position and value, so React remounts only the
+ * digits that changed and their CSS entrance (.hz-digit) plays; the rest do
+ * not move. Screen readers get the whole number once, not two loose digits.
+ */
+function Digits({ value }: { value: string }) {
+  return (
+    <span>
+      <span className="sr-only">{value}</span>
+      {[...value].map((digit, i) => (
+        <span key={`${i}-${digit}`} aria-hidden className="hz-digit">
+          {digit}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
  * The monumental countdown on the home page.
  *
  * This is the hero. Not a headline about the product — the number every
@@ -174,7 +194,7 @@ export function CountdownHero({ gameweeks }: { gameweeks: Deadline[] }) {
               className="figure text-[clamp(2.75rem,11vw,6.5rem)] text-chalk"
               suppressHydrationWarning
             >
-              {value === null ? "--" : pad(value)}
+              {value === null ? "--" : <Digits value={pad(value)} />}
             </div>
             <div className="kicker mt-2 sm:mt-3">{label}</div>
           </div>

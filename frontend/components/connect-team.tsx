@@ -184,7 +184,7 @@ function ConnectForm({
         </div>
         <button
           type="submit"
-          className="bg-lime text-ink font-display font-bold px-5 py-2.5 hover:bg-lime-sunk transition-colors"
+          className="hz-press bg-lime text-ink font-display font-bold px-5 py-2.5 hover:bg-lime-sunk"
         >
           Connect
         </button>

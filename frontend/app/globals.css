@@ -325,11 +325,181 @@
   }
 }
 
+/* =========================================================================
+   Motion
+
+   Motion confirms state or reveals data. It never decorates. Everything below
+   is one of four jobs, and a new animation should be able to say which:
+
+   1. Arrival   — a page or a table landing, once, quickly.
+   2. Tick      — the deadline clock, the one authored moment in the product.
+   3. Glide     — a selection moving within a segmented control.
+   4. Reorder   — rows and players moving to their new place (lib/use-flip.ts).
+
+   Exits are faster than entrances. Nothing bounces.
+   ========================================================================= */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-tick: 120ms;
+  --dur-state: 200ms;
+  --dur-arrive: 420ms;
+}
+
+/* --- 1. Arrival ---------------------------------------------------------- */
+
+/* Page change. The old page leaves fast and goes soft; the new one comes up
+   out of a slight blur. Only the content column moves (components/
+   page-transition.tsx) — the sidebar is the fixed point, so the root
+   snapshot is told to hold still. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: 140ms ease-in both hz-page-out;
+}
+::view-transition-new(.page) {
+  animation: 360ms var(--ease-out) 60ms both hz-page-in;
+}
+
+@keyframes hz-page-out {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes hz-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+/* Rows of data landing. Set --i on each row; the stagger caps at 300ms so a
+   long table never makes anyone wait for its bottom half. */
+.hz-arrive {
+  animation: var(--dur-arrive) var(--ease-out) both hz-arrive;
+  animation-delay: min(calc(var(--i, 0) * 16ms), 300ms);
+}
+@keyframes hz-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A row opening into its detail: unmasked from the top, like a fold. */
+.hz-unfold {
+  animation: 320ms var(--ease-out) both hz-unfold;
+}
+@keyframes hz-unfold {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* --- 2. Tick ------------------------------------------------------------- */
+
+/* Each digit of the countdown is keyed by its value, so a changed digit
+   remounts and drops into place from above, out of focus. Unchanged digits
+   stay perfectly still — on most ticks only the last one moves. */
+.hz-digit {
+  display: inline-block;
+  animation: 280ms var(--ease-out) both hz-digit;
+}
+@keyframes hz-digit {
+  from {
+    opacity: 0;
+    transform: translateY(-0.28em);
+    filter: blur(3px);
+  }
+}
+
+/* --- 3. Glide ------------------------------------------------------------ */
+
+/* Segmented controls. components/segment-glide.tsx slides a lime block from
+   the old choice to the new; the pressed button's own fill waits for it to
+   arrive, so the two never show at once. */
+[data-glide] {
+  position: relative;
+  isolation: isolate;
+}
+[data-glide] > button[aria-pressed="true"] {
+  transition-delay: 150ms;
+}
+[data-glide] > button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.hz-glide {
+  position: absolute;
+  z-index: -1;
+  background: var(--color-lime);
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+/* Primary actions sink a pixel when pressed. */
+.hz-press {
+  transition:
+    background-color var(--dur-tick),
+    transform var(--dur-tick);
+}
+.hz-press:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* --- Reduced motion ------------------------------------------------------ */
+
+/* Fewer and gentler, not none. Anything that travels or blurs is cut; fades
+   that confirm a change stay, shortened, so a sorted table or a ticking
+   clock still visibly does something. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(.page),
+  ::view-transition-new(.page) {
+    animation: 120ms linear both hz-fade !important;
+  }
+  ::view-transition-old(.page) {
+    animation-direction: reverse !important;
+  }
+
+  .hz-digit {
+    animation: 160ms linear both hz-fade !important;
+  }
+
+  .hz-arrive,
+  .hz-unfold {
+    animation: none !important;
+  }
+
+  [data-glide] > button[aria-pressed="true"] {
+    transition-delay: 0s;
+  }
+
+  [data-glide] > button:active,
+  .hz-press:active {
+    transform: none;
+  }
+}
+
+@keyframes hz-fade {
+  from {
+    opacity: 0;
   }
 }
