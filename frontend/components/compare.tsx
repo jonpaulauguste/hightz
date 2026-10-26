@@ -66,7 +66,7 @@ export function Compare({ players }: { players: Player[] }) {
       <div>
         <div className="rule pt-4 flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex">
+          <div className="flex" data-glide>
             {POSITIONS.map((p) => (
               <button
                 key={p}

@@ -1,9 +1,12 @@
 "use client";
 
+import { useRef } from "react";
+
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { setPieces } from "@/lib/set-pieces";
 import { layout, POSITIONS, type Squad, type Tile } from "@/lib/squad";
 import type { Player, Position, TickerCell } from "@/lib/types";
+import { useFlip } from "@/lib/use-flip";
 
 export type Selection =
   | { kind: "player"; id: number }
@@ -36,8 +39,17 @@ export function Pitch(props: PitchProps) {
   const { pitch, bench } = layout(props.squad, props.byId);
   const rows: Position[] = POSITIONS;
 
+  // A substitution or a new gameweek moves each player from the slot they
+  // were in to the slot they are in now, so a swap reads as two people
+  // trading places rather than two cards changing their faces.
+  const container = useRef<HTMLDivElement>(null);
+  const order = [...rows.flatMap((position) => pitch[position]), ...bench]
+    .map((tile) => tile.playerId ?? "-")
+    .join(",");
+  useFlip(container, order);
+
   return (
-    <div>
+    <div ref={container}>
       <div className="pitch rounded-sm px-2 py-5 sm:py-7">
         <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
         <span aria-hidden className="pitch-box top-0 h-[6%] w-[20%]" />
@@ -108,6 +120,7 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
       type="button"
       onClick={() => props.onPlayer(player.id)}
       aria-pressed={selected}
+      data-flip={player.id}
       title={[flagged && player.news ? player.news : "", ownership].filter(Boolean).join(" · ")}
       className={`${CARD_SIZE} rounded-md transition-shadow ${
         selected ? "ring-2 ring-lime" : "hover:ring-2 hover:ring-white/60"
