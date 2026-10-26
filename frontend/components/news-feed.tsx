@@ -132,7 +132,7 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
       <div className="rule flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
         <div className="flex items-center gap-3">
           <span className="kicker">Type</span>
-          <div className="flex">
+          <div className="flex" data-glide>
             {KINDS.map((k) => (
               <button
                 key={k}
@@ -170,7 +170,7 @@ export function NewsFeed({ players, teams }: { players: Player[]; teams: string[
 
         <div className="flex items-center gap-3">
           <span className="kicker">Order</span>
-          <div className="flex">
+          <div className="flex" data-glide>
             {(["newest", "owned"] as Sort[]).map((s) => (
               <button
                 key={s}

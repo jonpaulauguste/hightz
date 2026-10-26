@@ -1,10 +1,13 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { Fragment, useMemo, useRef, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerDetail } from "@/components/player-detail";
 import type { Player, Position, TickerCell } from "@/lib/types";
+import { useArrival } from "@/lib/use-arrival";
+import { useFlip } from "@/lib/use-flip";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 
@@ -129,6 +132,11 @@ export function PlayerTable({
   const [sortKey, setSortKey] = useState<keyof Row>("proj5");
   const [ascending, setAscending] = useState(false);
 
+  // Re-sorting moves the rows that stay to their new places.
+  const body = useRef<HTMLTableSectionElement>(null);
+  useFlip(body, `${String(sortKey)}|${ascending}`);
+  const arriving = useArrival();
+
   // How many rows to draw, remembered per filter-and-sort combination: change
   // either and the table starts again from the top of the new order.
   const view = `${query}|${position}|${team}|${String(sortKey)}|${ascending}`;
@@ -183,7 +191,7 @@ export function PlayerTable({
 
         <div className="flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex">
+          <div className="flex" data-glide>
             <Toggle active={position === "ALL"} onClick={() => setPosition("ALL")}>
               All
             </Toggle>
@@ -242,26 +250,40 @@ export function PlayerTable({
                   <button
                     type="button"
                     onClick={() => toggleSort(col.key)}
-                    className={`w-full text-right py-3 transition-colors ${
+                    className={`w-full text-right py-3 pr-1 transition-colors ${
                       sortKey === col.key ? "text-lime" : "text-faint hover:text-chalk"
                     }`}
                   >
-                    <span className="kicker !text-current">{col.label}</span>
-                    <span aria-hidden className="ml-1 text-[0.5rem]">
-                      {sortKey === col.key ? (ascending ? "▲" : "▼") : ""}
+                    {/* The chevron hangs in the gutter to the right of the
+                        label and takes no room, so it can neither widen a
+                        column nor push a heading onto another line, and every
+                        heading's right edge stays level with the figures
+                        beneath it. */}
+                    <span className="relative inline-block">
+                      <ChevronDown
+                        aria-hidden
+                        size={10}
+                        strokeWidth={2.5}
+                        className={`absolute -right-3 top-1/2 -translate-y-1/2 transition-[transform,opacity] duration-200 ${
+                          sortKey === col.key ? "opacity-100" : "opacity-0"
+                        } ${sortKey === col.key && ascending ? "rotate-180" : ""}`}
+                      />
+                      <span className="kicker !text-current">{col.label}</span>
                     </span>
                   </button>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
-            {visible.slice(0, limit).map((player) => (
+          <tbody ref={body}>
+            {visible.slice(0, limit).map((player, index) => (
               <Fragment key={player.id}>
               <tr
+                data-flip={player.id}
+                style={{ "--i": index } as React.CSSProperties}
                 onClick={() => setExpanded(expanded === player.id ? null : player.id)}
                 aria-expanded={expanded === player.id}
-                className={`group cursor-pointer transition-colors ${
+                className={`${arriving ? "hz-arrive" : ""} group cursor-pointer transition-colors ${
                   expanded === player.id ? "bg-ink-raised" : "hover:bg-ink-raised"
                 }`}
               >
@@ -308,11 +330,13 @@ export function PlayerTable({
               {expanded === player.id && (
                 <tr>
                   <td colSpan={COLUMNS.length + 1} className="p-0">
-                    <PlayerDetail
-                      player={player}
-                      allPlayers={players}
-                      fixtures={fixturesByTeam?.[player.team]}
-                    />
+                    <div className="hz-unfold">
+                      <PlayerDetail
+                        player={player}
+                        allPlayers={players}
+                        fixtures={fixturesByTeam?.[player.team]}
+                      />
+                    </div>
                   </td>
                 </tr>
               )}

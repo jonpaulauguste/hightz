@@ -107,7 +107,7 @@ export function Scatter({ players }: { players: Player[] }) {
 
         <div className="flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex">
+          <div className="flex" data-glide>
             {POSITIONS.map((p) => (
               <button
                 key={p}
