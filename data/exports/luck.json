@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-27T03:20:15.996485+00:00",
+ "generated_at": "2026-10-27T04:41:25.246050+00:00",
  "minMinutes": 270,
  "assistRatio": 1.39,
  "recentWindow": 6,
@@ -1289,16 +1289,16 @@
      "code": 11,
      "played": 8,
      "cleanSheets": 3,
-     "xCleanSheets": 2.13,
-     "gap": 0.87,
+     "xCleanSheets": 2.1,
+     "gap": 0.9,
      "conceded": 9,
-     "xgc": 11.72,
-     "xgcPerMatch": 1.46,
+     "xgc": 11.96,
+     "xgcPerMatch": 1.49,
      "concededPerMatch": 1.12,
-     "rankXgc": 10,
+     "rankXgc": 13,
      "rankCleanSheets": 4,
      "rankConceded": 6,
-     "p": 0.3583
+     "p": 0.3481
     },
     {
      "team": "LEE",
@@ -1397,7 +1397,7 @@
      "xgc": 11.92,
      "xgcPerMatch": 1.49,
      "concededPerMatch": 1.12,
-     "rankXgc": 13,
+     "rankXgc": 12,
      "rankCleanSheets": 10,
      "rankConceded": 6,
      "p": 0.6625
@@ -1442,16 +1442,16 @@
      "code": 31,
      "played": 8,
      "cleanSheets": 1,
-     "xCleanSheets": 1.45,
-     "gap": -0.45,
+     "xCleanSheets": 1.54,
+     "gap": -0.54,
      "conceded": 19,
-     "xgc": 16.1,
-     "xgcPerMatch": 2.01,
+     "xgc": 15.86,
+     "xgcPerMatch": 1.98,
      "concededPerMatch": 2.38,
      "rankXgc": 19,
      "rankCleanSheets": 15,
      "rankConceded": 20,
-     "p": 0.5528
+     "p": 0.5158
     },
     {
      "team": "BOU",
@@ -1482,7 +1482,7 @@
      "xgc": 11.74,
      "xgcPerMatch": 1.47,
      "concededPerMatch": 1.88,
-     "rankXgc": 11,
+     "rankXgc": 10,
      "rankCleanSheets": 15,
      "rankConceded": 17,
      "p": 0.2571
@@ -1499,7 +1499,7 @@
      "xgc": 11.89,
      "xgcPerMatch": 1.49,
      "concededPerMatch": 1.88,
-     "rankXgc": 12,
+     "rankXgc": 11,
      "rankCleanSheets": 15,
      "rankConceded": 17,
      "p": 0.2534
