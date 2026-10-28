@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-27T04:41:27.924739+00:00",
+ "generated_at": "2026-10-28T04:34:53.463961+00:00",
  "gameweek": 9,
  "evidence": {
   "odds": {
@@ -2064,7 +2064,7 @@
       "position": "MID",
       "p": 0.75,
       "flag": true,
-      "news": "Thigh injury - 75% chance of playing"
+      "news": "Hip injury - 75% chance of playing"
      },
      {
       "id": 138,
@@ -3038,15 +3038,6 @@
       "news": ""
      },
      {
-      "id": 13,
-      "name": "Rice",
-      "code": 204480,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 15,
       "name": "\u00d8degaard",
       "code": 184029,
@@ -3065,13 +3056,13 @@
       "news": ""
      },
      {
-      "id": 16,
-      "name": "Madueke",
-      "code": 248857,
+      "id": 13,
+      "name": "Rice",
+      "code": 204480,
       "position": "MID",
-      "p": 0.7,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 7,
@@ -3090,6 +3081,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 16,
+      "name": "Madueke",
+      "code": 248857,
+      "position": "MID",
+      "p": 0.52,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 25,
@@ -3111,6 +3111,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 16,
+      "name": "Madueke",
+      "code": 248857,
+      "position": "MID",
+      "p": 0.52,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 25,
@@ -3357,15 +3366,6 @@
       "name": "Wissa",
       "code": 216646,
       "position": "FWD",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 459,
-      "name": "L.Miley",
-      "code": 547719,
-      "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
