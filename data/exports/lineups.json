@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-28T04:34:53.463961+00:00",
+ "generated_at": "2026-10-29T04:35:04.650026+00:00",
  "gameweek": 9,
  "evidence": {
   "odds": {
@@ -70,15 +70,6 @@
       "news": ""
      },
      {
-      "id": 200,
-      "name": "Lacroix",
-      "code": 437499,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 149,
       "name": "Colwill",
       "code": 460028,
@@ -104,6 +95,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 200,
+      "name": "Lacroix",
+      "code": 437499,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 40,
@@ -2904,9 +2904,9 @@
       "news": ""
      },
      {
-      "id": 372,
-      "name": "Mac Allister",
-      "code": 243016,
+      "id": 366,
+      "name": "Wirtz",
+      "code": 494595,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2922,13 +2922,13 @@
       "news": ""
      },
      {
-      "id": 366,
-      "name": "Wirtz",
-      "code": 494595,
+      "id": 372,
+      "name": "Mac Allister",
+      "code": 243016,
       "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 1.0,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 371,
