@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-29T04:35:04.650026+00:00",
+ "generated_at": "2026-10-30T04:34:32.511199+00:00",
  "gameweek": 9,
  "evidence": {
   "odds": {
@@ -92,18 +92,18 @@
       "name": "Hato",
       "code": 551210,
       "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
+      "p": 0.64,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 200,
       "name": "Lacroix",
       "code": 437499,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.5,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Hamstring injury - 50% chance of playing"
      },
      {
       "id": 40,
@@ -146,9 +146,9 @@
       "name": "Caicedo",
       "code": 486672,
       "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 164,
@@ -170,6 +170,24 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 148,
+      "name": "Hato",
+      "code": 551210,
+      "position": "DEF",
+      "p": 0.64,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
+     },
+     {
+      "id": 200,
+      "name": "Lacroix",
+      "code": 437499,
+      "position": "DEF",
+      "p": 0.5,
+      "flag": true,
+      "news": "Hamstring injury - 50% chance of playing"
      },
      {
       "id": 164,
@@ -699,10 +717,10 @@
     ],
     "pushing": [
      {
-      "id": 335,
-      "name": "Stach",
-      "code": 466525,
-      "position": "MID",
+      "id": 598,
+      "name": "Elvedi",
+      "code": 173774,
+      "position": "DEF",
       "p": 0.4,
       "flag": false,
       "news": ""
@@ -968,6 +986,15 @@
       "news": ""
      },
      {
+      "id": 469,
+      "name": "N.Williams",
+      "code": 215136,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 472,
       "name": "Murillo",
       "code": 575476,
@@ -986,15 +1013,6 @@
       "news": ""
      },
      {
-      "id": 469,
-      "name": "N.Williams",
-      "code": 215136,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Arm injury - 75% chance of playing"
-     },
-     {
       "id": 471,
       "name": "Milenkovi\u0107",
       "code": 227444,
@@ -1007,15 +1025,6 @@
       "id": 486,
       "name": "McAtee",
       "code": 432714,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 483,
-      "name": "Ndoye",
-      "code": 456512,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -1040,6 +1049,15 @@
       "news": ""
      },
      {
+      "id": 483,
+      "name": "Ndoye",
+      "code": 456512,
+      "position": "MID",
+      "p": 0.5,
+      "flag": true,
+      "news": "Hamstring injury - 50% chance of playing"
+     },
+     {
       "id": 167,
       "name": "Delap",
       "code": 463034,
@@ -1059,6 +1077,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 483,
+      "name": "Ndoye",
+      "code": 456512,
+      "position": "MID",
+      "p": 0.5,
+      "flag": true,
+      "news": "Hamstring injury - 50% chance of playing"
      }
     ],
     "pushing": [
@@ -1174,9 +1201,9 @@
       "name": "Thomas",
       "code": 461102,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.5,
       "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "news": "Calf injury - 50% chance of playing"
      },
      {
       "id": 183,
@@ -1234,7 +1261,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 173,
+      "name": "Thomas",
+      "code": 461102,
+      "position": "DEF",
+      "p": 0.5,
+      "flag": true,
+      "news": "Calf injury - 50% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": [
      {
@@ -1276,11 +1313,11 @@
       "news": ""
      },
      {
-      "id": 533,
-      "name": "Mukiele",
-      "code": 200834,
+      "id": 534,
+      "name": "Hume",
+      "code": 487676,
       "position": "DEF",
-      "p": 1.0,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -1294,13 +1331,13 @@
       "news": ""
      },
      {
-      "id": 534,
-      "name": "Hume",
-      "code": 487676,
+      "id": 533,
+      "name": "Mukiele",
+      "code": 200834,
       "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
      },
      {
       "id": 539,
@@ -2684,15 +2721,6 @@
       "news": ""
      },
      {
-      "id": 650,
-      "name": "Affengruber",
-      "code": 442299,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 257,
       "name": "Bassey",
       "code": 232892,
@@ -2718,6 +2746,15 @@
       "p": 0.9,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 650,
+      "name": "Affengruber",
+      "code": 442299,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 261,
@@ -3298,9 +3335,9 @@
       "name": "Osula",
       "code": 538207,
       "position": "FWD",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -3337,9 +3374,9 @@
       "name": "Osula",
       "code": 538207,
       "position": "FWD",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
     "pushing": [
@@ -3424,9 +3461,9 @@
       "name": "Mykolenko",
       "code": 224967,
       "position": "DEF",
-      "p": 0.68,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.9,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 232,
@@ -3504,15 +3541,6 @@
     "changes": [],
     "risks": [
      {
-      "id": 233,
-      "name": "Mykolenko",
-      "code": 224967,
-      "position": "DEF",
-      "p": 0.68,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     },
-     {
       "id": 232,
       "name": "O'Brien",
       "code": 512462,
@@ -3546,6 +3574,15 @@
       "name": "Maitland-Niles",
       "code": 154043,
       "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 238,
+      "name": "Grealish",
+      "code": 114283,
+      "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
