@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-30T04:34:32.511199+00:00",
+ "generated_at": "2026-10-31T04:34:03.497246+00:00",
  "gameweek": 9,
  "evidence": {
   "odds": {
@@ -88,22 +88,22 @@
       "news": ""
      },
      {
-      "id": 148,
-      "name": "Hato",
-      "code": 551210,
+      "id": 583,
+      "name": "Chavarria",
+      "code": 498444,
       "position": "DEF",
-      "p": 0.64,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      },
      {
-      "id": 200,
-      "name": "Lacroix",
-      "code": 437499,
+      "id": 145,
+      "name": "Fofana",
+      "code": 444463,
       "position": "DEF",
-      "p": 0.5,
-      "flag": true,
-      "news": "Hamstring injury - 50% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 40,
@@ -146,9 +146,9 @@
       "name": "Caicedo",
       "code": 486672,
       "position": "MID",
-      "p": 0.71,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.95,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 164,
@@ -160,7 +160,52 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 148,
+       "name": "Hato",
+       "code": 551210,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Unspecified injury - Unknown return date"
+      },
+      "reason": "Unspecified injury - Unknown return date",
+      "in": {
+       "id": 583,
+       "name": "Chavarria",
+       "code": 498444,
+       "position": "DEF",
+       "p": 0.15,
+       "flag": false,
+       "news": ""
+      },
+      "why": "started 2 of the matches he missed"
+     },
+     {
+      "out": {
+       "id": 200,
+       "name": "Lacroix",
+       "code": 437499,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Unknown return date"
+      },
+      "reason": "Hamstring injury - Unknown return date",
+      "in": {
+       "id": 145,
+       "name": "Fofana",
+       "code": 444463,
+       "position": "DEF",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 560,
@@ -172,22 +217,22 @@
       "news": ""
      },
      {
-      "id": 148,
-      "name": "Hato",
-      "code": 551210,
+      "id": 583,
+      "name": "Chavarria",
+      "code": 498444,
       "position": "DEF",
-      "p": 0.64,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      },
      {
-      "id": 200,
-      "name": "Lacroix",
-      "code": 437499,
+      "id": 145,
+      "name": "Fofana",
+      "code": 444463,
       "position": "DEF",
-      "p": 0.5,
-      "flag": true,
-      "news": "Hamstring injury - 50% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 164,
@@ -1974,6 +2019,15 @@
     ],
     "pushing": [
      {
+      "id": 389,
+      "name": "Matheus N.",
+      "code": 465351,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 387,
       "name": "O'Reilly",
       "code": 472769,
@@ -2241,6 +2295,15 @@
       "news": ""
      },
      {
+      "id": 515,
+      "name": "Maddison",
+      "code": 172780,
+      "position": "MID",
+      "p": 0.85,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 525,
       "name": "Fernandes",
       "code": 551226,
@@ -2248,15 +2311,6 @@
       "p": 0.65,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 515,
-      "name": "Maddison",
-      "code": 172780,
-      "position": "MID",
-      "p": 0.64,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 514,
@@ -2287,15 +2341,6 @@
       "p": 0.65,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 515,
-      "name": "Maddison",
-      "code": 172780,
-      "position": "MID",
-      "p": 0.64,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 514,
@@ -2721,6 +2766,15 @@
       "news": ""
      },
      {
+      "id": 650,
+      "name": "Affengruber",
+      "code": 442299,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 257,
       "name": "Bassey",
       "code": 232892,
@@ -2746,15 +2800,6 @@
       "p": 0.9,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 650,
-      "name": "Affengruber",
-      "code": 442299,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 261,
@@ -3124,9 +3169,9 @@
       "name": "Madueke",
       "code": 248857,
       "position": "MID",
-      "p": 0.52,
+      "p": 0.35,
       "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "news": "Ankle injury - 50% chance of playing"
      },
      {
       "id": 25,
@@ -3154,9 +3199,9 @@
       "name": "Madueke",
       "code": 248857,
       "position": "MID",
-      "p": 0.52,
+      "p": 0.35,
       "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "news": "Ankle injury - 50% chance of playing"
      },
      {
       "id": 25,
@@ -3331,16 +3376,39 @@
       "news": ""
      },
      {
-      "id": 465,
-      "name": "Osula",
-      "code": 538207,
+      "id": 464,
+      "name": "Wissa",
+      "code": 216646,
       "position": "FWD",
-      "p": 0.45,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 465,
+       "name": "Osula",
+       "code": 538207,
+       "position": "FWD",
+       "p": 0.3,
+       "flag": true,
+       "news": "Ankle injury - 50% chance of playing"
+      },
+      "reason": "Ankle injury - 50% chance of playing",
+      "in": {
+       "id": 464,
+       "name": "Wissa",
+       "code": 216646,
+       "position": "FWD",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 446,
@@ -3370,13 +3438,13 @@
       "news": ""
      },
      {
-      "id": 465,
-      "name": "Osula",
-      "code": 538207,
+      "id": 464,
+      "name": "Wissa",
+      "code": 216646,
       "position": "FWD",
-      "p": 0.45,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [
@@ -3394,15 +3462,6 @@
       "name": "Botman",
       "code": 220237,
       "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 464,
-      "name": "Wissa",
-      "code": 216646,
-      "position": "FWD",
       "p": 0.4,
       "flag": false,
       "news": ""
@@ -3560,15 +3619,6 @@
      }
     ],
     "pushing": [
-     {
-      "id": 230,
-      "name": "Branthwaite",
-      "code": 480455,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
      {
       "id": 649,
       "name": "Maitland-Niles",
