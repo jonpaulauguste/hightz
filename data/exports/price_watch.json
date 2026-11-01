@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-01T03:09:06+00:00",
+ "generated_at": "2026-11-01T04:33:43+00:00",
  "window_hours": 24,
- "snapshots": 9,
+ "snapshots": 10,
  "has_transfer_data": true,
  "movers": [
   {
@@ -12,8 +12,8 @@
    "price": 7.7,
    "ownership": 43.9,
    "ownership_delta": -6.1,
-   "net_transfer_delta": 2144700,
-   "transfers_per_hour": 94951.9,
+   "net_transfer_delta": 2139721,
+   "transfers_per_hour": 89164.3,
    "cost_change_event": -1
   },
   {
@@ -22,10 +22,10 @@
    "team": "AVL",
    "position": "FWD",
    "price": 7.0,
-   "ownership": 23.9,
-   "ownership_delta": 2.6,
-   "net_transfer_delta": -1630240,
-   "transfers_per_hour": -72175.3,
+   "ownership": 24.0,
+   "ownership_delta": 2.7,
+   "net_transfer_delta": -1627589,
+   "transfers_per_hour": -67823.3,
    "cost_change_event": 1
   },
   {
@@ -36,8 +36,8 @@
    "price": 6.4,
    "ownership": 15.6,
    "ownership_delta": 2.3,
-   "net_transfer_delta": -591495,
-   "transfers_per_hour": -26187.2,
+   "net_transfer_delta": -588489,
+   "transfers_per_hour": -24522.9,
    "cost_change_event": 1
   },
   {
@@ -48,8 +48,8 @@
    "price": 5.4,
    "ownership": 44.0,
    "ownership_delta": 1.6,
-   "net_transfer_delta": -76066,
-   "transfers_per_hour": -3367.7,
+   "net_transfer_delta": -74942,
+   "transfers_per_hour": -3122.9,
    "cost_change_event": 1
   },
   {
@@ -58,10 +58,10 @@
    "team": "BOU",
    "position": "MID",
    "price": 6.6,
-   "ownership": 26.0,
-   "ownership_delta": 1.5,
-   "net_transfer_delta": -1018377,
-   "transfers_per_hour": -45086.4,
+   "ownership": 26.1,
+   "ownership_delta": 1.6,
+   "net_transfer_delta": -1016658,
+   "transfers_per_hour": -42365.2,
    "cost_change_event": 1
   },
   {
@@ -72,8 +72,8 @@
    "price": 9.2,
    "ownership": 20.8,
    "ownership_delta": 1.4,
-   "net_transfer_delta": -497679,
-   "transfers_per_hour": -22033.7,
+   "net_transfer_delta": -496564,
+   "transfers_per_hour": -20692.3,
    "cost_change_event": 1
   },
   {
@@ -84,8 +84,8 @@
    "price": 6.2,
    "ownership": 46.7,
    "ownership_delta": 1.1,
-   "net_transfer_delta": -39754,
-   "transfers_per_hour": -1760.0,
+   "net_transfer_delta": -39613,
+   "transfers_per_hour": -1650.7,
    "cost_change_event": 0
   },
   {
@@ -96,8 +96,8 @@
    "price": 4.7,
    "ownership": 21.9,
    "ownership_delta": 0.9,
-   "net_transfer_delta": -259907,
-   "transfers_per_hour": -11506.8,
+   "net_transfer_delta": -259478,
+   "transfers_per_hour": -10812.7,
    "cost_change_event": 0
   },
   {
@@ -108,8 +108,8 @@
    "price": 8.1,
    "ownership": 51.5,
    "ownership_delta": 0.8,
-   "net_transfer_delta": -67156,
-   "transfers_per_hour": -2973.2,
+   "net_transfer_delta": -65989,
+   "transfers_per_hour": -2749.8,
    "cost_change_event": 0
   },
   {
@@ -120,8 +120,8 @@
    "price": 6.2,
    "ownership": 46.3,
    "ownership_delta": 0.8,
-   "net_transfer_delta": -59951,
-   "transfers_per_hour": -2654.2,
+   "net_transfer_delta": -59805,
+   "transfers_per_hour": -2492.1,
    "cost_change_event": 0
   },
   {
@@ -132,8 +132,8 @@
    "price": 4.6,
    "ownership": 22.6,
    "ownership_delta": 0.7,
-   "net_transfer_delta": 41491,
-   "transfers_per_hour": 1836.9,
+   "net_transfer_delta": 42094,
+   "transfers_per_hour": 1754.1,
    "cost_change_event": 0
   },
   {
@@ -144,8 +144,8 @@
    "price": 5.0,
    "ownership": 3.0,
    "ownership_delta": -0.7,
-   "net_transfer_delta": -83004,
-   "transfers_per_hour": -3674.8,
+   "net_transfer_delta": -82990,
+   "transfers_per_hour": -3458.3,
    "cost_change_event": 0
   },
   {
@@ -156,8 +156,8 @@
    "price": 11.7,
    "ownership": 22.3,
    "ownership_delta": -0.6,
-   "net_transfer_delta": 302208,
-   "transfers_per_hour": 13379.6,
+   "net_transfer_delta": 301480,
+   "transfers_per_hour": 12563.0,
    "cost_change_event": 0
   },
   {
@@ -168,8 +168,8 @@
    "price": 7.9,
    "ownership": 36.7,
    "ownership_delta": -0.5,
-   "net_transfer_delta": 90253,
-   "transfers_per_hour": 3995.8,
+   "net_transfer_delta": 88686,
+   "transfers_per_hour": 3695.6,
    "cost_change_event": -1
   },
   {
@@ -180,8 +180,8 @@
    "price": 9.5,
    "ownership": 6.6,
    "ownership_delta": -0.5,
-   "net_transfer_delta": 340462,
-   "transfers_per_hour": 15073.2,
+   "net_transfer_delta": 340108,
+   "transfers_per_hour": 14172.6,
    "cost_change_event": 0
   },
   {
@@ -192,8 +192,8 @@
    "price": 5.9,
    "ownership": 5.4,
    "ownership_delta": -0.4,
-   "net_transfer_delta": 34927,
-   "transfers_per_hour": 1546.3,
+   "net_transfer_delta": 34656,
+   "transfers_per_hour": 1444.2,
    "cost_change_event": 0
   },
   {
@@ -204,8 +204,8 @@
    "price": 8.2,
    "ownership": 6.4,
    "ownership_delta": -0.4,
-   "net_transfer_delta": 206153,
-   "transfers_per_hour": 9127.0,
+   "net_transfer_delta": 205921,
+   "transfers_per_hour": 8580.9,
    "cost_change_event": 0
   },
   {
@@ -216,8 +216,8 @@
    "price": 4.7,
    "ownership": 14.1,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -22866,
-   "transfers_per_hour": -1012.3,
+   "net_transfer_delta": -23141,
+   "transfers_per_hour": -964.3,
    "cost_change_event": 0
   },
   {
@@ -228,8 +228,8 @@
    "price": 6.7,
    "ownership": 13.5,
    "ownership_delta": -0.3,
-   "net_transfer_delta": 245530,
-   "transfers_per_hour": 10870.3,
+   "net_transfer_delta": 245319,
+   "transfers_per_hour": 10222.7,
    "cost_change_event": 0
   },
   {
@@ -240,8 +240,8 @@
    "price": 5.8,
    "ownership": 10.3,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 7859,
-   "transfers_per_hour": 347.9,
+   "net_transfer_delta": 7728,
+   "transfers_per_hour": 322.0,
    "cost_change_event": 0
   },
   {
@@ -252,8 +252,8 @@
    "price": 6.0,
    "ownership": 4.6,
    "ownership_delta": -0.3,
-   "net_transfer_delta": 156318,
-   "transfers_per_hour": 6920.6,
+   "net_transfer_delta": 156080,
+   "transfers_per_hour": 6504.0,
    "cost_change_event": 0
   },
   {
@@ -264,8 +264,8 @@
    "price": 6.1,
    "ownership": 21.2,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 155410,
-   "transfers_per_hour": 6880.4,
+   "net_transfer_delta": 155040,
+   "transfers_per_hour": 6460.7,
    "cost_change_event": 0
   },
   {
@@ -276,8 +276,8 @@
    "price": 7.9,
    "ownership": 11.1,
    "ownership_delta": -0.3,
-   "net_transfer_delta": 72661,
-   "transfers_per_hour": 3216.9,
+   "net_transfer_delta": 72257,
+   "transfers_per_hour": 3011.0,
    "cost_change_event": 0
   },
   {
@@ -288,8 +288,8 @@
    "price": 5.5,
    "ownership": 2.3,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -103002,
-   "transfers_per_hour": -4560.2,
+   "net_transfer_delta": -102809,
+   "transfers_per_hour": -4284.2,
    "cost_change_event": 0
   },
   {
@@ -300,8 +300,8 @@
    "price": 5.2,
    "ownership": 7.0,
    "ownership_delta": 0.3,
-   "net_transfer_delta": -51615,
-   "transfers_per_hour": -2285.1,
+   "net_transfer_delta": -51271,
+   "transfers_per_hour": -2136.5,
    "cost_change_event": 0
   },
   {
@@ -312,8 +312,8 @@
    "price": 9.8,
    "ownership": 27.6,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 169713,
-   "transfers_per_hour": 7513.7,
+   "net_transfer_delta": 170293,
+   "transfers_per_hour": 7096.3,
    "cost_change_event": 0
   },
   {
@@ -324,8 +324,8 @@
    "price": 6.2,
    "ownership": 14.7,
    "ownership_delta": -0.2,
-   "net_transfer_delta": 2791,
-   "transfers_per_hour": 123.6,
+   "net_transfer_delta": 2463,
+   "transfers_per_hour": 102.6,
    "cost_change_event": 0
   },
   {
@@ -336,8 +336,8 @@
    "price": 7.8,
    "ownership": 9.2,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -28096,
-   "transfers_per_hour": -1243.9,
+   "net_transfer_delta": -28025,
+   "transfers_per_hour": -1167.8,
    "cost_change_event": 0
   },
   {
@@ -348,8 +348,8 @@
    "price": 5.3,
    "ownership": 10.2,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -88315,
-   "transfers_per_hour": -3910.0,
+   "net_transfer_delta": -88277,
+   "transfers_per_hour": -3678.6,
    "cost_change_event": 1
   },
   {
@@ -360,8 +360,8 @@
    "price": 4.5,
    "ownership": 4.1,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -330,
-   "transfers_per_hour": -14.6,
+   "net_transfer_delta": -322,
+   "transfers_per_hour": -13.4,
    "cost_change_event": 0
   },
   {
@@ -372,8 +372,8 @@
    "price": 4.3,
    "ownership": 4.2,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -19216,
-   "transfers_per_hour": -850.7,
+   "net_transfer_delta": -19484,
+   "transfers_per_hour": -811.9,
    "cost_change_event": 0
   },
   {
@@ -384,8 +384,8 @@
    "price": 4.2,
    "ownership": 3.8,
    "ownership_delta": -0.2,
-   "net_transfer_delta": 83593,
-   "transfers_per_hour": 3700.9,
+   "net_transfer_delta": 83463,
+   "transfers_per_hour": 3478.0,
    "cost_change_event": 0
   },
   {
@@ -396,8 +396,8 @@
    "price": 4.1,
    "ownership": 7.2,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -19770,
-   "transfers_per_hour": -875.3,
+   "net_transfer_delta": -20008,
+   "transfers_per_hour": -833.8,
    "cost_change_event": 0
   },
   {
@@ -408,8 +408,8 @@
    "price": 5.4,
    "ownership": 1.0,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 7883,
-   "transfers_per_hour": 349.0,
+   "net_transfer_delta": 8369,
+   "transfers_per_hour": 348.7,
    "cost_change_event": 0
   },
   {
@@ -420,8 +420,8 @@
    "price": 5.4,
    "ownership": 1.6,
    "ownership_delta": -0.2,
-   "net_transfer_delta": 2626,
-   "transfers_per_hour": 116.3,
+   "net_transfer_delta": 2545,
+   "transfers_per_hour": 106.1,
    "cost_change_event": 0
   },
   {
@@ -432,8 +432,8 @@
    "price": 5.3,
    "ownership": 4.9,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -18909,
-   "transfers_per_hour": -837.2,
+   "net_transfer_delta": -18931,
+   "transfers_per_hour": -788.9,
    "cost_change_event": 0
   },
   {
@@ -444,8 +444,8 @@
    "price": 6.0,
    "ownership": 10.3,
    "ownership_delta": -0.2,
-   "net_transfer_delta": 196538,
-   "transfers_per_hour": 8701.3,
+   "net_transfer_delta": 196206,
+   "transfers_per_hour": 8176.1,
    "cost_change_event": 0
   },
   {
@@ -456,8 +456,8 @@
    "price": 5.9,
    "ownership": 47.9,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 534039,
-   "transfers_per_hour": 23643.4,
+   "net_transfer_delta": 533065,
+   "transfers_per_hour": 22213.4,
    "cost_change_event": 0
   },
   {
@@ -468,8 +468,8 @@
    "price": 15.8,
    "ownership": 78.9,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -125103,
-   "transfers_per_hour": -5538.7,
+   "net_transfer_delta": -125003,
+   "transfers_per_hour": -5209.0,
    "cost_change_event": 0
   },
   {
@@ -480,8 +480,8 @@
    "price": 8.0,
    "ownership": 24.0,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -232801,
-   "transfers_per_hour": -10306.8,
+   "net_transfer_delta": -232288,
+   "transfers_per_hour": -9679.7,
    "cost_change_event": 0
   },
   {
@@ -492,8 +492,8 @@
    "price": 6.0,
    "ownership": 16.5,
    "ownership_delta": -0.1,
-   "net_transfer_delta": 79864,
-   "transfers_per_hour": 3535.8,
+   "net_transfer_delta": 79343,
+   "transfers_per_hour": 3306.3,
    "cost_change_event": 0
   },
   {
@@ -504,8 +504,8 @@
    "price": 7.9,
    "ownership": 21.0,
    "ownership_delta": -0.1,
-   "net_transfer_delta": 26617,
-   "transfers_per_hour": 1178.4,
+   "net_transfer_delta": 26027,
+   "transfers_per_hour": 1084.6,
    "cost_change_event": 0
   },
   {
@@ -516,8 +516,8 @@
    "price": 5.3,
    "ownership": 20.4,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -11168,
-   "transfers_per_hour": -494.4,
+   "net_transfer_delta": -11314,
+   "transfers_per_hour": -471.5,
    "cost_change_event": 0
   },
   {
@@ -528,8 +528,8 @@
    "price": 5.1,
    "ownership": 4.4,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -18685,
-   "transfers_per_hour": -827.2,
+   "net_transfer_delta": -18624,
+   "transfers_per_hour": -776.1,
    "cost_change_event": 0
   },
   {
@@ -540,8 +540,8 @@
    "price": 3.9,
    "ownership": 7.1,
    "ownership_delta": -0.1,
-   "net_transfer_delta": 18668,
-   "transfers_per_hour": 826.5,
+   "net_transfer_delta": 18646,
+   "transfers_per_hour": 777.0,
    "cost_change_event": 0
   },
   {
@@ -552,8 +552,8 @@
    "price": 5.6,
    "ownership": 7.4,
    "ownership_delta": 0.1,
-   "net_transfer_delta": 42551,
-   "transfers_per_hour": 1883.9,
+   "net_transfer_delta": 42498,
+   "transfers_per_hour": 1770.9,
    "cost_change_event": 0
   },
   {
@@ -564,8 +564,8 @@
    "price": 5.3,
    "ownership": 4.6,
    "ownership_delta": -0.1,
-   "net_transfer_delta": 2856,
-   "transfers_per_hour": 126.4,
+   "net_transfer_delta": 2749,
+   "transfers_per_hour": 114.6,
    "cost_change_event": 0
   },
   {
@@ -576,8 +576,8 @@
    "price": 8.1,
    "ownership": 4.2,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -67092,
-   "transfers_per_hour": -2970.4,
+   "net_transfer_delta": -66983,
+   "transfers_per_hour": -2791.2,
    "cost_change_event": 0
   },
   {
@@ -588,8 +588,8 @@
    "price": 7.1,
    "ownership": 6.9,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -17884,
-   "transfers_per_hour": -791.8,
+   "net_transfer_delta": -17752,
+   "transfers_per_hour": -739.7,
    "cost_change_event": 0
   },
   {
@@ -600,8 +600,8 @@
    "price": 5.4,
    "ownership": 6.3,
    "ownership_delta": -0.1,
-   "net_transfer_delta": 42908,
-   "transfers_per_hour": 1899.7,
+   "net_transfer_delta": 42830,
+   "transfers_per_hour": 1784.8,
    "cost_change_event": 0
   },
   {
@@ -612,8 +612,8 @@
    "price": 4.9,
    "ownership": 2.1,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -3688,
-   "transfers_per_hour": -163.3,
+   "net_transfer_delta": -3745,
+   "transfers_per_hour": -156.1,
    "cost_change_event": 0
   },
   {
@@ -624,8 +624,8 @@
    "price": 5.0,
    "ownership": 3.9,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -25756,
-   "transfers_per_hour": -1140.3,
+   "net_transfer_delta": -25716,
+   "transfers_per_hour": -1071.6,
    "cost_change_event": 0
   },
   {
@@ -636,8 +636,8 @@
    "price": 6.8,
    "ownership": 2.6,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -7594,
-   "transfers_per_hour": -336.2,
+   "net_transfer_delta": -7683,
+   "transfers_per_hour": -320.2,
    "cost_change_event": 0
   },
   {
@@ -648,8 +648,8 @@
    "price": 5.8,
    "ownership": 1.6,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -4380,
-   "transfers_per_hour": -193.9,
+   "net_transfer_delta": -4410,
+   "transfers_per_hour": -183.8,
    "cost_change_event": 0
   },
   {
@@ -660,8 +660,8 @@
    "price": 6.5,
    "ownership": 1.5,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -79171,
-   "transfers_per_hour": -3505.1,
+   "net_transfer_delta": -78927,
+   "transfers_per_hour": -3289.0,
    "cost_change_event": 0
   },
   {
@@ -672,8 +672,8 @@
    "price": 5.0,
    "ownership": 2.1,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -89066,
-   "transfers_per_hour": -3943.2,
+   "net_transfer_delta": -88756,
+   "transfers_per_hour": -3698.6,
    "cost_change_event": 0
   },
   {
@@ -684,8 +684,8 @@
    "price": 4.3,
    "ownership": 2.3,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -20655,
-   "transfers_per_hour": -914.5,
+   "net_transfer_delta": -20538,
+   "transfers_per_hour": -855.8,
    "cost_change_event": 0
   },
   {
@@ -696,8 +696,8 @@
    "price": 5.4,
    "ownership": 3.9,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -46431,
-   "transfers_per_hour": -2055.6,
+   "net_transfer_delta": -46319,
+   "transfers_per_hour": -1930.2,
    "cost_change_event": 0
   },
   {
@@ -708,8 +708,8 @@
    "price": 4.7,
    "ownership": 1.0,
    "ownership_delta": -0.1,
-   "net_transfer_delta": 13842,
-   "transfers_per_hour": 612.8,
+   "net_transfer_delta": 13810,
+   "transfers_per_hour": 575.5,
    "cost_change_event": -1
   },
   {
@@ -720,11 +720,11 @@
    "price": 6.7,
    "ownership": 2.4,
    "ownership_delta": 0.1,
-   "net_transfer_delta": 8260,
-   "transfers_per_hour": 365.7,
+   "net_transfer_delta": 8270,
+   "transfers_per_hour": 344.6,
    "cost_change_event": 0
   }
  ],
  "window_from": "2026-10-31T04:33:52+00:00",
- "window_to": "2026-11-01T03:09:06+00:00"
+ "window_to": "2026-11-01T04:33:43+00:00"
 }
