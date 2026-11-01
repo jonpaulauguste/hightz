@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-31T04:34:00.191705+00:00",
+ "generated_at": "2026-11-01T04:33:50.306052+00:00",
  "gameweek": 9,
  "haulLine": 10,
  "options": [
@@ -11,23 +11,49 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.8,
-   "ownership": 78.8,
-   "xp": 6.25,
-   "pHaul": 0.171,
-   "pBlank": 0.353,
+   "ownership": 78.9,
+   "xp": 6.05,
+   "pHaul": 0.158,
+   "pBlank": 0.368,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "BHA",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.82,
-     "cleanSheet": 0.21
+     "teamGoals": 1.72,
+     "cleanSheet": 0.22
     }
    ],
    "p60": 0.97,
-   "xg90": 0.78,
+   "xg90": 0.76,
    "xa90": 0.09
+  },
+  {
+   "id": 112,
+   "code": 469142,
+   "name": "Van Hecke",
+   "team": "TOT",
+   "teamCode": 6,
+   "position": "DEF",
+   "price": 5.0,
+   "ownership": 9.8,
+   "xp": 5.71,
+   "pHaul": 0.137,
+   "pBlank": 0.286,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "CRY",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.84,
+     "cleanSheet": 0.41
+    }
+   ],
+   "p60": 0.97,
+   "xg90": 0.14,
+   "xa90": 0.06
   },
   {
    "id": 68,
@@ -36,76 +62,24 @@
    "team": "BOU",
    "teamCode": 91,
    "position": "MID",
-   "price": 6.5,
-   "ownership": 24.5,
-   "xp": 5.52,
-   "pHaul": 0.16,
-   "pBlank": 0.311,
+   "price": 6.6,
+   "ownership": 26.1,
+   "xp": 5.31,
+   "pHaul": 0.15,
+   "pBlank": 0.316,
    "p90": 11.0,
    "fixtures": [
     {
      "opponent": "LEE",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.81,
-     "cleanSheet": 0.31
+     "teamGoals": 1.74,
+     "cleanSheet": 0.35
     }
    ],
    "p60": 0.94,
-   "xg90": 0.39,
-   "xa90": 0.17
-  },
-  {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 7.9,
-   "ownership": 21.1,
-   "xp": 5.37,
-   "pHaul": 0.12,
-   "pBlank": 0.357,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "CHE",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.32,
-     "cleanSheet": 0.3
-    }
-   ],
-   "p60": 0.95,
-   "xg90": 0.47,
-   "xa90": 0.15
-  },
-  {
-   "id": 426,
-   "code": 141746,
-   "name": "B.Fernandes",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 11.7,
-   "ownership": 22.9,
-   "xp": 5.36,
-   "pHaul": 0.166,
-   "pBlank": 0.35,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "CHE",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.32,
-     "cleanSheet": 0.3
-    }
-   ],
-   "p60": 0.88,
-   "xg90": 0.35,
-   "xa90": 0.29
+   "xg90": 0.37,
+   "xa90": 0.16
   },
   {
    "id": 4,
@@ -115,7 +89,7 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.0,
-   "ownership": 23.9,
+   "ownership": 24.0,
    "xp": 5.23,
    "pHaul": 0.109,
    "pBlank": 0.291,
@@ -134,32 +108,6 @@
    "xa90": 0.04
   },
   {
-   "id": 112,
-   "code": 469142,
-   "name": "Van Hecke",
-   "team": "TOT",
-   "teamCode": 6,
-   "position": "DEF",
-   "price": 4.9,
-   "ownership": 9.8,
-   "xp": 5.13,
-   "pHaul": 0.094,
-   "pBlank": 0.311,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "CRY",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.63,
-     "cleanSheet": 0.36
-    }
-   ],
-   "p60": 0.97,
-   "xg90": 0.09,
-   "xa90": 0.05
-  },
-  {
    "id": 154,
    "code": 244851,
    "name": "Palmer",
@@ -167,23 +115,75 @@
    "teamCode": 8,
    "position": "MID",
    "price": 9.8,
-   "ownership": 27.4,
-   "xp": 5.05,
-   "pHaul": 0.114,
-   "pBlank": 0.406,
+   "ownership": 27.6,
+   "xp": 5.21,
+   "pHaul": 0.126,
+   "pBlank": 0.395,
    "p90": 11.0,
    "fixtures": [
     {
      "opponent": "MUN",
      "isHome": true,
      "difficulty": 4,
-     "teamGoals": 1.19,
-     "cleanSheet": 0.26
+     "teamGoals": 1.46,
+     "cleanSheet": 0.27
     }
    ],
    "p60": 0.91,
+   "xg90": 0.38,
+   "xa90": 0.12
+  },
+  {
+   "id": 426,
+   "code": 141746,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 11.7,
+   "ownership": 22.3,
+   "xp": 5.18,
+   "pHaul": 0.147,
+   "pBlank": 0.374,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": false,
+     "difficulty": 4,
+     "teamGoals": 1.3,
+     "cleanSheet": 0.23
+    }
+   ],
+   "p60": 0.89,
    "xg90": 0.34,
-   "xa90": 0.13
+   "xa90": 0.28
+  },
+  {
+   "id": 427,
+   "code": 446008,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 7.9,
+   "ownership": 21.0,
+   "xp": 5.1,
+   "pHaul": 0.104,
+   "pBlank": 0.405,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": false,
+     "difficulty": 4,
+     "teamGoals": 1.3,
+     "cleanSheet": 0.23
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.44,
+   "xa90": 0.16
   },
   {
    "id": 106,
@@ -193,22 +193,22 @@
    "teamCode": 94,
    "position": "FWD",
    "price": 7.8,
-   "ownership": 9.4,
+   "ownership": 9.2,
    "xp": 4.82,
-   "pHaul": 0.13,
-   "pBlank": 0.485,
+   "pHaul": 0.125,
+   "pBlank": 0.482,
    "p90": 11.0,
    "fixtures": [
     {
      "opponent": "NFO",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.47,
-     "cleanSheet": 0.19
+     "teamGoals": 1.37,
+     "cleanSheet": 0.2
     }
    ],
    "p60": 0.97,
-   "xg90": 0.52,
+   "xg90": 0.51,
    "xa90": 0.1
   },
   {
@@ -219,23 +219,23 @@
    "teamCode": 8,
    "position": "MID",
    "price": 8.1,
-   "ownership": 50.7,
-   "xp": 4.7,
-   "pHaul": 0.088,
-   "pBlank": 0.395,
+   "ownership": 51.5,
+   "xp": 4.8,
+   "pHaul": 0.094,
+   "pBlank": 0.384,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "MUN",
      "isHome": true,
      "difficulty": 4,
-     "teamGoals": 1.19,
-     "cleanSheet": 0.26
+     "teamGoals": 1.46,
+     "cleanSheet": 0.27
     }
    ],
    "p60": 0.97,
-   "xg90": 0.23,
-   "xa90": 0.15
+   "xg90": 0.25,
+   "xa90": 0.14
   },
   {
    "id": 60,
@@ -245,21 +245,21 @@
    "teamCode": 91,
    "position": "DEF",
    "price": 5.5,
-   "ownership": 2.6,
-   "xp": 4.55,
-   "pHaul": 0.041,
-   "pBlank": 0.269,
+   "ownership": 2.3,
+   "xp": 4.67,
+   "pHaul": 0.039,
+   "pBlank": 0.262,
    "p90": 8.0,
    "fixtures": [
     {
      "opponent": "LEE",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.81,
-     "cleanSheet": 0.31
+     "teamGoals": 1.74,
+     "cleanSheet": 0.35
     }
    ],
-   "p60": 0.92,
+   "p60": 0.93,
    "xg90": 0.02,
    "xa90": 0.08
   }
