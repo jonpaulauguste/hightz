@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-01T04:33:53.528359+00:00",
+ "generated_at": "2026-11-02T04:34:17.044660+00:00",
  "gameweek": 10,
  "evidence": {
   "odds": {
@@ -675,6 +675,15 @@
       "news": ""
      },
      {
+      "id": 13,
+      "name": "Rice",
+      "code": 204480,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 15,
       "name": "\u00d8degaard",
       "code": 184029,
@@ -693,13 +702,13 @@
       "news": ""
      },
      {
-      "id": 13,
-      "name": "Rice",
-      "code": 204480,
+      "id": 16,
+      "name": "Madueke",
+      "code": 248857,
       "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.7,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 7,
@@ -718,15 +727,6 @@
       "p": 0.6,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 16,
-      "name": "Madueke",
-      "code": 248857,
-      "position": "MID",
-      "p": 0.35,
-      "flag": true,
-      "news": "Ankle injury - 50% chance of playing"
      },
      {
       "id": 25,
@@ -750,15 +750,6 @@
       "news": ""
      },
      {
-      "id": 16,
-      "name": "Madueke",
-      "code": 248857,
-      "position": "MID",
-      "p": 0.35,
-      "flag": true,
-      "news": "Ankle injury - 50% chance of playing"
-     },
-     {
       "id": 25,
       "name": "Gy\u00f6keres",
       "code": 224117,
@@ -769,6 +760,15 @@
      }
     ],
     "pushing": [
+     {
+      "id": 8,
+      "name": "Calafiori",
+      "code": 466075,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 26,
       "name": "Havertz",
@@ -2091,7 +2091,17 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 377,
+      "name": "Munoz",
+      "code": 551499,
+      "position": "MID",
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": []
    },
    "odds": null
@@ -2406,7 +2416,7 @@
       "position": "DEF",
       "p": 0.75,
       "flag": true,
-      "news": "Knock - 75% chance of playing"
+      "news": "Concussion - 75% chance of playing"
      },
      {
       "id": 539,

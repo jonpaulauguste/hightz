@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-01T04:33:50.306052+00:00",
+ "generated_at": "2026-11-02T04:34:13.830037+00:00",
  "gameweek": 9,
  "haulLine": 10,
  "options": [
@@ -37,7 +37,7 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 5.0,
-   "ownership": 9.8,
+   "ownership": 10.5,
    "xp": 5.71,
    "pHaul": 0.137,
    "pBlank": 0.286,
@@ -63,7 +63,7 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.6,
-   "ownership": 26.1,
+   "ownership": 26.7,
    "xp": 5.31,
    "pHaul": 0.15,
    "pBlank": 0.316,
@@ -82,32 +82,6 @@
    "xa90": 0.16
   },
   {
-   "id": 4,
-   "code": 226597,
-   "name": "Gabriel",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "DEF",
-   "price": 8.0,
-   "ownership": 24.0,
-   "xp": 5.23,
-   "pHaul": 0.109,
-   "pBlank": 0.291,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "LIV",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.43,
-     "cleanSheet": 0.32
-    }
-   ],
-   "p60": 0.96,
-   "xg90": 0.14,
-   "xa90": 0.04
-  },
-  {
    "id": 154,
    "code": 244851,
    "name": "Palmer",
@@ -115,7 +89,7 @@
    "teamCode": 8,
    "position": "MID",
    "price": 9.8,
-   "ownership": 27.6,
+   "ownership": 27.8,
    "xp": 5.21,
    "pHaul": 0.126,
    "pBlank": 0.395,
@@ -141,7 +115,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 22.3,
+   "ownership": 21.9,
    "xp": 5.18,
    "pHaul": 0.147,
    "pBlank": 0.374,
@@ -167,7 +141,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.9,
-   "ownership": 21.0,
+   "ownership": 20.7,
    "xp": 5.1,
    "pHaul": 0.104,
    "pBlank": 0.405,
@@ -184,6 +158,32 @@
    "p60": 0.96,
    "xg90": 0.44,
    "xa90": 0.16
+  },
+  {
+   "id": 4,
+   "code": 226597,
+   "name": "Gabriel",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "DEF",
+   "price": 8.0,
+   "ownership": 24.2,
+   "xp": 5.09,
+   "pHaul": 0.105,
+   "pBlank": 0.3,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "LIV",
+     "isHome": false,
+     "difficulty": 4,
+     "teamGoals": 1.37,
+     "cleanSheet": 0.31
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.13,
+   "xa90": 0.04
   },
   {
    "id": 106,
@@ -219,7 +219,7 @@
    "teamCode": 8,
    "position": "MID",
    "price": 8.1,
-   "ownership": 51.5,
+   "ownership": 51.9,
    "xp": 4.8,
    "pHaul": 0.094,
    "pBlank": 0.384,
@@ -245,7 +245,7 @@
    "teamCode": 91,
    "position": "DEF",
    "price": 5.5,
-   "ownership": 2.3,
+   "ownership": 2.4,
    "xp": 4.67,
    "pHaul": 0.039,
    "pBlank": 0.262,
