@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-04T04:33:51.063844+00:00",
+ "generated_at": "2026-11-05T04:33:36.554071+00:00",
  "gameweek": 10,
  "evidence": {
   "odds": {
@@ -3168,15 +3168,6 @@
       "news": ""
      },
      {
-      "id": 131,
-      "name": "Baleba",
-      "code": 535301,
-      "position": "MID",
-      "p": 0.71,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
-     },
-     {
       "id": 428,
       "name": "Cunha",
       "code": 430871,
@@ -3184,6 +3175,15 @@
       "p": 0.65,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 131,
+      "name": "Baleba",
+      "code": 535301,
+      "position": "MID",
+      "p": 0.48,
+      "flag": true,
+      "news": "Hamstring injury - 50% chance of playing"
      }
     ],
     "changes": [
@@ -3228,6 +3228,15 @@
       "p": 0.65,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 131,
+      "name": "Baleba",
+      "code": 535301,
+      "position": "MID",
+      "p": 0.48,
+      "flag": true,
+      "news": "Hamstring injury - 50% chance of playing"
      }
     ],
     "pushing": [

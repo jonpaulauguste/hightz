@@ -1848,18 +1848,6 @@
   "team_a_difficulty":5
  },
  {
-  "id":159,
-  "event":16,
-  "kickoff_time":"2026-12-19T15:00:00Z",
-  "finished":0,
-  "home":"NFO",
-  "away":"EVE",
-  "team_h_score":null,
-  "team_a_score":null,
-  "team_h_difficulty":3,
-  "team_a_difficulty":2
- },
- {
   "id":157,
   "event":16,
   "kickoff_time":"2026-12-19T17:30:00Z",
@@ -1882,6 +1870,18 @@
   "team_a_score":null,
   "team_h_difficulty":2,
   "team_a_difficulty":4
+ },
+ {
+  "id":159,
+  "event":16,
+  "kickoff_time":"2026-12-20T14:00:00Z",
+  "finished":0,
+  "home":"NFO",
+  "away":"EVE",
+  "team_h_score":null,
+  "team_a_score":null,
+  "team_h_difficulty":3,
+  "team_a_difficulty":2
  },
  {
   "id":160,
