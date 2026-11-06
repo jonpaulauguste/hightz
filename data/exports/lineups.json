@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-05T04:33:36.554071+00:00",
+ "generated_at": "2026-11-06T04:33:49.013549+00:00",
  "gameweek": 10,
  "evidence": {
   "odds": {
@@ -101,9 +101,9 @@
       "name": "Branthwaite",
       "code": 480455,
       "position": "DEF",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
+      "p": 0.56,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 236,
@@ -161,7 +161,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 230,
+      "name": "Branthwaite",
+      "code": 480455,
+      "position": "DEF",
+      "p": 0.56,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": [
      {
@@ -517,9 +527,9 @@
       "name": "Calvert-Lewin",
       "code": 177815,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Foot injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -758,15 +768,6 @@
       "news": ""
      },
      {
-      "id": 31,
-      "name": "Konsa",
-      "code": 199798,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 8,
       "name": "Calafiori",
       "code": 466075,
@@ -774,6 +775,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 31,
+      "name": "Konsa",
+      "code": 199798,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
      },
      {
       "id": 5,
@@ -1300,20 +1310,20 @@
       "news": ""
      },
      {
-      "id": 458,
-      "name": "Joelinton",
-      "code": 180974,
-      "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 454,
       "name": "Elanga",
       "code": 449434,
       "position": "MID",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 457,
+      "name": "J.Murphy",
+      "code": 114243,
+      "position": "MID",
+      "p": 0.3,
       "flag": false,
       "news": ""
      },
@@ -1327,7 +1337,30 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 458,
+       "name": "Joelinton",
+       "code": 180974,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Unspecified injury - Unknown return date"
+      },
+      "reason": "Unspecified injury - Unknown return date",
+      "in": {
+       "id": 457,
+       "name": "J.Murphy",
+       "code": 114243,
+       "position": "MID",
+       "p": 0.3,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 454,
@@ -1335,6 +1368,15 @@
       "code": 449434,
       "position": "MID",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 457,
+      "name": "J.Murphy",
+      "code": 114243,
+      "position": "MID",
+      "p": 0.3,
       "flag": false,
       "news": ""
      }
@@ -2130,9 +2172,9 @@
       "name": "Strand Larsen",
       "code": 247412,
       "position": "FWD",
-      "p": 0.11,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      }
     ],
     "changes": [
@@ -2152,9 +2194,9 @@
        "name": "Strand Larsen",
        "code": 247412,
        "position": "FWD",
-       "p": 0.11,
-       "flag": true,
-       "news": "Ankle injury - 75% chance of playing"
+       "p": 0.15,
+       "flag": false,
+       "news": ""
       },
       "why": "next in line in his position"
      }
@@ -2183,9 +2225,9 @@
       "name": "Strand Larsen",
       "code": 247412,
       "position": "FWD",
-      "p": 0.11,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [
