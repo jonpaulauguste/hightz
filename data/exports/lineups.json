@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-07T04:33:50.754422+00:00",
+ "generated_at": "2026-11-08T04:34:12.850443+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -79,15 +79,6 @@
       "news": ""
      },
      {
-      "id": 391,
-      "name": "Gvardiol",
-      "code": 477424,
-      "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 393,
       "name": "Khusanov",
       "code": 578153,
@@ -104,6 +95,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 391,
+      "name": "Gvardiol",
+      "code": 477424,
+      "position": "DEF",
+      "p": 0.64,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 237,
@@ -161,18 +161,18 @@
      }
     ],
     "changes": [],
-    "risks": [],
-    "pushing": [
+    "risks": [
      {
-      "id": 388,
-      "name": "Gu\u00e9hi",
-      "code": 209036,
+      "id": 391,
+      "name": "Gvardiol",
+      "code": 477424,
       "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
+      "p": 0.64,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      }
     ],
+    "pushing": [],
     "picks": []
    },
    "away": {
@@ -245,15 +245,6 @@
       "news": ""
      },
      {
-      "id": 268,
-      "name": "King",
-      "code": 577725,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 580,
       "name": "Charles",
       "code": 463210,
@@ -261,6 +252,15 @@
       "p": 1.0,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 268,
+      "name": "King",
+      "code": 577725,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Groin injury - 75% chance of playing"
      },
      {
       "id": 265,
@@ -1109,9 +1109,9 @@
       "name": "Calvert-Lewin",
       "code": 177815,
       "position": "FWD",
-      "p": 0.75,
-      "flag": true,
-      "news": "Foot injury - 75% chance of playing"
+      "p": 1.0,
+      "flag": false,
+      "news": ""
      }
     ],
     "changes": [],
@@ -1566,15 +1566,6 @@
       "news": ""
      },
      {
-      "id": 514,
-      "name": "Tel",
-      "code": 511499,
-      "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 525,
       "name": "Fernandes",
       "code": 551226,
@@ -1582,6 +1573,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 514,
+      "name": "Tel",
+      "code": 511499,
+      "position": "MID",
+      "p": 0.64,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 401,
@@ -1603,7 +1603,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 514,
+      "name": "Tel",
+      "code": 511499,
+      "position": "MID",
+      "p": 0.64,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
+     }
+    ],
     "pushing": [
      {
       "id": 515,
