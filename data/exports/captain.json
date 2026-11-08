@@ -1,8 +1,34 @@
 {
- "generated_at": "2026-11-07T04:33:49.125061+00:00",
+ "generated_at": "2026-11-08T04:34:09.728789+00:00",
  "gameweek": 10,
  "haulLine": 10,
  "options": [
+  {
+   "id": 4,
+   "code": 226597,
+   "name": "Gabriel",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "DEF",
+   "price": 8.1,
+   "ownership": 25.6,
+   "xp": 5.91,
+   "pHaul": 0.129,
+   "pBlank": 0.225,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "HUL",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.65,
+     "cleanSheet": 0.44
+    }
+   ],
+   "p60": 0.97,
+   "xg90": 0.12,
+   "xa90": 0.04
+  },
   {
    "id": 411,
    "code": 223094,
@@ -12,48 +38,22 @@
    "position": "FWD",
    "price": 15.8,
    "ownership": 79.2,
-   "xp": 5.83,
-   "pHaul": 0.14,
-   "pBlank": 0.376,
+   "xp": 5.79,
+   "pHaul": 0.141,
+   "pBlank": 0.385,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "NFO",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.58,
-     "cleanSheet": 0.18
+     "teamGoals": 1.68,
+     "cleanSheet": 0.2
     }
    ],
    "p60": 0.97,
-   "xg90": 0.76,
+   "xg90": 0.74,
    "xa90": 0.09
-  },
-  {
-   "id": 4,
-   "code": 226597,
-   "name": "Gabriel",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "DEF",
-   "price": 8.1,
-   "ownership": 25.4,
-   "xp": 5.64,
-   "pHaul": 0.129,
-   "pBlank": 0.26,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "HUL",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.65,
-     "cleanSheet": 0.38
-    }
-   ],
-   "p60": 0.96,
-   "xg90": 0.13,
-   "xa90": 0.04
   },
   {
    "id": 426,
@@ -62,8 +62,8 @@
    "team": "MUN",
    "teamCode": 1,
    "position": "MID",
-   "price": 11.7,
-   "ownership": 20.7,
+   "price": 11.6,
+   "ownership": 20.6,
    "xp": 5.62,
    "pHaul": 0.171,
    "pBlank": 0.354,
@@ -89,7 +89,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.9,
-   "ownership": 19.8,
+   "ownership": 19.7,
    "xp": 5.59,
    "pHaul": 0.134,
    "pBlank": 0.371,
@@ -114,8 +114,8 @@
    "team": "BOU",
    "teamCode": 91,
    "position": "MID",
-   "price": 6.6,
-   "ownership": 30.5,
+   "price": 6.7,
+   "ownership": 30.8,
    "xp": 5.41,
    "pHaul": 0.15,
    "pBlank": 0.329,
@@ -141,22 +141,22 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 5.0,
-   "ownership": 13.1,
-   "xp": 5.11,
-   "pHaul": 0.101,
-   "pBlank": 0.319,
-   "p90": 10.0,
+   "ownership": 13.5,
+   "xp": 4.99,
+   "pHaul": 0.096,
+   "pBlank": 0.332,
+   "p90": 9.0,
    "fixtures": [
     {
      "opponent": "LEE",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.28,
-     "cleanSheet": 0.37
+     "teamGoals": 1.27,
+     "cleanSheet": 0.35
     }
    ],
    "p60": 0.97,
-   "xg90": 0.14,
+   "xg90": 0.13,
    "xa90": 0.06
   },
   {
@@ -167,7 +167,7 @@
    "teamCode": 8,
    "position": "MID",
    "price": 9.8,
-   "ownership": 28.5,
+   "ownership": 28.6,
    "xp": 4.99,
    "pHaul": 0.112,
    "pBlank": 0.416,
@@ -193,7 +193,7 @@
    "teamCode": 36,
    "position": "DEF",
    "price": 5.4,
-   "ownership": 46.6,
+   "ownership": 46.8,
    "xp": 4.86,
    "pHaul": 0.162,
    "pBlank": 0.474,

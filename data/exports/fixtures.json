@@ -1098,8 +1098,8 @@
   "finished":0,
   "home":"LEE",
   "away":"TOT",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":1.0,
+  "team_a_score":0.0,
   "team_h_difficulty":3,
   "team_a_difficulty":3
  },
@@ -1110,8 +1110,8 @@
   "finished":0,
   "home":"ARS",
   "away":"HUL",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":1.0,
+  "team_a_score":0.0,
   "team_h_difficulty":2,
   "team_a_difficulty":5
  },
@@ -1122,8 +1122,8 @@
   "finished":0,
   "home":"FUL",
   "away":"NEW",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":1.0,
+  "team_a_score":1.0,
   "team_h_difficulty":3,
   "team_a_difficulty":3
  },
@@ -1134,8 +1134,8 @@
   "finished":0,
   "home":"NFO",
   "away":"MCI",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":3.0,
+  "team_a_score":1.0,
   "team_h_difficulty":4,
   "team_a_difficulty":2
  },
