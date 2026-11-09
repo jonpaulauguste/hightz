@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-08T04:34:09.728789+00:00",
+ "generated_at": "2026-11-09T04:34:13.299619+00:00",
  "gameweek": 10,
  "haulLine": 10,
  "options": [
@@ -11,7 +11,7 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.1,
-   "ownership": 25.6,
+   "ownership": 25.9,
    "xp": 5.91,
    "pHaul": 0.129,
    "pBlank": 0.225,
@@ -37,7 +37,7 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.8,
-   "ownership": 79.2,
+   "ownership": 79.0,
    "xp": 5.79,
    "pHaul": 0.141,
    "pBlank": 0.385,
@@ -63,49 +63,23 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.6,
-   "ownership": 20.6,
-   "xp": 5.62,
-   "pHaul": 0.171,
-   "pBlank": 0.354,
+   "ownership": 20.5,
+   "xp": 5.76,
+   "pHaul": 0.175,
+   "pBlank": 0.362,
    "p90": 12.0,
    "fixtures": [
     {
      "opponent": "AVL",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.57,
-     "cleanSheet": 0.23
+     "teamGoals": 1.83,
+     "cleanSheet": 0.18
     }
    ],
-   "p60": 0.89,
-   "xg90": 0.34,
-   "xa90": 0.28
-  },
-  {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 7.9,
-   "ownership": 19.7,
-   "xp": 5.59,
-   "pHaul": 0.134,
-   "pBlank": 0.371,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "AVL",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.57,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.96,
-   "xg90": 0.44,
-   "xa90": 0.16
+   "p60": 0.9,
+   "xg90": 0.38,
+   "xa90": 0.3
   },
   {
    "id": 68,
@@ -115,23 +89,101 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.7,
-   "ownership": 30.8,
-   "xp": 5.41,
-   "pHaul": 0.15,
-   "pBlank": 0.329,
-   "p90": 11.0,
+   "ownership": 31.0,
+   "xp": 5.66,
+   "pHaul": 0.165,
+   "pBlank": 0.312,
+   "p90": 12.0,
    "fixtures": [
     {
      "opponent": "IPS",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.86,
+     "teamGoals": 2.08,
      "cleanSheet": 0.3
     }
    ],
-   "p60": 0.94,
-   "xg90": 0.37,
-   "xa90": 0.16
+   "p60": 0.95,
+   "xg90": 0.38,
+   "xa90": 0.15
+  },
+  {
+   "id": 427,
+   "code": 446008,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 7.9,
+   "ownership": 19.4,
+   "xp": 5.47,
+   "pHaul": 0.129,
+   "pBlank": 0.396,
+   "p90": 12.0,
+   "fixtures": [
+    {
+     "opponent": "AVL",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.83,
+     "cleanSheet": 0.18
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.44,
+   "xa90": 0.15
+  },
+  {
+   "id": 115,
+   "code": 465730,
+   "name": "De Cuyper",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "DEF",
+   "price": 5.5,
+   "ownership": 47.4,
+   "xp": 5.08,
+   "pHaul": 0.174,
+   "pBlank": 0.45,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.78,
+     "cleanSheet": 0.32
+    }
+   ],
+   "p60": 0.88,
+   "xg90": 0.19,
+   "xa90": 0.21
+  },
+  {
+   "id": 542,
+   "code": 484420,
+   "name": "E.Le F\u00e9e",
+   "team": "SUN",
+   "teamCode": 56,
+   "position": "MID",
+   "price": 5.7,
+   "ownership": 2.7,
+   "xp": 5.02,
+   "pHaul": 0.11,
+   "pBlank": 0.352,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.55,
+     "cleanSheet": 0.27
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.29,
+   "xa90": 0.19
   },
   {
    "id": 112,
@@ -140,8 +192,8 @@
    "team": "TOT",
    "teamCode": 6,
    "position": "DEF",
-   "price": 5.0,
-   "ownership": 13.5,
+   "price": 5.1,
+   "ownership": 14.2,
    "xp": 4.99,
    "pHaul": 0.096,
    "pBlank": 0.332,
@@ -160,58 +212,6 @@
    "xa90": 0.06
   },
   {
-   "id": 154,
-   "code": 244851,
-   "name": "Palmer",
-   "team": "CHE",
-   "teamCode": 8,
-   "position": "MID",
-   "price": 9.8,
-   "ownership": 28.6,
-   "xp": 4.99,
-   "pHaul": 0.112,
-   "pBlank": 0.416,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.36,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.38,
-   "xa90": 0.12
-  },
-  {
-   "id": 115,
-   "code": 465730,
-   "name": "De Cuyper",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "DEF",
-   "price": 5.4,
-   "ownership": 46.8,
-   "xp": 4.86,
-   "pHaul": 0.162,
-   "pBlank": 0.474,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.81,
-     "cleanSheet": 0.31
-    }
-   ],
-   "p60": 0.87,
-   "xg90": 0.18,
-   "xa90": 0.2
-  },
-  {
    "id": 229,
    "code": 17761,
    "name": "Tarkowski",
@@ -219,7 +219,7 @@
    "teamCode": 11,
    "position": "DEF",
    "price": 6.2,
-   "ownership": 19.5,
+   "ownership": 19.4,
    "xp": 4.8,
    "pHaul": 0.044,
    "pBlank": 0.264,
@@ -238,30 +238,30 @@
    "xa90": 0.03
   },
   {
-   "id": 542,
-   "code": 484420,
-   "name": "E.Le F\u00e9e",
-   "team": "SUN",
-   "teamCode": 56,
+   "id": 154,
+   "code": 244851,
+   "name": "Palmer",
+   "team": "CHE",
+   "teamCode": 8,
    "position": "MID",
-   "price": 5.7,
-   "ownership": 2.6,
-   "xp": 4.72,
-   "pHaul": 0.09,
-   "pBlank": 0.384,
+   "price": 9.8,
+   "ownership": 28.5,
+   "xp": 4.78,
+   "pHaul": 0.099,
+   "pBlank": 0.443,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "CHE",
-     "isHome": true,
-     "difficulty": 4,
-     "teamGoals": 1.44,
-     "cleanSheet": 0.26
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.29,
+     "cleanSheet": 0.21
     }
    ],
-   "p60": 0.96,
-   "xg90": 0.26,
-   "xa90": 0.2
+   "p60": 0.92,
+   "xg90": 0.36,
+   "xa90": 0.12
   }
  ],
  "record": [
