@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-10T04:33:57.179513+00:00",
+ "generated_at": "2026-11-11T04:34:08.079787+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -615,9 +615,9 @@
       "name": "Brobbey",
       "code": 441264,
       "position": "FWD",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Muscular injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -2513,15 +2513,6 @@
     ],
     "pushing": [
      {
-      "id": 286,
-      "name": "Belloumi",
-      "code": 540324,
-      "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 282,
       "name": "Giles",
       "code": 232351,
@@ -2900,9 +2891,9 @@
       "name": "Maguire",
       "code": 95658,
       "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Back injury - 75% chance of playing"
      },
      {
       "id": 422,
