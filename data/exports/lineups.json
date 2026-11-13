@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-12T04:34:19.164124+00:00",
+ "generated_at": "2026-11-13T04:34:13.280389+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -422,15 +422,6 @@
       "news": ""
      },
      {
-      "id": 53,
-      "name": "Manzambi",
-      "code": 614071,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 52,
       "name": "Alysson",
       "code": 653481,
@@ -456,6 +447,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 53,
+      "name": "Manzambi",
+      "code": 614071,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Calf injury - 75% chance of playing"
      },
      {
       "id": 166,
