@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-14T04:34:00.138470+00:00",
+ "generated_at": "2026-11-15T04:33:49.818308+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -2625,15 +2625,6 @@
       "news": ""
      },
      {
-      "id": 639,
-      "name": "Andr\u00e9s",
-      "code": 592984,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 129,
       "name": "Ayari",
       "code": 509416,
@@ -2641,6 +2632,15 @@
       "p": 1.0,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 639,
+      "name": "Andr\u00e9s",
+      "code": 592984,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Hip injury - 75% chance of playing"
      },
      {
       "id": 138,
