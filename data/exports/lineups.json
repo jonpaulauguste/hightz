@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-15T04:33:49.818308+00:00",
+ "generated_at": "2026-11-16T04:40:59.129065+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -479,17 +479,7 @@
       "news": ""
      }
     ],
-    "pushing": [
-     {
-      "id": 32,
-      "name": "Cash",
-      "code": 199796,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     }
-    ],
+    "pushing": [],
     "picks": [
      {
       "id": 45,
@@ -919,15 +909,6 @@
       "news": ""
      },
      {
-      "id": 558,
-      "name": "Schlager",
-      "code": 204561,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 480,
       "name": "Gibbs-White",
       "code": 222531,
@@ -935,6 +916,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 558,
+      "name": "Schlager",
+      "code": 204561,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Thigh injury - 75% chance of playing"
      },
      {
       "id": 489,
