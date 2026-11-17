@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-16T04:40:59.129065+00:00",
+ "generated_at": "2026-11-17T03:17:27.883221+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -855,9 +855,9 @@
       "news": ""
      },
      {
-      "id": 469,
-      "name": "N.Williams",
-      "code": 215136,
+      "id": 474,
+      "name": "Jair Cunha",
+      "code": 575458,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -867,15 +867,6 @@
       "id": 472,
       "name": "Murillo",
       "code": 575476,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 474,
-      "name": "Jair Cunha",
-      "code": 575458,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -898,6 +889,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 469,
+      "name": "N.Williams",
+      "code": 215136,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 486,
@@ -2421,9 +2421,9 @@
       "name": "Mendy",
       "code": 606930,
       "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
+      "p": 0.64,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
      },
      {
       "id": 290,
@@ -2482,6 +2482,15 @@
     ],
     "changes": [],
     "risks": [
+     {
+      "id": 586,
+      "name": "Mendy",
+      "code": 606930,
+      "position": "DEF",
+      "p": 0.64,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
+     },
      {
       "id": 589,
       "name": "Gourna-Douath",
