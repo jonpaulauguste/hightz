@@ -43,3 +43,8 @@ next-env.d.ts
 
 # Synced from ../data/exports by scripts/sync-data.mjs at build time
 /data
+
+# playwright
+/playwright-report
+/test-results
+/blob-report
