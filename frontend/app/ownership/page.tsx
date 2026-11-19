@@ -6,6 +6,7 @@ import { fill, PAGES } from "@/content/copy";
 import { buildTicker, getEo, getFixtures, getNextGameweek, getPlayers, getTeams } from "@/lib/data";
 import { chanceNow, type FixtureDifficulty, marginOfError, projectBand } from "@/lib/eo";
 import type { EoPlayerInfo } from "@/lib/types";
+import { OWNERSHIP_VIEWS, ViewTabs } from "@/components/view-tabs";
 
 export const metadata: Metadata = {
   title: PAGES.ownership.title,
@@ -56,6 +57,7 @@ export default function OwnershipPage() {
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       <PageHeader copy={PAGES.ownership} values={{ gameweek: eo.gameweek }} />
+      <ViewTabs tabs={OWNERSHIP_VIEWS} active="/ownership" />
       <OwnershipBoard eo={eo} players={info} nextGameweek={next} />
       <PageMethod note={PAGES.ownership.note}>
         {fill(PAGES.ownership.footnote, {

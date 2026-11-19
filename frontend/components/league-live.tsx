@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { TeamBreakdown, type RosterPlayer } from "@/components/team-breakdown";
@@ -10,6 +9,7 @@ import { currentGameweek, useLivePoll } from "@/lib/live-poll";
 import type { Gameweek } from "@/lib/types";
 import { setLeagueId, useLeagueId } from "@/lib/use-league-id";
 import { useTeamId } from "@/lib/use-team-id";
+import { loadEntry } from "@/lib/entry-cache";
 
 interface League {
   id: number;
@@ -51,36 +51,34 @@ export function LeagueLive({
   // go hunting for a league ID they have never needed before.
   useEffect(() => {
     if (teamId === null) return;
-    const controller = new AbortController();
+    let current = true;
 
-    fetch(`/api/entry/${encodeURIComponent(teamId)}`, { signal: controller.signal })
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) {
-          setLeagues({ status: "error", message: body.error ?? "Could not load your leagues." });
-          return;
-        }
-        const classic = (body.entry?.leagues?.classic ?? []) as League[];
+    loadEntry(teamId).then((loaded) => {
+      if (!current) return;
+      if (!loaded.ok) {
+        setLeagues({ status: "error", message: loaded.message });
+        return;
+      }
+      const body = loaded.body as { entry?: { leagues?: { classic?: League[] } } };
+      const classic = body.entry?.leagues?.classic ?? [];
 
-        // Leagues people made come before the global ones. "Overall" has
-        // eleven million entries and a live table of its top fifty tells you
-        // nothing; the league with your family in it is the point.
-        const sorted = [...classic].sort(
-          (a, b) => Number(isPrivate(b)) - Number(isPrivate(a)),
-        );
-        setLeagues({ status: "ok", data: sorted });
+      // Leagues people made come before the global ones. "Overall" has
+      // eleven million entries and a live table of its top fifty tells you
+      // nothing; the league with your family in it is the point.
+      const sorted = [...classic].sort(
+        (a, b) => Number(isPrivate(b)) - Number(isPrivate(a)),
+      );
+      setLeagues({ status: "ok", data: sorted });
 
-        // Open on the league you most likely came for, without waiting for a
-        // click. An explicit choice always wins — this only fills a blank.
-        const first = sorted.find(isPrivate);
-        if (first) setLeagueId((current) => current ?? String(first.id));
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setLeagues({ status: "error", message: "Could not reach the server." });
-      });
+      // Open on the league you most likely came for, without waiting for a
+      // click. An explicit choice always wins — this only fills a blank.
+      const first = sorted.find(isPrivate);
+      if (first) setLeagueId((chosen) => chosen ?? String(first.id));
+    });
 
-    return () => controller.abort();
+    return () => {
+      current = false;
+    };
   }, [teamId]);
 
   const url =
@@ -161,10 +159,7 @@ function LeaguePicker({
     <section className="rule pt-4">
       {teamId === null ? (
         <p className="text-sm text-dim">
-          <Link href="/squad" className="link-rule text-chalk">
-            Connect your team
-          </Link>{" "}
-          and your leagues appear here automatically. Or paste a league ID below.
+          Connect your team above and your leagues appear here. Or paste a league ID.
         </p>
       ) : leagues === null ? (
         <p className="font-mono text-sm text-faint">Looking up your leagues…</p>

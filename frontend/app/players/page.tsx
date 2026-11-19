@@ -16,6 +16,7 @@ import {
 } from "@/lib/data";
 import { pack } from "@/lib/packed";
 import type { TickerCell } from "@/lib/types";
+import { PLAYER_VIEWS, ViewTabs } from "@/components/view-tabs";
 
 export const metadata: Metadata = {
   title: PAGES.players.title,
@@ -54,7 +55,7 @@ export default function PlayersPage() {
         values={{ count: players.length }}
         showNote={gameweeksPlayed() === 0}
       />
-
+      <ViewTabs tabs={PLAYER_VIEWS} active="/players" />
 
       <p className="mt-6">
         <Link href="/compare" className="link-rule text-sm text-dim">

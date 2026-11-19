@@ -38,7 +38,7 @@ export function MatchView({
 
   return (
     <>
-      <FixtureStrip fixtures={lineups.fixtures} active={fixture.id} />
+      <FixturePicker fixtures={lineups.fixtures} active={fixture.id} />
 
       <header className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 className="font-display text-3xl font-black tracking-[-0.03em]">
@@ -101,7 +101,7 @@ export function MatchView({
   );
 }
 
-function FixtureStrip({ fixtures, active }: { fixtures: Fixture[]; active: number }) {
+function FixturePicker({ fixtures, active }: { fixtures: Fixture[]; active: number }) {
   return (
     <nav aria-label="Fixtures" className="mt-8 flex gap-1.5 overflow-x-auto pb-1">
       {fixtures.map((f) => {

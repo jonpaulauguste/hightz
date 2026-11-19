@@ -166,22 +166,13 @@ export const PAGES = {
     },
   },
 
-  squad: {
-    title: "Your squad — Hightz",
+  team: {
+    title: "My team — Hightz",
     description:
-      "Connect your Fantasy Premier League team by ID to see your season history, mini-leagues and squad value.",
-    kicker: "Your squad",
-    headline: "Your Squad.",
-    standfirst: "Your team ID pulls your rank, history and mini-leagues. No sign-up, nothing stored on a server.",
-  },
-
-  leagues: {
-    title: "Leagues — Hightz",
-    description:
-      "Live mini-league tables: everyone's score as it stands, including the bonus points the game has not applied yet.",
-    kicker: "Leagues",
-    headline: "Who's winning,\nfor now.",
-    standfirst: "Your mini-league, scored live, provisional bonus included.",
+      "Connect your Fantasy Premier League team by ID: your gameweek live, your mini-leagues scored live, and your season so far.",
+    kicker: "My team",
+    headline: "Your team,\nlive.",
+    standfirst: "Your gameweek and mini-leagues, scored live. Just a team ID: no sign-up, nothing stored on a server.",
   },
 
   fixtures: {
