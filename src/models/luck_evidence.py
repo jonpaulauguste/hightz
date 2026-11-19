@@ -103,7 +103,7 @@ def player_pairs(rows: pd.DataFrame, ratio: float, window: int = WINDOW) -> pd.D
         after = player_returns(future, ratio).set_index("player_key")
         after["total"] = future.groupby("player_key")["total_points"].sum()
 
-        joined = before.join(after, rsuffix="_next", how="inner")
+        joined = before.merge(after, left_index=True, right_index=True, how="inner", suffixes=("", "_next"))
         joined = joined[
             (joined["minutes"] >= PAIR_MIN_MINUTES) & (joined["minutes_next"] >= PAIR_MIN_MINUTES)
         ]
@@ -136,7 +136,7 @@ def team_pairs(matches: pd.DataFrame, window: int = WINDOW) -> pd.DataFrame:
     for season, past, future in windows(matches, window):
         before = team_defence(past).set_index("team")
         after = team_defence(future).set_index("team")
-        joined = before.join(after, rsuffix="_next", how="inner")
+        joined = before.merge(after, left_index=True, right_index=True, how="inner", suffixes=("", "_next"))
         frames.append(
             pd.DataFrame(
                 {
