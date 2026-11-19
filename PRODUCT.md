@@ -33,7 +33,7 @@ It shows its reasoning and its misses. Predictions come with the why, and the mo
 
 ## Capabilities and Constraints
 
-- Existing surfaces: home, players, teams, fixtures and ticker, the Scout, planner, captain, compare, explore, leaders, lineups, luck, news, ownership, price, rotations, squad, leagues.
+- Existing surfaces: home (deadline brief), my team (live gameweek and mini-leagues), the Scout, captain, planner, rotations, players (table and leaders), luck, compare (radar and scatter), ownership (by rank and top 10k template), fixtures and ticker, lineups, teams, price, news.
 - The app already works for the most part. Future work is refinement, not rebuilding.
 - The owner wants a clean UI with clean animations.
 - Mini leagues are partly built.
