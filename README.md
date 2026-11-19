@@ -126,17 +126,18 @@ appears where it encodes something.
 
 | Route | Rendering | Notes |
 |---|---|---|
-| `/` | Static | Deadline countdown as the masthead, gameweek fixtures |
-| `/fixtures` | Static | Fixture ticker — difficulty-ranked runs, handles blanks and doubles |
-| `/players` | Static | All 592 players, sortable and filterable |
-| `/teams`, `/teams/[short]` | Static (21 pages) | Strength ratings, squads, upcoming runs |
-| `/price` | Static | Ownership and transfer pressure from the snapshot history |
-| `/squad` | Static shell | Connect an FPL team ID, stored in localStorage only |
-| `/api/entry/[id]` | Serverless | Proxy for `/entry/` + `/entry/history/` |
-| `/api/league/[id]` | Serverless | Proxy for classic league standings |
+| `/` | Static | Deadline countdown, then a brief: captain, top buys, injury flags, your team live |
+| `/team` | Static shell | Connect an FPL team ID (localStorage only): your gameweek and mini-leagues, live |
+| `/scout`, `/captain`, `/planner`, `/rotations` | Static | Projections, captaincy, a fifteen-week planner, fixture rotations |
+| `/players`, `/players/leaders`, `/players/[id]` | Static / on demand | Sortable table, top-five boards, player pages |
+| `/luck`, `/compare`, `/compare/scatter` | Static | Finishing luck, radar comparison, two-metric scatter |
+| `/ownership`, `/ownership/template` | Static | Effective ownership by rank band, the top 10k template |
+| `/fixtures`, `/lineups/[id]`, `/teams/[short]` | Static | Ticker, predicted elevens, club pages |
+| `/price`, `/news` | Static | Ownership pressure, injury and status feed |
+| `/api/entry/…`, `/api/league/[id]/live/[gw]`, `/api/live/[gw]`, `/api/now`, `/api/picks/…` | Serverless | Proxies for per-user and live FPL data |
 
-The two API routes exist because the FPL API sends no CORS headers, so a browser
-cannot call it directly. They validate ids strictly, cache for 5 minutes, and
+The API routes exist because the FPL API sends no CORS headers, so a browser
+cannot call it directly. They validate ids strictly, cache (5 minutes, or 20 seconds for live data), and
 rate limit per IP.
 
 ## Security
