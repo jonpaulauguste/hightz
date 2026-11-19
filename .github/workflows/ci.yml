@@ -53,11 +53,9 @@ jobs:
 
       - name: Install dependencies
         working-directory: frontend
-        # --legacy-peer-deps skips peer-dependency validation only; exact
-        # versions still come from the lockfile. Needed because `fdir` peer-
-        # depends on picomatch ^3||^4 while micromatch pins the hoisted copy
-        # to 2.3.2 — a tree npm accepts on macOS and rejects on Linux.
-        run: npm ci --legacy-peer-deps
+        # Plain `npm ci`: the lockfile resolves with peer checks on, the same
+        # way Vercel's install does, so CI catches a peer conflict first.
+        run: npm ci
 
       - name: Typecheck
         working-directory: frontend
@@ -84,3 +82,34 @@ jobs:
         # them, so a malformed export fails here rather than in production.
         working-directory: frontend
         run: npm run build
+
+      - name: Page-size budget
+        # Fails if any page's HTML passes 500KB, which is what a component
+        # taking the whole player file looks like (scripts/check-size.mjs).
+        working-directory: frontend
+        run: npm run check:size
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
+
+      - name: Install Chromium for Playwright
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser smoke and accessibility tests
+        # Every page renders without a runtime error, redirects land, the
+        # drawer and tabs work, and axe finds no WCAG 2.1 AA violations.
+        # Offline: /api is mocked and image hosts blocked (e2e/fixtures.ts).
+        working-directory: frontend
+        run: npm run e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          retention-days: 7
