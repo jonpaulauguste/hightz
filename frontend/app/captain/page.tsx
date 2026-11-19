@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageMethod, PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/page-header";
 import { PickCard } from "@/components/pick-card";
 import { PlayerLink } from "@/components/player-link";
 import { CAPTAIN, fill, PAGES } from "@/content/copy";
@@ -51,7 +51,7 @@ export default function CaptainPage() {
           {more.length > 0 && (
             <section className="mt-14">
               <h2 className="kicker">{CAPTAIN.more}</h2>
-              <div className="mt-3 overflow-x-auto">
+              <div tabIndex={0} className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[34rem] border-collapse">
                   <thead>
                     <tr>
@@ -108,8 +108,10 @@ export default function CaptainPage() {
           {CAPTAIN.method.map((paragraph) => (
             <p key={paragraph.slice(0, 24)}>{fill(paragraph, values)}</p>
           ))}
+          {/* The back-test record: one method section per page, not two. */}
+          <p>{fill(PAGES.captain.footnote, values)}</p>
         </div>
-        <div className="mt-6 overflow-x-auto max-w-md">
+        <div tabIndex={0} className="mt-6 overflow-x-auto max-w-md">
           <table className="w-full border-collapse font-mono text-xs tabular-nums">
             <thead>
               <tr>
@@ -130,8 +132,6 @@ export default function CaptainPage() {
           </table>
         </div>
       </details>
-
-      <PageMethod className="mt-12">{fill(PAGES.captain.footnote, values)}</PageMethod>
     </div>
   );
 }
@@ -267,7 +267,7 @@ function Record({ record }: { record: CaptainWeek[] }) {
         <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{CAPTAIN.record}</h2>
         <p className="text-sm text-dim max-w-2xl">{CAPTAIN.recordBlurb}</p>
       </div>
-      <div className="mt-4 overflow-x-auto">
+      <div tabIndex={0} className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[34rem] border-collapse">
           <thead>
             <tr>

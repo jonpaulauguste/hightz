@@ -140,6 +140,17 @@ The API routes exist because the FPL API sends no CORS headers, so a browser
 cannot call it directly. They validate ids strictly, cache (5 minutes, or 20 seconds for live data), and
 rate limit per IP.
 
+## Testing
+
+| What | Command (in `frontend/`) | Covers |
+|---|---|---|
+| Unit tests | `npm test` | Scoring, bonus, projections, planner rules, blending, proxy hardening |
+| Browser smoke + accessibility | `npm run build && npm run e2e` | Every page renders without errors, redirects land, drawer and tabs work, no WCAG 2.1 AA violations (axe). Offline: `/api` is mocked. |
+| Page-size budget | `npm run check:size` (after a build) | No page's HTML over 500KB |
+| Python | `ruff check src tests scripts && pytest` (repo root) | Ingestion, features, models |
+
+All of it runs in CI on every push. Locally, if Playwright's own browser isn't downloaded, point it at an installed Chromium with `PW_CHROMIUM_PATH`.
+
 ## Security
 
 No accounts, no database, no cookies, no API keys — most of the attack surface

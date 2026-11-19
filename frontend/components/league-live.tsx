@@ -280,7 +280,7 @@ function LiveTable({
         </p>
       )}
 
-      <div className={`mt-6 overflow-x-auto ${payload.standings.length === 0 ? "hidden" : ""}`}>
+      <div tabIndex={0} className={`mt-6 overflow-x-auto ${payload.standings.length === 0 ? "hidden" : ""}`}>
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-line-bright">

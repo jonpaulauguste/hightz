@@ -243,7 +243,7 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
 
       <details className="mt-4 group">
         <summary className="cursor-pointer text-xs text-dim hover:text-chalk">Show as a table</summary>
-        <div className="mt-3 overflow-x-auto">
+        <div tabIndex={0} className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse font-mono text-xs tabular-nums">
             <thead>
               <tr>

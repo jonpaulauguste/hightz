@@ -74,3 +74,11 @@
 - [ ] Write comprehensive README
 - [ ] Write project write-up for portfolio
 - [ ] Final testing and bug fixes
+
+## Phase 8 — Refinement tracks (2026-27 season)
+After the frontend refresh (PR #2: lighter pages, calmer transitions, compact copy, merged pages, hardening), four tracks, one PR each:
+
+- [x] **Safety net** — browser smoke tests of every page and redirect, WCAG 2.1 AA checks with axe, a page-size budget, all in CI; plain `npm ci`. Fixes from the first run: home `h1`, difficulty-cell and label contrast, keyboard access to table rows and scrolling tables, one method section per page. Also: page transitions fade out then in, and charts fade last season out by mid-season and drop players who have left.
+- [ ] **Act on your own team** — your best transfers on My team, Planner opens with your team loaded, mini-leagues finished (head-to-head, past 50 managers, provisional auto-subs, past gameweeks).
+- [ ] **Sharper model** — the minutes model in the Scout (Experiment 9), a validated price-change forecast.
+- [ ] **Show the work** — a public Track record page, README and portfolio write-up, PWA basics.

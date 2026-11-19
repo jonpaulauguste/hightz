@@ -92,7 +92,7 @@ function statusMark(player: Row) {
           ? `Doubtful${chance !== null ? ` — ${chance}%` : ""}`
           : "Unavailable";
   return (
-    <span
+    <span role="img"
       title={player.news || label}
       className="ml-1.5 inline-block align-middle size-1.5 bg-flare"
       aria-label={label}
@@ -235,7 +235,7 @@ export function PlayerTable({
         </span>
       </div>
 
-      <div className="overflow-x-auto rule">
+      <div tabIndex={0} className="overflow-x-auto rule">
         <table className="w-full border-collapse">
           <thead>
             <tr>
@@ -292,7 +292,6 @@ export function PlayerTable({
                 data-flip={player.id}
                 style={{ "--i": index } as React.CSSProperties}
                 onClick={() => setExpanded(expanded === player.id ? null : player.id)}
-                aria-expanded={expanded === player.id}
                 className={`${arriving ? "hz-arrive" : ""} group cursor-pointer transition-colors ${
                   expanded === player.id ? "bg-ink-raised" : "hover:bg-ink-raised"
                 }`}
@@ -304,10 +303,17 @@ export function PlayerTable({
                   <div className="flex items-center gap-2.5">
                     <PlayerPhoto playerCode={player.code} name={player.web_name} size={26} />
                     <div className="min-w-0">
-                      <div className="font-display font-semibold text-sm tracking-tight truncate max-w-[11rem]">
+                      {/* The row opens on a click anywhere; this button is the
+                          same control for keyboards and screen readers. Its
+                          click bubbles to the row, which does the toggling. */}
+                      <button
+                        type="button"
+                        aria-expanded={expanded === player.id}
+                        className="block font-display font-semibold text-sm tracking-tight truncate max-w-[11rem] text-left"
+                      >
                         {player.web_name}
                         {statusMark(player)}
-                      </div>
+                      </button>
                       <div className="flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
                         <Badge teamCode={player.team_code} team={player.team} size={12} />
                         {player.team} · {player.position}

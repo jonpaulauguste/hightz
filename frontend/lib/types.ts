@@ -68,6 +68,11 @@ export interface Player {
      Season totals reset in August, so without these every rate-based page
      is empty until a few gameweeks have been played. See lib/blend.ts. */
   last_minutes?: number;
+  /**
+   * How much last season still counts, 1 in August fading to 0 by mid-season.
+   * Set on the server from the season clock (lib/data.ts, lib/blend.ts).
+   */
+  last_weight?: number;
   last_starts?: number;
   last_total_points?: number;
   last_goals_scored?: number;

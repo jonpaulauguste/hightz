@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerRadar } from "@/components/player-radar";
+import { hasLeft } from "@/lib/blend";
 import { clubColours } from "@/lib/club-colours";
 import type { Player, Position } from "@/lib/types";
 import { type Packed, unpack } from "@/lib/packed";
@@ -31,7 +32,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
   const candidates = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return players
-      .filter((p) => p.position === position)
+      .filter((p) => p.position === position && !hasLeft(p))
       .filter(
         (p) =>
           !needle ||
@@ -146,7 +147,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
       <div>
         {chosen.length < 2 ? (
           <div className="border border-line-bright p-8 sm:p-12">
-            <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-line-bright">
+            <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-faint">
               PICK TWO
             </div>
             <p className="mt-4 text-dim leading-relaxed max-w-xl">

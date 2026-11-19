@@ -216,7 +216,7 @@ export function PlayerPanel(props: PanelProps) {
                         <span className="flex items-center gap-1.5">
                           <span className="truncate text-sm font-semibold tracking-tight">{player.web_name}</span>
                           {player.status !== "a" && (
-                            <span
+                            <span role="img"
                               aria-label="Flagged"
                               className={`size-1.5 shrink-0 rounded-full ${
                                 (player.chance_of_playing_next_round ?? 0) >= 50 ? "bg-caution" : "bg-flare"

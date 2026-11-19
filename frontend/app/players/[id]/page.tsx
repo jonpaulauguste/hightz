@@ -193,7 +193,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             {season.length === 0 ? (
               <p className="mt-3 text-sm text-faint">{PLAYER.empty}</p>
             ) : (
-              <div className="mt-3 overflow-x-auto">
+              <div tabIndex={0} className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[34rem] border-collapse font-mono text-xs tabular-nums [&_td]:border-b [&_td]:border-line [&_td]:py-1.5 [&_td]:pr-3 [&_th]:border-b [&_th]:border-line [&_th]:py-2 [&_th]:pr-3">
                   <thead>
                     <tr className="text-left">

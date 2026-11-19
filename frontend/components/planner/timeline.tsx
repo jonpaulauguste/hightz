@@ -41,7 +41,7 @@ export function Timeline({
                 GW{state.gameweek}
               </span>
               {issues && (
-                <span className="size-1.5 rounded-full bg-flare" aria-label="This week has a problem" />
+                <span role="img" className="size-1.5 rounded-full bg-flare" aria-label="This week has a problem" />
               )}
             </div>
             <div className="mt-1 font-mono text-lg font-bold tabular-nums leading-none">
