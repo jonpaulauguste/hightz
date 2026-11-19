@@ -192,22 +192,11 @@ function ConnectForm({
 
       {error && <p className="mt-4 text-sm text-flare">{error}</p>}
 
-      <div className="mt-8 space-y-3 text-sm text-dim leading-relaxed">
-        <p>
-          <span className="text-chalk font-semibold">Where to find it:</span> open your team
-          on the official FPL site and look at the address bar. The number in{" "}
-          <span className="font-mono text-faint">/entry/1234567/</span> is your ID.
-        </p>
-        <p>
-          It stays in your browser. Hightz has no accounts and no database, so there is
-          nothing of yours stored anywhere else.
-        </p>
-        <p className="text-faint">
-          Hightz will never ask for your FPL email or password. Anything that needs those —
-          your pending transfers, your free transfer count — is not something this or any
-          other third-party site can read.
-        </p>
-      </div>
+      <p className="mt-4 text-sm text-faint leading-relaxed">
+        It&apos;s the number in your FPL team&apos;s address:{" "}
+        <span className="font-mono">/entry/1234567/</span>. Kept in this browser only; Hightz
+        never asks for your FPL password.
+      </p>
     </div>
   );
 }

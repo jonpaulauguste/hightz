@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { setPieces } from "@/lib/set-pieces";
 import { fill, PAGES } from "@/content/copy";
@@ -67,12 +67,12 @@ export default function TemplatePage() {
         <p className="mt-10 text-dim">{PAGES.template.note?.body}</p>
       )}
 
-      <PageFootnote className="mt-10">
+      <PageMethod className="mt-10">
         {fill(PAGES.template.footnote, {
           sampled: (band?.sampled ?? 0).toLocaleString("en-GB"),
           margin: marginOfError(band?.sampled ?? 0).toFixed(1),
         })}
-      </PageFootnote>
+      </PageMethod>
     </div>
   );
 }

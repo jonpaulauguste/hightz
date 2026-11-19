@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PAGES, TEAMS_EARLY_STANDFIRST } from "@/content/copy";
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 
 import { type TeamCard, TeamGrid } from "@/components/team-grid";
 import { buildTicker, getFixtures, getGameweeks, getNextGameweek, getTeams } from "@/lib/data";
@@ -70,7 +70,7 @@ export default function TeamsPage() {
         standfirst={hasDetailedStrength ? undefined : TEAMS_EARLY_STANDFIRST}
       />
       <TeamGrid teams={cards} />
-      <PageFootnote className="mt-12">{PAGES.teams.footnote}</PageFootnote>
+      <PageMethod className="mt-12">{PAGES.teams.footnote}</PageMethod>
     </div>
   );
 }

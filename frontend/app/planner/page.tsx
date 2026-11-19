@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Planner } from "@/components/planner/planner";
-import { PageFootnote } from "@/components/page-header";
+import { PageMethod } from "@/components/page-header";
 import { PAGES } from "@/content/copy";
 import {
   buildTicker,
@@ -78,9 +78,7 @@ export default function PlannerPage() {
         teams={teams.map((t) => t.short_name).sort()}
       />
 
-      <PageFootnote className="mt-10">
-        <span className="text-dim font-semibold">{copy.note.lead}</span> {copy.note.body}
-      </PageFootnote>
+      <PageMethod note={copy.note} />
     </div>
   );
 }

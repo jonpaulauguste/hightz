@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 import { PlayerLink } from "@/components/player-link";
 import { CAPTAIN, fill, PAGES } from "@/content/copy";
 import { evidenceValues, outcomes, pct, recordTotals } from "@/lib/captain";
@@ -132,7 +132,7 @@ export default function CaptainPage() {
         </div>
       </details>
 
-      <PageFootnote className="mt-12">{fill(PAGES.captain.footnote, values)}</PageFootnote>
+      <PageMethod className="mt-12">{fill(PAGES.captain.footnote, values)}</PageMethod>
     </div>
   );
 }

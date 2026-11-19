@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 import { RotationFinder } from "@/components/rotations";
 import { fill, PAGES } from "@/content/copy";
 import {
@@ -82,7 +82,7 @@ export default function RotationsPage() {
         next={next?.id ?? null}
         measures={{ cleanSheets: hasOdds, goals: hasGoals }}
       />
-      <PageFootnote className="mt-12">{fill(PAGES.rotations.footnote, { weeks: gameweeks.length })}</PageFootnote>
+      <PageMethod className="mt-12">{fill(PAGES.rotations.footnote, { weeks: gameweeks.length })}</PageMethod>
     </div>
   );
 }

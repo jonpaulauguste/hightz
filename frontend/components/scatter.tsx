@@ -275,8 +275,7 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
           </div>
         ) : (
           <p className="text-xs text-faint leading-relaxed max-w-3xl">
-            Dashed lines mark the median on each axis. The top-right quadrant is players above
-            average at both — hover any dot for the detail. Colours are club colours.
+            Dashed lines are medians. Top right beats the median at both.
           </p>
         )}
       </div>
