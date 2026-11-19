@@ -73,12 +73,12 @@ export default function Home() {
                 <IndexRow
                   href="/scout"
                   title="The Scout"
-                  detail="Who to buy for the next five gameweeks, and why"
+                  detail="Who to buy for the weeks ahead, and why"
                 />
                 <IndexRow
                   href="/planner"
                   title="Squad planner"
-                  detail="Plan ten gameweeks of transfers, chips and captains"
+                  detail="Plan fifteen gameweeks of transfers, chips and captains"
                 />
                 <IndexRow
                   href="/squad"
@@ -103,7 +103,7 @@ export default function Home() {
                 <IndexRow
                   href="/compare"
                   title="Compare players"
-                  detail="Up to four, side by side, on one scale"
+                  detail="Up to three, side by side, on one scale"
                 />
                 <IndexRow
                   href="/teams"

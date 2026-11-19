@@ -3,6 +3,42 @@
 import { useSyncExternalStore } from "react";
 
 /**
+ * localStorage, minus the throwing.
+ *
+ * Safari with "block all cookies", some embedded browsers and a full quota all
+ * make storage calls throw. Reads then see nothing and writes are kept in
+ * memory for this page's lifetime, so the feature still works until a reload
+ * instead of crashing the page.
+ */
+const memory = new Map<string, string>();
+
+function storageGet(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return memory.get(key) ?? null;
+  }
+}
+
+function storageSet(key: string, value: string): void {
+  memory.set(key, value);
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Kept in memory above.
+  }
+}
+
+function storageRemove(key: string): void {
+  memory.delete(key);
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Nothing stored, nothing to remove.
+  }
+}
+
+/**
  * A typed value backed by localStorage, exposed as a React external store.
  *
  * Reading localStorage into state inside an effect is the obvious approach and
@@ -29,7 +65,7 @@ export function createLocalStore<T>(key: string, fallback: T, validate?: (value:
   let initialised = false;
 
   function getSnapshot(): T {
-    const raw = window.localStorage.getItem(key);
+    const raw = storageGet(key);
 
     if (initialised && raw === cachedRaw) return cachedValue;
 
@@ -54,7 +90,7 @@ export function createLocalStore<T>(key: string, fallback: T, validate?: (value:
     } catch {
       // A corrupted entry costs the user their saved value, not a crash.
       cachedValue = fallback;
-      window.localStorage.removeItem(key);
+      storageRemove(key);
       cachedRaw = null;
     }
 
@@ -78,12 +114,12 @@ export function createLocalStore<T>(key: string, fallback: T, validate?: (value:
   }
 
   function set(value: T): void {
-    window.localStorage.setItem(key, JSON.stringify(value));
+    storageSet(key, JSON.stringify(value));
     notify();
   }
 
   function clear(): void {
-    window.localStorage.removeItem(key);
+    storageRemove(key);
     notify();
   }
 

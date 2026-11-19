@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { PlayerLink } from "@/components/player-link";
 
 import { longDate, time, ukZoneLabel } from "@/lib/format";
-import { getPriceWatch } from "@/lib/data";
+import { gameweeksPlayed, getPriceWatch } from "@/lib/data";
 import type { Mover } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -16,13 +16,17 @@ export const metadata: Metadata = {
 export default function PricePage() {
   const watch = getPriceWatch();
 
+  // Each player goes one way: by ownership, or by transfers when ownership
+  // has not moved. Filtering on either would put some players in both tables.
+  const direction = (m: Mover) => Math.sign(m.ownership_delta) || Math.sign(m.net_transfer_delta);
+
   const risers = watch.movers
-    .filter((m) => m.ownership_delta > 0 || m.net_transfer_delta > 0)
+    .filter((m) => direction(m) > 0)
     .sort((a, b) => b.ownership_delta - a.ownership_delta || b.net_transfer_delta - a.net_transfer_delta)
     .slice(0, 20);
 
   const fallers = watch.movers
-    .filter((m) => m.ownership_delta < 0 || m.net_transfer_delta < 0)
+    .filter((m) => direction(m) < 0)
     .sort((a, b) => a.ownership_delta - b.ownership_delta || a.net_transfer_delta - b.net_transfer_delta)
     .slice(0, 20);
 
@@ -51,7 +55,12 @@ export default function PricePage() {
           <MoverTable title="Losing owners" movers={fallers} direction="down" />
         </div>
       ) : (
-        <EmptyState snapshots={watch.snapshots} generatedAt={watch.generated_at} />
+        <EmptyState
+          snapshots={watch.snapshots}
+          generatedAt={watch.generated_at}
+          windowHours={watch.window_hours}
+          preseason={gameweeksPlayed() === 0}
+        />
       )}
     </div>
   );
@@ -73,29 +82,26 @@ function Meta({ label, value }: { label: string; value: string }) {
  * read as broken. Explaining exactly why, and when it changes, is more useful
  * than inventing a number.
  */
-function EmptyState({ snapshots, generatedAt }: { snapshots: number; generatedAt: string }) {
+function EmptyState({
+  snapshots,
+  generatedAt,
+  windowHours,
+  preseason,
+}: {
+  snapshots: number;
+  generatedAt: string;
+  windowHours: number;
+  preseason: boolean;
+}) {
   return (
-    <div className="mt-12 border border-line-bright p-6 sm:p-10 max-w-3xl">
-      <div className="figure text-[clamp(2rem,6vw,3.5rem)] text-line-bright">NOTHING YET</div>
-
-      <div className="mt-8 space-y-4 text-dim leading-relaxed max-w-2xl">
-        <p>
-          <span className="text-chalk font-semibold">No one has moved.</span> Across{" "}
-          {snapshots} {snapshots === 1 ? "sample" : "samples"} so far, not a single player&apos;s
-          ownership has shifted by even a tenth of a percent.
-        </p>
-        <p>
-          That is expected right now. Transfer counts only tick over once a gameweek is
-          open, and ownership barely drifts while the game is still in pre-season. The
-          numbers behind this page do not exist yet.
-        </p>
-        <p className="text-chalk">
-          It fills itself in from Gameweek 1. The sampler is already running every three
-          hours, so by the time transfers matter the history will be there.
-        </p>
-      </div>
-
-      <p className="mt-8 pt-6 rule font-mono text-xs text-faint">
+    <div className="mt-12 border-l-2 border-line-bright pl-4 max-w-2xl">
+      <p className="text-chalk font-semibold">Nobody has moved.</p>
+      <p className="mt-2 text-sm text-dim leading-relaxed">
+        {preseason
+          ? "Transfers only count once Gameweek 1 is open. The sampler is already running, so the history will be here when it matters."
+          : `No ownership shift of 0.1% or more across ${snapshots} ${snapshots === 1 ? "sample" : "samples"} in the last ${windowHours} hours.`}
+      </p>
+      <p className="mt-4 font-mono text-xs text-faint">
         Last checked {longDate(generatedAt)} {time(generatedAt)} {ukZoneLabel(generatedAt)}
       </p>
     </div>

@@ -9,6 +9,7 @@ import {
   mapWithLimit,
   parseId,
   rateLimit,
+  upstreamFailure,
 } from "@/lib/fpl-proxy";
 import { type EntryScore, type Standing, rankLive, scorePicks } from "@/lib/live";
 import { buildSnapshot } from "@/lib/live-snapshot";
@@ -30,6 +31,10 @@ import { buildSnapshot } from "@/lib/live-snapshot";
 
 const MAX_ENTRIES = 50;
 const CONCURRENCY = 6;
+
+// Fifty managers at six at a time, each with a 10s timeout, is a worst case
+// well past Vercel's default; give the function room to finish.
+export const maxDuration = 60;
 
 interface UpstreamStanding {
   entry: number;
@@ -102,23 +107,31 @@ export async function GET(
 
     const scores = new Map<number, EntryScore>();
 
+    let unscored = 0;
+
     await mapWithLimit(scored, CONCURRENCY, async (row) => {
-      const response = await fetchUpstream(
-        `entry/${row.entry}/event/${gameweek}/picks/`,
-        LIVE,
-      );
+      // One manager's picks timing out should cost that row its live score,
+      // not the whole league its table. They fall back to the published total.
+      try {
+        const response = await fetchUpstream(
+          `entry/${row.entry}/event/${gameweek}/picks/`,
+          LIVE,
+        );
 
-      // A manager with no picks for this gameweek — joined late, or the
-      // gameweek has not started — simply keeps their published total.
-      if (!response.ok) return;
+        // A manager with no picks for this gameweek — joined late, or the
+        // gameweek has not started — simply keeps their published total.
+        if (!response.ok) return;
 
-      const picks = (await response.json()) as UpstreamPicks;
-      if (!picks.picks?.length) return;
+        const picks = (await response.json()) as UpstreamPicks;
+        if (!picks.picks?.length) return;
 
-      scores.set(
-        row.entry,
-        scorePicks(picks.picks, snapshot, picks.entry_history?.event_transfers_cost ?? 0),
-      );
+        scores.set(
+          row.entry,
+          scorePicks(picks.picks, snapshot, picks.entry_history?.event_transfers_cost ?? 0),
+        );
+      } catch {
+        unscored += 1;
+      }
     });
 
     return jsonSuccess(
@@ -129,14 +142,11 @@ export async function GET(
         fixtures: snapshot.fixtures,
         standings: rankLive(standings, scores),
         truncated: results.length > MAX_ENTRIES || Boolean(league.standings?.has_next),
+        unscored,
       },
       LIVE_CACHE_SECONDS,
     );
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return jsonError(
-      timedOut ? "The FPL API took too long to respond." : "Could not reach the FPL API.",
-      504,
-    );
+    return upstreamFailure(error);
   }
 }

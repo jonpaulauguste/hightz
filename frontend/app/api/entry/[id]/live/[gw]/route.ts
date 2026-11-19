@@ -7,6 +7,7 @@ import {
   LIVE_CACHE_SECONDS,
   parseId,
   rateLimit,
+  upstreamFailure,
 } from "@/lib/fpl-proxy";
 import { livePoints, playerStat, playerState, scorePicks } from "@/lib/live";
 import { buildSnapshot } from "@/lib/live-snapshot";
@@ -93,10 +94,6 @@ export async function GET(
       LIVE_CACHE_SECONDS,
     );
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return jsonError(
-      timedOut ? "The FPL API took too long to respond." : "Could not reach the FPL API.",
-      504,
-    );
+    return upstreamFailure(error);
   }
 }
