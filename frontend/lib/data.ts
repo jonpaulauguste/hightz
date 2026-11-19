@@ -32,8 +32,21 @@ import type {
 
 const DATA_DIR = join(process.cwd(), "data");
 
+/*
+ * Parsed once per server process. A player page rendered on demand used to
+ * re-read and re-parse several megabytes (player_gameweeks alone is 4.6MB)
+ * for every call, and some files twice. The files only change with a
+ * deploy, so one parse per process is always current.
+ *
+ * Callers must not mutate what they get back; copy before sorting in place.
+ */
+const cache = new Map<string, unknown>();
+
 function read<T>(name: string): T {
-  return JSON.parse(readFileSync(join(DATA_DIR, `${name}.json`), "utf-8")) as T;
+  if (!cache.has(name)) {
+    cache.set(name, JSON.parse(readFileSync(join(DATA_DIR, `${name}.json`), "utf-8")));
+  }
+  return cache.get(name) as T;
 }
 
 export const getPlayers = (): Player[] => read<Player[]>("players");

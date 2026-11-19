@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 
 import { Compare } from "@/components/compare";
 import { getPlayers } from "@/lib/data";
+import { pack } from "@/lib/packed";
 
 export const metadata: Metadata = {
   title: PAGES.compare.title,
@@ -17,7 +18,7 @@ export default function ComparePage() {
       <PageHeader copy={PAGES.compare} />
 
       <div className="mt-12">
-        <Compare players={getPlayers()} />
+        <Compare players={pack(getPlayers())} />
       </div>
     </div>
   );

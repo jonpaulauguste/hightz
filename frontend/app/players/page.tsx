@@ -14,6 +14,7 @@ import {
   getPlayers,
   getTeams,
 } from "@/lib/data";
+import { pack } from "@/lib/packed";
 import type { TickerCell } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -62,7 +63,7 @@ export default function PlayersPage() {
       </p>
 
       <div className="mt-10">
-        <PlayerTable players={players} teams={teams} fixturesByTeam={fixturesByTeam} />
+        <PlayerTable players={pack(players)} teams={teams} fixturesByTeam={fixturesByTeam} />
       </div>
     </div>
   );

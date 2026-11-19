@@ -5,6 +5,7 @@ import { PageFootnote, PageHeader } from "@/components/page-header";
 
 import { NewsFeed } from "@/components/news-feed";
 import { getPlayers, getTeams } from "@/lib/data";
+import { pack } from "@/lib/packed";
 import { buildFeed } from "@/lib/news";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function NewsPage() {
         {/* Only players with a note ever reach the feed, so only they are sent
             to the browser: about a third of the league instead of all of it. */}
         <NewsFeed
-          players={players.filter((player) => (player.news ?? "").trim().length > 0)}
+          players={pack(players.filter((player) => (player.news ?? "").trim().length > 0))}
           teams={teams}
         />
       </div>

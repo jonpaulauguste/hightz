@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 
 import { Scatter } from "@/components/scatter";
 import { getPlayers } from "@/lib/data";
+import { pack } from "@/lib/packed";
 
 export const metadata: Metadata = {
   title: PAGES.explore.title,
@@ -18,7 +19,7 @@ export default function ExplorePage() {
 
 
       <div className="mt-10">
-        <Scatter players={getPlayers()} />
+        <Scatter players={pack(getPlayers())} />
       </div>
     </div>
   );

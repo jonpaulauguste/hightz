@@ -5,7 +5,11 @@ import { useMemo } from "react";
 import { Badge, PlayerPhoto } from "@/components/crest";
 import type { EntryScore, FixtureState, LiveFixture } from "@/lib/live";
 import { currentGameweek, useLivePoll } from "@/lib/live-poll";
+import { type Packed, unpack } from "@/lib/packed";
 import type { Gameweek, Player } from "@/lib/types";
+
+/** All this view needs of a player: who, and which photo and badge. */
+export type LivePlayer = Pick<Player, "id" | "code" | "web_name" | "team" | "team_code">;
 import { useTeamId } from "@/lib/use-team-id";
 
 interface LivePlayerRow {
@@ -45,7 +49,8 @@ const CHIP_NAMES: Record<string, string> = {
  * has not yet — because during a match those are the difference between
  * thinking you are winning and actually winning.
  */
-export function LiveScore({ players, gameweeks }: { players: Player[]; gameweeks: Gameweek[] }) {
+export function LiveScore({ players: packed, gameweeks }: { players: Packed<LivePlayer>; gameweeks: Gameweek[] }) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const teamId = useTeamId();
   const gameweek = useMemo(() => currentGameweek(gameweeks), [gameweeks]);
   const byId = useMemo(() => new Map(players.map((player) => [player.id, player])), [players]);
@@ -136,7 +141,7 @@ function PickList({
 }: {
   title: string;
   rows: LivePlayerRow[];
-  byId: Map<number, Player>;
+  byId: Map<number, LivePlayer>;
 }) {
   if (rows.length === 0) return null;
 
@@ -164,7 +169,7 @@ const STATE_LABEL: Record<FixtureState, string> = {
   upcoming: "still to play",
 };
 
-function PickRow({ row, player }: { row: LivePlayerRow; player: Player | undefined }) {
+function PickRow({ row, player }: { row: LivePlayerRow; player: LivePlayer | undefined }) {
   const scored = row.points * row.multiplier;
 
   return (
