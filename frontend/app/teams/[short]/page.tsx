@@ -158,7 +158,7 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
           the whole reason to be on this page. */}
       <section className="mt-12">
         <h2 className="kicker">Next {upcoming.length} gameweeks</h2>
-        <div className="mt-3 flex gap-0.5 overflow-x-auto pb-2">
+        <div tabIndex={0} className="mt-3 flex gap-0.5 overflow-x-auto pb-2">
           {upcoming.map((gw) => {
             const cells = row?.get(gw) ?? [];
             if (cells.length === 0) {
@@ -270,7 +270,7 @@ function PlayerRow({ player }: { player: Player }) {
       <span className="font-display font-semibold text-sm tracking-tight truncate">
         <PlayerLink id={player.id}>{player.web_name}</PlayerLink>
         {player.status !== "a" && (
-          <span
+          <span role="img"
             title={player.news || "Unavailable"}
             aria-label="Availability doubt"
             className="ml-1.5 inline-block align-middle size-1.5 bg-flare"

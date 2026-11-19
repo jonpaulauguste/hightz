@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 import { clubColours } from "@/lib/club-colours";
 import { METRICS, METRICS_BY_KEY, MIN_MINUTES_FOR_RANKING, metricsFor } from "@/lib/metrics";
-import { evidenceMinutes } from "@/lib/blend";
+import { evidenceMinutes, hasLeft } from "@/lib/blend";
 import type { Player, Position } from "@/lib/types";
 import { type Packed, unpack } from "@/lib/packed";
 
@@ -43,7 +43,7 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
       .filter((p) => position === "ALL" || p.position === position)
       // Both seasons count toward the sample. Filtering on this season
       // alone emptied the plot completely in August, when nobody has any.
-      .filter((p) => evidenceMinutes(p) >= minMinutes)
+      .filter((p) => !hasLeft(p) && evidenceMinutes(p) >= minMinutes)
       .map((player) => ({
         player,
         x: xMetric.get(player),
@@ -147,7 +147,7 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
         </span>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
+      <div tabIndex={0} className="mt-4 overflow-x-auto">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="w-full min-w-[40rem]"

@@ -29,7 +29,7 @@
           "#0e1013",
           "#1a1e22",
           "#2b3238",
-          "#565d64",
+          "#777e85",
           "#8b9299",
           "#f2f3f4"
         ]
@@ -42,7 +42,7 @@
           "#08090a",
           "#1a1e22",
           "#2b3238",
-          "#565d64",
+          "#777e85",
           "#8b9299",
           "#b5bac0",
           "#d9dcdf",
@@ -137,7 +137,7 @@
       "refersTo": "input",
       "description": "Mono, tabular, lime border on focus.",
       "html": "<input class=\"ds-input\" placeholder=\"Team ID\" />",
-      "css": ".ds-input{background:#0e1013;border:1px solid #2b3238;color:#f2f3f4;font-family:'JetBrains Mono',monospace;font-size:18px;font-variant-numeric:tabular-nums;padding:10px 12px;border-radius:0}.ds-input::placeholder{color:#565d64}.ds-input:focus{border-color:#c7f53f;outline:none}"
+      "css": ".ds-input{background:#0e1013;border:1px solid #2b3238;color:#f2f3f4;font-family:'JetBrains Mono',monospace;font-size:18px;font-variant-numeric:tabular-nums;padding:10px 12px;border-radius:0}.ds-input::placeholder{color:#777e85}.ds-input:focus{border-color:#c7f53f;outline:none}"
     },
     {
       "name": "Nav Item",
@@ -161,7 +161,7 @@
       "refersTo": "typography.label",
       "description": "Mono uppercase label that stands in for a heading.",
       "html": "<div class=\"ds-kicker\">The Scout</div>",
-      "css": ".ds-kicker{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#565d64}"
+      "css": ".ds-kicker{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#777e85}"
     }
   ],
   "narrative": {

@@ -6,7 +6,7 @@ import { Badge } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
 import { SetPieceTags } from "@/components/set-piece-tags";
 import { ROTATIONS } from "@/content/copy";
-import { fdrStyle } from "@/lib/fdr";
+import { fdrBar, fdrStyle } from "@/lib/fdr";
 import { plannedPicks } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
 import {
@@ -266,7 +266,7 @@ function PairCard({
         </p>
       </header>
 
-      <div className="mt-4 overflow-x-auto">
+      <div tabIndex={0} className="mt-4 overflow-x-auto">
         <table className="border-separate border-spacing-[2px] font-mono text-[0.625rem] tabular-nums">
           <thead>
             <tr>
@@ -297,9 +297,15 @@ function PairCard({
                     <td
                       key={gw}
                       title={`${started ? `${ROTATIONS.start} · ` : ""}${fixture?.label || "Blank"}`}
+                      // The week this club starts is the full difficulty
+                      // colour; the weeks its partner covers are muted to a
+                      // bar underneath, so the start pattern reads at a
+                      // glance without fading the text below legibility.
                       className={`min-w-[2.75rem] rounded-sm px-1 py-1 text-center font-bold ${
-                        fixture?.difficulty == null ? "bg-fdr-3 text-chalk/50" : fdrStyle(fixture.difficulty)
-                      } ${started ? "ring-2 ring-lime ring-inset" : "opacity-35"}`}
+                        started
+                          ? `${fixture?.difficulty == null ? "bg-fdr-3 text-chalk" : fdrStyle(fixture.difficulty)} ring-2 ring-lime ring-inset`
+                          : `bg-ink-raised text-dim border-b-[3px] ${fdrBar(fixture?.difficulty ?? 3)}`
+                      }`}
                     >
                       <span className="block leading-tight">{fixture?.label || "—"}</span>
                       {odds && <span className="block text-[0.5625rem] font-normal leading-tight opacity-80">{odds}</span>}

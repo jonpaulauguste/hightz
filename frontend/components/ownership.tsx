@@ -213,7 +213,7 @@ export function OwnershipBoard({
             {fill(OWNERSHIP.projectedNote, { next: nextGameweek ?? "", sample: eo.gameweek })}
           </p>
         )}
-        <div className="mt-3 overflow-x-auto">
+        <div tabIndex={0} className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse">
             <thead>
               <tr>

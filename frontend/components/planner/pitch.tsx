@@ -138,11 +138,11 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
         footer={
           <>
             <span className="flex items-center justify-between gap-1">
-              <span className="text-ink/60">{player.selected_by_percent.toFixed(0)}%</span>
+              <span className="text-ink/70">{player.selected_by_percent.toFixed(0)}%</span>
               <span className="font-bold">{xp.toFixed(1)}</span>
             </span>
             {props.near && (
-              <span className="block truncate text-[0.5rem] text-ink/60">
+              <span className="block truncate text-[0.5rem] text-ink/70">
                 {near === undefined ? "<1" : near.toFixed(0)}% near you
               </span>
             )}
