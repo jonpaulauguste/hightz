@@ -523,7 +523,9 @@ def write_price_watch(conn: sqlite3.Connection) -> Path:
     last = window[window["captured_at"] == latest_time].set_index("id")
     hours = max((latest_time - capture_times[0]) / pd.Timedelta(hours=1), 1e-6)
 
-    joined = last.merge(first, left_index=True, right_index=True, how="inner", suffixes=("", "_first"))
+    joined = last.merge(
+        first, left_index=True, right_index=True, how="inner", suffixes=("", "_first")
+    )
 
     # A NULL anywhere in these columns propagates to NaN and then blows up the
     # int() casts below. The schema permits NULL and the API has changed shape
@@ -552,7 +554,11 @@ def write_price_watch(conn: sqlite3.Connection) -> Path:
     payload["has_transfer_data"] = bool((joined["net_transfers"].abs() > 0).any())
 
     movers = joined.merge(
-        players.set_index("id"), left_index=True, right_index=True, how="inner", suffixes=("", "_now")
+        players.set_index("id"),
+        left_index=True,
+        right_index=True,
+        how="inner",
+        suffixes=("", "_now"),
     )
     # Keep only players actually moving, so the frontend never has to filter
     # a 592-row payload down to the handful that matter.
