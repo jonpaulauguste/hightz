@@ -291,17 +291,6 @@ export const HOME = {
     "{kickoff} kicks off first. After that your team is locked, so the arguing has to happen before then.",
   /** The line used when no fixtures have been announced for that gameweek. */
   deadlineNoFixtures: "Fixtures to be confirmed.",
-
-  about: {
-    heading: "Every number the game\ngives you, arranged\nso you can read it.",
-    body: [
-      "Hightz pulls the official Fantasy Premier League data every few hours and lays it out properly. Fixture runs you can scan in one look. Player numbers you can sort without exporting a spreadsheet. Price pressure as it builds, not after it has happened.",
-      "Where Hightz does have an opinion — who to buy, who is riding their luck — it shows its working, so you can disagree with it properly. The decision is more fun when it is yours; this just makes sure you are making it with everything on the table.",
-    ],
-  },
-
-  indexHeading: "Start here",
-
 };
 
 /** The three shelves on The Scout, in the order they appear. */
