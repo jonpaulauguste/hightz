@@ -7,6 +7,7 @@ import { fill, PAGES } from "@/content/copy";
 import { getEo, getPlayers } from "@/lib/data";
 import { marginOfError, templateXI } from "@/lib/eo";
 import type { EoPlayer, Player, Position } from "@/lib/types";
+import { OWNERSHIP_VIEWS, ViewTabs } from "@/components/view-tabs";
 
 export const metadata: Metadata = {
   title: PAGES.template.title,
@@ -37,6 +38,7 @@ export default function TemplatePage() {
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       {/* The note is the empty state below; above a filled pitch it is untrue. */}
       <PageHeader copy={PAGES.template} values={{ gameweek: eo.gameweek }} showNote={false} />
+      <ViewTabs tabs={OWNERSHIP_VIEWS} active="/ownership/template" />
 
       {band && starters.length === 11 ? (
         <div className="mt-10 max-w-3xl">

@@ -6,7 +6,9 @@ import { Fragment, useMemo, useRef, useState } from "react";
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerDetail } from "@/components/player-detail";
 import type { Player, Position, TickerCell } from "@/lib/types";
+import { applySeasonTotals } from "@/lib/season";
 import { useArrival } from "@/lib/use-arrival";
+import { useNow } from "@/lib/use-now";
 import { useFlip } from "@/lib/use-flip";
 import { type Packed, unpack } from "@/lib/packed";
 
@@ -121,7 +123,13 @@ export function PlayerTable({
   // Which row is open. Only one at a time — several expanded rows at once
   // makes the table impossible to scan, which is the whole point of it.
   const [expanded, setExpanded] = useState<number | null>(null);
-  const players = useMemo(() => unpack(packed), [packed]);
+  // The same live overlay as the Leaders view, so the two never disagree
+  // about a total in the hour after a goal. No polling: one fetch on load.
+  const now = useNow();
+  const players = useMemo(
+    () => applySeasonTotals(unpack(packed), now?.players ?? null),
+    [packed, now],
+  );
   const rows: Row[] = useMemo(
     // proj runs ten gameweeks ahead for the planner; this column is the next five.
     () => players.map((p) => ({ ...p, proj5: (p.proj ?? []).slice(0, 5).reduce((a, b) => a + b, 0) })),

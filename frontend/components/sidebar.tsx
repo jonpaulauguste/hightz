@@ -4,15 +4,12 @@ import {
   ArrowLeftRight,
   ChartPie,
   CalendarDays,
-  ChartScatter,
   ClipboardList,
   Crown,
   Dices,
   House,
-  LayoutTemplate,
   ListOrdered,
   type LucideIcon,
-  Medal,
   Menu,
   Newspaper,
   PanelLeftClose,
@@ -20,7 +17,6 @@ import {
   Shield,
   Shirt,
   Telescope,
-  Trophy,
   Repeat,
   TrendingUp,
   Users,
@@ -51,16 +47,19 @@ interface NavItem {
 }
 
 const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
-  { items: [{ href: "/", label: "Home", icon: House }] },
   {
-    title: "Your team",
+    items: [
+      { href: "/", label: "Home", icon: House },
+      { href: "/team", label: "My team", icon: Shirt },
+    ],
+  },
+  {
+    title: "Decide",
     items: [
       { href: "/scout", label: "Scout", icon: Telescope },
       { href: "/captain", label: "Captain", icon: Crown },
       { href: "/planner", label: "Planner", icon: ClipboardList },
       { href: "/rotations", label: "Rotations", icon: Repeat },
-      { href: "/squad", label: "Squad", icon: Shirt },
-      { href: "/leagues", label: "Leagues", icon: Trophy },
     ],
   },
   {
@@ -68,11 +67,8 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     items: [
       { href: "/players", label: "Players", icon: Users },
       { href: "/luck", label: "Luck", icon: Dices },
-      { href: "/template", label: "Elite template", icon: LayoutTemplate },
-      { href: "/ownership", label: "Ownership", icon: ChartPie },
       { href: "/compare", label: "Compare", icon: ArrowLeftRight },
-      { href: "/explore", label: "Explore", icon: ChartScatter },
-      { href: "/leaders", label: "Leaders", icon: Medal },
+      { href: "/ownership", label: "Ownership", icon: ChartPie },
     ],
   },
   {
