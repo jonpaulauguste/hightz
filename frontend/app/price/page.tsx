@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PAGES } from "@/content/copy";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader, PageMethod } from "@/components/page-header";
 import { PlayerLink } from "@/components/player-link";
 
 import { longDate, time, ukZoneLabel } from "@/lib/format";
@@ -62,6 +62,8 @@ export default function PricePage() {
           preseason={gameweeksPlayed() === 0}
         />
       )}
+
+      <PageMethod note={PAGES.price.note} />
     </div>
   );
 }
@@ -75,13 +77,7 @@ function Meta({ label, value }: { label: string; value: string }) {
   );
 }
 
-/**
- * The empty state carries as much weight as the populated one here.
- *
- * Pre-season this page genuinely has nothing to show, and a blank panel would
- * read as broken. Explaining exactly why, and when it changes, is more useful
- * than inventing a number.
- */
+/** Says why the page is empty and when that changes, rather than looking broken. */
 function EmptyState({
   snapshots,
   generatedAt,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { TeamBreakdown, type RosterPlayer } from "@/components/team-breakdown";
+import { LiveNote } from "@/components/live-note";
 import type { LiveFixture, LiveStanding } from "@/lib/live";
 import { currentGameweek, useLivePoll } from "@/lib/live-poll";
 import type { Gameweek } from "@/lib/types";
@@ -340,12 +341,7 @@ function LiveTable({
         </p>
       )}
 
-      <p className="mt-6 text-xs text-faint max-w-2xl leading-relaxed">
-        Scores already include bonus, worked out from the BPS standings while the match is
-        still on. <span className="text-lime">~3</span> means three of those points are
-        our estimate and could still change. Auto-substitutions are not applied until the
-        gameweek finalises, which is how the official game does it too.
-      </p>
+      <LiveNote />
     </div>
   );
 }

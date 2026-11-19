@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PAGES } from "@/content/copy";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader, PageMethod } from "@/components/page-header";
 
 import { Scatter } from "@/components/scatter";
 import { getPlayers } from "@/lib/data";
@@ -21,6 +21,7 @@ export default function ExplorePage() {
       <div className="mt-10">
         <Scatter players={pack(getPlayers())} />
       </div>
+      <PageMethod note={PAGES.explore.note} />
     </div>
   );
 }

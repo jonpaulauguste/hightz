@@ -207,9 +207,8 @@ export function FixtureTicker({
       </div>
 
       <p className="mt-4 text-xs text-faint max-w-2xl leading-relaxed">
-        Difficulty is the FPL fixture difficulty rating. Blanks count as 5 in the average,
-        because a gameweek without a fixture is the worst outcome for your squad, not a
-        neutral one. Doubles show both fixtures stacked and average their two ratings.
+        FPL&apos;s difficulty ratings. A blank counts as 5 in the average; a double averages
+        its two fixtures.
       </p>
     </section>
   );

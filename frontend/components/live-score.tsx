@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
+import { LiveNote } from "@/components/live-note";
 import type { EntryScore, FixtureState, LiveFixture } from "@/lib/live";
 import { currentGameweek, useLivePoll } from "@/lib/live-poll";
 import { type Packed, unpack } from "@/lib/packed";
@@ -125,11 +126,7 @@ export function LiveScore({ players: packed, gameweeks }: { players: Packed<Live
         <PickList title="Bench" rows={bench} byId={byId} />
       </div>
 
-      <p className="mt-6 text-xs text-faint max-w-2xl leading-relaxed">
-        Bonus is estimated from the BPS standings while a match is on, so it appears here
-        before the game awards it. Auto-substitutions are not applied until the gameweek
-        finalises — the bench is shown separately until then.
-      </p>
+      <LiveNote />
     </section>
   );
 }

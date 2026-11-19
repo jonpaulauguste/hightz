@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { fill, PAGES } from "@/content/copy";
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 
 import { LuckBoard } from "@/components/luck";
 import { getLuck } from "@/lib/data";
@@ -20,9 +20,9 @@ export default function LuckPage() {
 
       <LuckBoard luck={luck} />
 
-      <PageFootnote className="mt-12">
+      <PageMethod note={PAGES.luck.note}>
         {fill(PAGES.luck.footnote, { minMinutes: luck.minMinutes })}
-      </PageFootnote>
+      </PageMethod>
     </div>
   );
 }

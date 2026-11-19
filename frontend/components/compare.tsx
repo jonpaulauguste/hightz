@@ -149,14 +149,8 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
             <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-line-bright">
               PICK TWO
             </div>
-            <p className="mt-6 text-dim leading-relaxed max-w-xl">
-              Choose at least two {position} players from the list. The radar plots each of
-              them against everyone else in that position, so the shape tells you what kind
-              of player they are, not just how many points they scored.
-            </p>
-            <p className="mt-4 text-sm text-faint leading-relaxed max-w-xl">
-              Colours come from their clubs — compare an Arsenal player to a Chelsea one and
-              you get red against blue without needing to read a legend.
+            <p className="mt-4 text-dim leading-relaxed max-w-xl">
+              Choose two or three {position} players from the list.
             </p>
           </div>
         ) : (

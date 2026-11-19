@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { MatchPitch } from "@/components/match/match-pitch";
 import { PlayerLink } from "@/components/player-link";
-import { PageFootnote } from "@/components/page-header";
+import { PageMethod } from "@/components/page-header";
 import { TeamForm } from "@/components/team-form";
 import { fill, LINEUPS, PAGES } from "@/content/copy";
 import { longDate, shortDate, time } from "@/lib/format";
@@ -86,7 +86,7 @@ export function MatchView({
         </section>
       )}
 
-      <PageFootnote className="mt-12">
+      <PageMethod note={PAGES.lineups.note}>
         {fill(PAGES.lineups.footnote, {
           seasons: seasons.length ? `${seasons[0]} to ${seasons[seasons.length - 1]}` : "three seasons",
           xi: pct(evidence.xi ?? 0),
@@ -96,7 +96,7 @@ export function MatchView({
           matches: (evidence.odds?.matches ?? 0).toLocaleString("en-GB"),
           skill: pct(evidence.odds?.skill ?? 0),
         })}
-      </PageFootnote>
+      </PageMethod>
     </>
   );
 }

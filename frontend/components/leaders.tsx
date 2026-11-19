@@ -149,8 +149,7 @@ export function Leaders({ players: packed }: { players: Packed<Player> }) {
 
       {boards.length === 0 && (
         <p className="mt-10 text-dim">
-          Nothing to rank yet — the season has not produced a goal, an assist or a clean
-          sheet so far. The boards fill up as the first matches are played.
+          Nothing to rank until the first matches are played.
         </p>
       )}
 
