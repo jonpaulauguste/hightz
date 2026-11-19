@@ -1,4 +1,12 @@
-import { clientKey, fetchUpstream, jsonError, jsonSuccess, parseId, rateLimit } from "@/lib/fpl-proxy";
+import {
+  clientKey,
+  fetchUpstream,
+  jsonError,
+  jsonSuccess,
+  parseId,
+  rateLimit,
+  upstreamFailure,
+} from "@/lib/fpl-proxy";
 
 /**
  * GET /api/picks/{teamId}/{gameweek}
@@ -40,10 +48,6 @@ export async function GET(
 
     return jsonSuccess(await response.json());
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return jsonError(
-      timedOut ? "The FPL API took too long to respond." : "Could not reach the FPL API.",
-      504,
-    );
+    return upstreamFailure(error);
   }
 }

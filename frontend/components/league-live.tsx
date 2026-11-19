@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { TeamBreakdown, type RosterPlayer } from "@/components/team-breakdown";
 import type { LiveFixture, LiveStanding } from "@/lib/live";
+import { currentGameweek, useLivePoll } from "@/lib/live-poll";
 import type { Gameweek } from "@/lib/types";
 import { setLeagueId, useLeagueId } from "@/lib/use-league-id";
 import { useTeamId } from "@/lib/use-team-id";
@@ -25,25 +26,11 @@ interface LivePayload {
   fixtures: LiveFixture[];
   standings: LiveStanding[];
   truncated: boolean;
+  /** Managers whose picks could not be fetched; they show their published total. */
+  unscored?: number;
 }
 
 type Result<T> = { status: "ok"; data: T } | { status: "error"; message: string };
-
-/** How often to re-ask while there is a match in progress. */
-const REFRESH_MS = 60_000;
-
-/**
- * The gameweek being played right now.
- *
- * Worked out from deadlines rather than from the `is_current` flag, because
- * that flag is baked into a static export that can be a few hours old — and
- * the few hours right after a deadline are exactly when it would be wrong.
- */
-function currentGameweek(gameweeks: Gameweek[]): Gameweek | null {
-  const now = Date.now();
-  const passed = gameweeks.filter((gw) => Date.parse(gw.deadline_time) <= now);
-  return passed.length > 0 ? passed[passed.length - 1] : null;
-}
 
 export function LeagueLive({
   gameweeks,
@@ -55,8 +42,6 @@ export function LeagueLive({
   const teamId = useTeamId();
   const leagueId = useLeagueId();
   const [leagues, setLeagues] = useState<Result<League[]> | null>(null);
-  const [live, setLive] = useState<Result<LivePayload> | null>(null);
-  const [tick, setTick] = useState(0);
   const [manual, setManual] = useState("");
 
   const gameweek = useMemo(() => currentGameweek(gameweeks), [gameweeks]);
@@ -97,42 +82,13 @@ export function LeagueLive({
     return () => controller.abort();
   }, [teamId]);
 
-  useEffect(() => {
-    if (leagueId === null || gameweek === null) return;
-    const controller = new AbortController();
-
-    fetch(`/api/league/${encodeURIComponent(leagueId)}/live/${gameweek.id}`, {
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) {
-          setLive({ status: "error", message: body.error ?? "Could not load the league." });
-          return;
-        }
-        setLive({ status: "ok", data: body as LivePayload });
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setLive({ status: "error", message: "Could not reach the server." });
-      });
-
-    return () => controller.abort();
-  }, [leagueId, gameweek, tick]);
-
-  const anyLive =
-    live?.status === "ok" && live.data.fixtures.some((f) => f.started && !f.finished);
-
-  // Only poll while something is actually happening. Refreshing a finished
-  // gameweek every minute is a request nobody needed.
-  useEffect(() => {
-    if (!anyLive) return;
-    const timer = setInterval(() => setTick((n) => n + 1), REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [anyLive]);
+  const url =
+    leagueId !== null && gameweek !== null
+      ? `/api/league/${encodeURIComponent(leagueId)}/live/${gameweek.id}`
+      : null;
+  const live = useLivePoll<LivePayload>(url, "Could not load the league.");
 
   function choose(id: string | null) {
-    setLive(null);
     setLeagueId(id);
   }
 
@@ -156,30 +112,27 @@ export function LeagueLive({
         setManual={setManual}
       />
 
-      {leagueId !== null && live === null && (
+      {url !== null && live.data === null && live.error === null && (
         <p className="mt-10 font-mono text-sm text-faint">Scoring the league…</p>
       )}
 
-      {live?.status === "error" && (
+      {live.data === null && live.error !== null && (
         <div className="mt-10 border-l-2 border-flare pl-4">
-          <p className="text-sm text-chalk">{live.message}</p>
-          <button
-            type="button"
-            onClick={() => setTick((n) => n + 1)}
-            className="link-rule mt-3 text-sm text-dim"
-          >
+          <p className="text-sm text-chalk">{live.error}</p>
+          <button type="button" onClick={live.refresh} className="link-rule mt-3 text-sm text-dim">
             Try again
           </button>
         </div>
       )}
 
-      {live?.status === "ok" && (
+      {live.data !== null && (
         <LiveTable
           payload={live.data}
           teamId={teamId}
           roster={roster}
-          onRefresh={() => setTick((n) => n + 1)}
-          polling={Boolean(anyLive)}
+          onRefresh={live.refresh}
+          polling={live.live}
+          retrying={live.error !== null}
         />
       )}
     </div>
@@ -281,12 +234,14 @@ function LiveTable({
   roster,
   onRefresh,
   polling,
+  retrying,
 }: {
   payload: LivePayload;
   teamId: string | null;
   roster: Record<number, RosterPlayer>;
   onRefresh: () => void;
   polling: boolean;
+  retrying: boolean;
 }) {
   const you = payload.standings.find((row) => String(row.entry) === teamId) ?? null;
   const started = payload.fixtures.some((f) => f.started);
@@ -300,6 +255,7 @@ function LiveTable({
         </h2>
         <div className="flex items-center gap-4 font-mono text-xs text-faint">
           <span>GW{payload.gameweek}</span>
+          {retrying && <span className="text-caution">Retrying…</span>}
           {polling && (
             <span className="flex items-center gap-1.5 text-lime">
               <span className="h-1.5 w-1.5 bg-lime animate-pulse" aria-hidden />
@@ -373,8 +329,14 @@ function LiveTable({
 
       {payload.truncated && (
         <p className="mt-4 font-mono text-xs text-faint">
-          Showing the top {payload.standings.length}. Bigger leagues are cut off here rather
-          than making a few hundred requests to score them.
+          Top {payload.standings.length} only.
+        </p>
+      )}
+
+      {(payload.unscored ?? 0) > 0 && (
+        <p className="mt-2 font-mono text-xs text-caution">
+          {payload.unscored} {payload.unscored === 1 ? "team" : "teams"} could not be scored live
+          and show their last published total.
         </p>
       )}
 

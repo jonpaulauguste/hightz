@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import type { EntryScore, FixtureState, LiveFixture } from "@/lib/live";
+import { currentGameweek, useLivePoll } from "@/lib/live-poll";
 import type { Gameweek, Player } from "@/lib/types";
 import { useTeamId } from "@/lib/use-team-id";
 
@@ -28,9 +29,6 @@ interface LivePayload {
   players: LivePlayerRow[];
 }
 
-type Result = { status: "ok"; data: LivePayload } | { status: "error"; message: string };
-
-const REFRESH_MS = 60_000;
 
 const CHIP_NAMES: Record<string, string> = {
   "3xc": "Triple Captain",
@@ -39,13 +37,6 @@ const CHIP_NAMES: Record<string, string> = {
   wildcard: "Wildcard",
   manager: "Assistant Manager",
 };
-
-/** The gameweek in progress, from deadlines rather than a possibly stale flag. */
-function currentGameweek(gameweeks: Gameweek[]): Gameweek | null {
-  const now = Date.now();
-  const passed = gameweeks.filter((gw) => Date.parse(gw.deadline_time) <= now);
-  return passed.length > 0 ? passed[passed.length - 1] : null;
-}
 
 /**
  * Your gameweek, updating while the matches are on.
@@ -56,50 +47,33 @@ function currentGameweek(gameweeks: Gameweek[]): Gameweek | null {
  */
 export function LiveScore({ players, gameweeks }: { players: Player[]; gameweeks: Gameweek[] }) {
   const teamId = useTeamId();
-  const [result, setResult] = useState<Result | null>(null);
-  const [tick, setTick] = useState(0);
-
   const gameweek = useMemo(() => currentGameweek(gameweeks), [gameweeks]);
   const byId = useMemo(() => new Map(players.map((player) => [player.id, player])), [players]);
 
-  useEffect(() => {
-    if (teamId === null || gameweek === null) return;
-    const controller = new AbortController();
-
-    fetch(`/api/entry/${encodeURIComponent(teamId)}/live/${gameweek.id}`, {
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) {
-          setResult({ status: "error", message: body.error ?? "Could not load your score." });
-          return;
-        }
-        setResult({ status: "ok", data: body as LivePayload });
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setResult({ status: "error", message: "Could not reach the server." });
-      });
-
-    return () => controller.abort();
-  }, [teamId, gameweek, tick]);
-
-  const anyLive =
-    result?.status === "ok" && result.data.fixtures.some((f) => f.started && !f.finished);
-
-  useEffect(() => {
-    if (!anyLive) return;
-    const timer = setInterval(() => setTick((n) => n + 1), REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [anyLive]);
+  const url =
+    teamId !== null && gameweek !== null
+      ? `/api/entry/${encodeURIComponent(teamId)}/live/${gameweek.id}`
+      : null;
+  const poll = useLivePoll<LivePayload>(url, "Could not load your score.");
 
   // Before the first deadline, or before this gameweek's picks exist, there is
   // simply nothing to show. Say nothing rather than showing an empty shell.
-  if (teamId === null || gameweek === null || result === null || result.status === "error") {
-    return null;
+  if (url === null || poll.data === null) {
+    if (poll.error === null) return null;
+    return (
+      <section className="mt-12 rule pt-4">
+        <p className="text-sm text-dim">
+          {poll.error}{" "}
+          <button type="button" onClick={poll.refresh} className="link-rule hover:text-chalk">
+            Try again
+          </button>
+        </p>
+      </section>
+    );
   }
 
+  const result = { data: poll.data };
+  const anyLive = poll.live;
   const { score, players: rows, chip } = result.data;
   const starters = rows.filter((row) => row.multiplier > 0);
   const bench = rows.filter((row) => row.multiplier === 0);
@@ -116,11 +90,8 @@ export function LiveScore({ players, gameweeks }: { players: Player[]; gameweeks
               Live
             </span>
           )}
-          <button
-            type="button"
-            onClick={() => setTick((n) => n + 1)}
-            className="link-rule hover:text-chalk"
-          >
+          {poll.error && <span className="text-caution">Retrying…</span>}
+          <button type="button" onClick={poll.refresh} className="link-rule hover:text-chalk">
             Refresh
           </button>
         </div>

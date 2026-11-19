@@ -35,7 +35,8 @@ export default function TemplatePage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <PageHeader copy={PAGES.template} values={{ gameweek: eo.gameweek }} />
+      {/* The note is the empty state below; above a filled pitch it is untrue. */}
+      <PageHeader copy={PAGES.template} values={{ gameweek: eo.gameweek }} showNote={false} />
 
       {band && starters.length === 11 ? (
         <div className="mt-10 max-w-3xl">

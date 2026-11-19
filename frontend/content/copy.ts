@@ -129,16 +129,16 @@ export const PAGES = {
       "Effective ownership among managers at your level, and exactly where your team is exposed to them.",
     kicker: "Ownership",
     headline: "Ownership,\nnear you.",
-    // {gameweek} — the gameweek the picks are from.
+    // {gameweek} — the gameweek the figures are for.
     standfirst:
       "Effective ownership for Gameweek {gameweek} at every level of the game, from the top 10k down. Put your team in to see the managers ranked around you — who they start, who they captain, and where you differ.",
     note: {
       lead: "Effective ownership is what a player's points are worth to them.",
       body: "Starting him counts once, captaining him twice, a triple captain three times. At 150%, every point he scores gains the average manager in that band one and a half — and costs you the same if you do not have him.",
     },
-    // {sampled} {margin} {bands} — sample size, 95% margin, and the bands.
+    // {sampled} {margin} — sample size and 95% margin.
     footnote:
-      "Picks only become visible once a deadline passes, so this is always the gameweek just locked. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.",
+      "Picks only become visible once a deadline passes, so each band is sampled from the gameweek just locked and carried forward to the next one using each player's chance of playing. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.",
   },
 
   lineups: {
@@ -312,7 +312,7 @@ export const TEAMS_EARLY_STANDFIRST =
 export const HOME = {
   /** Sits above the countdown. {gameweek} is filled in with e.g. "Gameweek 2". */
   deadlineKicker: "{gameweek} · Deadline",
-  /** Under the clock. {date}, {time} and {kickoff} are filled in. */
+  /** Under the clock. {kickoff} is filled in; the date and time sit before it. */
   deadlineLine:
     "{kickoff} kicks off first. After that your team is locked, so the arguing has to happen before then.",
   /** The line used when no fixtures have been announced for that gameweek. */
@@ -448,8 +448,6 @@ export const PLANNER = {
   suggestionsEmpty: "Nothing on the market beats what you have over the weeks left. That is a good sign.",
   suggestionsBlurb:
     "The best single move for each player you own, judged over every gameweek left in the plan, not just this one.",
-  // {count} — how many weeks the plan covers.
-  horizon: "Next {count} gameweeks",
 };
 
 /** The ownership page, below its header. */

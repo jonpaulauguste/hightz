@@ -6,6 +6,7 @@ import {
   LIVE,
   LIVE_CACHE_SECONDS,
   rateLimit,
+  upstreamFailure,
 } from "@/lib/fpl-proxy";
 import { SEASON_STATS, type NowPayload, type SeasonTotals } from "@/lib/season";
 
@@ -114,10 +115,6 @@ export async function GET(request: Request) {
 
     return jsonSuccess(payload, LIVE_CACHE_SECONDS);
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return jsonError(
-      timedOut ? "The FPL API took too long to respond." : "Could not reach the FPL API.",
-      504,
-    );
+    return upstreamFailure(error);
   }
 }
