@@ -147,7 +147,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
       <div>
         {chosen.length < 2 ? (
           <div className="border border-line-bright p-8 sm:p-12">
-            <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-line-bright">
+            <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-faint">
               PICK TWO
             </div>
             <p className="mt-4 text-dim leading-relaxed max-w-xl">

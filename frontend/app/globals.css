@@ -35,7 +35,7 @@
 
   --color-chalk: #f2f3f4;
   --color-dim: #8b9299;
-  --color-faint: #565d64;
+  --color-faint: #777e85;
 
   /* Floodlight. The one interactive colour. */
   --color-lime: #c7f53f;
@@ -59,7 +59,7 @@
   --color-fdr-1: #1ed760;
   --color-fdr-2: #5d9e72;
   --color-fdr-3: #3d4449;
-  --color-fdr-4: #e8261c;
+  --color-fdr-4: #d42218;
   --color-fdr-5: #8e0b16;
 
   /* The luck page's three series. Validated as a set against ink-raised

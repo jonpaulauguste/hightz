@@ -8,7 +8,11 @@ import { listRoles, SET_PIECE_TAGS, type SetPiece } from "@/lib/set-pieces";
 export function SetPieceTags({ roles, className = "" }: { roles: readonly SetPiece[]; className?: string }) {
   if (roles.length === 0) return null;
   return (
-    <span className={`inline-flex gap-0.5 ${className}`} aria-label={`First choice for ${listRoles([...roles])}`}>
+    <span
+      role="img"
+      className={`inline-flex gap-0.5 ${className}`}
+      aria-label={`First choice for ${listRoles([...roles])}`}
+    >
       {roles.map((role) => (
         <abbr
           key={role}

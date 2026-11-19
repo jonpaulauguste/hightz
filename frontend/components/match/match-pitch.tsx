@@ -81,7 +81,7 @@ function Marker({ player }: { player: LineupPlayer }) {
       <span className={`relative block size-9 overflow-hidden rounded-full bg-ink ring-2 md:size-11 ${ring(player.p)}`}>
         <PlayerPhoto playerCode={player.code} name={player.name} size={44} className="-mt-0.5" />
         {player.flag && (
-          <span aria-label="Flagged" className="absolute right-0.5 top-0.5 size-2 rounded-full bg-flare ring-1 ring-ink" />
+          <span role="img" aria-label="Flagged" className="absolute right-0.5 top-0.5 size-2 rounded-full bg-flare ring-1 ring-ink" />
         )}
       </span>
       <span className="mt-1 max-w-full truncate rounded-sm bg-ink/80 px-1 text-[0.625rem] font-semibold decoration-lime/70 underline-offset-2 group-hover:underline md:text-xs">

@@ -147,7 +147,7 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
         </span>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
+      <div tabIndex={0} className="mt-4 overflow-x-auto">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="w-full min-w-[40rem]"

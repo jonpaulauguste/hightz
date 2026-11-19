@@ -54,7 +54,7 @@ export function SquadCard({
   return (
     <div className="relative flex h-full flex-col overflow-hidden rounded-md text-left shadow-[0_1px_0_rgb(0_0_0/0.25)]">
       {marker && (
-        <span
+        <span role="img"
           className="absolute left-1 top-1 z-10 flex size-5 items-center justify-center rounded-full bg-ink font-mono text-[0.625rem] font-bold text-lime"
           aria-label={marker === "C" ? "Captain" : marker === "V" ? "Vice captain" : "Triple captain"}
         >
@@ -67,7 +67,7 @@ export function SquadCard({
         </span>
       )}
       {flag && (
-        <span
+        <span role="img"
           aria-label={flag === "doubt" ? "Doubtful" : "Unlikely to play"}
           className={`absolute right-1 top-7 z-10 size-2.5 rounded-full ring-2 ring-white ${
             flag === "doubt" ? "bg-caution" : "bg-flare"
