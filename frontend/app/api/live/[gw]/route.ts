@@ -6,6 +6,7 @@ import {
   LIVE_CACHE_SECONDS,
   parseId,
   rateLimit,
+  upstreamFailure,
 } from "@/lib/fpl-proxy";
 
 /**
@@ -41,10 +42,6 @@ export async function GET(
 
     return jsonSuccess(snapshot, LIVE_CACHE_SECONDS);
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return jsonError(
-      timedOut ? "The FPL API took too long to respond." : "Could not reach the FPL API.",
-      504,
-    );
+    return upstreamFailure(error);
   }
 }

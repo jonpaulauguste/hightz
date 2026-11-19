@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { setPieces } from "@/lib/set-pieces";
 import { fill, PAGES } from "@/content/copy";
 import { getEo, getPlayers } from "@/lib/data";
 import { marginOfError, templateXI } from "@/lib/eo";
 import type { EoPlayer, Player, Position } from "@/lib/types";
+import { OWNERSHIP_VIEWS, ViewTabs } from "@/components/view-tabs";
 
 export const metadata: Metadata = {
   title: PAGES.template.title,
@@ -35,7 +36,9 @@ export default function TemplatePage() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
-      <PageHeader copy={PAGES.template} values={{ gameweek: eo.gameweek }} />
+      {/* The note is the empty state below; above a filled pitch it is untrue. */}
+      <PageHeader copy={PAGES.template} values={{ gameweek: eo.gameweek }} showNote={false} />
+      <ViewTabs tabs={OWNERSHIP_VIEWS} active="/ownership/template" />
 
       {band && starters.length === 11 ? (
         <div className="mt-10 max-w-3xl">
@@ -66,12 +69,12 @@ export default function TemplatePage() {
         <p className="mt-10 text-dim">{PAGES.template.note?.body}</p>
       )}
 
-      <PageFootnote className="mt-10">
+      <PageMethod className="mt-10">
         {fill(PAGES.template.footnote, {
           sampled: (band?.sampled ?? 0).toLocaleString("en-GB"),
           margin: marginOfError(band?.sampled ?? 0).toFixed(1),
         })}
-      </PageFootnote>
+      </PageMethod>
     </div>
   );
 }

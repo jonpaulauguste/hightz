@@ -28,13 +28,18 @@ export function DeadlineHero({
   const nowSeconds = useNowSeconds();
   const gameweek = nowSeconds === null ? null : nextDeadline(gameweeks, nowSeconds);
   const kickoff = gameweek ? firstKickoff[gameweek.id] : undefined;
+  // Once the clock is known and no deadline is left, the season is done —
+  // not "--:--" under a kicker that says "Season · Deadline".
+  const over = gameweeks.length === 0 || (nowSeconds !== null && gameweek === null);
 
   return (
     <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
-      <div className="kicker">{fill(HOME.deadlineKicker, { gameweek: gameweek?.name ?? "Season" })}</div>
+      <div className="kicker">
+        {over ? "Season" : fill(HOME.deadlineKicker, { gameweek: gameweek?.name ?? "Next" })}
+      </div>
 
       <div className="mt-4 sm:mt-6">
-        {gameweeks.length > 0 ? (
+        {!over ? (
           <CountdownHero gameweeks={gameweeks} />
         ) : (
           <div className="figure text-[clamp(3rem,10vw,7rem)] text-dim">SEASON OVER</div>

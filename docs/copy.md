@@ -50,7 +50,7 @@ Buy him
 **standfirst**
 
 ```
-Expected points for the next {horizon} gameweeks, built from what players create, how good their team is at creating it, and who they have to play. Sorted into the ones everybody already owns and the ones nobody has noticed.
+Expected points for the next {horizon} gameweeks, split into who everyone owns and who nobody has noticed.
 ```
 
 **note — lead (shown bold)**
@@ -101,7 +101,7 @@ Hot streak,
 **standfirst**
 
 ```
-Every goal and assist, set against the chances behind it. Some players are scoring far more than those chances are worth and some far less. Four seasons of history say the gap closes — almost all of it, and quickly.
+Goals and assists against the chances behind them. The gap tends to close, and fast.
 ```
 
 **note — lead (shown bold)**
@@ -152,13 +152,52 @@ Who gets
 **standfirst**
 
 ```
-The five best captains for Gameweek {gameweek}, ranked by expected points. Next to each: how often he hauls and how often he blanks — because two players with the same average can be very different bets, and the armband doubles whichever one you picked.
+The five best armbands for Gameweek {gameweek}: expected points, and how often each hauls or blanks.
 ```
 
 **footnote**
 
 ```
 Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.
+```
+
+## /rotations
+
+**title**
+
+```
+Rotations — Hightz
+```
+
+**description**
+
+```
+Pairs of Premier League clubs whose Fantasy fixtures cover each other, and the cheap players at each worth owning to rotate them.
+```
+
+**kicker**
+
+```
+Rotations
+```
+
+**headline**
+
+```
+Two clubs,
+⏎ no bad weeks.
+```
+
+**standfirst**
+
+```
+Pairs of clubs whose hard fixtures never clash. Own one from each and start the kinder fixture.
+```
+
+**footnote**
+
+```
+Fixture difficulty is FPL's own rating; a clash is a week when both clubs' fixtures are 4 or 5, or a blank, and ties go to the likelier clean sheet. Clean sheets and goals are the Scout's odds for each fixture, the same numbers behind every projection. A pair only counts if each club gets at least a third of the starts over the {weeks} weeks shown. Players suggested are regular starters, at least two projected points a week, best projected first, with the total over the same weeks.
 ```
 
 ## /template
@@ -191,7 +230,7 @@ The top 10k,
 **standfirst**
 
 ```
-The fifteen players the top 10k own most going into Gameweek {gameweek}, the eleven they start most, and their most-captained player. Every card shows effective ownership: what that player's points are worth to them.
+What the top 10k own, start and captain for Gameweek {gameweek}.
 ```
 
 **note — lead (shown bold)**
@@ -242,7 +281,7 @@ Ownership,
 **standfirst**
 
 ```
-Effective ownership for Gameweek {gameweek} at every level of the game, from the top 10k down. Put your team in to see the managers ranked around you — who they start, who they captain, and where you differ.
+Effective ownership for Gameweek {gameweek} at every level. Add your team to see where you differ.
 ```
 
 **note — lead (shown bold)**
@@ -260,7 +299,7 @@ Starting him counts once, captaining him twice, a triple captain three times. At
 **footnote**
 
 ```
-Picks only become visible once a deadline passes, so this is always the gameweek just locked. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.
+Picks only become visible once a deadline passes, so each band is sampled from the gameweek just locked and carried forward to the next one using each player's chance of playing. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.
 ```
 
 ## /lineups
@@ -292,7 +331,7 @@ Who starts.
 **standfirst**
 
 ```
-Pick a Gameweek {gameweek} fixture: both predicted elevens, the odds from each side's expected goals, how both teams have really been playing, and who to pick from the match.
+Predicted elevens, odds and form for every Gameweek {gameweek} fixture.
 ```
 
 **note — lead (shown bold)**
@@ -324,7 +363,7 @@ Planner — Hightz
 **description**
 
 ```
-Plan transfers, chips and captains across the next ten Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.
+Plan transfers, chips and captains across the next fifteen Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.
 ```
 
 **kicker**
@@ -342,7 +381,7 @@ The Planner.
 **standfirst**
 
 ```
-Load your team, then plan the next ten gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.
+Plan fifteen gameweeks of transfers, chips and captains, with the bank, free transfers and hits tracked.
 ```
 
 **note — lead (shown bold)**
@@ -386,7 +425,7 @@ Your Squad.
 **standfirst**
 
 ```
-Type in your team ID and Hightz will pull your history, your rank and the mini-leagues you are in. No sign-up, no password, nothing stored on a server.
+Your team ID pulls your rank, history and mini-leagues. No sign-up, nothing stored on a server.
 ```
 
 ## /leagues
@@ -419,7 +458,7 @@ Who's winning,
 **standfirst**
 
 ```
-Your mini-league, scored live while the games are on — bonus points included before the game gets round to awarding them, and a count of who still has players left to play.
+Your mini-league, scored live, provisional bonus included.
 ```
 
 ## /fixtures
@@ -451,7 +490,7 @@ The Fixtures.
 **standfirst**
 
 ```
-Every club's next fixtures, coloured by difficulty and ordered so the easiest runs float to the top. This is the view worth checking before you plan two transfers ahead.
+Every club's next run, coloured by difficulty, easiest at the top.
 ```
 
 ## /players
@@ -483,7 +522,7 @@ The Players.
 **standfirst**
 
 ```
-All {count} of them, sortable on any column. Expected goals and assists are the ones worth trusting over a short run — they describe the chances a player got, which repeats, rather than whether they went in, which does not.
+All {count}, sortable on any column. On a short run, trust expected goals over goals.
 ```
 
 **note — lead (shown bold)**
@@ -528,7 +567,7 @@ Top of
 **standfirst**
 
 ```
-Who leads what. Filter by position to find the best defender for clean sheets or the midfielder quietly racking up bonus, then go and see how they got there.
+Who leads what this season, updated as the goals go in.
 ```
 
 **note — lead (shown bold)**
@@ -572,7 +611,7 @@ Head to Head.
 **standfirst**
 
 ```
-Pick players of the same position and see what kind of footballer each one is. Every axis is a percentile against their positional peers, so the shape shows strengths rather than raw totals.
+Players of one position, every axis a percentile against their peers.
 ```
 
 ## /explore
@@ -605,7 +644,7 @@ Find the
 **standfirst**
 
 ```
-A sorted table shows you who leads one column. It cannot show you who is good at two things at once — and that is usually the player worth buying. Put any two metrics on the axes and look at the top right.
+Any two metrics on one chart. The player worth buying is usually top right.
 ```
 
 **note — lead (shown bold)**
@@ -649,7 +688,7 @@ The Teams.
 **standfirst**
 
 ```
-All twenty clubs, with the game's own ratings of their attack and defence at home and away — the numbers behind every fixture difficulty colour. Search for one, or pick a badge.
+All twenty clubs, with the game's attack and defence ratings behind every difficulty colour.
 ```
 
 **footnote**
@@ -693,7 +732,7 @@ Price Watch.
 **standfirst**
 
 ```
-FPL changes prices once a day, overnight, driven by how many managers are buying and selling. The game never publishes the history of those numbers, so Hightz samples them every three hours and keeps the record.
+Who managers are buying and selling, sampled every three hours. Pressure, not a prediction.
 ```
 
 **note — lead (shown bold)**
@@ -738,7 +777,7 @@ Bad news,
 **standfirst**
 
 ```
-{count} players have a note against their name right now — knocks, bans, and a fair few who quietly moved abroad. Newest first, or sort by ownership to see which of them is about to ruin the most teams.
+{count} players with a note against their name, newest first.
 ```
 
 **footnote**

@@ -79,6 +79,17 @@ const nextConfig: NextConfig = {
     "/players/\\[id\\]": ["./data/**/*.json"],
   },
 
+  // Pages merged into others keep their old addresses working.
+  redirects() {
+    return Promise.resolve([
+      { source: "/squad", destination: "/team", permanent: true },
+      { source: "/leagues", destination: "/team", permanent: true },
+      { source: "/leaders", destination: "/players/leaders", permanent: true },
+      { source: "/explore", destination: "/compare/scatter", permanent: true },
+      { source: "/template", destination: "/ownership/template", permanent: true },
+    ]);
+  },
+
   headers() {
     return Promise.resolve([{ source: "/:path*", headers: securityHeaders }]);
   },

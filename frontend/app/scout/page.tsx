@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PAGES } from "@/content/copy";
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
 
 import { ScoutBoard } from "@/components/scout";
 import { gameweeksPlayed, getScout } from "@/lib/data";
@@ -34,7 +34,7 @@ export default function ScoutPage() {
         <ScoutBoard scout={scout} />
       </div>
 
-      <PageFootnote className="mt-12">{PAGES.scout.footnote}</PageFootnote>
+      <PageMethod className="mt-12">{PAGES.scout.footnote}</PageMethod>
     </div>
   );
 }

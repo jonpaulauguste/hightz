@@ -10,17 +10,17 @@ import { getGameweeks, getManifest } from "@/lib/data";
 
 import "./globals.css";
 
+// Both are variable fonts: leaving out `weight` loads one file per family
+// that covers every weight, instead of one file per weight (nine before).
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-archivo",
-  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
-  weight: ["400", "500", "700"],
   display: "swap",
 });
 
