@@ -34,9 +34,10 @@ export function DeadlineHero({
 
   return (
     <section className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
-      <div className="kicker">
+      {/* The page's h1: styled as a kicker, but it is what the page is about. */}
+      <h1 className="kicker">
         {over ? "Season" : fill(HOME.deadlineKicker, { gameweek: gameweek?.name ?? "Next" })}
-      </div>
+      </h1>
 
       <div className="mt-4 sm:mt-6">
         {!over ? (

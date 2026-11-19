@@ -133,7 +133,7 @@ export function TeamBreakdown({
           setPieces={player?.setPieces}
           footer={
             <span className="flex items-center justify-between gap-1">
-              <span className="text-ink/60">{stat.minutes}&apos;</span>
+              <span className="text-ink/70">{stat.minutes}&apos;</span>
               <span className="text-[0.6875rem] font-bold">
                 {counted}
                 {stat.provisionalBonus > 0 && <span className="text-ink/50">*</span>}

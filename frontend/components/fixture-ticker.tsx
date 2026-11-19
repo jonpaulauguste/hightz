@@ -111,7 +111,7 @@ export function FixtureTicker({
         </div>
       </div>
 
-      <div className="overflow-x-auto rule">
+      <div tabIndex={0} className="overflow-x-auto rule">
         <table className="w-full border-collapse">
           <thead>
             <tr>

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/crest";
 import { LuckChart } from "@/components/luck-chart";
 import { PlayerLink } from "@/components/player-link";
-import { fill, LUCK } from "@/content/copy";
+import { fill, LUCK, PAGES } from "@/content/copy";
 import {
   breakdown,
   ledger,
@@ -370,7 +370,7 @@ function TeamSection({ teams }: { teams: LuckTeam[] }) {
         </ul>
       )}
 
-      <div className="mt-6 overflow-x-auto">
+      <div tabIndex={0} className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[40rem] border-collapse">
           <thead>
             <tr>
@@ -491,6 +491,22 @@ function Method({ luck, view }: { luck: Luck; view: LuckWindow }) {
             </p>
           </div>
         ))}
+        {/* The page's caveat and small print live here too: one method
+            section per page, not a second "How this works" under it. */}
+        {PAGES.luck.note && (
+          <div>
+            <h3 className="kicker">Reading it</h3>
+            <p className="mt-2 text-sm text-dim leading-relaxed max-w-prose">
+              <span className="text-chalk">{PAGES.luck.note.lead}</span> {PAGES.luck.note.body}
+            </p>
+          </div>
+        )}
+        <div>
+          <h3 className="kicker">Scoring</h3>
+          <p className="mt-2 text-sm text-dim leading-relaxed max-w-prose">
+            {fill(PAGES.luck.footnote ?? "", { minMinutes: luck.minMinutes })}
+          </p>
+        </div>
       </div>
 
       <div className="mt-12 border border-line bg-ink-raised p-4 sm:p-6">

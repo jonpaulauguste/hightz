@@ -9,7 +9,7 @@ colors:
   line-bright: "#2b3238"
   chalk: "#f2f3f4"
   dim: "#8b9299"
-  faint: "#565d64"
+  faint: "#777e85"
   lime: "#c7f53f"
   lime-sunk: "#92b82a"
   flare: "#ff5a36"
@@ -18,7 +18,7 @@ colors:
   fdr-1: "#1ed760"
   fdr-2: "#5d9e72"
   fdr-3: "#3d4449"
-  fdr-4: "#e8261c"
+  fdr-4: "#d42218"
   fdr-5: "#8e0b16"
   luck-scored: "#e0603a"
   luck-expected: "#6b8fd6"
@@ -119,10 +119,10 @@ A restrained dark palette with a single light source. Chromatic colour is spent 
 - **Bright Hairline** (#2b3238): borders on controls and tooltips.
 - **Chalk** (#f2f3f4): primary text.
 - **Dim** (#8b9299): secondary text, body copy under headlines.
-- **Faint** (#565d64): kickers and tertiary labels.
+- **Faint** (#777e85): kickers and tertiary labels. Lifted from #565d64 so small text passes WCAG AA: 4.85:1 on Ink, 4.63:1 on Raised Ink.
 
 ### Data palettes
-- **Fixture difficulty ramp:** #1ed760, #5d9e72, #3d4449, #e8261c, #8e0b16 for 1 (easiest) to 5 (hardest). Green to grey to red to blood red, so hard reads as heavier, not just louder. Kept clear of pinks and of the brand lime.
+- **Fixture difficulty ramp:** #1ed760, #5d9e72, #3d4449, #d42218, #8e0b16 for 1 (easiest) to 5 (hardest). Green to grey to red to blood red, so hard reads as heavier, not just louder. Kept clear of pinks and of the brand lime. Text on a cell is Ink on the two greens and Chalk on the rest, all WCAG AA at the cells' small sizes; step 4 was darkened from #e8261c so Chalk passes on it (4.68:1).
 - **Luck series:** scored #e0603a, expected #6b8fd6, next #7d9f1f, next-six line #c3c8cd. Validated as a set; change one, recheck all.
 - **Expected goals:** for #6b8fd6, against #e0603a. Blue and orange survive every colour-blindness check; green and orange do not.
 - **Pitch:** #10391f, dark and desaturated so it sits inside the page without becoming the loudest thing on it.

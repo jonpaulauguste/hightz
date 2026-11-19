@@ -95,10 +95,10 @@ function Card({ player, stat, captain }: { player: Player; stat: EoPlayer | unde
         footer={
           <>
             <span className="flex items-baseline justify-between gap-1">
-              <span className="text-ink/60">EO</span>
+              <span className="text-ink/70">EO</span>
               <span className="text-[0.75rem] font-bold">{stat ? `${stat.eo.toFixed(0)}%` : "—"}</span>
             </span>
-            <span className="block truncate text-[0.5rem] text-ink/60">
+            <span className="block truncate text-[0.5rem] text-ink/70">
               {stat ? `${stat.owned.toFixed(0)}% own · ${stat.captain.toFixed(0)}% C` : ""}
             </span>
           </>
