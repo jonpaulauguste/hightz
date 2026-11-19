@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
-import { Badge, PlayerPhoto } from "@/components/crest";
-import { PageFootnote, PageHeader } from "@/components/page-header";
+import { PageMethod, PageHeader } from "@/components/page-header";
+import { PickCard } from "@/components/pick-card";
 import { PlayerLink } from "@/components/player-link";
 import { CAPTAIN, fill, PAGES } from "@/content/copy";
 import { evidenceValues, outcomes, pct, recordTotals } from "@/lib/captain";
-import { clubColours } from "@/lib/club-colours";
 import { getCaptain } from "@/lib/data";
 import { fdrStyle } from "@/lib/fdr";
 import type { CaptainOption, CaptainWeek } from "@/lib/types";
@@ -132,48 +131,41 @@ export default function CaptainPage() {
         </div>
       </details>
 
-      <PageFootnote className="mt-12">{fill(PAGES.captain.footnote, values)}</PageFootnote>
+      <PageMethod className="mt-12">{fill(PAGES.captain.footnote, values)}</PageMethod>
     </div>
   );
 }
 
 function OptionCard({ option, rank, haul }: { option: CaptainOption; rank: number; haul: number }) {
-  const colour = clubColours(option.team).primary;
   const split = outcomes(option);
   const fixture = option.fixtures[0];
 
   return (
-    <li className="relative flex flex-col bg-ink-raised border border-line">
-      <span aria-hidden className="absolute inset-y-0 left-0 w-[3px]" style={{ background: colour }} />
-
-      <div className="flex items-start gap-3 p-4 pl-5">
-        <span className={`font-mono text-xs tabular-nums pt-1 w-4 ${rank === 1 ? "text-lime" : "text-faint"}`}>
-          {rank}
-        </span>
-        <PlayerPhoto playerCode={option.code} name={option.name} size={44} />
-        <div className="min-w-0 flex-1">
-          <h3 className="font-display text-lg font-semibold tracking-tight truncate">
-            <PlayerLink id={option.id}>{option.name}</PlayerLink>
-          </h3>
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
-            <Badge teamCode={option.teamCode} team={option.team} size={12} />
-            {option.team} · {option.position} · £{option.price.toFixed(1)}m · {option.ownership.toFixed(1)}%
-          </div>
-          <div className="mt-2">
-            <Fixtures option={option} />
-          </div>
+    <PickCard
+      as="li"
+      rank={rank}
+      leader={rank === 1}
+      large
+      id={option.id}
+      name={option.name}
+      code={option.code}
+      team={option.team}
+      teamCode={option.teamCode}
+      position={option.position}
+      price={option.price}
+      ownership={option.ownership}
+      xp={option.xp}
+      belowMeta={
+        <div className="mt-2">
+          <Fixtures option={option} />
         </div>
-        <div className="text-right shrink-0">
-          <div className="font-mono text-2xl font-bold tabular-nums text-lime leading-none">
-            {option.xp.toFixed(1)}
-          </div>
-          <div className="kicker mt-1 !text-[0.5625rem]">xPts</div>
-          <div className="mt-1 font-mono text-[0.625rem] text-faint tabular-nums">
-            {(option.xp * 2).toFixed(1)} as captain
-          </div>
+      }
+      xpExtra={
+        <div className="mt-1 font-mono text-[0.625rem] text-faint tabular-nums">
+          {(option.xp * 2).toFixed(1)} as captain
         </div>
-      </div>
-
+      }
+    >
       <div className="px-5 pb-4">
         <OutcomeBar split={split} haul={haul} />
         <div className="mt-1.5 flex justify-between font-mono text-[0.625rem] tabular-nums">
@@ -192,7 +184,7 @@ function OptionCard({ option, rank, haul }: { option: CaptainOption; rank: numbe
           hint="Goals his team is expected to score in this match"
         />
       </dl>
-    </li>
+    </PickCard>
   );
 }
 

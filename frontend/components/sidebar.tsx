@@ -4,15 +4,12 @@ import {
   ArrowLeftRight,
   ChartPie,
   CalendarDays,
-  ChartScatter,
   ClipboardList,
   Crown,
   Dices,
   House,
-  LayoutTemplate,
   ListOrdered,
   type LucideIcon,
-  Medal,
   Menu,
   Newspaper,
   PanelLeftClose,
@@ -20,7 +17,6 @@ import {
   Shield,
   Shirt,
   Telescope,
-  Trophy,
   Repeat,
   TrendingUp,
   Users,
@@ -51,16 +47,19 @@ interface NavItem {
 }
 
 const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
-  { items: [{ href: "/", label: "Home", icon: House }] },
   {
-    title: "Your team",
+    items: [
+      { href: "/", label: "Home", icon: House },
+      { href: "/team", label: "My team", icon: Shirt },
+    ],
+  },
+  {
+    title: "Decide",
     items: [
       { href: "/scout", label: "Scout", icon: Telescope },
       { href: "/captain", label: "Captain", icon: Crown },
       { href: "/planner", label: "Planner", icon: ClipboardList },
       { href: "/rotations", label: "Rotations", icon: Repeat },
-      { href: "/squad", label: "Squad", icon: Shirt },
-      { href: "/leagues", label: "Leagues", icon: Trophy },
     ],
   },
   {
@@ -68,11 +67,8 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     items: [
       { href: "/players", label: "Players", icon: Users },
       { href: "/luck", label: "Luck", icon: Dices },
-      { href: "/template", label: "Elite template", icon: LayoutTemplate },
-      { href: "/ownership", label: "Ownership", icon: ChartPie },
       { href: "/compare", label: "Compare", icon: ArrowLeftRight },
-      { href: "/explore", label: "Explore", icon: ChartScatter },
-      { href: "/leaders", label: "Leaders", icon: Medal },
+      { href: "/ownership", label: "Ownership", icon: ChartPie },
     ],
   },
   {
@@ -100,10 +96,33 @@ function subscribeToSidebar(onChange: () => void): () => void {
 
 const isCollapsed = () => document.documentElement.dataset.sidebar === "collapsed";
 
+/* Below md the sidebar is a drawer, and a closed drawer must be out of the tab
+   order and the accessibility tree, not just off-screen. */
+const PHONE = "(max-width: 767.98px)";
+function subscribeToPhone(onChange: () => void): () => void {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+const isPhone = () => window.matchMedia(PHONE).matches;
+
 export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Closing because a link was followed: snap shut rather than slide, so the
+  // page transition never captures a half-closed drawer.
+  const [snap, setSnap] = useState(false);
   const collapsed = useSyncExternalStore(subscribeToSidebar, isCollapsed, () => false);
+  const phone = useSyncExternalStore(subscribeToPhone, isPhone, () => false);
+
+  const openDrawer = () => {
+    setSnap(false);
+    setOpen(true);
+  };
+  const followLink = () => {
+    setSnap(true);
+    setOpen(false);
+  };
 
   // Escape closes the phone drawer, as any overlay should.
   useEffect(() => {
@@ -134,7 +153,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
           {gameweeks.length > 0 && <CountdownChip gameweeks={gameweeks} />}
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={openDrawer}
             aria-label="Open navigation"
             aria-expanded={open}
             aria-controls="site-nav"
@@ -151,13 +170,14 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
 
       <aside
         id="site-nav"
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-line bg-ink transition-transform duration-200 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:transition-[width] md:collapsed:w-16 ${
+        inert={phone && !open}
+        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-line bg-ink ${snap ? "" : "transition-transform duration-200"} md:sticky md:top-0 md:h-dvh md:translate-x-0 md:transition-[width] md:collapsed:w-16 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex h-14 items-center justify-between gap-2 border-b border-line px-4 md:collapsed:justify-center md:collapsed:px-0">
           <span className="md:collapsed:hidden">
-            <Wordmark onClick={() => setOpen(false)} />
+            <Wordmark onClick={followLink} />
           </span>
           <button
             type="button"
@@ -194,7 +214,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        onClick={() => setOpen(false)}
+                        onClick={followLink}
                         aria-current={active ? "page" : undefined}
                         title={item.label}
                         className={`flex items-center gap-3 px-2 py-1.5 text-sm font-medium tracking-tight transition-colors md:collapsed:justify-center md:collapsed:py-2 ${

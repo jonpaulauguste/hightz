@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { MatchPitch } from "@/components/match/match-pitch";
 import { PlayerLink } from "@/components/player-link";
-import { PageFootnote } from "@/components/page-header";
+import { PageMethod } from "@/components/page-header";
 import { TeamForm } from "@/components/team-form";
 import { fill, LINEUPS, PAGES } from "@/content/copy";
 import { longDate, shortDate, time } from "@/lib/format";
@@ -38,7 +38,7 @@ export function MatchView({
 
   return (
     <>
-      <FixtureStrip fixtures={lineups.fixtures} active={fixture.id} />
+      <FixturePicker fixtures={lineups.fixtures} active={fixture.id} />
 
       <header className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h2 className="font-display text-3xl font-black tracking-[-0.03em]">
@@ -86,7 +86,7 @@ export function MatchView({
         </section>
       )}
 
-      <PageFootnote className="mt-12">
+      <PageMethod note={PAGES.lineups.note}>
         {fill(PAGES.lineups.footnote, {
           seasons: seasons.length ? `${seasons[0]} to ${seasons[seasons.length - 1]}` : "three seasons",
           xi: pct(evidence.xi ?? 0),
@@ -96,12 +96,12 @@ export function MatchView({
           matches: (evidence.odds?.matches ?? 0).toLocaleString("en-GB"),
           skill: pct(evidence.odds?.skill ?? 0),
         })}
-      </PageFootnote>
+      </PageMethod>
     </>
   );
 }
 
-function FixtureStrip({ fixtures, active }: { fixtures: Fixture[]; active: number }) {
+function FixturePicker({ fixtures, active }: { fixtures: Fixture[]; active: number }) {
   return (
     <nav aria-label="Fixtures" className="mt-8 flex gap-1.5 overflow-x-auto pb-1">
       {fixtures.map((f) => {

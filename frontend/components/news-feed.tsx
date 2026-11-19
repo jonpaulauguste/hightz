@@ -7,6 +7,7 @@ import { PlayerLink } from "@/components/player-link";
 import { clubColours } from "@/lib/club-colours";
 import { longDate, time, ukZoneLabel } from "@/lib/format";
 import { type NewsItem, type NewsKind, buildFeed, groupByDay, newsLabel, newsTone } from "@/lib/news";
+import { type Packed, unpack } from "@/lib/packed";
 import type { Player } from "@/lib/types";
 
 const KINDS: Array<NewsKind | "all"> = ["all", "injury", "doubt", "suspension", "transfer"];
@@ -100,7 +101,8 @@ function NewsCard({ item }: { item: NewsItem }) {
 /** Cards drawn at a time; the rest are one click away. */
 const PAGE = 48;
 
-export function NewsFeed({ players, teams }: { players: Player[]; teams: string[] }) {
+export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; teams: string[] }) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const [kind, setKind] = useState<NewsKind | "all">("all");
   const [team, setTeam] = useState("ALL");
   const [sort, setSort] = useState<Sort>("newest");

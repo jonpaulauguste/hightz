@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { setLeagueId } from "@/lib/use-league-id";
+import { loadEntry } from "@/lib/entry-cache";
 import { setTeamId, useTeamId } from "@/lib/use-team-id";
 
 interface EntryLeague {
@@ -55,11 +54,12 @@ type Result = { status: "ok"; data: Payload } | { status: "error"; message: stri
  * is personal, and storing it client-side means there is no database to secure
  * and nothing of a reader's to leak.
  */
-export function ConnectTeam() {
+export function ConnectTeam({ children }: { children?: React.ReactNode }) {
   const teamId = useTeamId();
   const [input, setInput] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   // Derived, not stored. Setting a loading flag synchronously inside the
   // effect below would trigger the cascading render this component is
@@ -69,29 +69,23 @@ export function ConnectTeam() {
   useEffect(() => {
     if (teamId === null) return;
 
-    const controller = new AbortController();
+    let current = true;
 
     // Every state update happens in a promise callback, never synchronously
     // in the effect body.
-    fetch(`/api/entry/${encodeURIComponent(teamId)}`, { signal: controller.signal })
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) {
-          setResult({ status: "error", message: body.error ?? "Something went wrong." });
-          return;
-        }
-        setResult({ status: "ok", data: body as Payload });
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setResult({
-          status: "error",
-          message: "Could not reach the server. Check your connection and try again.",
-        });
-      });
+    loadEntry(teamId).then((loaded) => {
+      if (!current) return;
+      setResult(
+        loaded.ok
+          ? { status: "ok", data: loaded.body as Payload }
+          : { status: "error", message: loaded.message },
+      );
+    });
 
-    return () => controller.abort();
-  }, [teamId]);
+    return () => {
+      current = false;
+    };
+  }, [teamId, attempt]);
 
   function connect(event: React.FormEvent) {
     event.preventDefault();
@@ -106,8 +100,11 @@ export function ConnectTeam() {
     setTeamId(trimmed);
   }
 
+  // Clearing the result alone used to leave "Loading…" up for good: nothing
+  // asked again. Bumping the attempt re-runs the effect.
   function retry() {
     setResult(null);
+    setAttempt((n) => n + 1);
   }
 
   function disconnect() {
@@ -118,7 +115,10 @@ export function ConnectTeam() {
 
   if (teamId === null) {
     return (
-      <ConnectForm input={input} setInput={setInput} onSubmit={connect} error={formError} />
+      <div>
+        <ConnectForm input={input} setInput={setInput} onSubmit={connect} error={formError} />
+        {children}
+      </div>
     );
   }
 
@@ -149,7 +149,9 @@ export function ConnectTeam() {
       )}
 
       {result?.status === "ok" && result.data.entry && (
-        <TeamSummary entry={result.data.entry} history={result.data.history} />
+        <TeamSummary entry={result.data.entry} history={result.data.history}>
+          {children}
+        </TeamSummary>
       )}
     </div>
   );
@@ -192,30 +194,27 @@ function ConnectForm({
 
       {error && <p className="mt-4 text-sm text-flare">{error}</p>}
 
-      <div className="mt-8 space-y-3 text-sm text-dim leading-relaxed">
-        <p>
-          <span className="text-chalk font-semibold">Where to find it:</span> open your team
-          on the official FPL site and look at the address bar. The number in{" "}
-          <span className="font-mono text-faint">/entry/1234567/</span> is your ID.
-        </p>
-        <p>
-          It stays in your browser. Hightz has no accounts and no database, so there is
-          nothing of yours stored anywhere else.
-        </p>
-        <p className="text-faint">
-          Hightz will never ask for your FPL email or password. Anything that needs those —
-          your pending transfers, your free transfer count — is not something this or any
-          other third-party site can read.
-        </p>
-      </div>
+      <p className="mt-4 text-sm text-faint leading-relaxed">
+        It&apos;s the number in your FPL team&apos;s address:{" "}
+        <span className="font-mono">/entry/1234567/</span>. Kept in this browser only; Hightz
+        never asks for your FPL password.
+      </p>
     </div>
   );
 }
 
-function TeamSummary({ entry, history }: { entry: Entry; history: Payload["history"] }) {
+/** Summary first, then whatever the page puts in (live score, leagues), then history. */
+function TeamSummary({
+  entry,
+  history,
+  children,
+}: {
+  entry: Entry;
+  history: Payload["history"];
+  children?: React.ReactNode;
+}) {
   const past = history?.past ?? [];
   const current = history?.current ?? [];
-  const leagues = entry.leagues?.classic ?? [];
 
   const started = current.length > 0;
 
@@ -249,37 +248,11 @@ function TeamSummary({ entry, history }: { entry: Entry; history: Payload["histo
       {!started && (
         <p className="mt-8 border-l-2 border-lime pl-4 text-sm text-dim max-w-2xl leading-relaxed">
           <span className="text-chalk font-semibold">The season has not started.</span> Your
-          picks, captain and bench only become readable once Gameweek 1 kicks off — before
-          then the FPL API does not expose them to anyone but you.
+          picks show up here once Gameweek 1 kicks off.
         </p>
       )}
 
-      {leagues.length > 0 && (
-        <section className="mt-12">
-          <h3 className="kicker">Your mini-leagues</h3>
-          <ul className="mt-3">
-            {leagues.map((league) => (
-              <li
-                key={league.id}
-                className="flex items-baseline justify-between gap-4 py-2.5 border-b border-line"
-              >
-                {/* Straight into the live table for that league, rather than
-                    leaving the reader to find it and pick it again. */}
-                <Link
-                  href="/leagues"
-                  onClick={() => setLeagueId(String(league.id))}
-                  className="font-display font-semibold text-sm tracking-tight hover:text-lime transition-colors"
-                >
-                  {league.name}
-                </Link>
-                <span className="font-mono text-xs text-faint tabular-nums">
-                  {league.entry_rank ? `#${league.entry_rank.toLocaleString("en-GB")}` : "—"}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {children}
 
       {past.length > 0 && (
         <section className="mt-12">

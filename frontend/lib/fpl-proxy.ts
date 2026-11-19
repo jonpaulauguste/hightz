@@ -24,8 +24,9 @@ const CACHE_SECONDS = 300;
 
 // How long our own response may be reused by the CDN. Long enough that a
 // crowd watching the same league shares one upstream request, short enough
-// that a goal shows up while people care.
-export const LIVE_CACHE_SECONDS = 30;
+// that a goal shows up while people care. Live responses carry no
+// stale-while-revalidate (see jsonSuccess), so this is the worst case.
+export const LIVE_CACHE_SECONDS = 20;
 
 /** Pass as `revalidate` to skip Next's data cache — see fetchUpstream. */
 export const LIVE = 0;
@@ -113,8 +114,26 @@ export function clientKey(request: Request): string {
   return forwarded?.split(",")[0]?.trim() || "unknown";
 }
 
+/** Errors are never cached: the next request should get a fresh chance. */
 export function jsonError(message: string, status: number): Response {
-  return Response.json({ error: message }, { status });
+  return Response.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+/**
+ * Turn a thrown upstream failure into a message a person can act on.
+ *
+ * A SyntaxError means FPL answered with HTML instead of JSON, which is what it
+ * does while "the game is being updated" between gameweeks.
+ */
+export function upstreamFailure(error: unknown): Response {
+  if (error instanceof SyntaxError) {
+    return jsonError("FPL is updating the game. Try again in a few minutes.", 503);
+  }
+  const timedOut = error instanceof Error && error.name === "TimeoutError";
+  return jsonError(
+    timedOut ? "The FPL API took too long to respond. Try again in a moment." : "Could not reach the FPL API.",
+    504,
+  );
 }
 
 /**
@@ -144,12 +163,17 @@ export async function fetchUpstream(path: string, revalidate = CACHE_SECONDS): P
   });
 }
 
-/** Standard success response with caching that mirrors the upstream. */
+/**
+ * Standard success response with caching that mirrors the upstream.
+ *
+ * Live responses (shorter than the upstream's five minutes) get a plain
+ * expiry and no stale-while-revalidate: serving the previous score while a
+ * new one is fetched is the thing the live routes exist to avoid.
+ */
 export function jsonSuccess(data: unknown, seconds = CACHE_SECONDS): Response {
+  const swr = seconds < CACHE_SECONDS ? "" : `, stale-while-revalidate=${seconds * 4}`;
   return Response.json(data, {
-    headers: {
-      "Cache-Control": `public, s-maxage=${seconds}, stale-while-revalidate=${seconds * 4}`,
-    },
+    headers: { "Cache-Control": `public, s-maxage=${seconds}${swr}` },
   });
 }
 
@@ -225,12 +249,6 @@ export async function proxyById(
 
     return jsonSuccess(payload);
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return jsonError(
-      timedOut
-        ? "The FPL API took too long to respond. Try again in a moment."
-        : "Could not reach the FPL API.",
-      504,
-    );
+    return upstreamFailure(error);
   }
 }

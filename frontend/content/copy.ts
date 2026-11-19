@@ -11,10 +11,11 @@
  * - `headline` — a newline is a deliberate line break in the big type. Two
  *   short lines read better than one long one at that size; three is usually
  *   too many.
- * - `standfirst` — the paragraph under the headline. Two or three sentences.
- * - `note` — the caveat with the lime rule down its left. Use it when a number
- *   on the page would mislead without it, and not otherwise.
- * - `footnote` — small print at the foot of the page.
+ * - `standfirst` — the line under the headline. One sentence, about twenty
+ *   words at most: the data should start on the first screen of a phone.
+ * - `note` — a caveat. Shown under the header only while a page says it is
+ *   true (early season, say); otherwise it opens the "How this works" block.
+ * - `footnote` — method and small print, inside "How this works" at the foot.
  * - `{braces}` — filled in at render time with a real value. The keys each
  *   page supports are listed above it. Leave them in place.
  *
@@ -52,8 +53,7 @@ export const PAGES = {
     kicker: "The Scout",
     headline: "Buy him\nbefore they do.",
     // {horizon} — how many gameweeks ahead the projection runs.
-    standfirst:
-      "Expected points for the next {horizon} gameweeks, built from what players create, how good their team is at creating it, and who they have to play. Sorted into the ones everybody already owns and the ones nobody has noticed.",
+    standfirst: "Expected points for the next {horizon} gameweeks, split into who everyone owns and who nobody has noticed.",
     // Shown for the first few gameweeks only (see app/scout/page.tsx).
     note: {
       lead: "Early on, most of this is last season.",
@@ -69,8 +69,7 @@ export const PAGES = {
       "Who is scoring far beyond their chances, who is owed a return, and which defences are keeping clean sheets they have not earned.",
     kicker: "Luck",
     headline: "Hot streak,\nor hot air?",
-    standfirst:
-      "Every goal and assist, set against the chances behind it. Some players are scoring far more than those chances are worth and some far less. Four seasons of history say the gap closes — almost all of it, and quickly.",
+    standfirst: "Goals and assists against the chances behind them. The gap tends to close, and fast.",
     note: {
       lead: "Early on, most of this is noise.",
       body: "That is rather the point: noise is what fades. A name at the top of either list is a reason to look closer, not a sure thing.",
@@ -87,8 +86,7 @@ export const PAGES = {
     kicker: "Captaincy",
     headline: "Who gets\nthe armband?",
     // {gameweek} — the gameweek the options are for.
-    standfirst:
-      "The five best captains for Gameweek {gameweek}, ranked by expected points. Next to each: how often he hauls and how often he blanks — because two players with the same average can be very different bets, and the armband doubles whichever one you picked.",
+    standfirst: "The five best armbands for Gameweek {gameweek}: expected points, and how often each hauls or blanks.",
     // {gameweeks} {seasons} {scout} {owned} {topScorer} {edge} {se}
     footnote:
       "Back-tested over {gameweeks} gameweeks ({seasons}): captaining the top pick here averaged {scout} points before the armband, against {owned} for the most-owned player and {topScorer} for the season's top scorer so far. That is an edge of {edge} points a week, give or take {se} — real, modest, and not a certainty.",
@@ -100,8 +98,7 @@ export const PAGES = {
       "Pairs of Premier League clubs whose Fantasy fixtures cover each other, and the cheap players at each worth owning to rotate them.",
     kicker: "Rotations",
     headline: "Two clubs,\nno bad weeks.",
-    standfirst:
-      "Own a player from each of two clubs whose hard fixtures never land in the same week, start whichever has the kinder one, and the slot is always playing. Here are the clubs that fit best, and who to own at each: two keepers, two defenders, or a midfielder and a forward.",
+    standfirst: "Pairs of clubs whose hard fixtures never clash. Own one from each and start the kinder fixture.",
     // {weeks}
     footnote:
       "Fixture difficulty is FPL's own rating; a clash is a week when both clubs' fixtures are 4 or 5, or a blank, and ties go to the likelier clean sheet. Clean sheets and goals are the Scout's odds for each fixture, the same numbers behind every projection. A pair only counts if each club gets at least a third of the starts over the {weeks} weeks shown. Players suggested are regular starters, at least two projected points a week, best projected first, with the total over the same weeks.",
@@ -112,8 +109,7 @@ export const PAGES = {
     kicker: "Elite template",
     headline: "The top 10k,\nin one team.",
     // {gameweek}
-    standfirst:
-      "The fifteen players the top 10k own most going into Gameweek {gameweek}, the eleven they start most, and their most-captained player. Every card shows effective ownership: what that player's points are worth to them.",
+    standfirst: "What the top 10k own, start and captain for Gameweek {gameweek}.",
     note: {
       lead: "Not enough of the sample yet.",
       body: "The template appears once this gameweek's sample of the top 10k is in.",
@@ -129,16 +125,15 @@ export const PAGES = {
       "Effective ownership among managers at your level, and exactly where your team is exposed to them.",
     kicker: "Ownership",
     headline: "Ownership,\nnear you.",
-    // {gameweek} — the gameweek the picks are from.
-    standfirst:
-      "Effective ownership for Gameweek {gameweek} at every level of the game, from the top 10k down. Put your team in to see the managers ranked around you — who they start, who they captain, and where you differ.",
+    // {gameweek} — the gameweek the figures are for.
+    standfirst: "Effective ownership for Gameweek {gameweek} at every level. Add your team to see where you differ.",
     note: {
       lead: "Effective ownership is what a player's points are worth to them.",
       body: "Starting him counts once, captaining him twice, a triple captain three times. At 150%, every point he scores gains the average manager in that band one and a half — and costs you the same if you do not have him.",
     },
-    // {sampled} {margin} {bands} — sample size, 95% margin, and the bands.
+    // {sampled} {margin} — sample size and 95% margin.
     footnote:
-      "Picks only become visible once a deadline passes, so this is always the gameweek just locked. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.",
+      "Picks only become visible once a deadline passes, so each band is sampled from the gameweek just locked and carried forward to the next one using each player's chance of playing. Each band is a random sample of {sampled} managers; any percentage here is within about ±{margin} points of the true figure, 19 times out of 20. Updated automatically after every deadline.",
   },
 
   lineups: {
@@ -148,8 +143,7 @@ export const PAGES = {
     kicker: "Lineups",
     headline: "Who starts.",
     // {gameweek}
-    standfirst:
-      "Pick a Gameweek {gameweek} fixture: both predicted elevens, the odds from each side's expected goals, how both teams have really been playing, and who to pick from the match.",
+    standfirst: "Predicted elevens, odds and form for every Gameweek {gameweek} fixture.",
     note: {
       lead: "Positions are the game's four, not the manager's.",
       body: "A wing-back the game calls a midfielder is a midfielder here, so a back five can read as 3-6-1. The eleven is what matters; the shape is a rough guide.",
@@ -165,32 +159,20 @@ export const PAGES = {
       "Plan transfers, chips and captains across the next fifteen Fantasy Premier League gameweeks, with bank, free transfers and hits tracked for you.",
     kicker: "Planner",
     headline: "The Planner.",
-    standfirst:
-      "Load your team, then plan the next fifteen gameweeks: transfers, chips and captains, with the bank, free transfers and hits worked out as you go.",
+    standfirst: "Plan fifteen gameweeks of transfers, chips and captains, with the bank, free transfers and hits tracked.",
     note: {
       lead: "Proj is the Scout's expected points.",
       body: "The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.",
     },
   },
 
-  squad: {
-    title: "Your squad — Hightz",
+  team: {
+    title: "My team — Hightz",
     description:
-      "Connect your Fantasy Premier League team by ID to see your season history, mini-leagues and squad value.",
-    kicker: "Your squad",
-    headline: "Your Squad.",
-    standfirst:
-      "Type in your team ID and Hightz will pull your history, your rank and the mini-leagues you are in. No sign-up, no password, nothing stored on a server.",
-  },
-
-  leagues: {
-    title: "Leagues — Hightz",
-    description:
-      "Live mini-league tables: everyone's score as it stands, including the bonus points the game has not applied yet.",
-    kicker: "Leagues",
-    headline: "Who's winning,\nfor now.",
-    standfirst:
-      "Your mini-league, scored live while the games are on — bonus points included before the game gets round to awarding them, and a count of who still has players left to play.",
+      "Connect your Fantasy Premier League team by ID: your gameweek live, your mini-leagues scored live, and your season so far.",
+    kicker: "My team",
+    headline: "Your team,\nlive.",
+    standfirst: "Your gameweek and mini-leagues, scored live. Just a team ID: no sign-up, nothing stored on a server.",
   },
 
   fixtures: {
@@ -199,8 +181,7 @@ export const PAGES = {
       "Every Premier League club's upcoming fixtures, colour-coded by difficulty, with the easiest runs first.",
     kicker: "Fixtures",
     headline: "The Fixtures.",
-    standfirst:
-      "Every club's next fixtures, coloured by difficulty and ordered so the easiest runs float to the top. This is the view worth checking before you plan two transfers ahead.",
+    standfirst: "Every club's next run, coloured by difficulty, easiest at the top.",
   },
 
   players: {
@@ -210,8 +191,7 @@ export const PAGES = {
     kicker: "Players",
     // {count} — how many players are in the table.
     headline: "The Players.",
-    standfirst:
-      "All {count} of them, sortable on any column. Expected goals and assists are the ones worth trusting over a short run — they describe the chances a player got, which repeats, rather than whether they went in, which does not.",
+    standfirst: "All {count}, sortable on any column. On a short run, trust expected goals over goals.",
     // Shown before the first gameweek finishes only (see app/players/page.tsx).
     note: {
       lead: "These are last season's totals.",
@@ -224,8 +204,7 @@ export const PAGES = {
     description: "Who tops the Premier League for goals, assists, bonus, clean sheets and value.",
     kicker: "Leaders",
     headline: "Top of\nthe lot.",
-    standfirst:
-      "Who leads what. Filter by position to find the best defender for clean sheets or the midfielder quietly racking up bonus, then go and see how they got there.",
+    standfirst: "Who leads what this season, updated as the goals go in.",
     note: {
       lead: "This season only.",
       body: "The boards update while the matches are on, so a scorer turns up here about a minute after the ball does.",
@@ -238,8 +217,7 @@ export const PAGES = {
       "Compare Fantasy Premier League players side by side on a radar of expected goals, assists, threat, creativity and defensive work.",
     kicker: "Compare",
     headline: "Head to Head.",
-    standfirst:
-      "Pick players of the same position and see what kind of footballer each one is. Every axis is a percentile against their positional peers, so the shape shows strengths rather than raw totals.",
+    standfirst: "Players of one position, every axis a percentile against their peers.",
   },
 
   explore: {
@@ -248,8 +226,7 @@ export const PAGES = {
       "Plot any two Fantasy Premier League metrics against each other to find players who are good at both.",
     kicker: "Explore",
     headline: "Find the\ncorner.",
-    standfirst:
-      "A sorted table shows you who leads one column. It cannot show you who is good at two things at once — and that is usually the player worth buying. Put any two metrics on the axes and look at the top right.",
+    standfirst: "Any two metrics on one chart. The player worth buying is usually top right.",
     note: {
       lead: "Looking for shots or big chances?",
       body: "Nobody gives those away for free. Threat is the closest stand-in — it is built from shot volume and where the shots came from — and Creativity does the same job for chances created.",
@@ -262,8 +239,7 @@ export const PAGES = {
       "All twenty Premier League clubs, and the fixtures ahead of them.",
     kicker: "Teams",
     headline: "The Teams.",
-    standfirst:
-      "All twenty clubs, with the game's own ratings of their attack and defence at home and away — the numbers behind every fixture difficulty colour. Search for one, or pick a badge.",
+    standfirst: "All twenty clubs, with the game's attack and defence ratings behind every difficulty colour.",
     footnote:
       "Strength is the game's own rating of each side — higher is stronger, revised through the season, and the root of every difficulty colour on this site.",
   },
@@ -274,8 +250,7 @@ export const PAGES = {
       "See how the market is moving.",
     kicker: "Price watch",
     headline: "Price Watch.",
-    standfirst:
-      "FPL changes prices once a day, overnight, driven by how many managers are buying and selling. The game never publishes the history of those numbers, so Hightz samples them every three hours and keeps the record.",
+    standfirst: "Who managers are buying and selling, sampled every three hours. Pressure, not a prediction.",
     note: {
       lead: "This is pressure, not a prediction.",
       body: "FPL has never published the thresholds that trigger a change, and they shift with ownership. Treat a player near the top as at risk tonight, not certain to move.",
@@ -289,8 +264,7 @@ export const PAGES = {
     kicker: "News",
     headline: "Bad news,\nmostly.",
     // {count} — how many players currently carry a status note.
-    standfirst:
-      "{count} players have a note against their name right now — knocks, bans, and a fair few who quietly moved abroad. Newest first, or sort by ownership to see which of them is about to ruin the most teams.",
+    standfirst: "{count} players with a note against their name, newest first.",
     footnote:
       "The wording is the game's own; the labels are ours. It lands when it lands, which is sometimes a beat after the manager already said it out loud.",
   },
@@ -312,22 +286,11 @@ export const TEAMS_EARLY_STANDFIRST =
 export const HOME = {
   /** Sits above the countdown. {gameweek} is filled in with e.g. "Gameweek 2". */
   deadlineKicker: "{gameweek} · Deadline",
-  /** Under the clock. {date}, {time} and {kickoff} are filled in. */
+  /** Under the clock. {kickoff} is filled in; the date and time sit before it. */
   deadlineLine:
     "{kickoff} kicks off first. After that your team is locked, so the arguing has to happen before then.",
   /** The line used when no fixtures have been announced for that gameweek. */
   deadlineNoFixtures: "Fixtures to be confirmed.",
-
-  about: {
-    heading: "Every number the game\ngives you, arranged\nso you can read it.",
-    body: [
-      "Hightz pulls the official Fantasy Premier League data every few hours and lays it out properly. Fixture runs you can scan in one look. Player numbers you can sort without exporting a spreadsheet. Price pressure as it builds, not after it has happened.",
-      "Where Hightz does have an opinion — who to buy, who is riding their luck — it shows its working, so you can disagree with it properly. The decision is more fun when it is yours; this just makes sure you are making it with everything on the table.",
-    ],
-  },
-
-  indexHeading: "Start here",
-
 };
 
 /** The three shelves on The Scout, in the order they appear. */
@@ -448,8 +411,6 @@ export const PLANNER = {
   suggestionsEmpty: "Nothing on the market beats what you have over the weeks left. That is a good sign.",
   suggestionsBlurb:
     "The best single move for each player you own, judged over every gameweek left in the plan, not just this one.",
-  // {count} — how many weeks the plan covers.
-  horizon: "Next {count} gameweeks",
 };
 
 /** The ownership page, below its header. */
@@ -467,7 +428,7 @@ export const OWNERSHIP = {
     "Your planner team for Gameweek {gameweek}, transfers, captain and bench included, against how this band is projected to line up for it (below). Made a move on the FPL site? Make it in the planner too and it shows up here.",
   // {next} {sample}
   projectedNote:
-    "Gameweek {next} is projected from who managers picked in Gameweek {sample}, before anyone was autosubbed off, moved for each player's change of fixture: owners start a player more against an easier side. A player less likely to play than at that deadline is started less; one back from a knock is started as often as similarly popular players at his position; a blank is nobody's. Transfers made since the deadline aren't in it.",
+    "Gameweek {next} is projected from Gameweek {sample} picks, adjusted for each player's fixture and fitness. Transfers since that deadline aren't in it.",
   // {gameweek}
   useConfirmed: "Use my Gameweek {gameweek} team instead",
   usePlanned: "Back to my planned team",

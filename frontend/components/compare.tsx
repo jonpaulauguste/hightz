@@ -6,6 +6,7 @@ import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerRadar } from "@/components/player-radar";
 import { clubColours } from "@/lib/club-colours";
 import type { Player, Position } from "@/lib/types";
+import { type Packed, unpack } from "@/lib/packed";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 const MAX_PLAYERS = 3;
@@ -19,7 +20,8 @@ const MAX_PLAYERS = 3;
  * percentiles would be against different populations. Choosing a position
  * first makes the comparison honest.
  */
-export function Compare({ players }: { players: Player[] }) {
+export function Compare({ players: packed }: { players: Packed<Player> }) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const [position, setPosition] = useState<Position>("MID");
   const [selected, setSelected] = useState<number[]>([]);
   const [query, setQuery] = useState("");
@@ -147,14 +149,8 @@ export function Compare({ players }: { players: Player[] }) {
             <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-line-bright">
               PICK TWO
             </div>
-            <p className="mt-6 text-dim leading-relaxed max-w-xl">
-              Choose at least two {position} players from the list. The radar plots each of
-              them against everyone else in that position, so the shape tells you what kind
-              of player they are, not just how many points they scored.
-            </p>
-            <p className="mt-4 text-sm text-faint leading-relaxed max-w-xl">
-              Colours come from their clubs — compare an Arsenal player to a Chelsea one and
-              you get red against blue without needing to read a legend.
+            <p className="mt-4 text-dim leading-relaxed max-w-xl">
+              Choose two or three {position} players from the list.
             </p>
           </div>
         ) : (

@@ -2,11 +2,9 @@
 
 import { useMemo, useState } from "react";
 
-import { Badge, PlayerPhoto } from "@/components/crest";
-import { PlayerLink } from "@/components/player-link";
+import { PickCard } from "@/components/pick-card";
 import { SetPieceTags } from "@/components/set-piece-tags";
 import { SCOUT_BANDS } from "@/content/copy";
-import { clubColours } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
 import { type Reason, reasons } from "@/lib/scout-reasons";
 import type { Position, Scout, ScoutPick } from "@/lib/types";
@@ -108,7 +106,7 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
             ) : (
               <div className="mt-5 grid gap-3 lg:grid-cols-2 xl:grid-cols-3">
                 {picks.map((pick, index) => (
-                  <PickCard key={pick.id} pick={pick} rank={index + 1} />
+                  <ScoutCard key={pick.id} pick={pick} rank={index + 1} />
                 ))}
               </div>
             )}
@@ -119,41 +117,23 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
   );
 }
 
-function PickCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
-  const colour = clubColours(pick.team).primary;
+function ScoutCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
   const why = reasons(pick);
 
   return (
-    <article className="relative flex flex-col bg-ink-raised border border-line hover:border-line-bright transition-colors">
-      <span
-        aria-hidden
-        className="absolute inset-y-0 left-0 w-[3px]"
-        style={{ background: colour }}
-      />
-
-      <div className="flex items-start gap-3 p-4 pl-5">
-        <span className="font-mono text-xs text-faint tabular-nums pt-1 w-4">{rank}</span>
-        <PlayerPhoto playerCode={pick.code} name={pick.name} size={40} />
-
-        <div className="min-w-0 flex-1">
-          <h3 className="font-display font-semibold tracking-tight truncate">
-            <PlayerLink id={pick.id}>{pick.name}</PlayerLink>
-            <SetPieceTags roles={pick.evidence.setPieces ?? []} className="ml-1.5 align-middle" />
-          </h3>
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
-            <Badge teamCode={pick.teamCode} team={pick.team} size={12} />
-            {pick.team} · {pick.position} · £{pick.price.toFixed(1)}m · {pick.ownership.toFixed(1)}%
-          </div>
-        </div>
-
-        <div className="text-right shrink-0">
-          <div className="font-mono text-2xl font-bold tabular-nums text-lime leading-none">
-            {pick.xp.toFixed(1)}
-          </div>
-          <div className="kicker mt-1 !text-[0.5625rem]">xPts</div>
-        </div>
-      </div>
-
+    <PickCard
+      rank={rank}
+      id={pick.id}
+      name={pick.name}
+      code={pick.code}
+      team={pick.team}
+      teamCode={pick.teamCode}
+      position={pick.position}
+      price={pick.price}
+      ownership={pick.ownership}
+      xp={pick.xp}
+      nameExtra={<SetPieceTags roles={pick.evidence.setPieces ?? []} className="ml-1.5 align-middle" />}
+    >
       <ul className="px-5 pb-3 space-y-1">
         {why.map((reason) => (
           <li key={reason.text} className="flex gap-2 text-xs leading-snug">
@@ -176,6 +156,6 @@ function PickCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
           </span>
         ))}
       </div>
-    </article>
+    </PickCard>
   );
 }
