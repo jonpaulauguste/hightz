@@ -348,11 +348,16 @@
 
 /* --- 1. Arrival ---------------------------------------------------------- */
 
-/* Page change. The old page fades out fast; the new one fades up 6px. Only
-   opacity and transform, which the compositor handles on its own: a blur
-   on a full-height snapshot of a 600-row table is what made this stutter
-   on phones. Only the content column moves (components/page-transition.tsx)
-   — the sidebar is the fixed point, so the root snapshot holds still.
+/* Page change, in sequence: the old page fades out completely, then the new
+   one fades up 6px. Never both at once — a cross-fade lays one page's text
+   over the other's for its whole length, and headlines of different sizes
+   read as a smear. The group's own animation (a size morph between the two
+   snapshots) is switched off too: the pages are different heights, and
+   morphing between them stretched the frame mid-transition.
+
+   Only opacity and transform, which the compositor handles on its own. Only
+   the content column moves (components/page-transition.tsx) — the sidebar is
+   the fixed point, so the root snapshot holds still.
 
    pointer-events: none lets clicks fall through the snapshot overlay to the
    live page underneath, so the transition never swallows a tap. */
@@ -360,14 +365,15 @@
   pointer-events: none;
 }
 ::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-new(root),
+::view-transition-group(.page) {
   animation: none;
 }
 ::view-transition-old(.page) {
-  animation: 90ms ease-in both hz-page-out;
+  animation: 80ms ease-in both hz-page-out;
 }
 ::view-transition-new(.page) {
-  animation: 220ms var(--ease-out) both hz-page-in;
+  animation: 200ms var(--ease-out) 80ms both hz-page-in;
 }
 
 @keyframes hz-page-out {
@@ -473,12 +479,12 @@
     transition-duration: 0.01ms !important;
   }
 
-  ::view-transition-old(.page),
-  ::view-transition-new(.page) {
-    animation: 120ms linear both hz-fade !important;
-  }
+  /* Still in sequence, never overlapping: out, then in. */
   ::view-transition-old(.page) {
-    animation-direction: reverse !important;
+    animation: 80ms linear both hz-page-out !important;
+  }
+  ::view-transition-new(.page) {
+    animation: 120ms linear 80ms both hz-fade !important;
   }
 
   .hz-digit {
