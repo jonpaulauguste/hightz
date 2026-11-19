@@ -137,7 +137,7 @@ export function PlayerTable({
   // Re-sorting moves the rows that stay to their new places.
   const body = useRef<HTMLTableSectionElement>(null);
   useFlip(body, `${String(sortKey)}|${ascending}`);
-  const arriving = useArrival();
+  const arriving = useArrival("players");
 
   // How many rows to draw, remembered per filter-and-sort combination: change
   // either and the table starts again from the top of the new order.

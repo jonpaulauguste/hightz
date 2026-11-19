@@ -348,10 +348,14 @@
 
 /* --- 1. Arrival ---------------------------------------------------------- */
 
-/* Page change. The old page leaves fast and goes soft; the new one comes up
-   out of a slight blur. Only the content column moves (components/
-   page-transition.tsx) — the sidebar is the fixed point, so the root
-   snapshot is told to hold still. */
+/* Page change. The old page fades out fast; the new one fades up 6px. Only
+   opacity and transform, which the compositor handles on its own: a blur
+   on a full-height snapshot of a 600-row table is what made this stutter
+   on phones. Only the content column moves (components/page-transition.tsx)
+   — the sidebar is the fixed point, so the root snapshot holds still.
+
+   pointer-events: none lets clicks fall through the snapshot overlay to the
+   live page underneath, so the transition never swallows a tap. */
 ::view-transition {
   pointer-events: none;
 }
@@ -360,23 +364,21 @@
   animation: none;
 }
 ::view-transition-old(.page) {
-  animation: 140ms ease-in both hz-page-out;
+  animation: 90ms ease-in both hz-page-out;
 }
 ::view-transition-new(.page) {
-  animation: 360ms var(--ease-out) 60ms both hz-page-in;
+  animation: 220ms var(--ease-out) both hz-page-in;
 }
 
 @keyframes hz-page-out {
   to {
     opacity: 0;
-    filter: blur(2px);
   }
 }
 @keyframes hz-page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
-    filter: blur(4px);
+    transform: translateY(6px);
   }
 }
 

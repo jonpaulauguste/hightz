@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/crest";
 import { FDR_LABEL, FDR_STYLE, fdrStyle } from "@/lib/fdr";
 import type { TickerCell } from "@/lib/types";
+import { useArrival } from "@/lib/use-arrival";
 import { useFlip } from "@/lib/use-flip";
 
 export interface TickerRow {
@@ -59,6 +60,16 @@ export function FixtureTicker({
   // Reordering slides each club to its new row rather than reshuffling.
   const body = useRef<HTMLTableSectionElement>(null);
   useFlip(body, `${sort}|${range}`);
+
+  // Where the range last grew from, so only newly added columns arrive.
+  // Columns already on screen keep their element, so they never replay.
+  const arriving = useArrival("ticker");
+  const [lastRange, setLastRange] = useState(range);
+  const [widenedFrom, setWidenedFrom] = useState(range);
+  if (range !== lastRange) {
+    setLastRange(range);
+    setWidenedFrom(lastRange);
+  }
 
   return (
     <section>
@@ -146,10 +157,14 @@ export function FixtureTicker({
 
                 {row.cells.slice(0, range).map((cells, i) => (
                   <td key={visibleGameweeks[i]} className="border-b border-line p-0.5 align-top">
-                    {/* Cells sweep in left to right, the way the gameweeks run.
-                        Keyed by gameweek, so widening the range only animates
-                        the new columns. */}
-                    <div className="hz-arrive" style={{ "--i": i * 2 } as React.CSSProperties}>
+                    {/* Cells sweep in left to right, the way the gameweeks run,
+                        when the table first lands; after that only columns
+                        added by widening the range sweep in. A re-sort or a
+                        revisit does not replay it. */}
+                    <div
+                      className={arriving || i >= widenedFrom ? "hz-arrive" : undefined}
+                      style={{ "--i": i * 2 } as React.CSSProperties}
+                    >
                       {cells.length === 0 ? (
                         <div className="h-9 grid place-items-center border border-dashed border-line-bright">
                           <span className="font-mono text-[0.625rem] text-faint">BLANK</span>
