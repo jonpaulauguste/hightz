@@ -15,7 +15,7 @@
  * against each other and meaningless as absolute quantities.
  */
 
-import { blendedRate, evidenceMinutes } from "./blend";
+import { blendedRate, evidenceMinutes, hasLeft } from "./blend";
 import type { Player, Position } from "./types";
 
 export interface Metric {
@@ -44,7 +44,7 @@ export interface Metric {
  * for why the alternative — picking one season — breaks a page every August.
  */
 const rate = (player: Player, current: number, last: number) =>
-  blendedRate(current, player.minutes ?? 0, last, player.last_minutes ?? 0);
+  blendedRate(current, player.minutes ?? 0, last, player.last_minutes ?? 0, player.last_weight ?? 1);
 
 const one = (v: number) => v.toFixed(1);
 const two = (v: number) => v.toFixed(2);
@@ -69,8 +69,11 @@ export const METRICS: Metric[] = [
   {
     key: "minutes",
     label: "Minutes",
-    hint: "Minutes of evidence: this season plus a discounted last season",
-    get: (p) => evidenceMinutes(p),
+    // Minutes actually played this season. The blended "evidence" figure
+    // (lib/blend.ts) only decides who has enough data to be charted; shown
+    // as "Minutes" it credited players with last season's appearances.
+    hint: "Minutes played this season",
+    get: (p) => p.minutes ?? 0,
     format: int,
   },
   {
@@ -306,7 +309,8 @@ export function buildPopulation(
   position: Position,
 ): Map<string, number[]> {
   const peers = players.filter(
-    (p) => p.position === position && evidenceMinutes(p) >= MIN_MINUTES_FOR_RANKING,
+    (p) =>
+      p.position === position && !hasLeft(p) && evidenceMinutes(p) >= MIN_MINUTES_FOR_RANKING,
   );
 
   const population = new Map<string, number[]>();

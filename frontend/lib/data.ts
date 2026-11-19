@@ -9,6 +9,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { lastSeasonWeight } from "./blend";
 import type {
   Captain,
   Eo,
@@ -49,7 +50,19 @@ function read<T>(name: string): T {
   return cache.get(name) as T;
 }
 
-export const getPlayers = (): Player[] => read<Player[]>("players");
+/**
+ * Players, each carrying how much last season still counts (`last_weight`),
+ * from the season clock. Every chart and rate reads the same figure, so none
+ * of them can keep leaning on last season after the others have stopped.
+ */
+let players: Player[] | null = null;
+export function getPlayers(): Player[] {
+  if (players === null) {
+    const weight = lastSeasonWeight(gameweeksPlayed());
+    players = read<Player[]>("players").map((player) => ({ ...player, last_weight: weight }));
+  }
+  return players;
+}
 export const getTeams = (): Team[] => read<Team[]>("teams");
 export const getFixtures = (): Fixture[] => read<Fixture[]>("fixtures");
 export const getGameweeks = (): Gameweek[] => read<Gameweek[]>("gameweeks");
