@@ -6,6 +6,7 @@ import { clubColours } from "@/lib/club-colours";
 import { METRICS, METRICS_BY_KEY, MIN_MINUTES_FOR_RANKING, metricsFor } from "@/lib/metrics";
 import { evidenceMinutes } from "@/lib/blend";
 import type { Player, Position } from "@/lib/types";
+import { type Packed, unpack } from "@/lib/packed";
 
 /**
  * Two metrics against each other, every qualifying player a dot.
@@ -25,7 +26,8 @@ const PAD = { top: 24, right: 24, bottom: 52, left: 64 };
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
 
-export function Scatter({ players }: { players: Player[] }) {
+export function Scatter({ players: packed }: { players: Packed<Player> }) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const [xKey, setXKey] = useState("expected_goals_per_90");
   const [yKey, setYKey] = useState("expected_assists_per_90");
   const [position, setPosition] = useState<Position | "ALL">("MID");

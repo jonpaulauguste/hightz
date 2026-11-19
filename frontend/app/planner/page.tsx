@@ -13,6 +13,7 @@ import {
   getRules,
   getTeams,
 } from "@/lib/data";
+import { pack } from "@/lib/packed";
 import type { TickerCell } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -69,7 +70,7 @@ export default function PlannerPage() {
       </header>
 
       <Planner
-        players={getPlayers()}
+        players={pack(getPlayers())}
         ownership={ownership}
         horizon={upcoming.map((gw) => ({ id: gw.id, deadline: gw.deadline_time }))}
         fixturesByTeam={fixturesByTeam}

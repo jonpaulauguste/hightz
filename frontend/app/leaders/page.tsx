@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 
 import { Leaders } from "@/components/leaders";
 import { getPlayers } from "@/lib/data";
+import { pack } from "@/lib/packed";
 
 export const metadata: Metadata = {
   title: PAGES.leaders.title,
@@ -18,7 +19,7 @@ export default function LeadersPage() {
 
 
       <div className="mt-10">
-        <Leaders players={getPlayers()} />
+        <Leaders players={pack(getPlayers())} />
       </div>
     </div>
   );

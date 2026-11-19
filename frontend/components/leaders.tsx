@@ -7,6 +7,7 @@ import { PlayerLink } from "@/components/player-link";
 import { applySeasonTotals } from "@/lib/season";
 import type { Player, Position } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
+import { type Packed, unpack } from "@/lib/packed";
 
 /** One leaderboard: what it measures and how to show it. */
 interface Board {
@@ -68,7 +69,8 @@ const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
 const TOP_N = 5;
 const REFRESH_MS = 60_000;
 
-export function Leaders({ players }: { players: Player[] }) {
+export function Leaders({ players: packed }: { players: Packed<Player> }) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const [position, setPosition] = useState<Position | "ALL">("ALL");
   const now = useNow(REFRESH_MS);
 

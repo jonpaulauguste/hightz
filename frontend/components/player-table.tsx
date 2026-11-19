@@ -8,6 +8,7 @@ import { PlayerDetail } from "@/components/player-detail";
 import type { Player, Position, TickerCell } from "@/lib/types";
 import { useArrival } from "@/lib/use-arrival";
 import { useFlip } from "@/lib/use-flip";
+import { type Packed, unpack } from "@/lib/packed";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 
@@ -108,11 +109,11 @@ type Row = Player & { proj5: number };
 const PAGE = 50;
 
 export function PlayerTable({
-  players,
+  players: packed,
   teams,
   fixturesByTeam,
 }: {
-  players: Player[];
+  players: Packed<Player>;
   teams: string[];
   /** club short name -> upcoming fixtures, for the expanded row. */
   fixturesByTeam?: Record<string, TickerCell[][]>;
@@ -120,6 +121,7 @@ export function PlayerTable({
   // Which row is open. Only one at a time — several expanded rows at once
   // makes the table impossible to scan, which is the whole point of it.
   const [expanded, setExpanded] = useState<number | null>(null);
+  const players = useMemo(() => unpack(packed), [packed]);
   const rows: Row[] = useMemo(
     // proj runs ten gameweeks ahead for the planner; this column is the next five.
     () => players.map((p) => ({ ...p, proj5: (p.proj ?? []).slice(0, 5).reduce((a, b) => a + b, 0) })),

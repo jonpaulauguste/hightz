@@ -39,6 +39,7 @@ import { useTeamId } from "@/lib/use-team-id";
 import { Pitch, type Selection } from "./pitch";
 import { type PanelContext, PlayerPanel } from "./player-panel";
 import { Timeline } from "./timeline";
+import { type Packed, unpack } from "@/lib/packed";
 
 // The previous planner kept one squad under this key. Adopted once as the
 // base of a new plan, so nobody loses the team they built.
@@ -55,7 +56,7 @@ export interface BandOwnership {
 }
 
 export interface PlannerProps {
-  players: Player[];
+  players: Packed<Player>;
   ownership: BandOwnership[];
   horizon: Array<{ id: number; deadline: string }>;
   fixturesByTeam: Record<string, TickerCell[][]>;
@@ -63,7 +64,8 @@ export interface PlannerProps {
   teams: string[];
 }
 
-export function Planner({ players, ownership, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
+export function Planner({ players: packed, ownership, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const cheapest = useMemo(() => cheapestByPosition(players), [players]);
   const gameweeks = useMemo(() => horizon.map((h) => h.id), [horizon]);

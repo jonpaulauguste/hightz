@@ -6,6 +6,7 @@ import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerRadar } from "@/components/player-radar";
 import { clubColours } from "@/lib/club-colours";
 import type { Player, Position } from "@/lib/types";
+import { type Packed, unpack } from "@/lib/packed";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
 const MAX_PLAYERS = 3;
@@ -19,7 +20,8 @@ const MAX_PLAYERS = 3;
  * percentiles would be against different populations. Choosing a position
  * first makes the comparison honest.
  */
-export function Compare({ players }: { players: Player[] }) {
+export function Compare({ players: packed }: { players: Packed<Player> }) {
+  const players = useMemo(() => unpack(packed), [packed]);
   const [position, setPosition] = useState<Position>("MID");
   const [selected, setSelected] = useState<number[]>([]);
   const [query, setQuery] = useState("");
