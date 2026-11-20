@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-19T04:33:47.284934+00:00",
+ "generated_at": "2026-11-20T04:33:58.890444+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -583,15 +583,6 @@
       "news": ""
      },
      {
-      "id": 544,
-      "name": "Xhaka",
-      "code": 84450,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Calf injury - 75% chance of playing"
-     },
-     {
       "id": 549,
       "name": "Talbi",
       "code": 549912,
@@ -601,16 +592,48 @@
       "news": ""
      },
      {
+      "id": 548,
+      "name": "Rigg",
+      "code": 554197,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 552,
       "name": "Brobbey",
       "code": 441264,
       "position": "FWD",
-      "p": 0.71,
+      "p": 0.0,
       "flag": true,
-      "news": "Muscular injury - 75% chance of playing"
+      "news": "Muscular injury - Unknown return date"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 544,
+       "name": "Xhaka",
+       "code": 84450,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Calf injury - Unknown return date"
+      },
+      "reason": "Calf injury - Unknown return date",
+      "in": {
+       "id": 548,
+       "name": "Rigg",
+       "code": 554197,
+       "position": "MID",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 541,
@@ -629,9 +652,7 @@
       "p": 0.6,
       "flag": false,
       "news": ""
-     }
-    ],
-    "pushing": [
+     },
      {
       "id": 548,
       "name": "Rigg",
@@ -641,6 +662,17 @@
       "flag": false,
       "news": ""
      },
+     {
+      "id": 552,
+      "name": "Brobbey",
+      "code": 441264,
+      "position": "FWD",
+      "p": 0.0,
+      "flag": true,
+      "news": "Muscular injury - Unknown return date"
+     }
+    ],
+    "pushing": [
      {
       "id": 551,
       "name": "N.Angulo",
@@ -1102,15 +1134,6 @@
       "news": ""
      },
      {
-      "id": 159,
-      "name": "Caicedo",
-      "code": 486672,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 161,
       "name": "Lavia",
       "code": 514356,
@@ -1127,6 +1150,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 159,
+      "name": "Caicedo",
+      "code": 486672,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -1191,18 +1223,27 @@
       "news": ""
      },
      {
-      "id": 334,
-      "name": "Muharemovi\u0107",
-      "code": 522047,
+      "id": 332,
+      "name": "Justin",
+      "code": 220627,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 332,
-      "name": "Justin",
-      "code": 220627,
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 334,
+      "name": "Muharemovi\u0107",
+      "code": 522047,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1216,15 +1257,6 @@
       "p": 0.9,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 331,
-      "name": "Gudmundsson",
-      "code": 243526,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 338,
@@ -1429,11 +1461,11 @@
       "news": ""
      },
      {
-      "id": 575,
-      "name": "Yirenkyi",
-      "code": 661888,
+      "id": 655,
+      "name": "Gboho",
+      "code": 242893,
       "position": "MID",
-      "p": 1.0,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -1447,13 +1479,13 @@
       "news": ""
      },
      {
-      "id": 655,
-      "name": "Gboho",
-      "code": 242893,
+      "id": 575,
+      "name": "Yirenkyi",
+      "code": 661888,
       "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 492,
