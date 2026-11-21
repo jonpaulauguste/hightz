@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-20T04:33:58.890444+00:00",
+ "generated_at": "2026-11-21T04:33:53.836546+00:00",
  "gameweek": 11,
  "evidence": {
   "odds": {
@@ -79,22 +79,13 @@
       "news": ""
      },
      {
-      "id": 393,
-      "name": "Khusanov",
-      "code": 578153,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 391,
       "name": "Gvardiol",
       "code": 477424,
       "position": "DEF",
-      "p": 0.71,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.95,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 388,
@@ -103,7 +94,16 @@
       "position": "DEF",
       "p": 0.56,
       "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "news": "Hip injury - 75% chance of playing"
+     },
+     {
+      "id": 393,
+      "name": "Khusanov",
+      "code": 578153,
+      "position": "DEF",
+      "p": 0.48,
+      "flag": true,
+      "news": "Unspecified injury - 50% chance of playing"
      },
      {
       "id": 237,
@@ -169,7 +169,16 @@
       "position": "DEF",
       "p": 0.56,
       "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "news": "Hip injury - 75% chance of playing"
+     },
+     {
+      "id": 393,
+      "name": "Khusanov",
+      "code": 578153,
+      "position": "DEF",
+      "p": 0.48,
+      "flag": true,
+      "news": "Unspecified injury - 50% chance of playing"
      }
     ],
     "pushing": [],
@@ -422,6 +431,15 @@
       "news": ""
      },
      {
+      "id": 53,
+      "name": "Manzambi",
+      "code": 614071,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 52,
       "name": "Alysson",
       "code": 653481,
@@ -447,15 +465,6 @@
       "p": 0.85,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 53,
-      "name": "Manzambi",
-      "code": 614071,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Calf injury - 75% chance of playing"
      },
      {
       "id": 166,
@@ -1134,6 +1143,15 @@
       "news": ""
      },
      {
+      "id": 159,
+      "name": "Caicedo",
+      "code": 486672,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 161,
       "name": "Lavia",
       "code": 514356,
@@ -1150,15 +1168,6 @@
       "p": 0.75,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 159,
-      "name": "Caicedo",
-      "code": 486672,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -1173,7 +1182,17 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 151,
+      "name": "Acheampong",
+      "code": 577016,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": [
      {
       "id": 154,
@@ -1823,13 +1842,13 @@
       "news": ""
      },
      {
-      "id": 514,
-      "name": "Tel",
-      "code": 511499,
+      "id": 515,
+      "name": "Maddison",
+      "code": 172780,
       "position": "MID",
-      "p": 0.71,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 401,
@@ -1841,7 +1860,30 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 514,
+       "name": "Tel",
+       "code": 511499,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Ankle injury - Expected back 6 Dec"
+      },
+      "reason": "Ankle injury - Expected back 6 Dec",
+      "in": {
+       "id": 515,
+       "name": "Maddison",
+       "code": 172780,
+       "position": "MID",
+       "p": 0.15,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 499,
@@ -1849,6 +1891,15 @@
       "code": 441164,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 515,
+      "name": "Maddison",
+      "code": 172780,
+      "position": "MID",
+      "p": 0.15,
       "flag": false,
       "news": ""
      }
@@ -2453,9 +2504,9 @@
       "name": "Mendy",
       "code": 606930,
       "position": "DEF",
-      "p": 0.64,
-      "flag": true,
-      "news": "Knee injury - 75% chance of playing"
+      "p": 0.85,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 290,
@@ -2515,15 +2566,6 @@
     "changes": [],
     "risks": [
      {
-      "id": 586,
-      "name": "Mendy",
-      "code": 606930,
-      "position": "DEF",
-      "p": 0.64,
-      "flag": true,
-      "news": "Knee injury - 75% chance of playing"
-     },
-     {
       "id": 589,
       "name": "Gourna-Douath",
       "code": 469266,
@@ -2543,6 +2585,15 @@
      }
     ],
     "pushing": [
+     {
+      "id": 286,
+      "name": "Belloumi",
+      "code": 540324,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 282,
       "name": "Giles",
@@ -2656,6 +2707,15 @@
       "news": ""
      },
      {
+      "id": 639,
+      "name": "Andr\u00e9s",
+      "code": 592984,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 129,
       "name": "Ayari",
       "code": 509416,
@@ -2663,15 +2723,6 @@
       "p": 1.0,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 639,
-      "name": "Andr\u00e9s",
-      "code": 592984,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Hip injury - 75% chance of playing"
      },
      {
       "id": 138,
@@ -2757,9 +2808,9 @@
       "news": ""
      },
      {
-      "id": 362,
-      "name": "Jacquet",
-      "code": 606702,
+      "id": 356,
+      "name": "Virgil",
+      "code": 97032,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -2784,13 +2835,13 @@
       "news": ""
      },
      {
-      "id": 356,
-      "name": "Virgil",
-      "code": 97032,
+      "id": 362,
+      "name": "Jacquet",
+      "code": 606702,
       "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 1.0,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 366,
@@ -3120,13 +3171,13 @@
       "news": ""
      },
      {
-      "id": 90,
-      "name": "Hickey",
-      "code": 472713,
+      "id": 84,
+      "name": "Collins",
+      "code": 432830,
       "position": "DEF",
-      "p": 0.52,
+      "p": 0.0,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Knee injury - Expected back 2 Dec"
      },
      {
       "id": 86,
@@ -3183,16 +3234,39 @@
       "news": "Suspended until 5 Dec"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 90,
+       "name": "Hickey",
+       "code": 472713,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Expected back 2 Dec"
+      },
+      "reason": "Hamstring injury - Expected back 2 Dec",
+      "in": {
+       "id": 84,
+       "name": "Collins",
+       "code": 432830,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Knee injury - Expected back 2 Dec"
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
-      "id": 90,
-      "name": "Hickey",
-      "code": 472713,
+      "id": 84,
+      "name": "Collins",
+      "code": 432830,
       "position": "DEF",
-      "p": 0.52,
+      "p": 0.0,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Knee injury - Expected back 2 Dec"
      },
      {
       "id": 106,
