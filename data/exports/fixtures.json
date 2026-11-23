@@ -1290,8 +1290,8 @@
   "finished":0,
   "home":"HUL",
   "away":"BHA",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":2.0,
+  "team_a_score":0.0,
   "team_h_difficulty":4,
   "team_a_difficulty":2
  },
@@ -1302,8 +1302,8 @@
   "finished":0,
   "home":"LIV",
   "away":"MUN",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":4.0,
+  "team_a_score":0.0,
   "team_h_difficulty":3,
   "team_a_difficulty":4
  },
