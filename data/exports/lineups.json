@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-25T04:33:44.484451+00:00",
+ "generated_at": "2026-11-26T04:33:52.369178+00:00",
  "gameweek": 12,
  "evidence": {
   "odds": {
@@ -1859,18 +1859,18 @@
       "news": ""
      },
      {
-      "id": 114,
-      "name": "Boscagli",
-      "code": 204120,
+      "id": 115,
+      "name": "De Cuyper",
+      "code": 465730,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 115,
-      "name": "De Cuyper",
-      "code": 465730,
+      "id": 504,
+      "name": "Vuskovic",
+      "code": 610799,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1886,13 +1886,13 @@
       "news": ""
      },
      {
-      "id": 504,
-      "name": "Vuskovic",
-      "code": 610799,
+      "id": 114,
+      "name": "Boscagli",
+      "code": 204120,
       "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 113,
