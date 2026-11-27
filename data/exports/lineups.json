@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-26T04:33:52.369178+00:00",
+ "generated_at": "2026-11-27T04:33:54.634391+00:00",
  "gameweek": 12,
  "evidence": {
   "odds": {
@@ -267,6 +267,15 @@
       "news": ""
      },
      {
+      "id": 159,
+      "name": "Caicedo",
+      "code": 486672,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 161,
       "name": "Lavia",
       "code": 514356,
@@ -274,15 +283,6 @@
       "p": 0.95,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 159,
-      "name": "Caicedo",
-      "code": 486672,
-      "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Back injury - 75% chance of playing"
      },
      {
       "id": 157,
@@ -648,16 +648,39 @@
       "news": ""
      },
      {
-      "id": 492,
-      "name": "Awoniyi",
-      "code": 210156,
+      "id": 194,
+      "name": "Thomas-Asante",
+      "code": 230730,
       "position": "FWD",
-      "p": 0.71,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 492,
+       "name": "Awoniyi",
+       "code": 210156,
+       "position": "FWD",
+       "p": 0.0,
+       "flag": true,
+       "news": "Ankle injury - Unknown return date"
+      },
+      "reason": "Ankle injury - Unknown return date",
+      "in": {
+       "id": 194,
+       "name": "Thomas-Asante",
+       "code": 230730,
+       "position": "FWD",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 173,
@@ -674,6 +697,15 @@
       "code": 168144,
       "position": "MID",
       "p": 0.65,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 194,
+      "name": "Thomas-Asante",
+      "code": 230730,
+      "position": "FWD",
+      "p": 0.05,
       "flag": false,
       "news": ""
      }
@@ -2362,7 +2394,17 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 207,
+      "name": "Mingueza",
+      "code": 242313,
+      "position": "DEF",
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": [
      {
       "id": 202,
