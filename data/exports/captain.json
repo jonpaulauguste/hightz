@@ -1,34 +1,8 @@
 {
- "generated_at": "2026-11-27T04:33:51.008672+00:00",
+ "generated_at": "2026-11-28T04:33:45.317321+00:00",
  "gameweek": 12,
  "haulLine": 10,
  "options": [
-  {
-   "id": 426,
-   "code": 141746,
-   "name": "B.Fernandes",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 11.6,
-   "ownership": 20.4,
-   "xp": 5.74,
-   "pHaul": 0.175,
-   "pBlank": 0.355,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.68,
-     "cleanSheet": 0.19
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.38,
-   "xa90": 0.29
-  },
   {
    "id": 411,
    "code": 223094,
@@ -37,7 +11,7 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.7,
-   "ownership": 76.4,
+   "ownership": 75.4,
    "xp": 5.26,
    "pHaul": 0.101,
    "pBlank": 0.412,
@@ -63,7 +37,7 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 5.2,
-   "ownership": 20.4,
+   "ownership": 21.6,
    "xp": 5.13,
    "pHaul": 0.092,
    "pBlank": 0.314,
@@ -89,7 +63,7 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.8,
-   "ownership": 17.1,
+   "ownership": 16.7,
    "xp": 5.1,
    "pHaul": 0.117,
    "pBlank": 0.44,
@@ -115,7 +89,7 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.8,
-   "ownership": 33.9,
+   "ownership": 34.6,
    "xp": 4.93,
    "pHaul": 0.125,
    "pBlank": 0.34,
@@ -141,7 +115,7 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.1,
-   "ownership": 26.9,
+   "ownership": 27.0,
    "xp": 4.9,
    "pHaul": 0.106,
    "pBlank": 0.324,
@@ -167,7 +141,7 @@
    "teamCode": 36,
    "position": "DEF",
    "price": 5.6,
-   "ownership": 50.5,
+   "ownership": 51.1,
    "xp": 4.89,
    "pHaul": 0.158,
    "pBlank": 0.466,
@@ -193,7 +167,7 @@
    "teamCode": 11,
    "position": "FWD",
    "price": 5.7,
-   "ownership": 11.2,
+   "ownership": 10.8,
    "xp": 4.86,
    "pHaul": 0.134,
    "pBlank": 0.497,
@@ -212,14 +186,40 @@
    "xa90": 0.04
   },
   {
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "MID",
+   "price": 7.8,
+   "ownership": 8.8,
+   "xp": 4.85,
+   "pHaul": 0.098,
+   "pBlank": 0.401,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.55,
+     "cleanSheet": 0.3
+    }
+   ],
+   "p60": 0.92,
+   "xg90": 0.33,
+   "xa90": 0.17
+  },
+  {
    "id": 346,
    "code": 177815,
    "name": "Calvert-Lewin",
    "team": "LEE",
    "teamCode": 2,
    "position": "FWD",
-   "price": 6.0,
-   "ownership": 18.3,
+   "price": 6.1,
+   "ownership": 19.7,
    "xp": 4.8,
    "pHaul": 0.115,
    "pBlank": 0.489,
@@ -238,30 +238,30 @@
    "xa90": 0.04
   },
   {
-   "id": 154,
-   "code": 244851,
-   "name": "Palmer",
-   "team": "CHE",
-   "teamCode": 8,
-   "position": "MID",
-   "price": 9.8,
-   "ownership": 26.6,
-   "xp": 4.67,
-   "pHaul": 0.092,
-   "pBlank": 0.459,
-   "p90": 9.0,
+   "id": 60,
+   "code": 463981,
+   "name": "Hill",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "DEF",
+   "price": 5.7,
+   "ownership": 5.4,
+   "xp": 4.55,
+   "pHaul": 0.039,
+   "pBlank": 0.256,
+   "p90": 8.0,
    "fixtures": [
     {
-     "opponent": "NFO",
+     "opponent": "FUL",
      "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.27,
-     "cleanSheet": 0.18
+     "difficulty": 3,
+     "teamGoals": 1.57,
+     "cleanSheet": 0.29
     }
    ],
-   "p60": 0.93,
-   "xg90": 0.35,
-   "xa90": 0.12
+   "p60": 0.94,
+   "xg90": 0.04,
+   "xa90": 0.07
   }
  ],
  "record": [
