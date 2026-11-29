@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T04:33:47.852872+00:00",
+ "generated_at": "2026-11-29T04:34:06.003318+00:00",
  "gameweek": 13,
  "evidence": {
   "odds": {
@@ -1434,27 +1434,9 @@
       "news": ""
      },
      {
-      "id": 330,
-      "name": "Bogle",
-      "code": 226182,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 332,
       "name": "Justin",
       "code": 220627,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 331,
-      "name": "Gudmundsson",
-      "code": 243526,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1470,11 +1452,29 @@
       "news": ""
      },
      {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 598,
       "name": "Elvedi",
       "code": 173774,
       "position": "DEF",
       "p": 0.95,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 327,
+      "name": "Bijol",
+      "code": 434752,
+      "position": "DEF",
+      "p": 0.05,
       "flag": false,
       "news": ""
      },
@@ -1524,8 +1524,40 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 330,
+       "name": "Bogle",
+       "code": 226182,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 5 Dec"
+      },
+      "reason": "Suspended until 5 Dec",
+      "in": {
+       "id": 327,
+       "name": "Bijol",
+       "code": 434752,
+       "position": "DEF",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
+     {
+      "id": 327,
+      "name": "Bijol",
+      "code": 434752,
+      "position": "DEF",
+      "p": 0.05,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 336,
       "name": "Okafor",
@@ -2168,9 +2200,9 @@
       "news": ""
      },
      {
-      "id": 102,
-      "name": "Yarmoliuk",
-      "code": 508395,
+      "id": 105,
+      "name": "Anthony",
+      "code": 444180,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -2186,30 +2218,30 @@
       "news": ""
      },
      {
-      "id": 105,
-      "name": "Anthony",
-      "code": 444180,
+      "id": 102,
+      "name": "Yarmoliuk",
+      "code": 508395,
       "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
      },
      {
       "id": 108,
       "name": "Wilson",
       "code": 75115,
       "position": "FWD",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
     "changes": [],
     "risks": [
      {
-      "id": 102,
-      "name": "Yarmoliuk",
-      "code": 508395,
+      "id": 105,
+      "name": "Anthony",
+      "code": 444180,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -2225,22 +2257,22 @@
       "news": ""
      },
      {
-      "id": 105,
-      "name": "Anthony",
-      "code": 444180,
+      "id": 102,
+      "name": "Yarmoliuk",
+      "code": 508395,
       "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
      },
      {
       "id": 108,
       "name": "Wilson",
       "code": 75115,
       "position": "FWD",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
     "pushing": [
@@ -2593,6 +2625,15 @@
       "news": ""
      },
      {
+      "id": 426,
+      "name": "B.Fernandes",
+      "code": 141746,
+      "position": "MID",
+      "p": 0.95,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 428,
       "name": "Cunha",
       "code": 430871,
@@ -2618,15 +2659,6 @@
       "p": 0.85,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 426,
-      "name": "B.Fernandes",
-      "code": 141746,
-      "position": "MID",
-      "p": 0.71,
-      "flag": true,
-      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 415,
@@ -2660,15 +2692,6 @@
      }
     ],
     "pushing": [
-     {
-      "id": 418,
-      "name": "Maguire",
-      "code": 95658,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
      {
       "id": 431,
       "name": "Amad",
@@ -2950,9 +2973,9 @@
       "news": ""
      },
      {
-      "id": 264,
-      "name": "Bobb",
-      "code": 477555,
+      "id": 580,
+      "name": "Charles",
+      "code": 463210,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2968,15 +2991,6 @@
       "news": ""
      },
      {
-      "id": 580,
-      "name": "Charles",
-      "code": 463210,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 265,
       "name": "Berge",
       "code": 207189,
@@ -2984,6 +2998,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 264,
+      "name": "Bobb",
+      "code": 477555,
+      "position": "MID",
+      "p": 0.25,
+      "flag": true,
+      "news": "Groin injury - 25% chance of playing"
      },
      {
       "id": 271,
@@ -3014,6 +3037,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 264,
+      "name": "Bobb",
+      "code": 477555,
+      "position": "MID",
+      "p": 0.25,
+      "flag": true,
+      "news": "Groin injury - 25% chance of playing"
      },
      {
       "id": 271,
