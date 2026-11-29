@@ -1,8 +1,34 @@
 {
- "generated_at": "2026-11-28T04:33:45.317321+00:00",
+ "generated_at": "2026-11-29T04:34:02.393142+00:00",
  "gameweek": 12,
  "haulLine": 10,
  "options": [
+  {
+   "id": 426,
+   "code": 141746,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 11.6,
+   "ownership": 19.8,
+   "xp": 5.59,
+   "pHaul": 0.162,
+   "pBlank": 0.367,
+   "p90": 12.0,
+   "fixtures": [
+    {
+     "opponent": "BRE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.81,
+     "cleanSheet": 0.16
+    }
+   ],
+   "p60": 0.91,
+   "xg90": 0.37,
+   "xa90": 0.29
+  },
   {
    "id": 411,
    "code": 223094,
@@ -37,7 +63,7 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 5.2,
-   "ownership": 21.6,
+   "ownership": 21.7,
    "xp": 5.13,
    "pHaul": 0.092,
    "pBlank": 0.314,
@@ -56,32 +82,6 @@
    "xa90": 0.06
   },
   {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 7.8,
-   "ownership": 16.7,
-   "xp": 5.1,
-   "pHaul": 0.117,
-   "pBlank": 0.44,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.68,
-     "cleanSheet": 0.19
-    }
-   ],
-   "p60": 0.89,
-   "xg90": 0.44,
-   "xa90": 0.15
-  },
-  {
    "id": 68,
    "code": 201658,
    "name": "Tavernier",
@@ -89,7 +89,7 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.8,
-   "ownership": 34.6,
+   "ownership": 34.7,
    "xp": 4.93,
    "pHaul": 0.125,
    "pBlank": 0.34,
@@ -160,6 +160,32 @@
    "xa90": 0.22
   },
   {
+   "id": 346,
+   "code": 177815,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "teamCode": 2,
+   "position": "FWD",
+   "price": 6.1,
+   "ownership": 19.8,
+   "xp": 4.88,
+   "pHaul": 0.119,
+   "pBlank": 0.483,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.73,
+     "cleanSheet": 0.39
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.53,
+   "xa90": 0.05
+  },
+  {
    "id": 249,
    "code": 586309,
    "name": "Barry",
@@ -193,7 +219,7 @@
    "teamCode": 17,
    "position": "MID",
    "price": 7.8,
-   "ownership": 8.8,
+   "ownership": 9.1,
    "xp": 4.85,
    "pHaul": 0.098,
    "pBlank": 0.401,
@@ -212,56 +238,30 @@
    "xa90": 0.17
   },
   {
-   "id": 346,
-   "code": 177815,
-   "name": "Calvert-Lewin",
+   "id": 334,
+   "code": 522047,
+   "name": "Muharemovi\u0107",
    "team": "LEE",
    "teamCode": 2,
-   "position": "FWD",
-   "price": 6.1,
-   "ownership": 19.7,
-   "xp": 4.8,
-   "pHaul": 0.115,
-   "pBlank": 0.489,
-   "p90": 11.0,
+   "position": "DEF",
+   "price": 5.2,
+   "ownership": 9.3,
+   "xp": 4.85,
+   "pHaul": 0.056,
+   "pBlank": 0.285,
+   "p90": 8.0,
    "fixtures": [
     {
      "opponent": "COV",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 1.46,
-     "cleanSheet": 0.33
+     "teamGoals": 1.73,
+     "cleanSheet": 0.39
     }
    ],
-   "p60": 0.96,
-   "xg90": 0.53,
-   "xa90": 0.04
-  },
-  {
-   "id": 60,
-   "code": 463981,
-   "name": "Hill",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "DEF",
-   "price": 5.7,
-   "ownership": 5.4,
-   "xp": 4.55,
-   "pHaul": 0.039,
-   "pBlank": 0.256,
-   "p90": 8.0,
-   "fixtures": [
-    {
-     "opponent": "FUL",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.57,
-     "cleanSheet": 0.29
-    }
-   ],
-   "p60": 0.94,
-   "xg90": 0.04,
-   "xa90": 0.07
+   "p60": 0.92,
+   "xg90": 0.06,
+   "xa90": 0.03
   }
  ],
  "record": [
