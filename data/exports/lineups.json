@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T04:34:06.003318+00:00",
+ "generated_at": "2026-11-30T04:37:01.716164+00:00",
  "gameweek": 13,
  "evidence": {
   "odds": {
@@ -572,15 +572,6 @@
       "news": ""
      },
      {
-      "id": 153,
-      "name": "Disasi",
-      "code": 220362,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 202,
       "name": "Richards",
       "code": 427623,
@@ -608,9 +599,27 @@
       "news": ""
      },
      {
+      "id": 207,
+      "name": "Mingueza",
+      "code": 242313,
+      "position": "DEF",
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 210,
       "name": "Wharton",
       "code": 496221,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 211,
+      "name": "Yeremy",
+      "code": 488024,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -644,15 +653,6 @@
       "news": ""
      },
      {
-      "id": 213,
-      "name": "Lerma",
-      "code": 152551,
-      "position": "MID",
-      "p": 0.25,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 222,
       "name": "Strand Larsen",
       "code": 247412,
@@ -665,21 +665,21 @@
     "changes": [
      {
       "out": {
-       "id": 211,
-       "name": "Yeremy",
-       "code": 488024,
-       "position": "MID",
+       "id": 153,
+       "name": "Disasi",
+       "code": 220362,
+       "position": "DEF",
        "p": 0.0,
        "flag": true,
-       "news": "Suspended until 2 Dec"
+       "news": "Ineligible to face parent club - Expected back 5 Dec"
       },
-      "reason": "Suspended until 2 Dec",
+      "reason": "Ineligible to face parent club - Expected back 5 Dec",
       "in": {
-       "id": 213,
-       "name": "Lerma",
-       "code": 152551,
-       "position": "MID",
-       "p": 0.25,
+       "id": 207,
+       "name": "Mingueza",
+       "code": 242313,
+       "position": "DEF",
+       "p": 0.35,
        "flag": false,
        "news": ""
       },
@@ -697,17 +697,6 @@
       "news": ""
      },
      {
-      "id": 213,
-      "name": "Lerma",
-      "code": 152551,
-      "position": "MID",
-      "p": 0.25,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "pushing": [
-     {
       "id": 207,
       "name": "Mingueza",
       "code": 242313,
@@ -717,6 +706,7 @@
       "news": ""
      }
     ],
+    "pushing": [],
     "picks": []
    },
    "odds": null
@@ -749,15 +739,6 @@
       "news": ""
      },
      {
-      "id": 280,
-      "name": "Coyle",
-      "code": 193278,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 586,
       "name": "Mendy",
       "code": 606930,
@@ -765,6 +746,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 280,
+      "name": "Coyle",
+      "code": 193278,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Thigh injury - 75% chance of playing"
      },
      {
       "id": 290,
@@ -1186,20 +1176,11 @@
       "news": ""
      },
      {
-      "id": 541,
-      "name": "Meunier",
-      "code": 93605,
+      "id": 535,
+      "name": "Alderete",
+      "code": 201895,
       "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 542,
-      "name": "E.Le F\u00e9e",
-      "code": 484420,
-      "position": "MID",
-      "p": 1.0,
+      "p": 0.1,
       "flag": false,
       "news": ""
      },
@@ -1231,6 +1212,15 @@
       "news": ""
      },
      {
+      "id": 542,
+      "name": "E.Le F\u00e9e",
+      "code": 484420,
+      "position": "MID",
+      "p": 0.25,
+      "flag": true,
+      "news": "Knee injury - 25% chance of playing"
+     },
+     {
       "id": 553,
       "name": "Isidor",
       "code": 437505,
@@ -1240,8 +1230,40 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 541,
+       "name": "Meunier",
+       "code": 93605,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 20 Dec"
+      },
+      "reason": "Suspended until 20 Dec",
+      "in": {
+       "id": 535,
+       "name": "Alderete",
+       "code": 201895,
+       "position": "DEF",
+       "p": 0.1,
+       "flag": false,
+       "news": ""
+      },
+      "why": "started 3 of the matches he missed"
+     }
+    ],
     "risks": [
+     {
+      "id": 535,
+      "name": "Alderete",
+      "code": 201895,
+      "position": "DEF",
+      "p": 0.1,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 613,
       "name": "Ahoka",
@@ -1250,6 +1272,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 542,
+      "name": "E.Le F\u00e9e",
+      "code": 484420,
+      "position": "MID",
+      "p": 0.25,
+      "flag": true,
+      "news": "Knee injury - 25% chance of playing"
      },
      {
       "id": 553,
@@ -1921,15 +1952,6 @@
       "news": ""
      },
      {
-      "id": 70,
-      "name": "Kluivert",
-      "code": 222683,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 73,
       "name": "Adams",
       "code": 200785,
@@ -1948,6 +1970,15 @@
       "news": ""
      },
      {
+      "id": 71,
+      "name": "Cook",
+      "code": 155408,
+      "position": "MID",
+      "p": 0.05,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 79,
       "name": "Evanilson",
       "code": 444102,
@@ -1957,8 +1988,41 @@
       "news": ""
      }
     ],
-    "changes": [],
-    "risks": [],
+    "changes": [
+     {
+      "out": {
+       "id": 70,
+       "name": "Kluivert",
+       "code": 222683,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 5 Dec"
+      },
+      "reason": "Suspended until 5 Dec",
+      "in": {
+       "id": 71,
+       "name": "Cook",
+       "code": 155408,
+       "position": "MID",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
+    "risks": [
+     {
+      "id": 71,
+      "name": "Cook",
+      "code": 155408,
+      "position": "MID",
+      "p": 0.05,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "pushing": [],
     "picks": []
    },
@@ -1987,11 +2051,11 @@
       "news": ""
      },
      {
-      "id": 504,
-      "name": "Vuskovic",
-      "code": 610799,
+      "id": 119,
+      "name": "Costinha",
+      "code": 451490,
       "position": "DEF",
-      "p": 1.0,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -2000,18 +2064,18 @@
       "name": "Dunk",
       "code": 83299,
       "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
-      "id": 114,
-      "name": "Boscagli",
-      "code": 204120,
+      "id": 504,
+      "name": "Vuskovic",
+      "code": 610799,
       "position": "DEF",
       "p": 0.75,
       "flag": true,
-      "news": "Illness - 75% chance of playing"
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 113,
@@ -2071,15 +2135,15 @@
     "changes": [
      {
       "out": {
-       "id": 119,
-       "name": "Costinha",
-       "code": 451490,
+       "id": 114,
+       "name": "Boscagli",
+       "code": 204120,
        "position": "DEF",
        "p": 0.0,
        "flag": true,
-       "news": "Suspended until 2 Dec"
+       "news": "Suspended until 5 Dec"
       },
-      "reason": "Suspended until 2 Dec",
+      "reason": "Suspended until 5 Dec",
       "in": {
        "id": 113,
        "name": "F.Kad\u0131o\u011flu",
@@ -2308,9 +2372,9 @@
       "name": "Raya",
       "code": 154561,
       "position": "GKP",
-      "p": 0.75,
-      "flag": true,
-      "news": "Shoulder injury - 75% chance of playing"
+      "p": 1.0,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 4,
@@ -2349,9 +2413,9 @@
       "news": ""
      },
      {
-      "id": 13,
-      "name": "Rice",
-      "code": 204480,
+      "id": 15,
+      "name": "\u00d8degaard",
+      "code": 184029,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2367,15 +2431,6 @@
       "news": ""
      },
      {
-      "id": 15,
-      "name": "\u00d8degaard",
-      "code": 184029,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 452,
       "name": "Bruno G.",
       "code": 208706,
@@ -2383,6 +2438,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 13,
+      "name": "Rice",
+      "code": 204480,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Leg injury - 75% chance of playing"
      },
      {
       "id": 14,
@@ -2458,6 +2522,15 @@
       "news": ""
      },
      {
+      "id": 449,
+      "name": "Hall",
+      "code": 487838,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 593,
       "name": "Dedi\u0107",
       "code": 463726,
@@ -2474,15 +2547,6 @@
       "p": 0.85,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 449,
-      "name": "Hall",
-      "code": 487838,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 453,
@@ -2503,15 +2567,6 @@
       "news": ""
      },
      {
-      "id": 462,
-      "name": "Steur",
-      "code": 636852,
-      "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 460,
       "name": "Willock",
       "code": 200089,
@@ -2519,6 +2574,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 462,
+      "name": "Steur",
+      "code": 636852,
+      "position": "MID",
+      "p": 0.64,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 459,
@@ -2541,6 +2605,15 @@
     ],
     "changes": [],
     "risks": [
+     {
+      "id": 462,
+      "name": "Steur",
+      "code": 636852,
+      "position": "MID",
+      "p": 0.64,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
+     },
      {
       "id": 459,
       "name": "L.Miley",
@@ -3000,13 +3073,13 @@
       "news": ""
      },
      {
-      "id": 264,
-      "name": "Bobb",
-      "code": 477555,
+      "id": 635,
+      "name": "Larsson",
+      "code": 551050,
       "position": "MID",
-      "p": 0.25,
-      "flag": true,
-      "news": "Groin injury - 25% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 271,
@@ -3018,7 +3091,30 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 264,
+       "name": "Bobb",
+       "code": 477555,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Groin injury - Unknown return date"
+      },
+      "reason": "Groin injury - Unknown return date",
+      "in": {
+       "id": 635,
+       "name": "Larsson",
+       "code": 551050,
+       "position": "MID",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 256,
@@ -3039,13 +3135,13 @@
       "news": ""
      },
      {
-      "id": 264,
-      "name": "Bobb",
-      "code": 477555,
+      "id": 635,
+      "name": "Larsson",
+      "code": 551050,
       "position": "MID",
-      "p": 0.25,
-      "flag": true,
-      "news": "Groin injury - 25% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 271,
