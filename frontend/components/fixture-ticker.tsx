@@ -1,12 +1,10 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/crest";
 import { FDR_LABEL, FDR_STYLE, fdrStyle } from "@/lib/fdr";
 import type { TickerCell } from "@/lib/types";
-import { useArrival } from "@/lib/use-arrival";
-import { useFlip } from "@/lib/use-flip";
 
 export interface TickerRow {
   short: string;
@@ -56,20 +54,6 @@ export function FixtureTicker({
       return sort === "easiest" ? a.score - b.score : b.score - a.score;
     });
   }, [rows, range, sort]);
-
-  // Reordering slides each club to its new row rather than reshuffling.
-  const body = useRef<HTMLTableSectionElement>(null);
-  useFlip(body, `${sort}|${range}`);
-
-  // Where the range last grew from, so only newly added columns arrive.
-  // Columns already on screen keep their element, so they never replay.
-  const arriving = useArrival("ticker");
-  const [lastRange, setLastRange] = useState(range);
-  const [widenedFrom, setWidenedFrom] = useState(range);
-  if (range !== lastRange) {
-    setLastRange(range);
-    setWidenedFrom(lastRange);
-  }
 
   return (
     <section>
@@ -135,9 +119,9 @@ export function FixtureTicker({
               </th>
             </tr>
           </thead>
-          <tbody ref={body}>
+          <tbody>
             {ranked.map((row) => (
-              <tr key={row.short} data-flip={row.short} className="group">
+              <tr key={row.short} className="group">
                 <th
                   scope="row"
                   className="sticky left-0 z-10 bg-ink group-hover:bg-ink-raised text-left px-3 py-2 border-b border-r border-line transition-colors"
@@ -157,14 +141,7 @@ export function FixtureTicker({
 
                 {row.cells.slice(0, range).map((cells, i) => (
                   <td key={visibleGameweeks[i]} className="border-b border-line p-0.5 align-top">
-                    {/* Cells sweep in left to right, the way the gameweeks run,
-                        when the table first lands; after that only columns
-                        added by widening the range sweep in. A re-sort or a
-                        revisit does not replay it. */}
-                    <div
-                      className={arriving || i >= widenedFrom ? "hz-arrive" : undefined}
-                      style={{ "--i": i * 2 } as React.CSSProperties}
-                    >
+                    <div>
                       {cells.length === 0 ? (
                         <div className="h-9 grid place-items-center border border-dashed border-line-bright">
                           <span className="font-mono text-[0.625rem] text-faint">BLANK</span>
@@ -218,7 +195,7 @@ function Control({ label, children }: { label: string; children: React.ReactNode
   return (
     <div className="flex items-center gap-3">
       <span className="kicker">{label}</span>
-      <div className="flex" data-glide>
+      <div className="flex">
         {children}
       </div>
     </div>

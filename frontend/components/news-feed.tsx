@@ -134,7 +134,7 @@ export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; 
       <div className="rule flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
         <div className="flex items-center gap-3">
           <span className="kicker">Type</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             {KINDS.map((k) => (
               <button
                 key={k}
@@ -172,7 +172,7 @@ export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; 
 
         <div className="flex items-center gap-3">
           <span className="kicker">Order</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             {(["newest", "owned"] as Sort[]).map((s) => (
               <button
                 key={s}

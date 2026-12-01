@@ -51,7 +51,7 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
       <div className="rule flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
         <div className="flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             {POSITIONS.map((option) => (
               <button
                 key={option}

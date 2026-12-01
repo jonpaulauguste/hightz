@@ -177,7 +177,7 @@ function Segmented({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="flex" data-glide role="group">
+    <div className="flex" role="group">
       {options.map(([key, text]) => (
         <button
           key={key}
