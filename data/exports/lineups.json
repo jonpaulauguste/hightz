@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T04:37:01.716164+00:00",
+ "generated_at": "2026-12-01T03:18:51.112230+00:00",
  "gameweek": 13,
  "evidence": {
   "odds": {
@@ -58,7 +58,7 @@
     "team": "COV",
     "name": "Coventry City",
     "code": 9,
-    "shape": "4-5-1",
+    "shape": "5-4-1",
     "xi": [
      {
       "id": 110,
@@ -92,7 +92,7 @@
       "name": "Mfuni",
       "code": 566213,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -101,7 +101,16 @@
       "name": "Thomas",
       "code": 461102,
       "position": "DEF",
-      "p": 0.65,
+      "p": 0.85,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 176,
+      "name": "Dasilva",
+      "code": 173878,
+      "position": "DEF",
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
@@ -124,11 +133,70 @@
       "news": ""
      },
      {
+      "id": 104,
+      "name": "Onyeka",
+      "code": 428580,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 584,
+      "name": "Hamer",
+      "code": 196100,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 599,
+      "name": "Cherif",
+      "code": 627221,
+      "position": "FWD",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "changes": [],
+    "risks": [
+     {
+      "id": 104,
+      "name": "Onyeka",
+      "code": 428580,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 584,
+      "name": "Hamer",
+      "code": 196100,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 599,
+      "name": "Cherif",
+      "code": 627221,
+      "position": "FWD",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "pushing": [
+     {
       "id": 655,
       "name": "Gboho",
       "code": 242893,
       "position": "MID",
-      "p": 0.95,
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -137,100 +205,40 @@
       "name": "Torp",
       "code": 226965,
       "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 184,
-      "name": "Grimes",
-      "code": 168144,
-      "position": "MID",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 194,
-      "name": "Thomas-Asante",
-      "code": 230730,
-      "position": "FWD",
-      "p": 0.05,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "changes": [
-     {
-      "out": {
-       "id": 492,
-       "name": "Awoniyi",
-       "code": 210156,
-       "position": "FWD",
-       "p": 0.0,
-       "flag": true,
-       "news": "Ankle injury - Unknown return date"
-      },
-      "reason": "Ankle injury - Unknown return date",
-      "in": {
-       "id": 194,
-       "name": "Thomas-Asante",
-       "code": 230730,
-       "position": "FWD",
-       "p": 0.05,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
-    "risks": [
-     {
-      "id": 173,
-      "name": "Thomas",
-      "code": 461102,
-      "position": "DEF",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 184,
-      "name": "Grimes",
-      "code": 168144,
-      "position": "MID",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 194,
-      "name": "Thomas-Asante",
-      "code": 230730,
-      "position": "FWD",
-      "p": 0.05,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "pushing": [
-     {
-      "id": 176,
-      "name": "Dasilva",
-      "code": 173878,
-      "position": "DEF",
       "p": 0.4,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 183,
+      "name": "Rudoni",
+      "code": 480457,
+      "position": "MID",
+      "xp": 4.7
+     },
+     {
+      "id": 173,
+      "name": "Thomas",
+      "code": 461102,
+      "position": "DEF",
+      "xp": 4.0
+     },
+     {
+      "id": 176,
+      "name": "Dasilva",
+      "code": 173878,
+      "position": "DEF",
+      "xp": 3.7
+     }
+    ]
    },
    "away": {
     "team": "IPS",
     "name": "Ipswich Town",
     "code": 40,
-    "shape": "5-4-1",
+    "shape": "4-5-1",
     "xi": [
      {
       "id": 300,
@@ -278,15 +286,6 @@
       "news": ""
      },
      {
-      "id": 308,
-      "name": "Furlong",
-      "code": 176420,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 591,
       "name": "Enciso",
       "code": 474120,
@@ -305,29 +304,38 @@
       "news": ""
      },
      {
-      "id": 562,
-      "name": "Maeda",
-      "code": 442967,
+      "id": 267,
+      "name": "Luki\u0107",
+      "code": 212314,
       "position": "MID",
       "p": 0.85,
       "flag": false,
       "news": ""
      },
      {
-      "id": 267,
-      "name": "Luki\u0107",
-      "code": 212314,
+      "id": 315,
+      "name": "Fatawu",
+      "code": 531442,
+      "position": "MID",
+      "p": 0.65,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 313,
+      "name": "Clarke",
+      "code": 443261,
       "position": "MID",
       "p": 0.6,
       "flag": false,
       "news": ""
      },
      {
-      "id": 640,
-      "name": "Flemming",
-      "code": 431639,
+      "id": 316,
+      "name": "Emersonn",
+      "code": 543968,
       "position": "FWD",
-      "p": 0.6,
+      "p": 0.75,
       "flag": false,
       "news": ""
      }
@@ -335,28 +343,19 @@
     "changes": [],
     "risks": [
      {
-      "id": 308,
-      "name": "Furlong",
-      "code": 176420,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 267,
-      "name": "Luki\u0107",
-      "code": 212314,
+      "id": 315,
+      "name": "Fatawu",
+      "code": 531442,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.65,
       "flag": false,
       "news": ""
      },
      {
-      "id": 640,
-      "name": "Flemming",
-      "code": 431639,
-      "position": "FWD",
+      "id": 313,
+      "name": "Clarke",
+      "code": 443261,
+      "position": "MID",
       "p": 0.6,
       "flag": false,
       "news": ""
@@ -364,36 +363,66 @@
     ],
     "pushing": [
      {
-      "id": 316,
-      "name": "Emersonn",
-      "code": 543968,
-      "position": "FWD",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 318,
-      "name": "Philogene",
-      "code": 481624,
+      "id": 562,
+      "name": "Maeda",
+      "code": 442967,
       "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 571,
-      "name": "Florentino",
-      "code": 216055,
-      "position": "MID",
-      "p": 0.4,
+      "p": 0.35,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 591,
+      "name": "Enciso",
+      "code": 474120,
+      "position": "MID",
+      "xp": 3.9
+     },
+     {
+      "id": 305,
+      "name": "Davis",
+      "code": 455084,
+      "position": "DEF",
+      "xp": 3.5
+     },
+     {
+      "id": 304,
+      "name": "O'Shea",
+      "code": 216616,
+      "position": "DEF",
+      "xp": 3.5
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.65,
+    "awayGoals": 1.15,
+    "homeWin": 0.49,
+    "draw": 0.244,
+    "awayWin": 0.266,
+    "homeCleanSheet": 0.317,
+    "awayCleanSheet": 0.192,
+    "btts": 0.552,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.115
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.1
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.095
+     }
+    ]
+   }
   },
   {
    "id": 124,
@@ -402,23 +431,14 @@
     "team": "CHE",
     "name": "Chelsea",
     "code": 8,
-    "shape": "4-5-1",
+    "shape": "3-6-1",
     "xi": [
      {
       "id": 28,
       "name": "Martinez",
       "code": 98980,
       "position": "GKP",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 149,
-      "name": "Colwill",
-      "code": 460028,
-      "position": "DEF",
-      "p": 1.0,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -427,7 +447,7 @@
       "name": "Fofana",
       "code": 444463,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -436,7 +456,7 @@
       "name": "Chavarria",
       "code": 498444,
       "position": "DEF",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -445,7 +465,7 @@
       "name": "Acheampong",
       "code": 577016,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.9,
       "flag": false,
       "news": ""
      },
@@ -481,23 +501,32 @@
       "name": "Lavia",
       "code": 514356,
       "position": "MID",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 157,
-      "name": "Est\u00eav\u00e3o",
-      "code": 624773,
+      "id": 156,
+      "name": "Neto",
+      "code": 247632,
+      "position": "MID",
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 101,
+      "name": "Henderson",
+      "code": 56979,
       "position": "MID",
       "p": 0.7,
       "flag": false,
       "news": ""
      },
      {
-      "id": 170,
-      "name": "Emegha",
-      "code": 503037,
+      "id": 136,
+      "name": "Welbeck",
+      "code": 50175,
       "position": "FWD",
       "p": 0.6,
       "flag": false,
@@ -507,18 +536,9 @@
     "changes": [],
     "risks": [
      {
-      "id": 28,
-      "name": "Martinez",
-      "code": 98980,
-      "position": "GKP",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 170,
-      "name": "Emegha",
-      "code": 503037,
+      "id": 136,
+      "name": "Welbeck",
+      "code": 50175,
       "position": "FWD",
       "p": 0.6,
       "flag": false,
@@ -527,34 +547,38 @@
     ],
     "pushing": [
      {
-      "id": 560,
-      "name": "Penders",
-      "code": 549939,
-      "position": "GKP",
+      "id": 149,
+      "name": "Colwill",
+      "code": 460028,
+      "position": "DEF",
       "p": 0.4,
       "flag": false,
       "news": ""
+     }
+    ],
+    "picks": [
+     {
+      "id": 154,
+      "name": "Palmer",
+      "code": 244851,
+      "position": "MID",
+      "xp": 5.2
+     },
+     {
+      "id": 40,
+      "name": "Rogers",
+      "code": 244850,
+      "position": "MID",
+      "xp": 5.0
      },
      {
       "id": 156,
       "name": "Neto",
       "code": 247632,
       "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 152,
-      "name": "Palestra",
-      "code": 620109,
-      "position": "DEF",
-      "p": 0.35,
-      "flag": false,
-      "news": ""
+      "xp": 4.0
      }
-    ],
-    "picks": []
+    ]
    },
    "away": {
     "team": "CRY",
@@ -567,7 +591,7 @@
       "name": "Henderson",
       "code": 172649,
       "position": "GKP",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -590,20 +614,20 @@
       "news": ""
      },
      {
-      "id": 588,
-      "name": "Khalaili",
-      "code": 570794,
-      "position": "DEF",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 207,
       "name": "Mingueza",
       "code": 242313,
       "position": "DEF",
-      "p": 0.35,
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 588,
+      "name": "Khalaili",
+      "code": 570794,
+      "position": "DEF",
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -611,15 +635,6 @@
       "id": 210,
       "name": "Wharton",
       "code": 496221,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 211,
-      "name": "Yeremy",
-      "code": 488024,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -635,20 +650,29 @@
       "news": ""
      },
      {
-      "id": 644,
-      "name": "Timber",
-      "code": 450063,
-      "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 241,
       "name": "McNeil",
       "code": 433154,
       "position": "MID",
-      "p": 0.75,
+      "p": 0.9,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 213,
+      "name": "Lerma",
+      "code": 152551,
+      "position": "MID",
+      "p": 0.7,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 42,
+      "name": "Guessand",
+      "code": 485337,
+      "position": "MID",
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -657,7 +681,7 @@
       "name": "Strand Larsen",
       "code": 247412,
       "position": "FWD",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      }
@@ -675,11 +699,11 @@
       },
       "reason": "Ineligible to face parent club - Expected back 5 Dec",
       "in": {
-       "id": 207,
-       "name": "Mingueza",
-       "code": 242313,
+       "id": 588,
+       "name": "Khalaili",
+       "code": 570794,
        "position": "DEF",
-       "p": 0.35,
+       "p": 0.25,
        "flag": false,
        "news": ""
       },
@@ -692,24 +716,91 @@
       "name": "Khalaili",
       "code": 570794,
       "position": "DEF",
-      "p": 0.65,
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
      {
-      "id": 207,
-      "name": "Mingueza",
-      "code": 242313,
-      "position": "DEF",
+      "id": 42,
+      "name": "Guessand",
+      "code": 485337,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "pushing": [
+     {
+      "id": 211,
+      "name": "Yeremy",
+      "code": 488024,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 644,
+      "name": "Timber",
+      "code": 450063,
+      "position": "MID",
       "p": 0.35,
       "flag": false,
       "news": ""
      }
     ],
-    "pushing": [],
-    "picks": []
+    "picks": [
+     {
+      "id": 202,
+      "name": "Richards",
+      "code": 427623,
+      "position": "DEF",
+      "xp": 3.7
+     },
+     {
+      "id": 210,
+      "name": "Wharton",
+      "code": 496221,
+      "position": "MID",
+      "xp": 3.6
+     },
+     {
+      "id": 204,
+      "name": "Mitchell",
+      "code": 244723,
+      "position": "DEF",
+      "xp": 3.3
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.67,
+    "awayGoals": 1.35,
+    "homeWin": 0.45,
+    "draw": 0.239,
+    "awayWin": 0.311,
+    "homeCleanSheet": 0.259,
+    "awayCleanSheet": 0.188,
+    "btts": 0.602,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.11
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.092
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.081
+     }
+    ]
+   }
   },
   {
    "id": 126,
@@ -718,7 +809,7 @@
     "team": "HUL",
     "name": "Hull City",
     "code": 88,
-    "shape": "3-6-1",
+    "shape": "4-5-1",
     "xi": [
      {
       "id": 572,
@@ -743,18 +834,27 @@
       "name": "Mendy",
       "code": 606930,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 280,
-      "name": "Coyle",
-      "code": 193278,
+      "id": 277,
+      "name": "Egan",
+      "code": 108416,
       "position": "DEF",
       "p": 0.75,
-      "flag": true,
-      "news": "Thigh injury - 75% chance of playing"
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 638,
+      "name": "Norton-Cuffy",
+      "code": 496181,
+      "position": "DEF",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 290,
@@ -775,29 +875,11 @@
       "news": ""
      },
      {
-      "id": 617,
-      "name": "Cho",
-      "code": 490884,
-      "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 286,
       "name": "Belloumi",
       "code": 540324,
       "position": "MID",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 289,
-      "name": "Crooks",
-      "code": 101282,
-      "position": "MID",
-      "p": 0.6,
+      "p": 0.9,
       "flag": false,
       "news": ""
      },
@@ -806,7 +888,16 @@
       "name": "Gourna-Douath",
       "code": 469266,
       "position": "MID",
-      "p": 0.25,
+      "p": 0.7,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 642,
+      "name": "Thomas",
+      "code": 243951,
+      "position": "MID",
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -820,68 +911,67 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 240,
-       "name": "Iroegbunam",
-       "code": 490094,
-       "position": "MID",
-       "p": 0.0,
-       "flag": true,
-       "news": "Hamstring injury - Unknown return date"
-      },
-      "reason": "Hamstring injury - Unknown return date",
-      "in": {
-       "id": 589,
-       "name": "Gourna-Douath",
-       "code": 469266,
-       "position": "MID",
-       "p": 0.25,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
+    "changes": [],
     "risks": [
      {
-      "id": 289,
-      "name": "Crooks",
-      "code": 101282,
-      "position": "MID",
+      "id": 638,
+      "name": "Norton-Cuffy",
+      "code": 496181,
+      "position": "DEF",
       "p": 0.6,
       "flag": false,
       "news": ""
      },
      {
-      "id": 589,
-      "name": "Gourna-Douath",
-      "code": 469266,
+      "id": 642,
+      "name": "Thomas",
+      "code": 243951,
       "position": "MID",
-      "p": 0.25,
+      "p": 0.6,
       "flag": false,
       "news": ""
      }
     ],
     "pushing": [
      {
-      "id": 277,
-      "name": "Egan",
-      "code": 108416,
-      "position": "DEF",
-      "p": 0.4,
+      "id": 617,
+      "name": "Cho",
+      "code": 490884,
+      "position": "MID",
+      "p": 0.35,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 295,
+      "name": "McBurnie",
+      "code": 169432,
+      "position": "FWD",
+      "xp": 4.3
+     },
+     {
+      "id": 279,
+      "name": "Ajayi",
+      "code": 146426,
+      "position": "DEF",
+      "xp": 3.6
+     },
+     {
+      "id": 572,
+      "name": "Tzolakis",
+      "code": 473284,
+      "position": "GKP",
+      "xp": 3.6
+     }
+    ]
    },
    "away": {
     "team": "NFO",
     "name": "Nott'm Forest",
     "code": 17,
-    "shape": "5-4-1",
+    "shape": "5-3-2",
     "xi": [
      {
       "id": 467,
@@ -933,7 +1023,7 @@
       "name": "Mu\u00f1oz",
       "code": 247348,
       "position": "DEF",
-      "p": 0.9,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -956,18 +1046,9 @@
       "news": ""
      },
      {
-      "id": 489,
-      "name": "Yates",
-      "code": 204968,
-      "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 483,
-      "name": "Ndoye",
-      "code": 456512,
+      "id": 558,
+      "name": "Schlager",
+      "code": 204561,
       "position": "MID",
       "p": 0.75,
       "flag": false,
@@ -981,24 +1062,91 @@
       "p": 1.0,
       "flag": false,
       "news": ""
-     }
-    ],
-    "changes": [],
-    "risks": [],
-    "pushing": [
+     },
      {
-      "id": 558,
-      "name": "Schlager",
-      "code": 204561,
-      "position": "MID",
-      "p": 0.4,
+      "id": 491,
+      "name": "Igor Jesus",
+      "code": 482973,
+      "position": "FWD",
+      "p": 0.6,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "changes": [],
+    "risks": [
+     {
+      "id": 491,
+      "name": "Igor Jesus",
+      "code": 482973,
+      "position": "FWD",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "pushing": [
+     {
+      "id": 489,
+      "name": "Yates",
+      "code": 204968,
+      "position": "MID",
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "picks": [
+     {
+      "id": 480,
+      "name": "Gibbs-White",
+      "code": 222531,
+      "position": "MID",
+      "xp": 4.6
+     },
+     {
+      "id": 472,
+      "name": "Murillo",
+      "code": 575476,
+      "position": "DEF",
+      "xp": 4.1
+     },
+     {
+      "id": 469,
+      "name": "N.Williams",
+      "code": 215136,
+      "position": "DEF",
+      "xp": 3.9
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.25,
+    "awayGoals": 1.38,
+    "homeWin": 0.338,
+    "draw": 0.261,
+    "awayWin": 0.4,
+    "homeCleanSheet": 0.25,
+    "awayCleanSheet": 0.286,
+    "btts": 0.535,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.124
+     },
+     {
+      "home": 0,
+      "away": 1,
+      "p": 0.099
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.09
+     }
+    ]
+   }
   },
   {
    "id": 127,
@@ -1037,20 +1185,20 @@
       "news": ""
      },
      {
-      "id": 579,
-      "name": "Araujo",
-      "code": 445087,
+      "id": 362,
+      "name": "Jacquet",
+      "code": 606702,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 362,
-      "name": "Jacquet",
-      "code": 606702,
+      "id": 357,
+      "name": "Frimpong",
+      "code": 216094,
       "position": "DEF",
-      "p": 1.0,
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -1086,7 +1234,7 @@
       "name": "Szoboszlai",
       "code": 424876,
       "position": "MID",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -1095,7 +1243,7 @@
       "name": "Ngumoha",
       "code": 611922,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -1112,17 +1260,49 @@
     "changes": [],
     "risks": [
      {
-      "id": 369,
-      "name": "Ngumoha",
-      "code": 611922,
-      "position": "MID",
+      "id": 357,
+      "name": "Frimpong",
+      "code": 216094,
+      "position": "DEF",
       "p": 0.6,
       "flag": false,
       "news": ""
      }
     ],
-    "pushing": [],
-    "picks": []
+    "pushing": [
+     {
+      "id": 579,
+      "name": "Araujo",
+      "code": 445087,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "picks": [
+     {
+      "id": 366,
+      "name": "Wirtz",
+      "code": 494595,
+      "position": "MID",
+      "xp": 4.7
+     },
+     {
+      "id": 356,
+      "name": "Virgil",
+      "code": 97032,
+      "position": "DEF",
+      "xp": 4.5
+     },
+     {
+      "id": 362,
+      "name": "Jacquet",
+      "code": 606702,
+      "position": "DEF",
+      "xp": 4.1
+     }
+    ]
    },
    "away": {
     "team": "SUN",
@@ -1171,7 +1351,7 @@
       "name": "Mukiele",
       "code": 200834,
       "position": "DEF",
-      "p": 0.9,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -1180,9 +1360,9 @@
       "name": "Alderete",
       "code": 201895,
       "position": "DEF",
-      "p": 0.1,
-      "flag": false,
-      "news": ""
+      "p": 0.04,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 545,
@@ -1198,7 +1378,7 @@
       "name": "Talbi",
       "code": 549912,
       "position": "MID",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -1207,25 +1387,25 @@
       "name": "Ahoka",
       "code": 696104,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
      {
-      "id": 542,
-      "name": "E.Le F\u00e9e",
-      "code": 484420,
+      "id": 551,
+      "name": "N.Angulo",
+      "code": 536661,
       "position": "MID",
-      "p": 0.25,
-      "flag": true,
-      "news": "Knee injury - 25% chance of playing"
+      "p": 0.05,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 553,
       "name": "Isidor",
       "code": 437505,
       "position": "FWD",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      }
@@ -1247,11 +1427,33 @@
        "name": "Alderete",
        "code": 201895,
        "position": "DEF",
-       "p": 0.1,
+       "p": 0.04,
+       "flag": true,
+       "news": "Illness - 75% chance of playing"
+      },
+      "why": "started 3 of the matches he missed"
+     },
+     {
+      "out": {
+       "id": 542,
+       "name": "E.Le F\u00e9e",
+       "code": 484420,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Knee injury - Expected back 13 Dec"
+      },
+      "reason": "Knee injury - Expected back 13 Dec",
+      "in": {
+       "id": 551,
+       "name": "N.Angulo",
+       "code": 536661,
+       "position": "MID",
+       "p": 0.05,
        "flag": false,
        "news": ""
       },
-      "why": "started 3 of the matches he missed"
+      "why": "next in line in his position"
      }
     ],
     "risks": [
@@ -1260,42 +1462,72 @@
       "name": "Alderete",
       "code": 201895,
       "position": "DEF",
-      "p": 0.1,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 613,
-      "name": "Ahoka",
-      "code": 696104,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 542,
-      "name": "E.Le F\u00e9e",
-      "code": 484420,
-      "position": "MID",
-      "p": 0.25,
+      "p": 0.04,
       "flag": true,
-      "news": "Knee injury - 25% chance of playing"
+      "news": "Illness - 75% chance of playing"
      },
      {
-      "id": 553,
-      "name": "Isidor",
-      "code": 437505,
-      "position": "FWD",
-      "p": 0.6,
+      "id": 551,
+      "name": "N.Angulo",
+      "code": 536661,
+      "position": "MID",
+      "p": 0.05,
       "flag": false,
       "news": ""
      }
     ],
     "pushing": [],
-    "picks": []
+    "picks": [
+     {
+      "id": 542,
+      "name": "E.Le F\u00e9e",
+      "code": 484420,
+      "position": "MID",
+      "xp": 4.6
+     },
+     {
+      "id": 533,
+      "name": "Mukiele",
+      "code": 200834,
+      "position": "DEF",
+      "xp": 3.3
+     },
+     {
+      "id": 544,
+      "name": "Xhaka",
+      "code": 84450,
+      "position": "MID",
+      "xp": 3.2
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.79,
+    "awayGoals": 1.1,
+    "homeWin": 0.537,
+    "draw": 0.232,
+    "awayWin": 0.231,
+    "homeCleanSheet": 0.335,
+    "awayCleanSheet": 0.167,
+    "btts": 0.555,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.109
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.1
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.098
+     }
+    ]
+   }
   },
   {
    "id": 128,
@@ -1325,29 +1557,29 @@
       "news": ""
      },
      {
-      "id": 390,
-      "name": "R\u00faben",
-      "code": 171314,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 388,
       "name": "Gu\u00e9hi",
       "code": 209036,
       "position": "DEF",
-      "p": 0.9,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
      {
-      "id": 387,
-      "name": "O'Reilly",
-      "code": 472769,
+      "id": 391,
+      "name": "Gvardiol",
+      "code": 477424,
       "position": "DEF",
-      "p": 0.6,
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 389,
+      "name": "Matheus N.",
+      "code": 465351,
+      "position": "DEF",
+      "p": 0.65,
       "flag": false,
       "news": ""
      },
@@ -1383,16 +1615,16 @@
       "name": "Bouaddi",
       "code": 637238,
       "position": "MID",
-      "p": 0.7,
+      "p": 0.9,
       "flag": false,
       "news": ""
      },
      {
-      "id": 398,
-      "name": "Foden",
-      "code": 209244,
+      "id": 155,
+      "name": "Enzo",
+      "code": 448047,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
@@ -1409,45 +1641,49 @@
     "changes": [],
     "risks": [
      {
-      "id": 387,
-      "name": "O'Reilly",
-      "code": 472769,
+      "id": 389,
+      "name": "Matheus N.",
+      "code": 465351,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 398,
-      "name": "Foden",
-      "code": 209244,
-      "position": "MID",
-      "p": 0.6,
+      "p": 0.65,
       "flag": false,
       "news": ""
      }
     ],
     "pushing": [
      {
-      "id": 391,
-      "name": "Gvardiol",
-      "code": 477424,
+      "id": 390,
+      "name": "R\u00faben",
+      "code": 171314,
       "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 155,
-      "name": "Enzo",
-      "code": 448047,
-      "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 411,
+      "name": "Haaland",
+      "code": 223094,
+      "position": "FWD",
+      "xp": 5.8
+     },
+     {
+      "id": 481,
+      "name": "Anderson",
+      "code": 215379,
+      "position": "MID",
+      "xp": 4.1
+     },
+     {
+      "id": 237,
+      "name": "Ndiaye",
+      "code": 440993,
+      "position": "MID",
+      "xp": 3.4
+     }
+    ]
    },
    "away": {
     "team": "LEE",
@@ -1474,9 +1710,9 @@
       "news": ""
      },
      {
-      "id": 334,
-      "name": "Muharemovi\u0107",
-      "code": 522047,
+      "id": 598,
+      "name": "Elvedi",
+      "code": 173774,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1492,11 +1728,11 @@
       "news": ""
      },
      {
-      "id": 598,
-      "name": "Elvedi",
-      "code": 173774,
+      "id": 334,
+      "name": "Muharemovi\u0107",
+      "code": 522047,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -1505,7 +1741,7 @@
       "name": "Bijol",
       "code": 434752,
       "position": "DEF",
-      "p": 0.05,
+      "p": 0.0,
       "flag": false,
       "news": ""
      },
@@ -1532,7 +1768,7 @@
       "name": "Longstaff",
       "code": 180135,
       "position": "MID",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -1541,7 +1777,7 @@
       "name": "Okafor",
       "code": 435997,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -1572,7 +1808,7 @@
        "name": "Bijol",
        "code": 434752,
        "position": "DEF",
-       "p": 0.05,
+       "p": 0.0,
        "flag": false,
        "news": ""
       },
@@ -1585,24 +1821,63 @@
       "name": "Bijol",
       "code": 434752,
       "position": "DEF",
-      "p": 0.05,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 336,
-      "name": "Okafor",
-      "code": 435997,
-      "position": "MID",
-      "p": 0.6,
+      "p": 0.0,
       "flag": false,
       "news": ""
      }
     ],
     "pushing": [],
-    "picks": []
+    "picks": [
+     {
+      "id": 346,
+      "name": "Calvert-Lewin",
+      "code": 177815,
+      "position": "FWD",
+      "xp": 4.4
+     },
+     {
+      "id": 334,
+      "name": "Muharemovi\u0107",
+      "code": 522047,
+      "position": "DEF",
+      "xp": 3.8
+     },
+     {
+      "id": 332,
+      "name": "Justin",
+      "code": 220627,
+      "position": "DEF",
+      "xp": 3.7
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.58,
+    "awayGoals": 1.36,
+    "homeWin": 0.427,
+    "draw": 0.244,
+    "awayWin": 0.329,
+    "homeCleanSheet": 0.256,
+    "awayCleanSheet": 0.205,
+    "btts": 0.591,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.113
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.09
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.083
+     }
+    ]
+   }
   },
   {
    "id": 121,
@@ -1645,16 +1920,16 @@
       "name": "Harwood-Bellis",
       "code": 245719,
       "position": "DEF",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
      {
-      "id": 611,
-      "name": "Wan-Bissaka",
-      "code": 214590,
+      "id": 37,
+      "name": "Lindel\u00f6f",
+      "code": 184667,
       "position": "DEF",
-      "p": 0.6,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
@@ -1686,18 +1961,18 @@
       "news": ""
      },
      {
-      "id": 618,
-      "name": "Goretzka",
-      "code": 119090,
+      "id": 45,
+      "name": "McGinn",
+      "code": 122806,
       "position": "MID",
-      "p": 0.95,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
      {
-      "id": 41,
-      "name": "Buend\u00eda",
-      "code": 195546,
+      "id": 54,
+      "name": "Gomes",
+      "code": 448089,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -1716,18 +1991,9 @@
     "changes": [],
     "risks": [
      {
-      "id": 611,
-      "name": "Wan-Bissaka",
-      "code": 214590,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 41,
-      "name": "Buend\u00eda",
-      "code": 195546,
+      "id": 54,
+      "name": "Gomes",
+      "code": 448089,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -1736,25 +2002,38 @@
     ],
     "pushing": [
      {
-      "id": 37,
-      "name": "Lindel\u00f6f",
-      "code": 184667,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 45,
-      "name": "McGinn",
-      "code": 122806,
+      "id": 618,
+      "name": "Goretzka",
+      "code": 119090,
       "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 45,
+      "name": "McGinn",
+      "code": 122806,
+      "position": "MID",
+      "xp": 3.8
+     },
+     {
+      "id": 166,
+      "name": "N.Jackson",
+      "code": 517052,
+      "position": "FWD",
+      "xp": 3.7
+     },
+     {
+      "id": 597,
+      "name": "Suzuki",
+      "code": 433969,
+      "position": "GKP",
+      "xp": 3.4
+     }
+    ]
    },
    "away": {
     "team": "EVE",
@@ -1772,6 +2051,15 @@
       "news": ""
      },
      {
+      "id": 230,
+      "name": "Branthwaite",
+      "code": 480455,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 233,
       "name": "Mykolenko",
       "code": 224967,
@@ -1781,54 +2069,27 @@
       "news": ""
      },
      {
-      "id": 230,
-      "name": "Branthwaite",
-      "code": 480455,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 232,
       "name": "O'Brien",
       "code": 512462,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.9,
       "flag": false,
       "news": ""
      },
      {
-      "id": 229,
-      "name": "Tarkowski",
-      "code": 17761,
+      "id": 231,
+      "name": "Keane",
+      "code": 106611,
       "position": "DEF",
-      "p": 0.0,
-      "flag": true,
-      "news": "Suspended until 13 Dec"
+      "p": 0.6,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 236,
       "name": "Dewsbury-Hall",
       "code": 215413,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 244,
-      "name": "Armstrong",
-      "code": 609873,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 242,
-      "name": "George",
-      "code": 550615,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -1844,11 +2105,29 @@
       "news": ""
      },
      {
-      "id": 246,
-      "name": "R\u00f6hl",
-      "code": 513466,
+      "id": 245,
+      "name": "Dibling",
+      "code": 496661,
       "position": "MID",
-      "p": 1.0,
+      "p": 0.7,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 238,
+      "name": "Grealish",
+      "code": 114283,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 247,
+      "name": "Hackney",
+      "code": 244860,
+      "position": "MID",
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -1865,19 +2144,113 @@
     "changes": [],
     "risks": [
      {
-      "id": 229,
-      "name": "Tarkowski",
-      "code": 17761,
+      "id": 231,
+      "name": "Keane",
+      "code": 106611,
       "position": "DEF",
-      "p": 0.0,
-      "flag": true,
-      "news": "Suspended until 13 Dec"
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 238,
+      "name": "Grealish",
+      "code": 114283,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 247,
+      "name": "Hackney",
+      "code": 244860,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
      }
     ],
-    "pushing": [],
-    "picks": []
+    "pushing": [
+     {
+      "id": 246,
+      "name": "R\u00f6hl",
+      "code": 513466,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 244,
+      "name": "Armstrong",
+      "code": 609873,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 242,
+      "name": "George",
+      "code": 550615,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "picks": [
+     {
+      "id": 249,
+      "name": "Barry",
+      "code": 586309,
+      "position": "FWD",
+      "xp": 4.7
+     },
+     {
+      "id": 236,
+      "name": "Dewsbury-Hall",
+      "code": 215413,
+      "position": "MID",
+      "xp": 4.4
+     },
+     {
+      "id": 239,
+      "name": "Garner",
+      "code": 232928,
+      "position": "MID",
+      "xp": 3.9
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.78,
+    "awayGoals": 1.21,
+    "homeWin": 0.507,
+    "draw": 0.233,
+    "awayWin": 0.26,
+    "homeCleanSheet": 0.297,
+    "awayCleanSheet": 0.168,
+    "btts": 0.585,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.108
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.096
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.089
+     }
+    ]
+   }
   },
   {
    "id": 122,
@@ -1952,6 +2325,15 @@
       "news": ""
      },
      {
+      "id": 75,
+      "name": "Christie",
+      "code": 158499,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 73,
       "name": "Adams",
       "code": 200785,
@@ -1961,20 +2343,11 @@
       "news": ""
      },
      {
-      "id": 75,
-      "name": "Christie",
-      "code": 158499,
+      "id": 78,
+      "name": "Kroupi.Jr",
+      "code": 560262,
       "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 71,
-      "name": "Cook",
-      "code": 155408,
-      "position": "MID",
-      "p": 0.05,
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -1988,43 +2361,42 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 70,
-       "name": "Kluivert",
-       "code": 222683,
-       "position": "MID",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 5 Dec"
-      },
-      "reason": "Suspended until 5 Dec",
-      "in": {
-       "id": 71,
-       "name": "Cook",
-       "code": 155408,
-       "position": "MID",
-       "p": 0.05,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
+    "changes": [],
     "risks": [
      {
-      "id": 71,
-      "name": "Cook",
-      "code": 155408,
+      "id": 78,
+      "name": "Kroupi.Jr",
+      "code": 560262,
       "position": "MID",
-      "p": 0.05,
+      "p": 0.6,
       "flag": false,
       "news": ""
      }
     ],
     "pushing": [],
-    "picks": []
+    "picks": [
+     {
+      "id": 68,
+      "name": "Tavernier",
+      "code": 201658,
+      "position": "MID",
+      "xp": 5.1
+     },
+     {
+      "id": 60,
+      "name": "Hill",
+      "code": 463981,
+      "position": "DEF",
+      "xp": 4.4
+     },
+     {
+      "id": 566,
+      "name": "Silva",
+      "code": 483067,
+      "position": "DEF",
+      "xp": 4.2
+     }
+    ]
    },
    "away": {
     "team": "BHA",
@@ -2051,24 +2423,6 @@
       "news": ""
      },
      {
-      "id": 119,
-      "name": "Costinha",
-      "code": 451490,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 116,
-      "name": "Dunk",
-      "code": 83299,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     },
-     {
       "id": 504,
       "name": "Vuskovic",
       "code": 610799,
@@ -2082,7 +2436,25 @@
       "name": "F.Kad\u0131o\u011flu",
       "code": 231416,
       "position": "DEF",
-      "p": 0.05,
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 120,
+      "name": "Svoboda",
+      "code": 454490,
+      "position": "DEF",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 119,
+      "name": "Costinha",
+      "code": 451490,
+      "position": "DEF",
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -2127,7 +2499,7 @@
       "name": "Georginio",
       "code": 463067,
       "position": "FWD",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      }
@@ -2145,11 +2517,11 @@
       },
       "reason": "Suspended until 5 Dec",
       "in": {
-       "id": 113,
-       "name": "F.Kad\u0131o\u011flu",
-       "code": 231416,
+       "id": 119,
+       "name": "Costinha",
+       "code": 451490,
        "position": "DEF",
-       "p": 0.05,
+       "p": 0.4,
        "flag": false,
        "news": ""
       },
@@ -2162,34 +2534,81 @@
       "name": "F.Kad\u0131o\u011flu",
       "code": 231416,
       "position": "DEF",
-      "p": 0.05,
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
      {
-      "id": 125,
-      "name": "Georginio",
-      "code": 463067,
-      "position": "FWD",
+      "id": 120,
+      "name": "Svoboda",
+      "code": 454490,
+      "position": "DEF",
       "p": 0.6,
       "flag": false,
       "news": ""
-     }
-    ],
-    "pushing": [
+     },
      {
-      "id": 138,
-      "name": "Kostoulas",
-      "code": 647850,
-      "position": "FWD",
+      "id": 119,
+      "name": "Costinha",
+      "code": 451490,
+      "position": "DEF",
       "p": 0.4,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "pushing": [],
+    "picks": [
+     {
+      "id": 124,
+      "name": "Gro\u00df",
+      "code": 60307,
+      "position": "MID",
+      "xp": 4.1
+     },
+     {
+      "id": 127,
+      "name": "Gomez",
+      "code": 514254,
+      "position": "MID",
+      "xp": 3.9
+     },
+     {
+      "id": 115,
+      "name": "De Cuyper",
+      "code": 465730,
+      "position": "DEF",
+      "xp": 3.7
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.8,
+    "awayGoals": 1.39,
+    "homeWin": 0.473,
+    "draw": 0.23,
+    "awayWin": 0.297,
+    "homeCleanSheet": 0.25,
+    "awayCleanSheet": 0.165,
+    "btts": 0.626,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.103
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.093
+     },
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.074
+     }
+    ]
+   }
   },
   {
    "id": 123,
@@ -2259,7 +2678,7 @@
       "name": "Janelt",
       "code": 204580,
       "position": "MID",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -2268,7 +2687,7 @@
       "name": "Anthony",
       "code": 444180,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -2277,75 +2696,7 @@
       "name": "Damsgaard",
       "code": 440089,
       "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 102,
-      "name": "Yarmoliuk",
-      "code": 508395,
-      "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Knock - 75% chance of playing"
-     },
-     {
-      "id": 108,
-      "name": "Wilson",
-      "code": 75115,
-      "position": "FWD",
-      "p": 0.45,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
-     }
-    ],
-    "changes": [],
-    "risks": [
-     {
-      "id": 105,
-      "name": "Anthony",
-      "code": 444180,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 96,
-      "name": "Damsgaard",
-      "code": 440089,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 102,
-      "name": "Yarmoliuk",
-      "code": 508395,
-      "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Knock - 75% chance of playing"
-     },
-     {
-      "id": 108,
-      "name": "Wilson",
-      "code": 75115,
-      "position": "FWD",
-      "p": 0.45,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
-     }
-    ],
-    "pushing": [
-     {
-      "id": 94,
-      "name": "Schade",
-      "code": 513418,
-      "position": "MID",
-      "p": 0.4,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -2354,12 +2705,56 @@
       "name": "M.Sangar\u00e9",
       "code": 513545,
       "position": "MID",
-      "p": 0.4,
+      "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 108,
+      "name": "Wilson",
+      "code": 75115,
+      "position": "FWD",
+      "p": 0.64,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
-    "picks": []
+    "changes": [],
+    "risks": [
+     {
+      "id": 108,
+      "name": "Wilson",
+      "code": 75115,
+      "position": "FWD",
+      "p": 0.64,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
+     }
+    ],
+    "pushing": [],
+    "picks": [
+     {
+      "id": 106,
+      "name": "Thiago",
+      "code": 502500,
+      "position": "FWD",
+      "xp": 3.6
+     },
+     {
+      "id": 87,
+      "name": "Ajer",
+      "code": 191866,
+      "position": "DEF",
+      "xp": 3.6
+     },
+     {
+      "id": 98,
+      "name": "Janelt",
+      "code": 204580,
+      "position": "MID",
+      "xp": 3.6
+     }
+    ]
    },
    "away": {
     "team": "ARS",
@@ -2386,9 +2781,9 @@
       "news": ""
      },
      {
-      "id": 31,
-      "name": "Konsa",
-      "code": 199798,
+      "id": 5,
+      "name": "J.Timber",
+      "code": 445122,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -2399,23 +2794,23 @@
       "name": "Calafiori",
       "code": 466075,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 5,
-      "name": "J.Timber",
-      "code": 445122,
+      "id": 31,
+      "name": "Konsa",
+      "code": 199798,
       "position": "DEF",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 15,
-      "name": "\u00d8degaard",
-      "code": 184029,
+      "id": 452,
+      "name": "Bruno G.",
+      "code": 208706,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2431,29 +2826,29 @@
       "news": ""
      },
      {
-      "id": 452,
-      "name": "Bruno G.",
-      "code": 208706,
+      "id": 15,
+      "name": "\u00d8degaard",
+      "code": 184029,
       "position": "MID",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 13,
-      "name": "Rice",
-      "code": 204480,
+      "id": 557,
+      "name": "Tzolis",
+      "code": 439509,
       "position": "MID",
       "p": 0.75,
-      "flag": true,
-      "news": "Leg injury - 75% chance of playing"
+      "flag": false,
+      "news": ""
      },
      {
-      "id": 14,
-      "name": "Eze",
-      "code": 232413,
+      "id": 17,
+      "name": "Merino",
+      "code": 195384,
       "position": "MID",
-      "p": 0.65,
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -2462,7 +2857,7 @@
       "name": "Havertz",
       "code": 219847,
       "position": "FWD",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      }
@@ -2470,29 +2865,67 @@
     "changes": [],
     "risks": [
      {
-      "id": 14,
-      "name": "Eze",
-      "code": 232413,
+      "id": 17,
+      "name": "Merino",
+      "code": 195384,
       "position": "MID",
-      "p": 0.65,
+      "p": 0.6,
       "flag": false,
       "news": ""
      }
     ],
-    "pushing": [
+    "pushing": [],
+    "picks": [
      {
-      "id": 557,
-      "name": "Tzolis",
-      "code": 439509,
+      "id": 4,
+      "name": "Gabriel",
+      "code": 226597,
+      "position": "DEF",
+      "xp": 5.0
+     },
+     {
+      "id": 13,
+      "name": "Rice",
+      "code": 204480,
       "position": "MID",
-      "p": 0.35,
-      "flag": false,
-      "news": ""
+      "xp": 4.2
+     },
+     {
+      "id": 15,
+      "name": "\u00d8degaard",
+      "code": 184029,
+      "position": "MID",
+      "xp": 3.8
      }
-    ],
-    "picks": []
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.19,
+    "awayGoals": 1.52,
+    "homeWin": 0.298,
+    "draw": 0.253,
+    "awayWin": 0.449,
+    "homeCleanSheet": 0.218,
+    "awayCleanSheet": 0.303,
+    "btts": 0.545,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.12
+     },
+     {
+      "home": 0,
+      "away": 1,
+      "p": 0.101
+     },
+     {
+      "home": 1,
+      "away": 2,
+      "p": 0.091
+     }
+    ]
+   }
   },
   {
    "id": 129,
@@ -2531,20 +2964,20 @@
       "news": ""
      },
      {
-      "id": 593,
-      "name": "Dedi\u0107",
-      "code": 463726,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 445,
       "name": "Thiaw",
       "code": 465642,
       "position": "DEF",
-      "p": 0.85,
+      "p": 0.95,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 450,
+      "name": "Livramento",
+      "code": 441191,
+      "position": "DEF",
+      "p": 0.6,
       "flag": false,
       "news": ""
      },
@@ -2558,36 +2991,36 @@
       "news": ""
      },
      {
-      "id": 457,
-      "name": "J.Murphy",
-      "code": 114243,
+      "id": 460,
+      "name": "Willock",
+      "code": 200089,
       "position": "MID",
       "p": 0.9,
       "flag": false,
       "news": ""
      },
      {
-      "id": 460,
-      "name": "Willock",
-      "code": 200089,
+      "id": 459,
+      "name": "L.Miley",
+      "code": 547719,
       "position": "MID",
-      "p": 0.75,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
      {
-      "id": 462,
-      "name": "Steur",
-      "code": 636852,
+      "id": 454,
+      "name": "Elanga",
+      "code": 449434,
       "position": "MID",
-      "p": 0.64,
-      "flag": true,
-      "news": "Illness - 75% chance of playing"
+      "p": 0.65,
+      "flag": false,
+      "news": ""
      },
      {
-      "id": 459,
-      "name": "L.Miley",
-      "code": 547719,
+      "id": 456,
+      "name": "J.Ramsey",
+      "code": 232653,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -2606,18 +3039,27 @@
     "changes": [],
     "risks": [
      {
-      "id": 462,
-      "name": "Steur",
-      "code": 636852,
-      "position": "MID",
-      "p": 0.64,
-      "flag": true,
-      "news": "Illness - 75% chance of playing"
+      "id": 450,
+      "name": "Livramento",
+      "code": 441191,
+      "position": "DEF",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
      },
      {
-      "id": 459,
-      "name": "L.Miley",
-      "code": 547719,
+      "id": 454,
+      "name": "Elanga",
+      "code": 449434,
+      "position": "MID",
+      "p": 0.65,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 456,
+      "name": "J.Ramsey",
+      "code": 232653,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -2626,22 +3068,53 @@
     ],
     "pushing": [
      {
-      "id": 405,
-      "name": "N.Gonzalez",
-      "code": 465694,
-      "position": "MID",
+      "id": 593,
+      "name": "Dedi\u0107",
+      "code": 463726,
+      "position": "DEF",
       "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 457,
+      "name": "J.Murphy",
+      "code": 114243,
+      "position": "MID",
+      "p": 0.35,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 453,
+      "name": "Barnes",
+      "code": 201666,
+      "position": "MID",
+      "xp": 5.0
+     },
+     {
+      "id": 449,
+      "name": "Hall",
+      "code": 487838,
+      "position": "DEF",
+      "xp": 3.9
+     },
+     {
+      "id": 445,
+      "name": "Thiaw",
+      "code": 465642,
+      "position": "DEF",
+      "xp": 3.7
+     }
+    ]
    },
    "away": {
     "team": "MUN",
     "name": "Man Utd",
     "code": 1,
-    "shape": "4-6-0",
+    "shape": "4-5-1",
     "xi": [
      {
       "id": 412,
@@ -2675,7 +3148,7 @@
       "name": "Martinez",
       "code": 221820,
       "position": "DEF",
-      "p": 0.7,
+      "p": 0.9,
       "flag": false,
       "news": ""
      },
@@ -2684,16 +3157,7 @@
       "name": "De Ligt",
       "code": 209365,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 427,
-      "name": "Mbeumo",
-      "code": 446008,
-      "position": "MID",
-      "p": 1.0,
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -2702,16 +3166,7 @@
       "name": "B.Fernandes",
       "code": 141746,
       "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 428,
-      "name": "Cunha",
-      "code": 430871,
-      "position": "MID",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -2720,7 +3175,7 @@
       "name": "Tielemans",
       "code": 166989,
       "position": "MID",
-      "p": 0.9,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -2729,7 +3184,7 @@
       "name": "Mainoo",
       "code": 516895,
       "position": "MID",
-      "p": 0.85,
+      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -2738,27 +3193,68 @@
       "name": "Dorgu",
       "code": 596777,
       "position": "MID",
+      "p": 0.85,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 431,
+      "name": "Amad",
+      "code": 493250,
+      "position": "MID",
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 440,
+      "name": "Zirkzee",
+      "code": 458249,
+      "position": "FWD",
       "p": 0.6,
       "flag": false,
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 418,
+       "name": "Maguire",
+       "code": 95658,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 5 Dec"
+      },
+      "reason": "Suspended until 5 Dec",
+      "in": {
+       "id": 416,
+       "name": "De Ligt",
+       "code": 209365,
+       "position": "DEF",
+       "p": 0.25,
+       "flag": false,
+       "news": ""
+      },
+      "why": "started the last match he missed"
+     }
+    ],
     "risks": [
      {
       "id": 416,
       "name": "De Ligt",
       "code": 209365,
       "position": "DEF",
-      "p": 0.6,
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
      {
-      "id": 415,
-      "name": "Dorgu",
-      "code": 596777,
-      "position": "MID",
+      "id": 440,
+      "name": "Zirkzee",
+      "code": 458249,
+      "position": "FWD",
       "p": 0.6,
       "flag": false,
       "news": ""
@@ -2766,18 +3262,75 @@
     ],
     "pushing": [
      {
-      "id": 431,
-      "name": "Amad",
-      "code": 493250,
+      "id": 427,
+      "name": "Mbeumo",
+      "code": 446008,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 428,
+      "name": "Cunha",
+      "code": 430871,
       "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "picks": [
+     {
+      "id": 426,
+      "name": "B.Fernandes",
+      "code": 141746,
+      "position": "MID",
+      "xp": 5.2
+     },
+     {
+      "id": 427,
+      "name": "Mbeumo",
+      "code": 446008,
+      "position": "MID",
+      "xp": 4.5
+     },
+     {
+      "id": 428,
+      "name": "Cunha",
+      "code": 430871,
+      "position": "MID",
+      "xp": 3.1
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.92,
+    "awayGoals": 1.58,
+    "homeWin": 0.459,
+    "draw": 0.219,
+    "awayWin": 0.321,
+    "homeCleanSheet": 0.205,
+    "awayCleanSheet": 0.146,
+    "btts": 0.679,
+    "scores": [
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.091
+     },
+     {
+      "home": 2,
+      "away": 1,
+      "p": 0.088
+     },
+     {
+      "home": 1,
+      "away": 2,
+      "p": 0.072
+     }
+    ]
+   }
   },
   {
    "id": 130,
@@ -2786,7 +3339,7 @@
     "team": "TOT",
     "name": "Spurs",
     "code": 6,
-    "shape": "4-5-1",
+    "shape": "3-5-2",
     "xi": [
      {
       "id": 496,
@@ -2807,29 +3360,20 @@
       "news": ""
      },
      {
-      "id": 499,
-      "name": "Pedro Porro",
-      "code": 441164,
+      "id": 503,
+      "name": "Van de Ven",
+      "code": 491279,
       "position": "DEF",
-      "p": 0.85,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
      {
-      "id": 506,
-      "name": "Udogie",
-      "code": 487053,
+      "id": 502,
+      "name": "Robertson",
+      "code": 122798,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 498,
-      "name": "Senesi",
-      "code": 221466,
-      "position": "DEF",
-      "p": 0.6,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
@@ -2843,36 +3387,36 @@
       "news": ""
      },
      {
-      "id": 525,
-      "name": "Fernandes",
-      "code": 551226,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 515,
       "name": "Maddison",
       "code": 172780,
       "position": "MID",
-      "p": 0.65,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
      {
-      "id": 519,
-      "name": "Gallagher",
-      "code": 232787,
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
      {
-      "id": 601,
-      "name": "Williams-Barnett",
-      "code": 611917,
+      "id": 522,
+      "name": "Gray",
+      "code": 547701,
+      "position": "MID",
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 516,
+      "name": "Bentancur",
+      "code": 202993,
       "position": "MID",
       "p": 0.6,
       "flag": false,
@@ -2883,93 +3427,7 @@
       "name": "Solanke",
       "code": 154566,
       "position": "FWD",
-      "p": 0.7,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "changes": [],
-    "risks": [
-     {
-      "id": 506,
-      "name": "Udogie",
-      "code": 487053,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 498,
-      "name": "Senesi",
-      "code": 221466,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 515,
-      "name": "Maddison",
-      "code": 172780,
-      "position": "MID",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 519,
-      "name": "Gallagher",
-      "code": 232787,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 601,
-      "name": "Williams-Barnett",
-      "code": 611917,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "pushing": [
-     {
-      "id": 502,
-      "name": "Robertson",
-      "code": 122798,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 503,
-      "name": "Van de Ven",
-      "code": 491279,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 522,
-      "name": "Gray",
-      "code": 547701,
-      "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 455,
-      "name": "Tonali",
-      "code": 432422,
-      "position": "MID",
-      "p": 0.4,
+      "p": 0.9,
       "flag": false,
       "news": ""
      },
@@ -2978,18 +3436,72 @@
       "name": "Marmoush",
       "code": 438234,
       "position": "FWD",
-      "p": 0.4,
+      "p": 0.75,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "changes": [],
+    "risks": [
+     {
+      "id": 516,
+      "name": "Bentancur",
+      "code": 202993,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "pushing": [
+     {
+      "id": 525,
+      "name": "Fernandes",
+      "code": 551226,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 499,
+      "name": "Pedro Porro",
+      "code": 441164,
+      "position": "DEF",
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     }
+    ],
+    "picks": [
+     {
+      "id": 112,
+      "name": "Van Hecke",
+      "code": 469142,
+      "position": "DEF",
+      "xp": 5.3
+     },
+     {
+      "id": 503,
+      "name": "Van de Ven",
+      "code": 491279,
+      "position": "DEF",
+      "xp": 3.6
+     },
+     {
+      "id": 496,
+      "name": "Kinsky",
+      "code": 485055,
+      "position": "GKP",
+      "xp": 3.5
+     }
+    ]
    },
    "away": {
     "team": "FUL",
     "name": "Fulham",
     "code": 54,
-    "shape": "4-5-1",
+    "shape": "4-4-2",
     "xi": [
      {
       "id": 250,
@@ -3023,7 +3535,7 @@
       "name": "Tete",
       "code": 167074,
       "position": "DEF",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -3032,7 +3544,7 @@
       "name": "Sessegnon",
       "code": 184349,
       "position": "DEF",
-      "p": 0.6,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -3046,9 +3558,9 @@
       "news": ""
      },
      {
-      "id": 580,
-      "name": "Charles",
-      "code": 463210,
+      "id": 265,
+      "name": "Berge",
+      "code": 207189,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -3064,20 +3576,11 @@
       "news": ""
      },
      {
-      "id": 265,
-      "name": "Berge",
-      "code": 207189,
+      "id": 580,
+      "name": "Charles",
+      "code": 463210,
       "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 635,
-      "name": "Larsson",
-      "code": 551050,
-      "position": "MID",
-      "p": 0.05,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -3086,89 +3589,7 @@
       "name": "Muniz",
       "code": 244042,
       "position": "FWD",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "changes": [
-     {
-      "out": {
-       "id": 264,
-       "name": "Bobb",
-       "code": 477555,
-       "position": "MID",
-       "p": 0.0,
-       "flag": true,
-       "news": "Groin injury - Unknown return date"
-      },
-      "reason": "Groin injury - Unknown return date",
-      "in": {
-       "id": 635,
-       "name": "Larsson",
-       "code": 551050,
-       "position": "MID",
-       "p": 0.05,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
-    "risks": [
-     {
-      "id": 256,
-      "name": "Tete",
-      "code": 167074,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 269,
-      "name": "Sessegnon",
-      "code": 184349,
-      "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 635,
-      "name": "Larsson",
-      "code": 551050,
-      "position": "MID",
-      "p": 0.05,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 271,
-      "name": "Muniz",
-      "code": 244042,
-      "position": "FWD",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "pushing": [
-     {
-      "id": 254,
-      "name": "Robinson",
-      "code": 169528,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 258,
-      "name": "Castagne",
-      "code": 166477,
-      "position": "DEF",
-      "p": 0.4,
+      "p": 0.85,
       "flag": false,
       "news": ""
      },
@@ -3177,14 +3598,65 @@
       "name": "Gonzalo",
       "code": 551466,
       "position": "FWD",
-      "p": 0.4,
+      "p": 0.75,
       "flag": false,
       "news": ""
      }
     ],
-    "picks": []
+    "changes": [],
+    "risks": [],
+    "pushing": [],
+    "picks": [
+     {
+      "id": 261,
+      "name": "Iwobi",
+      "code": 153133,
+      "position": "MID",
+      "xp": 3.5
+     },
+     {
+      "id": 257,
+      "name": "Bassey",
+      "code": 232892,
+      "position": "DEF",
+      "xp": 3.3
+     },
+     {
+      "id": 250,
+      "name": "Leno",
+      "code": 80201,
+      "position": "GKP",
+      "xp": 3.2
+     }
+    ]
    },
-   "odds": null
+   "odds": {
+    "homeGoals": 1.45,
+    "awayGoals": 0.87,
+    "homeWin": 0.508,
+    "draw": 0.267,
+    "awayWin": 0.226,
+    "homeCleanSheet": 0.418,
+    "awayCleanSheet": 0.233,
+    "btts": 0.446,
+    "scores": [
+     {
+      "home": 1,
+      "away": 0,
+      "p": 0.142
+     },
+     {
+      "home": 1,
+      "away": 1,
+      "p": 0.124
+     },
+     {
+      "home": 2,
+      "away": 0,
+      "p": 0.103
+     }
+    ]
+   }
   }
  ]
 }
