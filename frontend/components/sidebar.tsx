@@ -199,19 +199,19 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
         onPointerEnter={(event) => {
           if (event.pointerType !== "mouse") return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, 120);
+          if (canPeek) schedulePeek(true, 80);
         }}
         // A pointer already resting on the rail when the page loads never
         // "enters" it, so the first movement inside counts as the entry.
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse" || hovering.current) return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, 120);
+          if (canPeek) schedulePeek(true, 80);
         }}
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;
           hovering.current = false;
-          schedulePeek(false, 220);
+          schedulePeek(false, 180);
         }}
         onFocus={() => {
           if (!canPeek) return;
@@ -228,8 +228,8 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
             (document.activeElement as HTMLElement | null)?.blur();
           }
         }}
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-ink transition-transform duration-200 md:h-dvh md:translate-x-0 md:transition-[width] md:duration-200 md:ease-out md:collapsed:w-[57px] ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex w-52 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-ink transition-[translate,box-shadow] duration-150 ease-out md:h-dvh md:translate-x-0 md:transition-[width,box-shadow] md:duration-150 md:collapsed:w-[57px] md:data-[peek]:shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)] ${
+          open ? "translate-x-0 shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)]" : "-translate-x-full"
         }`}
       >
         {/* The pin button sits at the top left in every state, centred over
@@ -309,7 +309,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
       {/* Holds the sidebar's place in the layout: the rail's width when it is
           a rail, even while it peeks open over the page, so the content never
           reflows on hover. Only pinning it open changes this width. */}
-      <div aria-hidden className="hidden md:block w-60 shrink-0 transition-[width] duration-200 ease-out md:railed:w-[57px]" />
+      <div aria-hidden className="hidden md:block w-52 shrink-0 transition-[width] duration-150 ease-out md:railed:w-[57px]" />
     </>
   );
 }
