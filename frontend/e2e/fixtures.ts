@@ -3,7 +3,8 @@ import { test as base, expect } from "@playwright/test";
 import * as mocks from "./mocks";
 
 /**
- * Every test gets a page that is offline and strict:
+ * Every test gets a page that is offline and strict, with the pointer
+ * resting over the page content rather than on the sidebar:
  * - /api/* answers from e2e/mocks.ts (anything unmocked gets a 503, which the
  *   pages are built to survive);
  * - the Premier League image host is blocked;
@@ -20,6 +21,12 @@ export const test = base.extend<{ errors: string[] }>({
         if (/Failed to load resource|ERR_FAILED|ERR_BLOCKED/.test(message.text())) return;
         errors.push(`console: ${message.text()}`);
       });
+
+      // The pointer starts at (0, 0), which on desktop is on the sidebar's
+      // icon rail: resting there opens the sidebar over the page (by design,
+      // like the Claude app), covering whatever a test clicks next. Start it
+      // over the page content instead, where a reader's pointer would be.
+      await page.mouse.move(700, 450);
 
       await page.route(/resources\.premierleague\.com/, (route) => route.abort());
       await page.route("**/api/**", (route) => {
