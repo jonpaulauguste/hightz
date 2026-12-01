@@ -109,19 +109,20 @@ const isPhone = () => window.matchMedia(PHONE).matches;
 export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  // Closing because a link was followed: snap shut rather than slide, so the
-  // page transition never captures a half-closed drawer.
-  const [snap, setSnap] = useState(false);
+  // The link just clicked, and the page it was clicked from. The highlight
+  // moves to it straight away instead of waiting for the new page to arrive,
+  // so the menu answers the click; once the page changes, the real path takes
+  // over and this is ignored.
+  const [pending, setPending] = useState<{ href: string; from: string } | null>(null);
   const collapsed = useSyncExternalStore(subscribeToSidebar, isCollapsed, () => false);
   const phone = useSyncExternalStore(subscribeToPhone, isPhone, () => false);
 
-  const openDrawer = () => {
-    setSnap(false);
-    setOpen(true);
-  };
-  const followLink = () => {
-    setSnap(true);
+  const openDrawer = () => setOpen(true);
+  const followLink = (href: string) => (event: React.MouseEvent) => {
     setOpen(false);
+    // A modified click opens a new tab; this page is not going anywhere.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    setPending({ href, from: pathname });
   };
 
   // Escape closes the phone drawer, as any overlay should.
@@ -142,8 +143,11 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
     }
   }
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const matches = (path: string, href: string) =>
+    href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+  const isActive = (href: string) => matches(pathname, href);
+  const shown = pending && pending.from === pathname ? pending.href : pathname;
+  const looksActive = (href: string) => matches(shown, href);
 
   return (
     <>
@@ -171,13 +175,13 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
       <aside
         id="site-nav"
         inert={phone && !open}
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-line bg-ink ${snap ? "" : "transition-transform duration-200"} md:sticky md:top-0 md:h-dvh md:translate-x-0 md:transition-[width] md:collapsed:w-16 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-line bg-ink transition-transform duration-200 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:transition-[width] md:collapsed:w-16 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex h-14 items-center justify-between gap-2 border-b border-line px-4 md:collapsed:justify-center md:collapsed:px-0">
           <span className="md:collapsed:hidden">
-            <Wordmark onClick={followLink} />
+            <Wordmark onClick={followLink("/")} />
           </span>
           <button
             type="button"
@@ -209,16 +213,17 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
               <ul className="space-y-0.5">
                 {group.items.map((item) => {
                   const active = isActive(item.href);
+                  const lit = looksActive(item.href);
                   const Icon = item.icon;
                   return (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        onClick={followLink}
+                        onClick={followLink(item.href)}
                         aria-current={active ? "page" : undefined}
                         title={item.label}
                         className={`flex items-center gap-3 px-2 py-1.5 text-sm font-medium tracking-tight transition-colors md:collapsed:justify-center md:collapsed:py-2 ${
-                          active
+                          lit
                             ? "bg-ink-raised text-lime"
                             : "text-dim hover:bg-ink-raised hover:text-chalk"
                         }`}
@@ -244,7 +249,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   );
 }
 
-function Wordmark({ onClick }: { onClick?: () => void }) {
+function Wordmark({ onClick }: { onClick?: (event: React.MouseEvent) => void }) {
   return (
     <Link href="/" onClick={onClick} className="group flex items-baseline gap-2">
       <span className="font-display text-xl font-black tracking-[-0.05em] text-chalk group-hover:text-lime transition-colors">

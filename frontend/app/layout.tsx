@@ -3,7 +3,6 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 
 import { Colophon } from "@/components/colophon";
 import { PageTransition } from "@/components/page-transition";
-import { SegmentGlide } from "@/components/segment-glide";
 import { Sidebar } from "@/components/sidebar";
 import { SIDEBAR_KEY } from "@/lib/sidebar-key";
 import { getGameweeks, getManifest } from "@/lib/data";
@@ -60,13 +59,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh antialiased md:flex">
         <Sidebar gameweeks={getGameweeks()} />
-        <SegmentGlide />
-        <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
-          <main className="flex-1">
-            <PageTransition>{children}</PageTransition>
-          </main>
+        {/* The page and its footer fade in together (components/page-transition). */}
+        <PageTransition className="flex min-h-dvh min-w-0 flex-1 flex-col">
+          <main className="flex-1">{children}</main>
           <Colophon generatedAt={manifest.generated_at} />
-        </div>
+        </PageTransition>
       </body>
     </html>
   );

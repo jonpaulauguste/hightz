@@ -109,7 +109,7 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
 
         <div className="flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             {POSITIONS.map((p) => (
               <button
                 key={p}
