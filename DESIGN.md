@@ -204,16 +204,17 @@ Components are plain and typographic.
 - **Do** use hairlines and alignment for structure.
 - **Do** keep lime for things the reader can act on.
 - **Do** let numbers carry the visual weight, in mono with tabular numerals.
-- **Do** keep motion short and functional. Motion confirms state or reveals data. It never decorates. Every animation is one of four jobs, defined under "Motion" in `frontend/app/globals.css`:
-  - **Arrival:** pages cross-fade out of a slight blur (140ms out, 360ms in, sidebar fixed). Table rows rise 6px with a stagger capped at 300ms, on first view only; rows that appear because the reader searched or filtered are there instantly. Ticker cells sweep left to right. Expanded rows unfold with a clip-path.
+- **Do** keep motion short and functional. Motion confirms state or reveals data. It never decorates. One movement at a time. Every animation is one of three jobs, defined under "Motion" in `frontend/app/globals.css`:
+  - **Arrival:** after an in-app navigation the old page is replaced at once and the new one (with its footer) fades up from 30% opacity and 4px below, over 180ms (`components/page-transition.tsx`). The first page load, search-param changes and moves between siblings (player to player) do not animate. Expanded rows unfold with a clip-path.
   - **Tick:** each countdown digit drops in from a blur when its value changes. This is the one authored moment.
-  - **Glide:** a lime block slides between options in any `data-glide` segmented control.
-  - **Reorder:** sorted rows and swapped planner players travel to their new place (`lib/use-flip.ts`).
-- **Do** use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) and make exits faster than entrances. Colour feedback stays around 120ms.
+  - **Reorder:** a player card on the planner pitch travels to its new slot (`lib/use-flip.ts`).
+- **Do** use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)). Colour feedback stays around 120ms. Controls answer on the click: the sidebar highlights the page you chose straight away, and a toggle selects at once.
 - **Do** respect `prefers-reduced-motion`; the global rule collapses durations to near zero.
 - **Do** keep copy witty and reader-facing, and keep source caveats to one small line only where they change how a number reads.
 
 ### Don't:
+- **Don't** use browser View Transitions or cross-fades between pages. Two pages on screen at once, a fade to an empty screen, and a frozen screen while the next page renders all looked broken in testing.
+- **Don't** animate whole-table re-sorts or stagger rows onto a page that is already fading in.
 - **Don't** use shadows, gradients, glass or rounded cards.
 - **Don't** colour anything for decoration, including icons and illustrations.
 - **Don't** put prose inside a bordered card. A card is for discrete items, such as one news item per player.

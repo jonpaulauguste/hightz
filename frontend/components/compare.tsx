@@ -69,7 +69,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
       <div>
         <div className="rule pt-4 flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             {POSITIONS.map((p) => (
               <button
                 key={p}

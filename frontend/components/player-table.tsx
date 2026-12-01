@@ -1,15 +1,13 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { Fragment, useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { PlayerDetail } from "@/components/player-detail";
 import type { Player, Position, TickerCell } from "@/lib/types";
 import { applySeasonTotals } from "@/lib/season";
-import { useArrival } from "@/lib/use-arrival";
 import { useNow } from "@/lib/use-now";
-import { useFlip } from "@/lib/use-flip";
 import { type Packed, unpack } from "@/lib/packed";
 
 const POSITIONS: Position[] = ["GKP", "DEF", "MID", "FWD"];
@@ -142,11 +140,6 @@ export function PlayerTable({
   const [sortKey, setSortKey] = useState<keyof Row>("proj5");
   const [ascending, setAscending] = useState(false);
 
-  // Re-sorting moves the rows that stay to their new places.
-  const body = useRef<HTMLTableSectionElement>(null);
-  useFlip(body, `${String(sortKey)}|${ascending}`);
-  const arriving = useArrival("players");
-
   // How many rows to draw, remembered per filter-and-sort combination: change
   // either and the table starts again from the top of the new order.
   const view = `${query}|${position}|${team}|${String(sortKey)}|${ascending}`;
@@ -201,7 +194,7 @@ export function PlayerTable({
 
         <div className="flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             <Toggle active={position === "ALL"} onClick={() => setPosition("ALL")}>
               All
             </Toggle>
@@ -285,14 +278,12 @@ export function PlayerTable({
               ))}
             </tr>
           </thead>
-          <tbody ref={body}>
-            {visible.slice(0, limit).map((player, index) => (
+          <tbody>
+            {visible.slice(0, limit).map((player) => (
               <Fragment key={player.id}>
               <tr
-                data-flip={player.id}
-                style={{ "--i": index } as React.CSSProperties}
                 onClick={() => setExpanded(expanded === player.id ? null : player.id)}
-                className={`${arriving ? "hz-arrive" : ""} group cursor-pointer transition-colors ${
+                className={`group cursor-pointer transition-colors ${
                   expanded === player.id ? "bg-ink-raised" : "hover:bg-ink-raised"
                 }`}
               >

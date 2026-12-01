@@ -64,7 +64,7 @@ export function LuckBoard({ luck }: { luck: Luck }) {
       <div className="rule mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
         <div className="flex items-center gap-3">
           <span className="kicker">Over</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             <Toggle pressed={windowKey === "season"} onClick={() => setWindowKey("season")}>
               Season
             </Toggle>
@@ -88,7 +88,7 @@ export function LuckBoard({ luck }: { luck: Luck }) {
 
         <div className="flex items-center gap-3">
           <span className="kicker">Position</span>
-          <div className="flex" data-glide>
+          <div className="flex">
             {POSITIONS.map((option) => (
               <Toggle key={option} pressed={position === option} onClick={() => setPosition(option)}>
                 {option === "ALL" ? "All" : option}
