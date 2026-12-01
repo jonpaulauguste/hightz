@@ -6,4 +6,7 @@
  * client *reference* rather than the value — the layout's pre-paint script
  * came out reading localStorage.getItem(undefined).
  */
-export const SIDEBAR_KEY = "hightz.sidebar";
+// v2: the default changed from an open sidebar to the hover rail. A new key
+// starts everyone on the new default instead of keeping a choice made under
+// the old one.
+export const SIDEBAR_KEY = "hightz.sidebar.v2";

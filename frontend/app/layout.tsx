@@ -34,14 +34,16 @@ export const viewport: Viewport = {
 };
 
 /**
- * Applies the reader's collapsed-sidebar preference before first paint.
+ * Applies the reader's sidebar preference before first paint.
  *
- * Runs inline in <head>, ahead of any rendering, so a collapsed sidebar is
- * collapsed from the first frame instead of springing open and snapping shut.
+ * The desktop sidebar is an icon rail that opens on hover unless the reader
+ * has pinned it open. Runs inline in <head>, ahead of any rendering, so the
+ * rail is a rail from the first frame instead of springing open and snapping
+ * shut.
  * A constant string: nothing from a request, a URL or storage is ever written
  * into it, so it is not an injection point (see docs/security.md).
  */
-const SIDEBAR_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(SIDEBAR_KEY)})==="collapsed")document.documentElement.dataset.sidebar="collapsed"}catch(e){}`;
+const SIDEBAR_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(SIDEBAR_KEY)})!=="open")document.documentElement.dataset.sidebar="collapsed"}catch(e){document.documentElement.dataset.sidebar="collapsed"}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const manifest = getManifest();

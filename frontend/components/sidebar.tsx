@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { SIDEBAR_KEY } from "@/lib/sidebar-key";
 
@@ -33,11 +33,12 @@ import { CountdownChip, type Deadline } from "./countdown";
 /**
  * The site's navigation: a sidebar on desktop, a drawer on a phone.
  *
- * On a desktop it can be collapsed to an icon rail for more table width. That
- * state lives on <html> as `data-sidebar`, set before first paint by the
- * script in app/layout.tsx and read by the `collapsed:` variant in
- * globals.css — so a reader who prefers the rail never sees the sidebar spring
- * open and snap shut on each visit, and no React state has to agree with it.
+ * On a desktop it is an icon rail by default that opens over the page on
+ * hover, like the Claude app's; the button at its top pins it open (and back).
+ * The pinned/rail state lives on <html> as `data-sidebar`, set before first
+ * paint by the script in app/layout.tsx and read by the `collapsed:` and
+ * `railed:` variants in globals.css, so the rail never springs open and snaps
+ * shut on each visit, and no React state has to agree with it.
  */
 
 interface NavItem {
@@ -117,6 +118,23 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   const collapsed = useSyncExternalStore(subscribeToSidebar, isCollapsed, () => false);
   const phone = useSyncExternalStore(subscribeToPhone, isPhone, () => false);
 
+  // Desktop rail: hovering it opens the full sidebar over the page ("peek"),
+  // leaving closes it. Short delays on both sides, so a pointer passing on its
+  // way somewhere else doesn't flash it open, and a wobble past the edge
+  // doesn't snap it shut. Mouse only: a tap on a tablet is a click on the
+  // icon, not a hover. Keyboard focus opens it too, so tabbing through the
+  // rail shows the labels; Escape closes it.
+  const [peek, setPeek] = useState(false);
+  const peekTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hovering = useRef(false);
+  const canPeek = collapsed && !phone;
+  const peeking = peek && canPeek;
+  const schedulePeek = (next: boolean, delay: number) => {
+    clearTimeout(peekTimer.current);
+    peekTimer.current = setTimeout(() => setPeek(next), delay);
+  };
+  useEffect(() => () => clearTimeout(peekTimer.current), []);
+
   const openDrawer = () => setOpen(true);
   const followLink = (href: string) => (event: React.MouseEvent) => {
     setOpen(false);
@@ -135,6 +153,8 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
 
   function toggleCollapsed() {
     const next = !collapsed;
+    clearTimeout(peekTimer.current);
+    setPeek(false);
     document.documentElement.dataset.sidebar = next ? "collapsed" : "open";
     try {
       window.localStorage.setItem(SIDEBAR_KEY, next ? "collapsed" : "open");
@@ -175,40 +195,80 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
       <aside
         id="site-nav"
         inert={phone && !open}
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-line bg-ink transition-transform duration-200 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:transition-[width] md:collapsed:w-16 ${
+        data-peek={peeking || undefined}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "mouse") return;
+          hovering.current = true;
+          if (canPeek) schedulePeek(true, 120);
+        }}
+        // A pointer already resting on the rail when the page loads never
+        // "enters" it, so the first movement inside counts as the entry.
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse" || hovering.current) return;
+          hovering.current = true;
+          if (canPeek) schedulePeek(true, 120);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "mouse") return;
+          hovering.current = false;
+          schedulePeek(false, 220);
+        }}
+        onFocus={() => {
+          if (!canPeek) return;
+          clearTimeout(peekTimer.current);
+          setPeek(true);
+        }}
+        onBlur={(event) => {
+          if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+          if (!hovering.current) schedulePeek(false, 0);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && peeking) {
+            setPeek(false);
+            (document.activeElement as HTMLElement | null)?.blur();
+          }
+        }}
+        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-ink transition-transform duration-200 md:h-dvh md:translate-x-0 md:transition-[width] md:duration-200 md:ease-out md:collapsed:w-[57px] ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-14 items-center justify-between gap-2 border-b border-line px-4 md:collapsed:justify-center md:collapsed:px-0">
+        {/* The pin button sits at the top left in every state, centred over
+            the rail's icons, so it is where the pointer already is when the
+            sidebar opens under it; the wordmark appears beside it. */}
+        <div className="flex h-14 items-center gap-2.5 border-b border-line px-4 md:pl-[13px] md:pr-3">
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            aria-label={collapsed ? "Keep sidebar open" : "Collapse sidebar"}
+            aria-pressed={!collapsed}
+            title={collapsed ? "Keep sidebar open" : "Collapse sidebar to icons"}
+            className="hidden md:block shrink-0 p-1.5 text-faint hover:text-chalk"
+          >
+            <PanelLeftClose size={18} aria-hidden className="md:railed:hidden" />
+            <PanelLeftOpen size={18} aria-hidden className="hidden md:railed:block" />
+          </button>
           <span className="md:collapsed:hidden">
             <Wordmark onClick={followLink("/")} />
           </span>
           <button
             type="button"
-            onClick={toggleCollapsed}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-expanded={!collapsed}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden md:block p-1.5 text-faint hover:text-chalk"
-          >
-            <PanelLeftClose size={18} aria-hidden className="md:collapsed:hidden" />
-            <PanelLeftOpen size={18} aria-hidden className="hidden md:collapsed:block" />
-          </button>
-          <button
-            type="button"
             onClick={() => setOpen(false)}
             aria-label="Close navigation"
-            className="md:hidden -mr-2 p-2 text-dim hover:text-chalk"
+            className="md:hidden ml-auto -mr-2 p-2 text-dim hover:text-chalk"
           >
             <X size={20} aria-hidden />
           </button>
         </div>
 
-        <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4 md:collapsed:px-2">
+        {/* Rail and open sidebar share one layout: same padding, group titles
+            keep their height (invisible in the rail), and the rail is exactly
+            wide enough to centre the icons. So opening it only reveals the
+            labels; no icon moves. */}
+        <nav aria-label="Main" className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4">
           {GROUPS.map((group, index) => (
             <div key={group.title ?? index} className={index > 0 ? "mt-6" : undefined}>
               {group.title && (
-                <div className="kicker mb-2 px-2 md:collapsed:sr-only">{group.title}</div>
+                <div className="kicker mb-2 px-2 md:collapsed:invisible">{group.title}</div>
               )}
               <ul className="space-y-0.5">
                 {group.items.map((item) => {
@@ -222,7 +282,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
                         onClick={followLink(item.href)}
                         aria-current={active ? "page" : undefined}
                         title={item.label}
-                        className={`flex items-center gap-3 px-2 py-1.5 text-sm font-medium tracking-tight transition-colors md:collapsed:justify-center md:collapsed:py-2 ${
+                        className={`flex min-h-8 items-center gap-3 px-2 py-1.5 text-sm font-medium tracking-tight transition-colors ${
                           lit
                             ? "bg-ink-raised text-lime"
                             : "text-dim hover:bg-ink-raised hover:text-chalk"
@@ -245,6 +305,11 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
           </div>
         )}
       </aside>
+
+      {/* Holds the sidebar's place in the layout: the rail's width when it is
+          a rail, even while it peeks open over the page, so the content never
+          reflows on hover. Only pinning it open changes this width. */}
+      <div aria-hidden className="hidden md:block w-60 shrink-0 transition-[width] duration-200 ease-out md:railed:w-[57px]" />
     </>
   );
 }
