@@ -20,8 +20,15 @@
 
 /* The desktop sidebar collapsed to an icon rail. The attribute is set on
    <html> before first paint (app/layout.tsx), so styles keyed on it apply from
-   the first frame. Used as md:collapsed:* in components/sidebar.tsx. */
-@custom-variant collapsed (:where([data-sidebar="collapsed"]) &);
+   the first frame. Used in components/sidebar.tsx:
+
+   - collapsed: the rail as drawn. Hovering it opens the full sidebar over the
+     page ("peek", marked by data-peek on the sidebar), and while it peeks
+     these styles switch off, so labels and the wordmark show.
+   - railed: the rail's footprint in the layout, which ignores peeking, so the
+     page underneath never reflows when the sidebar opens over it. */
+@custom-variant collapsed (:where([data-sidebar="collapsed"]) &:where(:not([data-peek], [data-peek] *)));
+@custom-variant railed (:where([data-sidebar="collapsed"]) &);
 
 @theme {
   /* Surfaces. Near-black with a cold cast, so the lime reads as light. */

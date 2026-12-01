@@ -152,7 +152,7 @@ A restrained dark palette with a single light source. Chromatic colour is spent 
 
 ## Layout
 
-A persistent left sidebar (15rem, collapsible to a 4rem icon rail, remembered per reader and applied before first paint) beside a scrolling content column. Below md the sidebar becomes a slide-in drawer under a 3.5rem sticky top bar. Page content opens with the standard header block, then the data.
+A left sidebar beside a scrolling content column. On desktop it is a 57px icon rail by default that opens to 15rem over the page on hover (after 120ms; it closes 220ms after the pointer leaves) and on keyboard focus, like the Claude app's. The page underneath never reflows, and no icon moves as it opens. The button at its top left pins it open; that choice is remembered per reader and applied before first paint. Below md the sidebar becomes a slide-in drawer under a 3.5rem sticky top bar. Page content opens with the standard header block, then the data.
 
 Wide tables and the fixture ticker scroll inside their own container with a frozen first column. The page itself never scrolls sideways. Scrollbars are styled and visible, so more to the right is obvious.
 
@@ -187,7 +187,7 @@ Components are plain and typographic.
 - **Focus:** the border turns lime and the default outline is replaced.
 
 ### Navigation
-- 17px line icons at 1.75 stroke beside medium-weight labels. Items are Dim and lift to Chalk on a Raised Ink fill on hover. The active item is Lime on Raised Ink and carries `aria-current="page"`. Groups are headed by kickers. Collapsed rail hides labels to screen readers only.
+- 17px line icons at 1.75 stroke beside medium-weight labels; every row is the same height whether the label shows or not. Items are Dim and lift to Chalk on a Raised Ink fill on hover. The active item is Lime on Raised Ink and carries `aria-current="page"`. Groups are headed by kickers (kept invisible in the rail so rows do not shift). In the rail, labels stay available to screen readers.
 
 ### Page header and note
 - Kicker, display headline, Dim standfirst. The caveat note sits under it with a 2px lime left rule, a bold Chalk lead-in, and Dim body text.
