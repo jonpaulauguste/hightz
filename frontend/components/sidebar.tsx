@@ -199,19 +199,19 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
         onPointerEnter={(event) => {
           if (event.pointerType !== "mouse") return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, 80);
+          if (canPeek) schedulePeek(true, 120);
         }}
         // A pointer already resting on the rail when the page loads never
         // "enters" it, so the first movement inside counts as the entry.
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse" || hovering.current) return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, 80);
+          if (canPeek) schedulePeek(true, 120);
         }}
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;
           hovering.current = false;
-          schedulePeek(false, 180);
+          schedulePeek(false, 220);
         }}
         onFocus={() => {
           if (!canPeek) return;
