@@ -119,7 +119,7 @@ export function Leaders({ players: packed }: { players: Packed<Player> }) {
     <section>
       <div className="rule flex flex-wrap items-center gap-3 py-4">
         <span className="kicker">Position</span>
-        <div className="flex" data-glide>
+        <div className="flex">
           {POSITIONS.map((option) => (
             <button
               key={option}
