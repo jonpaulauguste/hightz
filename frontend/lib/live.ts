@@ -73,8 +73,13 @@ export interface Pick {
 }
 
 export interface EntryScore {
-  /** Live gameweek points, after the transfer hit. */
+  /** Live gameweek points, after the transfer hit. Used for totals and ranks. */
   points: number;
+  /**
+   * Live gameweek points before the transfer hit: the number FPL itself
+   * headlines, with the hit shown beside it. What a manager compares us with.
+   */
+  gross: number;
   /** How much of that is still an estimate rather than a published figure. */
   provisionalBonus: number;
   benchPoints: number;
@@ -170,6 +175,7 @@ export function scorePicks(
 
   return {
     points: points - transferCost,
+    gross: points,
     provisionalBonus,
     benchPoints,
     transferCost,
