@@ -12,6 +12,8 @@ import { join } from "node:path";
 export const TEAM_ID = "1234567";
 export const TEAM_NAME = "Test Eleven FC";
 export const LEAGUE_NAME = "The Test League";
+export const H2H_NAME = "The Test Cup";
+export const RIVAL_NAME = "Rival Rovers";
 
 const fixtures = [
   { id: 1, teamH: 1, teamA: 2, started: true, finished: true, minutes: 90, scoreH: 2, scoreA: 1 },
@@ -48,7 +50,10 @@ export const entry = {
     current_event: 10,
     last_deadline_value: 1012,
     last_deadline_bank: 5,
-    leagues: { classic: [{ id: 314, name: LEAGUE_NAME, league_type: "x", entry_rank: 2, entry_last_rank: 3 }] },
+    leagues: {
+      classic: [{ id: 314, name: LEAGUE_NAME, league_type: "x", entry_rank: 2, entry_last_rank: 3 }],
+      h2h: [{ id: 271, name: H2H_NAME, league_type: "x", entry_rank: 1, entry_last_rank: 1 }],
+    },
   },
   history: {
     current: [{ event: 10, points: 61, overall_rank: 123456, event_transfers: 1, points_on_bench: 4, bank: 5 }],
@@ -84,6 +89,61 @@ export const leagueLive = {
       liveTotal: 640,
       livePosition: 1,
       movement: 1,
+    },
+  ],
+  // More than fifty managers, so the table offers the next page.
+  truncated: true,
+  unscored: 0,
+};
+
+export const h2hLive = {
+  league: { id: 271, name: H2H_NAME },
+  gameweek: 10,
+  updatedAt: "2026-11-19T12:00:00Z",
+  fixtures,
+  matches: [
+    {
+      id: 1,
+      home: { entry: Number(TEAM_ID), entryName: TEAM_NAME, playerName: "Test Manager", points: 0, score, live: 61 },
+      away: { entry: 99, entryName: RIVAL_NAME, playerName: "Rival Manager", points: 0, score: { ...score, points: 48 }, live: 48 },
+      counted: false,
+      leader: Number(TEAM_ID),
+    },
+  ],
+  standings: [
+    {
+      entry: Number(TEAM_ID),
+      entryName: TEAM_NAME,
+      playerName: "Test Manager",
+      rank: 2,
+      lastRank: 2,
+      total: 18,
+      won: 6,
+      drawn: 0,
+      lost: 3,
+      pointsFor: 579,
+      liveTotal: 21,
+      livePointsFor: 640,
+      livePosition: 1,
+      movement: 1,
+      pending: "W",
+    },
+    {
+      entry: 99,
+      entryName: RIVAL_NAME,
+      playerName: "Rival Manager",
+      rank: 1,
+      lastRank: 1,
+      total: 19,
+      won: 6,
+      drawn: 1,
+      lost: 2,
+      pointsFor: 600,
+      liveTotal: 19,
+      livePointsFor: 648,
+      livePosition: 2,
+      movement: -1,
+      pending: "L",
     },
   ],
   truncated: false,

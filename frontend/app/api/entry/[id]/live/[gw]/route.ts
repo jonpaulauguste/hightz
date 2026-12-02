@@ -9,7 +9,7 @@ import {
   rateLimit,
   upstreamFailure,
 } from "@/lib/fpl-proxy";
-import { livePoints, playerStat, playerState, scorePicks } from "@/lib/live";
+import { autoSubs, livePoints, playerStat, playerState, scorePicks } from "@/lib/live";
 import { buildSnapshot } from "@/lib/live-snapshot";
 
 /**
@@ -67,13 +67,16 @@ export async function GET(
 
     const picks = body.picks ?? [];
     const transferCost = body.entry_history?.event_transfers_cost ?? 0;
+    const chip = body.active_chip ?? null;
+    // The eleven as it will finish: certain auto-subs made, the armband moved.
+    const fielded = new Map(autoSubs(picks, snapshot, chip).picks.map((pick) => [pick.element, pick]));
 
     return jsonSuccess(
       {
         gameweek,
         updatedAt: snapshot.updatedAt,
-        chip: body.active_chip ?? null,
-        score: scorePicks(picks, snapshot, transferCost),
+        chip,
+        score: scorePicks(picks, snapshot, transferCost, chip),
         fixtures: snapshot.fixtures,
         players: picks.map((pick) => {
           const stat = playerStat(snapshot, pick.element);
@@ -81,7 +84,7 @@ export async function GET(
           return {
             element: pick.element,
             position: pick.position,
-            multiplier: pick.multiplier,
+            multiplier: fielded.get(pick.element)?.multiplier ?? pick.multiplier,
             isCaptain: pick.is_captain,
             isViceCaptain: pick.is_vice_captain,
             minutes: stat.minutes,

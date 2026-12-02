@@ -81,8 +81,11 @@ export function LiveScore({ players: packed, gameweeks }: { players: Packed<Live
   const result = { data: poll.data };
   const anyLive = poll.live;
   const { score, players: rows, chip } = result.data;
-  const starters = rows.filter((row) => row.multiplier > 0);
-  const bench = rows.filter((row) => row.multiplier === 0);
+  // With Bench Boost everyone scores, so the bench is where the manager put
+  // it; otherwise it is whoever will not count, after any auto-subs.
+  const starters = rows.filter((row) => (chip === "bboost" ? row.position <= 11 : row.multiplier > 0));
+  const bench = rows.filter((row) => !starters.includes(row));
+  const subs = score.autoSubs ?? [];
 
   return (
     <section className="mt-12">
@@ -120,6 +123,16 @@ export function LiveScore({ players: packed, gameweeks }: { players: Packed<Live
           />
         </div>
       </div>
+
+      {subs.length > 0 && (
+        <p className="mt-6 text-sm text-dim">
+          <span className="text-chalk font-semibold">Provisional auto-subs:</span>{" "}
+          {subs
+            .map((sub) => `${byId.get(sub.in)?.web_name ?? `#${sub.in}`} for ${byId.get(sub.out)?.web_name ?? `#${sub.out}`}`)
+            .join(", ")}
+          . Their matches are over, so FPL will make these when the gameweek is final.
+        </p>
+      )}
 
       <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-2">
         <PickList title="Starting eleven" rows={starters} byId={byId} />
