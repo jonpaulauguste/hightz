@@ -6,7 +6,7 @@ import { PlayerLink } from "@/components/player-link";
 
 import { longDate, time, ukZoneLabel } from "@/lib/format";
 import { gameweeksPlayed, getPriceWatch } from "@/lib/data";
-import type { Mover } from "@/lib/types";
+import type { ForecastSide, Mover, PriceForecast } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: PAGES.price.title,
@@ -31,13 +31,17 @@ export default function PricePage() {
     .slice(0, 20);
 
   const hasMovement = risers.length > 0 || fallers.length > 0;
+  const forecast = watch.forecast && "rise" in watch.forecast ? (watch.forecast as PriceForecast) : null;
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       <PageHeader copy={PAGES.price} />
 
 
-      <div className="mt-10 rule pt-4 flex flex-wrap gap-x-10 gap-y-3">
+      {forecast && <Forecast forecast={forecast} />}
+
+      <h2 className="mt-14 font-display text-2xl font-black tracking-[-0.02em]">The last 24 hours</h2>
+      <div className="mt-4 rule pt-4 flex flex-wrap gap-x-10 gap-y-3">
         <Meta label="Samples" value={String(watch.snapshots)} />
         <Meta label="Window" value={`${watch.window_hours}h`} />
         {watch.window_to && (
@@ -64,6 +68,83 @@ export default function PricePage() {
       )}
 
       <PageMethod note={PAGES.price.note} />
+    </div>
+  );
+}
+
+/**
+ * Tonight's likeliest risers and fallers, with the record that says how far to
+ * trust the list. Chances are the measured hit rate of each probability band
+ * rather than the model's own probability, which runs high (Experiment 10).
+ */
+function Forecast({ forecast }: { forecast: PriceForecast }) {
+  return (
+    <section className="mt-10" aria-labelledby="forecast">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="forecast" className="font-display text-2xl font-black tracking-[-0.02em]">
+          Tonight
+        </h2>
+        <p className="font-mono text-xs text-faint">
+          As of {time(forecast.as_of)} {ukZoneLabel(forecast.as_of)} · changes land around 01:30 UK
+        </p>
+      </div>
+      <div className="mt-4 grid lg:grid-cols-2 gap-x-12 gap-y-10">
+        <ForecastList title="Likely to rise" side={forecast.rise} nights={forecast.nights_tested} top={forecast.top} up />
+        <ForecastList title="Likely to fall" side={forecast.fall} nights={forecast.nights_tested} top={forecast.top} />
+      </div>
+    </section>
+  );
+}
+
+function chance(observed: number | null): string {
+  if (observed === null) return "—";
+  const inN = Math.round(1 / Math.max(observed, 0.01));
+  return inN <= 1 ? "Very likely" : `About 1 in ${inN}`;
+}
+
+function ForecastList({
+  title,
+  side,
+  nights,
+  top,
+  up = false,
+}: {
+  title: string;
+  side: ForecastSide;
+  nights: number;
+  top: number;
+  up?: boolean;
+}) {
+  const accent = up ? "text-rise" : "text-flare";
+  const share = side.moves > 0 ? Math.round((100 * side.caught) / side.moves) : 0;
+  const pressure = side.moves > 0 ? Math.round((100 * side.caught_by_pressure) / side.moves) : 0;
+
+  return (
+    <div>
+      <h3 className="kicker">{title}</h3>
+      {side.players.length === 0 ? (
+        <p className="mt-3 text-sm text-dim">Nobody is close tonight.</p>
+      ) : (
+        <ul className="mt-3">
+          {side.players.map((p) => (
+            <li key={p.id} className="flex items-baseline justify-between gap-3 py-2 border-b border-line">
+              <span className="min-w-0">
+                <PlayerLink id={p.id} className="font-display font-semibold text-sm tracking-tight">
+                  {p.web_name}
+                </PlayerLink>
+                <span className="ml-2 font-mono text-[0.625rem] text-faint">
+                  {p.team} · {p.position} · £{p.price.toFixed(1)}
+                </span>
+              </span>
+              <span className={`shrink-0 font-mono text-sm tabular-nums ${accent}`}>{chance(p.observed)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 text-xs text-faint leading-relaxed">
+        Over the last {nights} nights, a list of {top} like this named {side.caught} of the {side.moves}{" "}
+        {up ? "rises" : "falls"} ({share}%). Ranking by transfers alone named {side.caught_by_pressure} ({pressure}%).
+      </p>
     </div>
   );
 }
