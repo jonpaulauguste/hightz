@@ -144,7 +144,7 @@ function Toggle({
       aria-pressed={pressed}
       disabled={disabled}
       title={title}
-      className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors disabled:cursor-not-allowed disabled:text-faint disabled:hover:text-faint ${
+      className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors disabled:cursor-not-allowed disabled:text-faint disabled:hover:text-faint ${
         pressed ? "bg-lime text-ink border-lime" : "border-line-bright text-dim hover:text-chalk"
       }`}
     >
@@ -509,7 +509,7 @@ function Method({ luck, view }: { luck: Luck; view: LuckWindow }) {
         </div>
       </div>
 
-      <div className="mt-12 border border-line bg-ink-raised p-4 sm:p-6">
+      <div className="mt-12 rounded-lg border border-line bg-ink-raised p-4 sm:p-6">
         <LuckChart deciles={luck.evidence.deciles} title={LUCK.chart.title} />
         <p className="mt-4 text-xs text-faint max-w-2xl">{LUCK.chart.caption}</p>
       </div>

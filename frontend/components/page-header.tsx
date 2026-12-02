@@ -40,7 +40,7 @@ export function PageHeader({
           {/* Newlines in the copy are deliberate breaks in the big type. */}
           {copy.headline.split("\n").map((line, index) => (
             <span key={index} className="block">
-              {line}
+              {emphasise(line)}
             </span>
           ))}
         </h1>
@@ -50,6 +50,19 @@ export function PageHeader({
       {copy.note && showNote && <PageNote note={copy.note} />}
     </>
   );
+}
+
+/** `*word*` in a headline is set in italics; everything else is plain text. */
+function emphasise(line: string): React.ReactNode[] {
+  return line
+    .split(/(\*[^*]+\*)/)
+    .map((part, index) =>
+      part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
+        <em key={index} className="pr-[0.12em]">{part.slice(1, -1)}</em>
+      ) : (
+        part
+      ),
+    );
 }
 
 /** The caveat with the lime rule down its left. */

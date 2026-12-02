@@ -33,7 +33,7 @@ export function DeadlineBrief({
 
   return (
     <section aria-label="Before the deadline" className="mx-auto max-w-[1600px] px-4 sm:px-6 pb-10">
-      <div className="grid gap-px bg-line border border-line sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-lg bg-line border border-line sm:grid-cols-2 xl:grid-cols-4">
         <Tile title="Captain" href="/captain" label="All options">
           {armband ? (
             <div className="mt-3">

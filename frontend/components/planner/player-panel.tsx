@@ -103,7 +103,7 @@ export function PlayerPanel(props: PanelProps) {
   }, [props.players, props.index, props.horizonLength, activePosition, team, maxPrice, query, sort]);
 
   return (
-    <section className="border border-line bg-ink-raised">
+    <section className="overflow-hidden rounded-lg border border-line bg-ink-raised">
       <div className="flex border-b border-line">
         {(["players", "suggestions"] as const).map((key) => (
           <button
@@ -142,7 +142,7 @@ export function PlayerPanel(props: PanelProps) {
                   disabled={locked !== null && option !== locked}
                   onClick={() => setPosition(option)}
                   aria-pressed={activePosition === option}
-                  className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors disabled:opacity-30 ${
+                  className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors disabled:opacity-30 ${
                     activePosition === option
                       ? "bg-lime text-ink border-lime"
                       : "border-line-bright text-dim hover:text-chalk"
@@ -302,7 +302,7 @@ function Suggestions({ suggestions, byId, onApply }: PanelProps) {
           if (!out || !incoming) return null;
           const hit = s.net !== s.gain;
           return (
-            <li key={`${s.out}-${s.in}`} className="flex items-center gap-3 border border-line bg-ink px-3 py-2.5">
+            <li key={`${s.out}-${s.in}`} className="flex items-center gap-3 rounded-md border border-line bg-ink px-3 py-2.5">
               <div className="min-w-0 flex-1 text-sm">
                 <span className="text-dim line-through decoration-flare/70">{out.web_name}</span>
                 <span className="mx-1.5 text-faint" aria-hidden>
