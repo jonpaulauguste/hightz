@@ -10,7 +10,7 @@
  *
  * - `headline` — a newline is a deliberate line break in the big type. Two
  *   short lines read better than one long one at that size; three is usually
- *   too many.
+ *   too many. Wrap a word in *asterisks* to set it in italics.
  * - `standfirst` — the line under the headline. One sentence, about twenty
  *   words at most: the data should start on the first screen of a phone.
  * - `note` — a caveat. Shown under the header only while a page says it is
@@ -141,7 +141,7 @@ export const PAGES = {
     description:
       "Predicted lineups for every fixture in the next gameweek, with the odds, each side's form in expected goals, team news and the best FPL picks from the match.",
     kicker: "Lineups",
-    headline: "Who starts.",
+    headline: "Who *should* start.",
     // {gameweek}
     standfirst: "Predicted elevens, odds and form for every Gameweek {gameweek} fixture.",
     note: {
@@ -171,8 +171,8 @@ export const PAGES = {
     description:
       "Connect your Fantasy Premier League team by ID: your gameweek live, your mini-leagues scored live, and your season so far.",
     kicker: "My team",
-    headline: "Your team,\nlive.",
-    standfirst: "Your gameweek and mini-leagues, scored live. Just a team ID: no sign-up, nothing stored on a server.",
+    headline: "Your team.",
+    standfirst: "Your gameweek and mini-leagues, scored live. Just a team ID: no sign-up.",
   },
 
   fixtures: {
@@ -226,7 +226,7 @@ export const PAGES = {
       "Plot any two Fantasy Premier League metrics against each other to find players who are good at both.",
     kicker: "Explore",
     headline: "Find the\ncorner.",
-    standfirst: "Any two metrics on one chart. The player worth buying is usually top right.",
+    standfirst: "Any two metrics on one chart. The player worth buying is usually in the Barry zone.",
     note: {
       lead: "Looking for shots or big chances?",
       body: "Nobody gives those away for free. Threat is the closest stand-in — it is built from shot volume and where the shots came from — and Creativity does the same job for chances created.",

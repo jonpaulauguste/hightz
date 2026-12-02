@@ -244,7 +244,7 @@ function PairCard({
   const [first, ...rest] = summary(pair, measure, [pair.a, pair.b]);
 
   return (
-    <article className="rounded-md border border-line bg-ink-raised p-4">
+    <article className="rounded-lg border border-line bg-ink-raised p-4">
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-lg font-bold tracking-tight">
           {sides.map((side, i) => (

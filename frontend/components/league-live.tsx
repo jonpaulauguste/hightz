@@ -175,7 +175,7 @@ function LeaguePicker({
                 type="button"
                 onClick={() => onSelect(String(league.id))}
                 aria-pressed={selected === String(league.id)}
-                className={`font-display text-sm px-3 py-1.5 border -ml-px first:ml-0 transition-colors ${
+                className={`font-display text-sm px-3 py-1.5 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                   selected === String(league.id)
                     ? "bg-lime text-ink border-lime font-semibold"
                     : "border-line-bright text-dim hover:text-chalk"

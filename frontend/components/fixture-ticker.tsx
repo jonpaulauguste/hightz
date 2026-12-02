@@ -220,7 +220,7 @@ function Toggle({
         active
           ? "bg-lime text-ink border-lime"
           : "border-line-bright text-dim hover:text-chalk hover:border-faint"
-      } -ml-px first:ml-0`}
+      } -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md`}
     >
       {children}
     </button>

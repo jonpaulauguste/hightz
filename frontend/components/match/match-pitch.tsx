@@ -19,7 +19,7 @@ export function MatchPitch({ home, away }: { home: LineupSide; away: LineupSide 
         <SideLabel side={home} />
         <SideLabel side={away} alignRight />
       </div>
-      <div className="match-pitch rounded-sm">
+      <div className="match-pitch rounded-lg">
         <div className="relative flex flex-col md:flex-row">
           <Half side={home} mirrored={false} />
           <Half side={away} mirrored />

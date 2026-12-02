@@ -58,7 +58,7 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
                 type="button"
                 onClick={() => setPosition(option)}
                 aria-pressed={position === option}
-                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                   position === option
                     ? "bg-lime text-ink border-lime"
                     : "border-line-bright text-dim hover:text-chalk"
