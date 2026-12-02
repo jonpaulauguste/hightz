@@ -8,6 +8,7 @@
  * the squad always comes from the most recent confirmed one.
  */
 
+import { loadEntry } from "./entry-cache";
 import { freeTransfersFromHistory, type ChipName, CHIP_NAMES, type HistoryWeek, type Plan } from "./plan";
 import { emptySquad, ensureLegalXI, SQUAD_SHAPE, STARTING_XI, type Squad } from "./squad";
 import type { Player, Position } from "./types";
@@ -61,7 +62,7 @@ export function confirmedGameweek(history: EntryResponse["history"]): number | n
 
 /** Chips played so far, restricted to the four the planner knows about. */
 export function playedChips(history: EntryResponse["history"]): Plan["usedChips"] {
-  return history.chips
+  return (history.chips ?? [])
     .filter((chip): chip is { name: ChipName; event: number } =>
       (CHIP_NAMES as string[]).includes(chip.name),
     )
@@ -91,7 +92,10 @@ async function getJson<T>(url: string): Promise<T> {
  * before it.
  */
 export async function importTeam(teamId: string, byId: Map<number, Player>): Promise<ImportedTeam> {
-  const { entry, history } = await getJson<EntryResponse>(`/api/entry/${teamId}`);
+  // Shared with every other component asking for this team on the page.
+  const loaded = await loadEntry(teamId);
+  if (!loaded.ok) throw new Error(loaded.message);
+  const { entry, history } = loaded.body as EntryResponse;
   const gameweek = confirmedGameweek(history);
   if (gameweek === null) throw new Error("That team has not played a gameweek yet.");
 
@@ -108,10 +112,44 @@ export async function importTeam(teamId: string, byId: Map<number, Player>): Pro
     plan: {
       base: squadFromPicks(picks.picks, byId),
       bank: Math.round(picks.entry_history.bank) / 10,
-      freeTransfers: freeTransfersFromHistory(history.current, history.chips),
+      freeTransfers: freeTransfersFromHistory(history.current, history.chips ?? []),
       usedChips: playedChips(history),
       weeks: {},
       ...(entry.summary_overall_rank ? { rank: entry.summary_overall_rank } : {}),
+      source: { teamId, gameweek },
     },
   };
+}
+
+/**
+ * How a stored plan relates to the team saved on the site.
+ *
+ * - `empty`: nothing planned; load the team.
+ * - `current`: loaded from this team at its latest confirmed gameweek.
+ * - `behind`: loaded from this team, but a newer gameweek has been confirmed
+ *   since, so the base squad, bank and free transfers are out of date.
+ * - `other`: built by hand, or loaded from a different team. Left alone.
+ */
+export type PlanStatus = "empty" | "current" | "behind" | "other";
+
+export function planStatus(plan: Plan, teamId: string, confirmed: number): PlanStatus {
+  const filled = Object.values(plan.base.picks).flat().some((id) => id !== undefined);
+  if (!filled && Object.keys(plan.weeks).length === 0) return "empty";
+  if (!plan.source || plan.source.teamId !== teamId) return "other";
+  return plan.source.gameweek < confirmed ? "behind" : "current";
+}
+
+/**
+ * Bring a plan up to date with a freshly imported team.
+ *
+ * The squad, bank, free transfers and chips come from FPL, because those
+ * are now facts. What the reader planned for gameweeks that have not been
+ * played is kept; anything planned for a gameweek that has passed is dropped,
+ * since FPL now says what actually happened.
+ */
+export function refreshPlan(stored: Plan, imported: Plan, firstOpen: number): Plan {
+  const weeks = Object.fromEntries(
+    Object.entries(stored.weeks).filter(([gameweek]) => Number(gameweek) >= firstOpen),
+  );
+  return { ...imported, weeks };
 }

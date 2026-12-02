@@ -1,0 +1,50 @@
+import { expect, test } from "./fixtures";
+import { TEAM_ID, TEAM_NAME } from "./mocks";
+
+/**
+ * Acting on your own team: the best transfers on My team, and a planner that
+ * opens on your squad. The squad is e2e/mocks.ts's cheap fifteen, so there is
+ * always an upgrade to suggest.
+ */
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript((id) => window.localStorage.setItem("hightz.teamId", JSON.stringify(id)), TEAM_ID);
+});
+
+test("My team suggests transfers and adds one to the plan", async ({ page }) => {
+  await page.goto("/team");
+  const section = page.locator("section", { has: page.getByRole("heading", { name: /^Best transfers for Gameweek/ }) });
+  await expect(section).toBeVisible();
+  await expect(section.getByRole("listitem")).toHaveCount(3);
+
+  const first = section.getByRole("listitem").first();
+  const incoming = (await first.getByRole("link").first().textContent())!.trim();
+  await first.getByRole("button", { name: "Add to plan" }).click();
+  await expect(first.getByRole("link", { name: "In your plan" })).toBeVisible();
+
+  await first.getByRole("link", { name: "In your plan" }).click();
+  await expect(page).toHaveURL(/\/planner$/);
+  await expect(page.getByRole("heading", { name: /transfers$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Undo this transfer" })).toHaveCount(1);
+  await expect(page.getByText(incoming, { exact: true }).first()).toBeVisible();
+});
+
+test("the planner opens on your team", async ({ page }) => {
+  await page.goto("/planner");
+  await expect(page.getByText(`Loaded ${TEAM_NAME} as of Gameweek 10.`)).toBeVisible();
+});
+
+test("the planner brings an older load of your team up to date", async ({ page }) => {
+  await page.goto("/planner");
+  await expect(page.getByText(`Loaded ${TEAM_NAME} as of Gameweek 10.`)).toBeVisible();
+  // Pretend the plan was loaded a week earlier.
+  await page.evaluate(() => {
+    const plan = JSON.parse(window.localStorage.getItem("hightz.plan.v3")!);
+    plan.source.gameweek = 9;
+    plan.bank = 0;
+    window.localStorage.setItem("hightz.plan.v3", JSON.stringify(plan));
+  });
+  await page.reload();
+  await expect(page.getByText(`Updated ${TEAM_NAME} to your Gameweek 10 squad.`)).toBeVisible();
+  await expect(page.getByText("£0.5m").first()).toBeVisible();
+});

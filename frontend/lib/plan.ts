@@ -72,6 +72,18 @@ export interface Plan {
   weeks: Record<string, WeekPlan>;
   /** Overall rank when the team was loaded, for ownership near you. */
   rank?: number;
+  /**
+   * The FPL team and confirmed gameweek the base squad was loaded from.
+   * Absent for a squad built by hand. Lets the planner bring the squad up to
+   * date when a newer gameweek has been confirmed, rather than planning from
+   * a team that no longer exists.
+   */
+  source?: PlanSource;
+}
+
+export interface PlanSource {
+  teamId: string;
+  gameweek: number;
 }
 
 export interface WeekState {
@@ -517,8 +529,24 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
   }
 
   const rank = isId(input.rank) ? input.rank : undefined;
+  const rawSource = input.source as { teamId?: unknown; gameweek?: unknown } | undefined;
+  const source =
+    rawSource &&
+    typeof rawSource.teamId === "string" &&
+    /^\d{1,12}$/.test(rawSource.teamId) &&
+    isId(rawSource.gameweek)
+      ? { teamId: rawSource.teamId, gameweek: rawSource.gameweek }
+      : undefined;
 
-  return { base, bank, freeTransfers, usedChips, weeks, ...(rank ? { rank } : {}) };
+  return {
+    base,
+    bank,
+    freeTransfers,
+    usedChips,
+    weeks,
+    ...(rank ? { rank } : {}),
+    ...(source ? { source } : {}),
+  };
 }
 
 /**
