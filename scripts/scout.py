@@ -31,8 +31,9 @@ from src.features.scout import (
     upcoming_fixtures,
 )
 from src.features.teams import match_totals, team_strength
+from src.models.minutes_live import predict_next
 from src.models.scout import DEFCON_THRESHOLD, Context, expected_points
-from src.models.scout_eval import SHORTLIST, backtest, score_gameweek
+from src.models.scout_eval import SHORTLIST, backtest, override_minutes, score_gameweek
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
@@ -217,12 +218,14 @@ def load_roster(conn: sqlite3.Connection) -> pd.DataFrame:
     )
 
 
-def build_projection(
+def build_projection(  # noqa: PLR0913 - five inputs plus one optional override
     current: pd.DataFrame,
     roster: pd.DataFrame,
     prior_totals: pd.DataFrame,
     prior_strength: pd.DataFrame,
     fixtures: pd.DataFrame,
+    *,
+    minutes: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Project `fixtures` from the matches in `current`. No I/O.
 
@@ -237,6 +240,8 @@ def build_projection(
         prior_totals: Last season's per-player totals.
         prior_strength: Last season's team quality.
         fixtures: The matches to project, in upcoming_fixtures' shape.
+        minutes: Optional `player_key`, `p60`, `p_play` from the minutes model
+            (Experiment 9), replacing the heuristic for the players it covers.
 
     Returns:
         The per-player-per-fixture projection, and the team quality table.
@@ -256,6 +261,8 @@ def build_projection(
         current.groupby("team")["fixture"].nunique() if not current.empty else pd.Series(dtype=int)
     )
     rates = playing_time(rates, team_matches)
+    if minutes is not None and not minutes.empty:
+        rates = override_minutes(rates, minutes)
 
     frame = attach_context(fixtures, rates, strength)
 
@@ -269,13 +276,28 @@ def build_projection(
     return expected_points(frame, context), strength
 
 
-def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def project(
+    conn: sqlite3.Connection, horizon: int, minutes: pd.DataFrame | None = None
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Project every player over the next `horizon` gameweeks.
+
+    The chance of playing an hour comes from the minutes model where the
+    archive is in the database to train it (Experiment 9), and from the
+    heuristic otherwise. Every page built from this projection (the Scout,
+    the planner's figures, captaincy, lineups) therefore agrees.
+
+    Args:
+        conn: Open connection to fpl.db.
+        horizon: Gameweeks to project.
+        minutes: predict_next()'s output, if the caller already has it;
+            otherwise it is computed here.
 
     Returns:
         The per-player-per-fixture projection, and the team quality table.
     """
     prior_totals, prior_strength = load_priors()
+    if minutes is None:
+        minutes = predict_next(conn)
 
     return build_projection(
         load_current(conn),
@@ -283,12 +305,15 @@ def project(conn: sqlite3.Connection, horizon: int) -> tuple[pd.DataFrame, pd.Da
         prior_totals,
         prior_strength,
         upcoming_fixtures(conn, horizon),
+        minutes=minutes,
     )
 
 
 def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
     """Assemble the payload the frontend reads."""
-    projection, strength = project(conn, horizon)
+    minutes = predict_next(conn)
+    minutes_model = not minutes.empty
+    projection, strength = project(conn, horizon, minutes)
     if projection.empty:
         return {
             "generated_at": pd.Timestamp.now("UTC").isoformat(),
@@ -432,6 +457,9 @@ def build_export(conn: sqlite3.Connection, horizon: int) -> dict:
     return {
         "generated_at": pd.Timestamp.now("UTC").isoformat(),
         "horizon": horizon,
+        # Where "chance of playing an hour" came from: the trained minutes
+        # model, or the heuristic when the archive was missing.
+        "minutesModel": minutes_model,
         "gameweeks": sorted({f["round"] for r in records for f in r["fixtures"]}),
         "players": records,
     }
