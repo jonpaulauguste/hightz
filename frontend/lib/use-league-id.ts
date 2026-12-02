@@ -19,3 +19,21 @@ export function setLeagueId(id: string | null | ((current: string | null) => str
   if (next === null) store.clear();
   else store.set(next);
 }
+
+export type LeagueKind = "classic" | "h2h";
+
+/**
+ * Whether the remembered league is a classic or a head-to-head one. They are
+ * separate tables with separate IDs on FPL, so the ID alone is not enough.
+ */
+const kindStore = createLocalStore<LeagueKind>(
+  "hightz.leagueKind",
+  "classic",
+  (value): value is LeagueKind => value === "classic" || value === "h2h",
+);
+
+export const useLeagueKind = kindStore.use;
+
+export function setLeagueKind(kind: LeagueKind): void {
+  kindStore.set(kind);
+}
