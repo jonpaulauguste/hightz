@@ -4,11 +4,16 @@
 // of it for editing and review. Generating rather than maintaining the two
 // separately means the document can never quietly fall behind the site.
 //
-//   npm run copy:doc
+//   npm run copy:doc            # write docs/copy.md
+//   npm run copy:doc -- --check # exit 1 if docs/copy.md is out of date
+//
+// The check runs in the unit tests (tests/copy-doc.test.ts), so a change to
+// the copy that is not regenerated here, or a change that breaks this
+// script, fails CI instead of leaving the document quietly stale.
 //
 // Node's type stripping runs the .ts file directly, so there is no build step
 // and no extra dependency.
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -80,9 +85,6 @@ out.push("");
 field("deadline kicker", HOME.deadlineKicker);
 field("line under the clock", HOME.deadlineLine);
 field("line when fixtures are unannounced", HOME.deadlineNoFixtures);
-field("about — heading", HOME.about.heading);
-HOME.about.body.forEach((paragraph, index) => field(`about — paragraph ${index + 1}`, paragraph));
-field("index heading", HOME.indexHeading);
 
 out.push("## The Scout — the three shelves");
 out.push("");
@@ -111,5 +113,16 @@ field("blurb", COLOPHON.blurb);
 field("disclaimer", COLOPHON.disclaimer);
 
 const target = join(here, "..", "..", "docs", "copy.md");
-writeFileSync(target, `${out.join("\n").replace(/\n{3,}/g, "\n\n")}\n`, "utf-8");
-console.log(`wrote ${target}`);
+const document = `${out.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
+
+if (process.argv.includes("--check")) {
+  const current = existsSync(target) ? readFileSync(target, "utf-8") : "";
+  if (current !== document) {
+    console.error("docs/copy.md is out of date. Regenerate it: cd frontend && npm run copy:doc");
+    process.exit(1);
+  }
+  console.log("docs/copy.md is up to date");
+} else {
+  writeFileSync(target, document, "utf-8");
+  console.log(`wrote ${target}`);
+}
