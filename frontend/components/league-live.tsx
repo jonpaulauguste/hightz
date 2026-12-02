@@ -349,7 +349,7 @@ function YourScore({ row }: { row: LiveStanding }) {
     <div className="mt-8 border-l-2 border-lime pl-5 py-1">
       <div className="kicker">Your gameweek</div>
       <div className="mt-2 flex flex-wrap items-baseline gap-x-8 gap-y-3">
-        <div className="figure text-[clamp(3rem,9vw,5rem)]">{score.points}</div>
+        <div className="figure text-[clamp(3rem,9vw,5rem)]">{score.gross}</div>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
           <Stat label="League position" value={`${ordinal(row.livePosition)}`} />
           <Stat label="Total" value={row.liveTotal.toLocaleString("en-GB")} />

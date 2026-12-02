@@ -104,7 +104,7 @@ export function LiveScore({ players: packed, gameweeks }: { players: Packed<Live
       </div>
 
       <div className="mt-6 flex flex-wrap items-baseline gap-x-10 gap-y-4">
-        <div className="figure text-[clamp(3.5rem,11vw,6rem)]">{score.points}</div>
+        <div className="figure text-[clamp(3.5rem,11vw,6rem)]">{score.gross}</div>
         <div className="flex flex-wrap gap-x-10 gap-y-3">
           <Figure
             label="Bonus"

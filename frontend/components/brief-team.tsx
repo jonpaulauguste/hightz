@@ -46,11 +46,12 @@ export function BriefTeam({ gameweeks }: { gameweeks: Gameweek[] }) {
   const { score } = poll.data;
   return (
     <div className="mt-3 flex items-baseline gap-3">
-      <span className="figure text-4xl">{score.points}</span>
+      <span className="figure text-4xl">{score.gross}</span>
       <span className="font-mono text-xs text-faint">
         GW{poll.data.gameweek}
         {poll.live && <span className="ml-2 text-lime">Live</span>}
         {score.provisionalBonus > 0 && <span className="ml-2">~{score.provisionalBonus} bonus</span>}
+        {score.transferCost > 0 && <span className="ml-2 text-flare">−{score.transferCost} hit</span>}
       </span>
     </div>
   );

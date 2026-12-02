@@ -114,6 +114,13 @@ describe("scorePicks", () => {
     expect(scorePicks([pick(10, 1, 1)], snapshot(), 8).points).toBe(-2);
   });
 
+  it("keeps the points before the hit, the figure FPL headlines", () => {
+    const score = scorePicks([pick(10, 1, 1)], snapshot(), 8);
+
+    expect(score.gross).toBe(6);
+    expect(score.transferCost).toBe(8);
+  });
+
   it("splits the eleven into played, playing and still to come", () => {
     const score = scorePicks([pick(10, 1, 1), pick(20, 2, 1), pick(30, 3, 1)], snapshot());
 
@@ -135,6 +142,7 @@ describe("rankLive", () => {
 
   const score = (points: number) => ({
     points,
+    gross: points,
     provisionalBonus: 0,
     benchPoints: 0,
     transferCost: 0,
