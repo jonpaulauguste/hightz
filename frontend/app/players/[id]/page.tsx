@@ -161,7 +161,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
               {horizon.map((gw, i) => {
                 const cells = ticker?.get(gw) ?? [];
                 return (
-                  <div key={gw} className="border border-line bg-ink-raised px-1.5 py-2 text-center">
+                  <div key={gw} className="rounded-md border border-line bg-ink-raised px-1.5 py-2 text-center">
                     <div className="font-mono text-[0.5625rem] text-faint">GW{gw}</div>
                     <div className="mt-1 truncate font-mono text-[0.6875rem] text-dim">
                       {cells.length === 0
@@ -400,7 +400,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function Cell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-line px-2.5 py-2">
+    <div className="rounded-md border border-line px-2.5 py-2">
       <dt className="text-[0.5625rem] text-faint">{label}</dt>
       <dd className="mt-0.5 text-sm text-chalk">{value}</dd>
     </div>

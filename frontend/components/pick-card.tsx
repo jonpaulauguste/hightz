@@ -47,7 +47,7 @@ export function PickCard({
   children?: React.ReactNode;
 }) {
   return (
-    <Tag className="relative flex flex-col bg-ink-raised border border-line hover:border-line-bright transition-colors">
+    <Tag className="relative flex flex-col overflow-hidden rounded-lg bg-ink-raised border border-line hover:border-line-bright transition-colors">
       <span
         aria-hidden
         className="absolute inset-y-0 left-0 w-[3px]"

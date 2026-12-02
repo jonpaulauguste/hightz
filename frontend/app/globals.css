@@ -10,8 +10,9 @@
       fixture grid and the numbers carry the visual interest. A bordered card
       is allowed only where the content really is a set of discrete items —
       one news item per player — and never as a container for prose.
-   2. Structure comes from hairlines and alignment — never from rounded boxes
-      with shadows. Nothing floats.
+   2. Structure comes from hairlines and alignment. Corners are softened —
+      6px on controls, 8px on cards — but nothing floats: the one shadow is
+      the sidebar's, while it opens over the page.
    3. Colour encodes meaning or it does not appear. Lime is interactive,
       the difficulty ramp is data. Nothing is coloured for decoration.
 
@@ -94,6 +95,15 @@
 }
 
 @layer base {
+  /* Softened corners on every control. A utility class still wins, which is
+     how segmented groups keep square inner joins (first:/last: rounding). */
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: 0.375rem;
+  }
+
   * {
     border-color: var(--color-line);
   }

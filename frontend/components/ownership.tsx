@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Badge } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
@@ -10,6 +10,8 @@ import { plannedPicks } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
 import type { Eo, EoPlayerInfo } from "@/lib/types";
 import { useTeamId } from "@/lib/use-team-id";
+
+import { TeamIdField } from "./team-id-field";
 
 const CHIP_NAMES: Record<string, string> = {
   wildcard: "Wildcard",
@@ -29,6 +31,23 @@ interface LoadedTeam {
   source: "plan" | "confirmed";
 }
 
+/** A manager's confirmed picks for a gameweek, with their name and rank. */
+async function fetchTeam(id: string, gameweek: number): Promise<LoadedTeam> {
+  const entryResponse = await fetch(`/api/entry/${id}`);
+  const entry = await entryResponse.json();
+  if (!entryResponse.ok) throw new Error(entry.error ?? "Could not load that team.");
+  const picksResponse = await fetch(`/api/picks/${id}/${gameweek}`);
+  const picks = await picksResponse.json();
+  if (!picksResponse.ok) throw new Error(picks.error ?? OWNERSHIP.noPicks);
+  return {
+    name: entry.entry.name,
+    rank: Number(entry.entry.summary_overall_rank),
+    picks: picks.picks,
+    chip: picks.active_chip ?? null,
+    source: "confirmed",
+  };
+}
+
 export function OwnershipBoard({
   eo,
   players,
@@ -44,7 +63,6 @@ export function OwnershipBoard({
   const [confirmed, setConfirmed] = useState<LoadedTeam | null>(null);
   const [preferConfirmed, setPreferConfirmed] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
-  const [input, setInput] = useState("");
   const [rows, setRows] = useState(ROWS);
   const storedId = useTeamId();
 
@@ -74,31 +92,28 @@ export function OwnershipBoard({
     [team, band, forward],
   );
 
+  // A team ID saved anywhere on the site loads here on arrival, so nobody
+  // types it twice. It doesn't take over from a planned team: that stays the
+  // default, with this one a click away, exactly as if loaded by hand.
+  const autoLoaded = useRef(false);
+  useEffect(() => {
+    if (storedId === null || autoLoaded.current) return;
+    autoLoaded.current = true;
+    fetchTeam(storedId, eo.gameweek)
+      .then((loaded) => setConfirmed(loaded))
+      .catch(() => {
+        // Left for the reader to load by hand, where any error is shown.
+      });
+  }, [storedId, eo.gameweek]);
+
   if (!band) return null;
 
-  async function load() {
-    const id = (input || storedId || "").trim();
-    if (!/^\d{1,10}$/.test(id)) {
-      setStatus("Enter your FPL team ID — the number in your team's URL on the FPL site.");
-      return;
-    }
+  async function load(id: string) {
     setStatus("Loading your team…");
     try {
-      const entryResponse = await fetch(`/api/entry/${id}`);
-      const entry = await entryResponse.json();
-      if (!entryResponse.ok) throw new Error(entry.error ?? "Could not load that team.");
-      const picksResponse = await fetch(`/api/picks/${id}/${eo.gameweek}`);
-      const picks = await picksResponse.json();
-      if (!picksResponse.ok) throw new Error(picks.error ?? OWNERSHIP.noPicks);
-
-      const rank = Number(entry.entry.summary_overall_rank);
-      setConfirmed({
-        name: entry.entry.name,
-        rank,
-        picks: picks.picks,
-        chip: picks.active_chip ?? null,
-        source: "confirmed",
-      });
+      const loaded = await fetchTeam(id, eo.gameweek);
+      const rank = loaded.rank;
+      setConfirmed(loaded);
       setPreferConfirmed(true);
       setBandKey(null);
       const near = bandForRank(rank, eo.bands);
@@ -127,7 +142,7 @@ export function OwnershipBoard({
                 setRows(ROWS);
               }}
               aria-pressed={b.key === band.key}
-              className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+              className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                 b.key === band.key ? "bg-lime text-ink border-lime" : "border-line-bright text-dim hover:text-chalk"
               }`}
             >
@@ -136,17 +151,11 @@ export function OwnershipBoard({
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <input
-            inputMode="numeric"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={storedId ? `Team ${storedId}` : "FPL team ID"}
-            aria-label="FPL team ID"
-            className="w-32 border border-line-bright bg-ink px-2.5 py-1 font-mono text-sm placeholder:text-faint focus:border-lime focus:outline-none"
+          <TeamIdField
+            action="Compare my team"
+            onLoad={load}
+            onInvalid={() => setStatus("Enter your FPL team ID — the number in your team's URL on the FPL site.")}
           />
-          <button type="button" onClick={load} className="border border-lime bg-lime px-3 py-1 text-sm font-semibold text-ink hover:bg-lime-sunk">
-            Compare my team
-          </button>
         </div>
         <span className="ml-auto font-mono text-xs text-faint tabular-nums">
           GW{eo.gameweek} · {band.sampled.toLocaleString("en-GB")} managers sampled
@@ -175,10 +184,14 @@ export function OwnershipBoard({
               : fill(team.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, {
                   gameweek: eo.gameweek,
                 })}{" "}
-            {planned && (
+            {planned && (team.source === "confirmed" || confirmed || storedId) && (
               <button
                 type="button"
-                onClick={() => (team.source === "plan" ? load() : setPreferConfirmed(false))}
+                onClick={() => {
+                  if (team.source === "confirmed") setPreferConfirmed(false);
+                  else if (confirmed) setPreferConfirmed(true);
+                  else if (storedId) void load(storedId);
+                }}
                 className="link-rule text-chalk"
               >
                 {team.source === "plan"

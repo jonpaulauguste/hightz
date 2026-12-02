@@ -50,7 +50,7 @@ export function Pitch(props: PitchProps) {
 
   return (
     <div ref={container}>
-      <div className="pitch rounded-sm px-2 py-5 sm:py-7">
+      <div className="pitch rounded-lg px-2 py-5 sm:py-7">
         <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
         <span aria-hidden className="pitch-box top-0 h-[6%] w-[20%]" />
         <div className="relative flex flex-col gap-3 sm:gap-5">

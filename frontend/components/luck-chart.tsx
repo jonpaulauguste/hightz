@@ -211,7 +211,7 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
         {point && active !== null && (
           <div
             aria-hidden
-            className="pointer-events-none absolute z-10 min-w-40 border border-line-bright bg-ink px-3 py-2"
+            className="pointer-events-none absolute z-10 min-w-40 rounded-md border border-line-bright bg-ink px-3 py-2"
             style={{
               ...(dataHigh ? { bottom: pad.bottom + 8 } : { top: pad.top }),
               ...(x(active) > width / 2

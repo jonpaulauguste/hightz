@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { PLANNER } from "@/content/copy";
 import { importTeam } from "@/lib/import-team";
@@ -36,6 +36,8 @@ import type { ChipRule, Player, Position, TickerCell } from "@/lib/types";
 import { planStore } from "@/lib/plan-store";
 import { useTeamId } from "@/lib/use-team-id";
 
+import { TeamIdField } from "../team-id-field";
+
 import { Pitch, type Selection } from "./pitch";
 import { type PanelContext, PlayerPanel } from "./player-panel";
 import { Timeline } from "./timeline";
@@ -44,6 +46,8 @@ import { type Packed, unpack } from "@/lib/packed";
 // The previous planner kept one squad under this key. Adopted once as the
 // base of a new plan, so nobody loses the team they built.
 const legacyStore = createLocalStore<unknown>("hightz.squad.v2", null);
+
+const ASK_FOR_ID = "Enter your FPL team ID — the number in your team's URL on the FPL site.";
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
 
@@ -86,7 +90,26 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const teamId = useTeamId();
-  const [teamInput, setTeamInput] = useState("");
+
+  // A team ID saved anywhere on the site fills an empty planner on arrival,
+  // so nobody types it twice. Only when no plan is stored at all: the stores
+  // are read directly because on the first render they still show the
+  // server's empty fallback, and that must never be mistaken for "no plan".
+  const autoLoaded = useRef(false);
+  useEffect(() => {
+    if (teamId === null || autoLoaded.current) return;
+    autoLoaded.current = true;
+    if (planStore.read() || legacyStore.read()) return;
+    importTeam(teamId, byId)
+      .then((imported) => {
+        if (planStore.read()) return;
+        planStore.set(imported.plan);
+        setNotice(`Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`);
+      })
+      .catch(() => {
+        // Left for the reader to load by hand, where any error is shown.
+      });
+  }, [teamId, byId]);
 
   const state = states[active];
   // The band around the rank the team was loaded at, if there is one.
@@ -193,12 +216,7 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
     setSelection(null);
   }
 
-  async function load() {
-    const id = (teamInput || teamId || "").trim();
-    if (!/^\d{1,10}$/.test(id)) {
-      setNotice("Enter your FPL team ID — the number in your team's URL on the FPL site.");
-      return;
-    }
+  async function load(id: string) {
     setNotice("Loading your team…");
     try {
       const imported = await importTeam(id, byId);
@@ -221,17 +239,11 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <input
-            inputMode="numeric"
-            value={teamInput}
-            onChange={(e) => setTeamInput(e.target.value)}
-            placeholder={teamId ? `Team ${teamId}` : "FPL team ID"}
-            aria-label="FPL team ID"
-            className="w-36 border border-line-bright bg-ink px-2.5 py-1.5 font-mono text-sm placeholder:text-faint focus:border-lime focus:outline-none"
+          <TeamIdField
+            action="Load my team"
+            onLoad={load}
+            onInvalid={() => setNotice(ASK_FOR_ID)}
           />
-          <button type="button" onClick={load} className="border border-lime bg-lime px-3 py-1.5 text-sm font-semibold text-ink hover:bg-lime-sunk">
-            Load my team
-          </button>
           <span className="flex-1" />
           <button
             type="button"
@@ -270,7 +282,7 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
           }}
         />
 
-        <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
           <Figure label="Bank" value={`£${state.bank.toFixed(1)}m`} tone={state.bank < 0 ? "bad" : undefined} />
           <div className="bg-ink px-3 py-2">
             <div className="kicker !text-[0.5625rem]">Free transfers</div>
@@ -347,7 +359,7 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
         />
 
         {selectedPlayer && (
-          <div className="flex flex-wrap items-center gap-2 border border-line bg-ink-raised px-3 py-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-ink-raised px-3 py-2 text-sm">
             <span className="font-semibold">{selectedPlayer.web_name}</span>
             <span className="text-faint text-xs">
               {building ? "pick a player to swap with, or" : "choose a replacement from the list, tap a teammate to swap, or"}
@@ -383,7 +395,7 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
               {state.transfers.map((transfer) => (
                 <li
                   key={`${transfer.out}-${transfer.in}`}
-                  className="flex items-center gap-2 border border-line bg-ink-raised px-2.5 py-1.5 text-sm"
+                  className="flex items-center gap-2 rounded-md border border-line bg-ink-raised px-2.5 py-1.5 text-sm"
                 >
                   <span className="text-dim line-through decoration-flare/70">{byId.get(transfer.out)?.web_name}</span>
                   <span className="text-faint" aria-hidden>

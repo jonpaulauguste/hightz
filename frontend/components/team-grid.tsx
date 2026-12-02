@@ -47,7 +47,7 @@ export function TeamGrid({ teams }: { teams: TeamCard[] }) {
             <li key={team.short}>
               <Link
                 href={`/teams/${team.short.toLowerCase()}`}
-                className="group flex h-full flex-col border border-line bg-ink-raised p-4 transition-colors hover:border-lime"
+                className="group flex h-full flex-col rounded-lg border border-line bg-ink-raised p-4 transition-colors hover:border-lime"
               >
                 <div className="flex items-center gap-3">
                   <Badge teamCode={team.code} team={team.name} size={40} />

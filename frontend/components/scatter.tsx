@@ -116,7 +116,7 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
                 type="button"
                 onClick={() => setPosition(p)}
                 aria-pressed={position === p}
-                className={`font-mono text-xs px-2 py-1 border -ml-px first:ml-0 transition-colors ${
+                className={`font-mono text-xs px-2 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                   position === p
                     ? "bg-lime text-ink border-lime"
                     : "border-line-bright text-dim hover:text-chalk"
