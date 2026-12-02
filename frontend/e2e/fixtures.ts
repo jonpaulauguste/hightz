@@ -40,7 +40,9 @@ export const test = base.extend<{ errors: string[] }>({
                 ? mocks.entry
                 : /^\/api\/league\/\d+\/live\/\d+$/.test(path)
                   ? mocks.leagueLive
-                  : null;
+                  : /^\/api\/picks\/\d+\/\d+$/.test(path)
+                    ? mocks.picks
+                    : null;
         return body
           ? route.fulfill({ json: body })
           : route.fulfill({ status: 503, json: { error: "Not mocked in tests." } });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { confirmedGameweek, playedChips, squadFromPicks } from "@/lib/import-team";
+import { confirmedGameweek, planStatus, playedChips, refreshPlan, squadFromPicks } from "@/lib/import-team";
+import { emptyPlan, normalisePlan } from "@/lib/plan";
 import type { Player, Position } from "@/lib/types";
 
 function roster(): Map<number, Player> {
@@ -57,5 +58,53 @@ describe("history", () => {
 
   it("keeps only the chips the planner models", () => {
     expect(playedChips(history)).toEqual([{ name: "wildcard", event: 3 }]);
+  });
+});
+
+describe("keeping a plan in step with your team", () => {
+  const byId = roster();
+  const base = squadFromPicks(picks, byId);
+  const loaded = (gameweek: number, teamId = "42") => ({
+    ...emptyPlan(),
+    base,
+    source: { teamId, gameweek },
+  });
+
+  it("calls an untouched planner empty", () => {
+    expect(planStatus(emptyPlan(), "42", 10)).toBe("empty");
+  });
+
+  it("knows a plan is current or behind the team's confirmed gameweek", () => {
+    expect(planStatus(loaded(10), "42", 10)).toBe("current");
+    expect(planStatus(loaded(9), "42", 10)).toBe("behind");
+  });
+
+  it("leaves a hand-built plan, or another team's, alone", () => {
+    expect(planStatus({ ...emptyPlan(), base }, "42", 10)).toBe("other");
+    expect(planStatus(loaded(9, "7"), "42", 10)).toBe("other");
+  });
+
+  it("refreshes the squad but keeps only weeks still to come", () => {
+    const stored = {
+      ...loaded(9),
+      bank: 0.5,
+      weeks: {
+        "10": { transfers: [{ out: 1, in: 99 }], chip: null },
+        "11": { transfers: [], chip: "wildcard" as const },
+        "12": { transfers: [{ out: 3, in: 98 }], chip: null },
+      },
+    };
+    const imported = { ...loaded(10), bank: 2.3, freeTransfers: 2 };
+    const refreshed = refreshPlan(stored, imported, 11);
+    expect(refreshed.bank).toBe(2.3);
+    expect(refreshed.freeTransfers).toBe(2);
+    expect(refreshed.source).toEqual({ teamId: "42", gameweek: 10 });
+    expect(Object.keys(refreshed.weeks)).toEqual(["11", "12"]);
+  });
+
+  it("keeps a valid source through storage and drops a tampered one", () => {
+    expect(normalisePlan(loaded(9), byId).source).toEqual({ teamId: "42", gameweek: 9 });
+    expect(normalisePlan({ ...loaded(9), source: { teamId: "<x>", gameweek: 9 } }, byId).source).toBeUndefined();
+    expect(normalisePlan({ ...loaded(9), source: { teamId: "42", gameweek: -1 } }, byId).source).toBeUndefined();
   });
 });

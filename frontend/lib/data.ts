@@ -95,6 +95,21 @@ export function getNextGameweek(): Gameweek | null {
   return getGameweeks().find((gw) => gw.is_next === 1) ?? null;
 }
 
+/**
+ * Gameweeks every projection covers: fifteen from the next one
+ * (PROJECTION_GAMEWEEKS in scripts/export_data.py). A player's `proj[i]` is
+ * for the i-th of these. Five was too short to plan a Wildcard or a run of
+ * fixtures.
+ */
+export const HORIZON = 15;
+
+export function getHorizon(): Gameweek[] {
+  const next = getNextGameweek();
+  return getGameweeks()
+    .filter((gw) => (next ? gw.id >= next.id : gw.finished === 0))
+    .slice(0, HORIZON);
+}
+
 /** Fixtures in one gameweek, earliest kickoff first. */
 export function getFixturesForGameweek(event: number): Fixture[] {
   return getFixtures()
