@@ -250,10 +250,10 @@ export const PAGES = {
       "See how the market is moving.",
     kicker: "Price watch",
     headline: "Price Watch.",
-    standfirst: "Who managers are buying and selling, sampled every three hours. Pressure, not a prediction.",
+    standfirst: "Who is likely to rise or fall tonight, and who managers are buying and selling, sampled every three hours.",
     note: {
-      lead: "This is pressure, not a prediction.",
-      body: "FPL has never published the thresholds that trigger a change, and they shift with ownership. Treat a player near the top as at risk tonight, not certain to move.",
+      lead: "A forecast, tested every night it has been made.",
+      body: "FPL has never published the thresholds that trigger a change. The forecast learns them from every night sampled so far: net transfers since a player's last change, against how many own him, how busy the market is and how near the deadline. Each run is checked against every earlier night it could have forecast, and the chances shown are the ones measured there, not the model's own, which run high.",
     },
   },
 

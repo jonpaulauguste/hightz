@@ -546,3 +546,76 @@ sample (projected vs picked, per band). Re-estimate the fixture effect within
 players, from each player's change in start rate between GW5 and GW6 against
 his change in fixture. Check whether the "similar players" start rate for
 returning players, and the proportional scaling for doubtful ones, hold up.
+
+
+### Experiment 10 — Forecasting tonight's price changes
+**Date:** 2026-12-02
+**Hypothesis:** The price watch page ranked players by transfer pressure (net
+transfers over the last day) and said plainly that it was "pressure, not a
+prediction". FPL's thresholds are unpublished, but the three-hourly snapshots
+committed since 18 August hold every change it has made since: 192 rises and
+767 falls over 104 nights. A model trained on those, using net transfers
+since a player's *last* change against how many own him, should name tonight's
+movers better than pressure alone.
+
+**What changed:**
+- `src/features/price_nights.py`: one row per player per night. A night is the
+  pair of samples either side of midnight UTC (~21:00 and ~00:20), which is
+  where every change in the data lands. Net transfers since the last change
+  are rebuilt from sample-to-sample increments of FPL's per-gameweek counters,
+  through deadline resets, restarting at every price change.
+- Features: net transfers since the last change (raw, per owner, and as a
+  share of the whole market's movement that day), the same over the last 24
+  hours, ownership, hours since the last change and its direction, injury
+  flag and chance of playing, price, changes already this gameweek, and hours
+  since and until a deadline.
+- `src/models/price.py`: a three-class `HistGradientBoostingClassifier`
+  (fall, hold, rise), walk-forward a night at a time after a three-week
+  burn-in, refitted weekly. 83 nights scored, 55,465 player-nights.
+- Two baselines: **transfer pressure** (the old page's ranking), and a
+  **threshold** on net transfers per owner, refitted nightly to the cut that
+  best separated earlier nights' movers.
+
+**Results** (walk-forward, 83 nights):
+
+| | rises caught by a nightly top 10 | falls caught by a nightly top 10 |
+|---|---|---|
+| model | **144 / 163 (88%)** | **114 / 574 (20%)** |
+| transfer pressure | 113 / 163 (69%) | 59 / 574 (10%) |
+| threshold on net per owner | 12 / 163 | 1 / 574 |
+
+Brier score: rises 0.00236 against 0.00293 for the base rate, falls 0.01007
+against 0.01025. Adding the deadline and market-share features moved rises
+caught from 133 to 144 and falls from 100 to 114 over the first feature set.
+
+Calibration is the weak point. Measured hit rates per probability band:
+
+| model says | rises: happened | falls: happened |
+|---|---|---|
+| 50% or more | 49% (88 calls) | 32% (145 calls) |
+| 20-50% | 34% (67) | 19% (305) |
+| 5-20% | 23% (145) | 11% (1,068) |
+
+**What I learned:** Rises are predictable and falls mostly are not. A rise
+needs a crowd of buyers, which shows up in the data. Falls are mostly players
+almost nobody owns, drifting down on a few thousand sales, and there are
+seven a night spread over hundreds of candidates. The single threshold
+baseline is useless because one cut cannot serve both a 50%-owned player and a
+0.1%-owned one. That is the interaction the trees learn, and it is why FPL's
+own rule is not a single number either.
+
+The probabilities run high at the top and low at the bottom, so the page does
+not print them. It prints each band's measured hit rate ("about 1 in 2"),
+recomputed on every run from the same walk-forward test.
+
+**Shipped:** `scripts/export_data.py` trains and tests the model on every
+snapshot run (about 15 seconds), and `price_watch.json` gains a `forecast`
+block: tonight's top 10 each way, each band's measured rate, and how many of
+the season's moves a list like it named against transfer pressure. The price
+page leads with it. The previous 24-hour movers table stays below.
+
+**Next step:** Falls need something the snapshots do not have, most likely
+the number of owners who would sell at all (a player owned by 0.2% has
+almost no sellers left). Re-test calibration once there are 150 nights. If
+the top band stays near 50%, try isotonic calibration on the walk-forward
+predictions instead of printing band rates.

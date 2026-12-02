@@ -36,9 +36,11 @@ import pandas as pd
 
 from scripts import scout
 from src.features.price_history import daily_history
+from src.features.price_nights import nights, tonight
 from src.features.scout import load_current
 from src.features.team_form import match_rows, summarise
 from src.features.teams import match_totals
+from src.models.price import forecast
 
 logger = logging.getLogger(__name__)
 
@@ -456,6 +458,26 @@ def load_snapshots() -> pd.DataFrame:
     return combined.sort_values("captured_at")
 
 
+def price_forecast(
+    snapshots: pd.DataFrame, conn: sqlite3.Connection, players: pd.DataFrame
+) -> dict:
+    """Tonight's price-change forecast (Experiment 10), or {} if it cannot be made.
+
+    Trained afresh on every run from the committed snapshots, and tested
+    walk-forward on the same run, so the evidence printed beside the list is
+    always about the model that made it.
+    """
+    try:
+        deadlines = pd.to_datetime(
+            pd.read_sql("SELECT deadline_time FROM gameweeks", conn)["deadline_time"], utc=True
+        )
+        history = nights(snapshots, deadlines)
+        return forecast(history, tonight(snapshots, deadlines), players)
+    except Exception:
+        logger.exception("price forecast failed; publishing the price watch without it")
+        return {}
+
+
 def write_price_watch(conn: sqlite3.Connection) -> Path:
     """Derive who is gaining and losing owners, and write it for the frontend.
 
@@ -581,6 +603,8 @@ def write_price_watch(conn: sqlite3.Connection) -> Path:
         }
         for idx, row in movers.head(60).iterrows()
     ]
+
+    payload["forecast"] = price_forecast(snapshots, conn, players)
 
     path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
     print(

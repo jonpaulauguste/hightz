@@ -165,6 +165,46 @@ export interface PriceWatch {
   snapshots: number;
   has_transfer_data: boolean;
   movers: Mover[];
+  /** Tonight's forecast (Experiment 10); absent until enough nights to test it. */
+  forecast?: PriceForecast | Record<string, never>;
+}
+
+/** One probability band and how often, walk-forward, it actually happened. */
+export interface ForecastBand {
+  from: number;
+  to: number;
+  called: number;
+  observed: number | null;
+}
+
+export interface ForecastPlayer {
+  id: number;
+  web_name: string;
+  team: string;
+  position: string;
+  price: number;
+  probability: number;
+  /** The measured hit rate of this probability's band. */
+  observed: number | null;
+}
+
+export interface ForecastSide {
+  players: ForecastPlayer[];
+  /** Moves this way over the nights tested. */
+  moves: number;
+  /** Of those, how many the nightly top list named. */
+  caught: number;
+  /** ...and how many a list by transfer pressure alone named. */
+  caught_by_pressure: number;
+  bands: ForecastBand[];
+}
+
+export interface PriceForecast {
+  as_of: string;
+  nights_tested: number;
+  top: number;
+  rise: ForecastSide;
+  fall: ForecastSide;
 }
 
 export interface ChipRule {
