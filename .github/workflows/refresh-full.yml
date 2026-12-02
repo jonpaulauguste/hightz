@@ -51,6 +51,21 @@ jobs:
             python -m src.ingestion.pull_data --full --no-archive
           fi
 
+      - name: Restore the archive of past seasons
+        uses: actions/cache@v4
+        with:
+          path: data/raw/archive
+          key: fpl-archive-2022-23-to-2025-26
+
+      - name: Import past seasons for the minutes model
+        # Experiment 9: the Scout's chance of playing an hour comes from a
+        # model trained on four archived seasons plus this one. The CSVs
+        # (about 20MB) are cached between runs. If this step fails, the Scout
+        # falls back to its heuristic and says so in scout.json, rather than
+        # failing the whole refresh.
+        continue-on-error: true
+        run: python -m scripts.import_history
+
       - name: Export data for the frontend
         run: python -m scripts.export_data full
 
