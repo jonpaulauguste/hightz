@@ -12,12 +12,15 @@ export function FixtureList({
   fixtures,
   badges,
   inProgress,
+  badgeSize = 18,
 }: {
   fixtures: Fixture[];
   /** short_name -> club asset code, for badges. Omit to render text only. */
   badges?: Record<string, number>;
   /** Fixture ids currently being played, drawn in the live colour. */
   inProgress?: Set<number>;
+  /** Badge size in pixels. The home page draws them larger. */
+  badgeSize?: number;
 }) {
   const byDay = new Map<string, Fixture[]>();
   for (const fixture of fixtures) {
@@ -41,7 +44,7 @@ export function FixtureList({
                 </span>
                 <span className="flex items-center justify-end gap-2 font-display font-semibold text-sm tracking-tight">
                   {f.home}
-                  <Badge teamCode={badges?.[f.home]} team={f.home} size={18} />
+                  <Badge teamCode={badges?.[f.home]} team={f.home} size={badgeSize} />
                 </span>
                 {/* A score exists from the first whistle, but the game
                     leaves a match "unfinished" until bonus is applied an hour
@@ -61,7 +64,7 @@ export function FixtureList({
                   )}
                 </span>
                 <span className="flex items-center gap-2 font-display font-semibold text-sm tracking-tight">
-                  <Badge teamCode={badges?.[f.away]} team={f.away} size={18} />
+                  <Badge teamCode={badges?.[f.away]} team={f.away} size={badgeSize} />
                   {f.away}
                 </span>
               </li>

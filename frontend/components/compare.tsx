@@ -76,7 +76,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
                 type="button"
                 onClick={() => changePosition(p)}
                 aria-pressed={position === p}
-                className={`font-mono text-xs font-medium px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+                className={`font-mono text-xs font-medium px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                   position === p
                     ? "bg-lime text-ink border-lime"
                     : "border-line-bright text-dim hover:text-chalk"
@@ -102,7 +102,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
           {selected.length >= MAX_PLAYERS && " — deselect one to swap"}
         </p>
 
-        <ul className="mt-2 max-h-[32rem] overflow-y-auto border border-line">
+        <ul className="mt-2 max-h-[32rem] overflow-y-auto rounded-md border border-line">
           {candidates.map((player) => {
             const isSelected = selected.includes(player.id);
             const full = !isSelected && selected.length >= MAX_PLAYERS;
@@ -146,7 +146,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
 
       <div>
         {chosen.length < 2 ? (
-          <div className="border border-line-bright p-8 sm:p-12">
+          <div className="rounded-lg border border-line-bright p-8 sm:p-12">
             <div className="figure text-[clamp(1.75rem,5vw,3rem)] text-faint">
               PICK TWO
             </div>

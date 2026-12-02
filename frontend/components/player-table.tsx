@@ -390,7 +390,7 @@ function Toggle({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`font-mono text-xs font-medium px-2.5 py-1 border transition-colors -ml-px first:ml-0 ${
+      className={`font-mono text-xs font-medium px-2.5 py-1 border transition-colors -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md ${
         active
           ? "bg-lime text-ink border-lime"
           : "border-line-bright text-dim hover:text-chalk hover:border-faint"

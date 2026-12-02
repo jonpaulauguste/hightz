@@ -22,7 +22,7 @@ export function ViewTabs({
             key={tab.href}
             href={tab.href}
             aria-current={on ? "page" : undefined}
-            className={`-ml-px first:ml-0 border px-3 py-1.5 font-mono text-xs transition-colors ${
+            className={`-ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md border px-3 py-1.5 font-mono text-xs transition-colors ${
               on ? "border-lime bg-lime text-ink" : "border-line-bright text-dim hover:text-chalk"
             }`}
           >

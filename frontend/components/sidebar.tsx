@@ -55,7 +55,7 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
     ],
   },
   {
-    title: "Decide",
+    title: "Planning",
     items: [
       { href: "/scout", label: "Scout", icon: Telescope },
       { href: "/captain", label: "Captain", icon: Crown },
@@ -282,7 +282,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
                         onClick={followLink(item.href)}
                         aria-current={active ? "page" : undefined}
                         title={item.label}
-                        className={`flex min-h-8 items-center gap-3 px-2 py-1.5 text-sm font-medium tracking-tight transition-colors ${
+                        className={`flex min-h-8 items-center gap-3 rounded-md px-2 py-1.5 text-sm font-medium tracking-tight transition-colors ${
                           lit
                             ? "bg-ink-raised text-lime"
                             : "text-dim hover:bg-ink-raised hover:text-chalk"

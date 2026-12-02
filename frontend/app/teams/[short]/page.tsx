@@ -292,7 +292,7 @@ function PlayerRow({ player }: { player: Player }) {
 
 function NextStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-line px-2 py-1.5">
+    <div className="rounded-md border border-line px-2 py-1.5">
       <dt className="text-[0.5625rem] text-faint">{label}</dt>
       <dd className="mt-0.5 text-sm text-chalk">{value}</dd>
     </div>

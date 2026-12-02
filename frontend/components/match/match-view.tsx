@@ -111,7 +111,7 @@ function FixturePicker({ fixtures, active }: { fixtures: Fixture[]; active: numb
             key={f.id}
             href={`/lineups/${f.id}`}
             aria-current={selected ? "page" : undefined}
-            className={`min-w-[7.5rem] shrink-0 border px-3 py-2 transition-colors ${
+            className={`min-w-[7.5rem] shrink-0 rounded-md border px-3 py-2 transition-colors ${
               selected ? "border-lime bg-ink-raised" : "border-line hover:border-line-bright"
             }`}
           >

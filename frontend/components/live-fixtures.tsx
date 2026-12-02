@@ -127,7 +127,7 @@ export function LiveFixtures({
 
       <div className="mt-3">
         {withScores.length > 0 ? (
-          <FixtureList fixtures={withScores} badges={badges} inProgress={inProgress} />
+          <FixtureList fixtures={withScores} badges={badges} inProgress={inProgress} badgeSize={30} />
         ) : (
           <p className="text-dim text-sm py-8">No fixtures scheduled yet.</p>
         )}

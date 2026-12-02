@@ -47,7 +47,7 @@ function NewsCard({ item }: { item: NewsItem }) {
   const colour = clubColours(player.team).primary;
 
   return (
-    <article className="relative flex flex-col bg-ink-raised border border-line hover:border-line-bright transition-colors">
+    <article className="relative flex flex-col overflow-hidden rounded-lg bg-ink-raised border border-line hover:border-line-bright transition-colors">
       {/* Club colour as a spine rather than a fill: it identifies the club at a
           glance without tinting the text it sits next to. */}
       <span
@@ -141,7 +141,7 @@ export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; 
                 type="button"
                 onClick={() => setKind(k)}
                 aria-pressed={kind === k}
-                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                   kind === k
                     ? "bg-lime text-ink border-lime"
                     : "border-line-bright text-dim hover:text-chalk"
@@ -179,7 +179,7 @@ export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; 
                 type="button"
                 onClick={() => setSort(s)}
                 aria-pressed={sort === s}
-                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 transition-colors ${
+                className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
                   sort === s
                     ? "bg-lime text-ink border-lime"
                     : "border-line-bright text-dim hover:text-chalk"
