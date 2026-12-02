@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from src.features.price_nights import nights, player_timeline
-from src.models.price import RISE, evaluate, threshold
+from src.models.price import RISE, evaluate, forecast, threshold
 
 
 def sample(time: str, rows: list[tuple]) -> pd.DataFrame:
@@ -105,8 +105,6 @@ def test_the_model_learns_a_clean_rule_walk_forward():
 
 
 def test_forecast_names_tonights_likely_risers_with_measured_odds():
-    from src.models.price import forecast
-
     history = synthetic_table(nights_count=30)
     history["captured_at"] = history["night"]
     tonight = history[history["night"] == history["night"].max()].copy()
@@ -131,7 +129,5 @@ def test_forecast_names_tonights_likely_risers_with_measured_odds():
 
 
 def test_forecast_waits_for_enough_nights():
-    from src.models.price import forecast
-
     history = synthetic_table(nights_count=10)
     assert forecast(history, history.head(5), pd.DataFrame()) == {}
