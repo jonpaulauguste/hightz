@@ -68,7 +68,7 @@ A player's own numbers only start outweighing their history once they have playe
 **footnote**
 
 ```
-Back-tested over four seasons: a twenty-player shortlist picked this way went on to average 4.67 points each per gameweek, against 4.40 for picking whoever had the most points so far and 4.13 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused.
+Back-tested over the last two seasons, a gameweek at a time: a twenty-player shortlist picked this way went on to average 4.92 points each per gameweek, against 4.23 for picking whoever had the most points so far and 4.03 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused. The chance of playing an hour comes from a model trained on four seasons of who played, which beat the rule of thumb it replaced on every measure.
 ```
 
 ## /luck
@@ -325,7 +325,7 @@ Lineups
 **headline**
 
 ```
-Who starts.
+Who *should* start.
 ```
 
 **standfirst**
@@ -396,69 +396,36 @@ Proj is the Scout's expected points.
 The same model as the Scout — the chances a player gets, his minutes, his team and the opponent — discounted for anyone the game flags as doubtful, with the captain doubled. It is a projection, not a promise: it cannot see rotation coming.
 ```
 
-## /squad
+## /team
 
 **title**
 
 ```
-Your squad — Hightz
+My team — Hightz
 ```
 
 **description**
 
 ```
-Connect your Fantasy Premier League team by ID to see your season history, mini-leagues and squad value.
+Connect your Fantasy Premier League team by ID: your gameweek live, your mini-leagues scored live, and your season so far.
 ```
 
 **kicker**
 
 ```
-Your squad
+My team
 ```
 
 **headline**
 
 ```
-Your Squad.
+Your team.
 ```
 
 **standfirst**
 
 ```
-Your team ID pulls your rank, history and mini-leagues. No sign-up, nothing stored on a server.
-```
-
-## /leagues
-
-**title**
-
-```
-Leagues — Hightz
-```
-
-**description**
-
-```
-Live mini-league tables: everyone's score as it stands, including the bonus points the game has not applied yet.
-```
-
-**kicker**
-
-```
-Leagues
-```
-
-**headline**
-
-```
-Who's winning,
-⏎ for now.
-```
-
-**standfirst**
-
-```
-Your mini-league, scored live, provisional bonus included.
+Your gameweek and mini-leagues, scored live. Just a team ID: no sign-up.
 ```
 
 ## /fixtures
@@ -644,7 +611,7 @@ Find the
 **standfirst**
 
 ```
-Any two metrics on one chart. The player worth buying is usually top right.
+Any two metrics on one chart. The player worth buying is usually in the Barry zone.
 ```
 
 **note — lead (shown bold)**
@@ -732,19 +699,19 @@ Price Watch.
 **standfirst**
 
 ```
-Who managers are buying and selling, sampled every three hours. Pressure, not a prediction.
+Who is likely to rise or fall tonight, and who managers are buying and selling, sampled every three hours.
 ```
 
 **note — lead (shown bold)**
 
 ```
-This is pressure, not a prediction.
+A forecast, tested every night it has been made.
 ```
 
 **note — body**
 
 ```
-FPL has never published the thresholds that trigger a change, and they shift with ownership. Treat a player near the top as at risk tonight, not certain to move.
+FPL has never published the thresholds that trigger a change. The forecast learns them from every night sampled so far: net transfers since a player's last change, against how many own him, how busy the market is and how near the deadline. Each run is checked against every earlier night it could have forecast, and the chances shown are the ones measured there, not the model's own, which run high.
 ```
 
 ## /news
@@ -804,32 +771,6 @@ The wording is the game's own; the labels are ours. It lands when it lands, whic
 
 ```
 Fixtures to be confirmed.
-```
-
-**about — heading**
-
-```
-Every number the game
-⏎ gives you, arranged
-⏎ so you can read it.
-```
-
-**about — paragraph 1**
-
-```
-Hightz pulls the official Fantasy Premier League data every few hours and lays it out properly. Fixture runs you can scan in one look. Player numbers you can sort without exporting a spreadsheet. Price pressure as it builds, not after it has happened.
-```
-
-**about — paragraph 2**
-
-```
-Where Hightz does have an opinion — who to buy, who is riding their luck — it shows its working, so you can disagree with it properly. The decision is more fun when it is yours; this just makes sure you are making it with everything on the table.
-```
-
-**index heading**
-
-```
-Start here
 ```
 
 ## The Scout — the three shelves
