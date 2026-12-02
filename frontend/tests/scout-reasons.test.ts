@@ -118,7 +118,7 @@ describe("reasons", () => {
   });
 
   it("says so when a player is nailed on", () => {
-    expect(reasons(pick())[0].text).toBe("Starts every week");
+    expect(reasons(pick())[0].text).toBe("As near certain to start as anyone");
   });
 
   it("mentions a strong attack", () => {

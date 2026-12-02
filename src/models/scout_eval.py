@@ -67,13 +67,18 @@ class ScoutResult:
         )
 
 
-def project_gameweek(played: pd.DataFrame, upcoming: pd.DataFrame) -> pd.DataFrame:
+def project_gameweek(
+    played: pd.DataFrame, upcoming: pd.DataFrame, minutes: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """Project one gameweek from the matches before it.
 
     Args:
         played: Every match earlier than the one being projected.
         upcoming: The rows of the gameweek being projected, used only for who
             is playing whom — never for their outcomes.
+        minutes: Optional `p60` and `p_play` per `player_key`, replacing the
+            heuristic playing_time() for the players it covers. Players it
+            does not cover keep the heuristic.
 
     Returns:
         One row per player with `xp`.
@@ -84,6 +89,8 @@ def project_gameweek(played: pd.DataFrame, upcoming: pd.DataFrame) -> pd.DataFra
 
     team_matches = played.groupby("team")["fixture"].nunique()
     rates = playing_time(player_rates(played), team_matches)
+    if minutes is not None and not minutes.empty:
+        rates = override_minutes(rates, minutes)
     strength = team_strength(totals).drop(columns=["season"], errors="ignore")
 
     fixtures = (
@@ -104,13 +111,41 @@ def project_gameweek(played: pd.DataFrame, upcoming: pd.DataFrame) -> pd.DataFra
     return expected_points(frame, Context.from_totals(totals))
 
 
-def backtest(rows: pd.DataFrame, season: str, shortlist: int = SHORTLIST) -> ScoutResult:
+def override_minutes(rates: pd.DataFrame, minutes: pd.DataFrame) -> pd.DataFrame:
+    """Replace the heuristic playing time with another estimate where it has one.
+
+    Args:
+        rates: Output of playing_time(), with `player_key`, `p60`, `p_play`.
+        minutes: `player_key`, `p60`, `p_play`. Players missing from it, and
+            missing values, keep the heuristic.
+
+    Returns:
+        A copy of `rates` with the two columns replaced.
+    """
+    frame = rates.copy()
+    lookup = minutes.drop_duplicates("player_key").set_index("player_key")
+    for column in ("p60", "p_play"):
+        replacement = frame["player_key"].map(lookup[column])
+        frame[column] = replacement.fillna(frame[column]).clip(0.0, 1.0)
+    # Starting implies playing; keep the pair coherent whichever source won.
+    frame["p_play"] = np.maximum(frame["p_play"], frame["p60"])
+    return frame
+
+
+def backtest(
+    rows: pd.DataFrame,
+    season: str,
+    shortlist: int = SHORTLIST,
+    minutes_by_round: dict[int, pd.DataFrame] | None = None,
+) -> ScoutResult:
     """Run the scout across one season, a gameweek at a time.
 
     Args:
         rows: Archive rows for one or more seasons, canonical shape.
         season: The season to evaluate.
         shortlist: How many players the scout names each week.
+        minutes_by_round: Optional playing-time estimates per gameweek (see
+            project_gameweek), to compare against the heuristic.
 
     Returns:
         Mean actual points of the shortlist, and of each alternative.
@@ -130,7 +165,8 @@ def backtest(rows: pd.DataFrame, season: str, shortlist: int = SHORTLIST) -> Sco
             continue
 
         upcoming = season_rows[season_rows["round"] == gameweek]
-        projection = project_gameweek(played, upcoming)
+        override = (minutes_by_round or {}).get(int(gameweek))
+        projection = project_gameweek(played, upcoming, override)
         if projection.empty:
             continue
 
