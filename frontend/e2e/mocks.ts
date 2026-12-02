@@ -6,6 +6,9 @@
  * on the page starts polling.
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 export const TEAM_ID = "1234567";
 export const TEAM_NAME = "Test Eleven FC";
 export const LEAGUE_NAME = "The Test League";
@@ -48,7 +51,8 @@ export const entry = {
     leagues: { classic: [{ id: 314, name: LEAGUE_NAME, league_type: "x", entry_rank: 2, entry_last_rank: 3 }] },
   },
   history: {
-    current: [{ event: 10, points: 61, overall_rank: 123456, event_transfers: 1, points_on_bench: 4 }],
+    current: [{ event: 10, points: 61, overall_rank: 123456, event_transfers: 1, points_on_bench: 4, bank: 5 }],
+    chips: [],
     past: [{ season_name: "2025/26", total_points: 2301, rank: 98765 }],
   },
 };
@@ -84,4 +88,61 @@ export const leagueLive = {
   ],
   truncated: false,
   unscored: 0,
+};
+
+/**
+ * A legal fifteen from the real player data: the cheapest players in each
+ * position, at most three a club. Cheap enough that there are upgrades to
+ * suggest.
+ */
+function cheapSquad(): number[] {
+  const players = JSON.parse(readFileSync(join(process.cwd(), "data", "players.json"), "utf-8")) as Array<{
+    id: number;
+    position: string;
+    team: string;
+    price: number;
+    status: string;
+  }>;
+  const shape: Array<[string, number]> = [["GKP", 2], ["DEF", 5], ["MID", 5], ["FWD", 3]];
+  const clubs = new Map<string, number>();
+  const ids: number[] = [];
+  for (const [position, count] of shape) {
+    const pool = players
+      .filter((p) => p.position === position && p.status === "a")
+      .sort((a, b) => a.price - b.price || a.id - b.id);
+    let taken = 0;
+    for (const p of pool) {
+      if (taken === count) break;
+      if ((clubs.get(p.team) ?? 0) >= 3) continue;
+      clubs.set(p.team, (clubs.get(p.team) ?? 0) + 1);
+      ids.push(p.id);
+      taken += 1;
+    }
+  }
+  return ids;
+}
+
+const squad = cheapSquad();
+/** FPL's order: 1-11 start (here GK, 4 DEF, 4 MID, 2 FWD), 12-15 the bench. */
+const order = [
+  squad[0],
+  ...squad.slice(2, 6),
+  ...squad.slice(7, 11),
+  ...squad.slice(12, 14),
+  squad[1],
+  squad[6],
+  squad[11],
+  squad[14],
+];
+
+export const picks = {
+  active_chip: null,
+  entry_history: { bank: 5 },
+  picks: order.map((element, i) => ({
+    element,
+    position: i + 1,
+    is_captain: i === 9,
+    is_vice_captain: i === 10,
+    multiplier: i === 9 ? 2 : i < 11 ? 1 : 0,
+  })),
 };

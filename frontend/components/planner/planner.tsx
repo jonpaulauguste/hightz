@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { PLANNER } from "@/content/copy";
-import { importTeam } from "@/lib/import-team";
+import { loadEntry } from "@/lib/entry-cache";
+import { confirmedGameweek, type EntryResponse, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { createLocalStore } from "@/lib/local-store";
 import {
   bestLineup,
@@ -91,25 +92,47 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
   const [notice, setNotice] = useState<string | null>(null);
   const teamId = useTeamId();
 
-  // A team ID saved anywhere on the site fills an empty planner on arrival,
-  // so nobody types it twice. Only when no plan is stored at all: the stores
-  // are read directly because on the first render they still show the
-  // server's empty fallback, and that must never be mistaken for "no plan".
+  // A team ID saved anywhere on the site opens the planner on that team.
+  // An empty planner is filled; a plan loaded from that team at an earlier
+  // gameweek is brought up to date, keeping what was planned for the weeks
+  // still to come. A plan built by hand, or from another team, is left alone.
+  // The stores are read directly because on the first render they still show
+  // the server's empty fallback, and that must never be mistaken for "no plan".
   const autoLoaded = useRef(false);
   useEffect(() => {
     if (teamId === null || autoLoaded.current) return;
     autoLoaded.current = true;
-    if (planStore.read() || legacyStore.read()) return;
-    importTeam(teamId, byId)
-      .then((imported) => {
-        if (planStore.read()) return;
-        planStore.set(imported.plan);
-        setNotice(`Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`);
+
+    const storedNow = planStore.read();
+    if (storedNow === null && legacyStore.read()) return;
+    const current = storedNow === null ? emptyPlan() : normalisePlan(storedNow, byId);
+
+    loadEntry(teamId)
+      .then((loaded) => {
+        if (!loaded.ok) return;
+        const confirmed = confirmedGameweek((loaded.body as EntryResponse).history);
+        if (confirmed === null) return;
+        const status = planStatus(current, teamId, confirmed);
+        if (status === "current" || status === "other") return;
+        return importTeam(teamId, byId).then((imported) => {
+          // The reader may have started editing while this was in flight.
+          if (planStore.read() !== storedNow) return;
+          if (status === "empty") {
+            planStore.set(imported.plan);
+            setNotice(`Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`);
+          } else {
+            const kept = Object.keys(current.weeks).some((gw) => Number(gw) >= (gameweeks[0] ?? 0));
+            planStore.set(refreshPlan(current, imported.plan, gameweeks[0] ?? 0));
+            setNotice(
+              `Updated ${imported.name} to your Gameweek ${imported.gameweek} squad${kept ? "; your plans for the weeks ahead are kept" : ""}.`,
+            );
+          }
+        });
       })
       .catch(() => {
         // Left for the reader to load by hand, where any error is shown.
       });
-  }, [teamId, byId]);
+  }, [teamId, byId, gameweeks]);
 
   const state = states[active];
   // The band around the rank the team was loaded at, if there is one.

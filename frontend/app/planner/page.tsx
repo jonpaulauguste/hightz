@@ -7,8 +7,7 @@ import {
   buildTicker,
   getEo,
   getFixtures,
-  getGameweeks,
-  getNextGameweek,
+  getHorizon,
   getPlayers,
   getRules,
   getTeams,
@@ -21,21 +20,9 @@ export const metadata: Metadata = {
   description: PAGES.planner.description,
 };
 
-/**
- * Gameweeks the plan covers: every projection is made fifteen ahead
- * (PROJECTION_GAMEWEEKS in scripts/export_data.py). Five was too short to plan
- * a Wildcard or a run of fixtures.
- */
-const HORIZON = 15;
-
 export default function PlannerPage() {
   const teams = getTeams();
-  const gameweeks = getGameweeks();
-  const nextGameweek = getNextGameweek();
-
-  const upcoming = gameweeks
-    .filter((gw) => (nextGameweek ? gw.id >= nextGameweek.id : gw.finished === 0))
-    .slice(0, HORIZON);
+  const upcoming = getHorizon();
   const horizon = upcoming.map((gw) => gw.id);
 
   const grid = buildTicker(getFixtures(), teams, horizon);
