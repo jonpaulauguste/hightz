@@ -10,15 +10,20 @@
  * own route handler, the handler asks FPL, and the arithmetic below turns the
  * answer into a score. No database, no cron, nothing to keep in sync.
  *
- * Two things it deliberately does not do:
+ * Auto-substitutions are applied provisionally, and only once they are
+ * certain: a starter is replaced when every match of his is over and he did
+ * not play, by the first bench player who has already played and keeps the
+ * formation legal. FPL applies the same rule when the gameweek finalises
+ * (see `autoSubs`), so the live score agrees with the final one sooner.
  *
- * - **Auto-substitutions.** FPL only applies them when a gameweek finalises,
- *   and so does the official app. Showing them early would mean inventing a
- *   score the game does not agree with.
+ * One thing it deliberately does not do:
+ *
  * - **Provisional bonus after it is published.** Once the real bonus lands it
  *   is already inside `total_points`, and adding an estimate on top would
  *   double-count it. See lib/bonus.ts.
  */
+
+import type { Position } from "./types";
 
 /** Where a fixture is in its life. */
 export type FixtureState = "upcoming" | "live" | "finished";
@@ -62,6 +67,8 @@ export interface LiveSnapshot {
   players: Record<string, LivePlayerStat>;
   /** Element id to team id, so a player can be matched to their fixture. */
   teams: Record<string, number>;
+  /** Element id to position, for the formation rule in auto-substitution. */
+  positions?: Record<string, Position>;
 }
 
 export interface Pick {
@@ -70,6 +77,12 @@ export interface Pick {
   multiplier: number;
   is_captain: boolean;
   is_vice_captain: boolean;
+}
+
+/** A substitution FPL will make, or has made: `in` replaces `out` in the eleven. */
+export interface AutoSub {
+  out: number;
+  in: number;
 }
 
 export interface EntryScore {
@@ -91,6 +104,8 @@ export interface EntryScore {
   /** Starters whose match has not kicked off. */
   toPlay: number;
   captain: { element: number; points: number; multiplier: number } | null;
+  /** Substitutions applied ahead of FPL, because they are already certain. */
+  autoSubs?: AutoSub[];
 }
 
 const EMPTY_STAT: LivePlayerStat = { minutes: 0, points: 0, bps: 0, provisionalBonus: 0 };
@@ -130,6 +145,106 @@ export function livePoints(stat: LivePlayerStat): number {
   return stat.points + stat.provisionalBonus;
 }
 
+/** The fewest of each outfield position a legal eleven can have. */
+const MIN_IN_XI: Record<Position, number> = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+
+/**
+ * A player's part in the gameweek is over and he never played: every match of
+ * his club's is finished, or his club has no match at all, and he has no
+ * minutes. Only then is it certain FPL will take him off.
+ */
+function didNotPlay(element: number, snapshot: LiveSnapshot): boolean {
+  if (playerStat(snapshot, element).minutes > 0) return false;
+  const team = snapshot.teams[String(element)];
+  if (team === undefined) return false;
+  const theirs = snapshot.fixtures.filter((f) => f.teamH === team || f.teamA === team);
+  return theirs.every((f) => f.finished);
+}
+
+/**
+ * Apply FPL's automatic substitutions as far as they are already certain.
+ *
+ * FPL's rules, applied when a gameweek finalises:
+ * - a starter who played no minutes is replaced by the first bench player, in
+ *   bench order, who played and keeps the eleven legal (one goalkeeper, at
+ *   least three defenders, two midfielders and one forward); a goalkeeper only
+ *   by the bench goalkeeper;
+ * - if the captain played no minutes, the vice-captain takes the armband's
+ *   multiplier.
+ *
+ * Provisionally, a bench player whose matches are not over and who has not
+ * yet come on blocks his place in the order: FPL would wait for him, and so
+ * does this. A substitution is only made once it cannot change.
+ *
+ * With Bench Boost every player already scores, so only the armband moves.
+ * After finalising, FPL's picks already show its substitutions; a call with
+ * those picks finds nothing more to do.
+ *
+ * @returns The picks with multipliers moved, and the substitutions made.
+ */
+export function autoSubs(
+  picks: Pick[],
+  snapshot: LiveSnapshot,
+  chip: string | null = null,
+): { picks: Pick[]; subs: AutoSub[] } {
+  const positions = snapshot.positions ?? {};
+  const out = picks.map((pick) => ({ ...pick }));
+  const subs: AutoSub[] = [];
+
+  // A pick whose position we do not know (a player since removed from the
+  // game) makes the formation rule unknowable; leave the team as picked.
+  if (!out.every((pick) => positions[String(pick.element)])) return { picks: out, subs };
+
+  const positionOf = (pick: Pick) => positions[String(pick.element)];
+
+  if (chip !== "bboost") {
+    const starters = out.filter((pick) => pick.multiplier > 0).sort((a, b) => a.position - b.position);
+    const bench = out.filter((pick) => pick.multiplier === 0).sort((a, b) => a.position - b.position);
+    const used = new Set<number>();
+
+    for (const starter of starters) {
+      if (!didNotPlay(starter.element, snapshot)) continue;
+      const startingPosition = positionOf(starter);
+
+      for (const reserve of bench) {
+        if (used.has(reserve.element)) continue;
+        const reservePosition = positionOf(reserve);
+        if ((startingPosition === "GKP") !== (reservePosition === "GKP")) continue;
+
+        // Still to play, or playing without having come on yet: FPL waits.
+        if (playerStat(snapshot, reserve.element).minutes === 0 && !didNotPlay(reserve.element, snapshot)) break;
+        if (playerStat(snapshot, reserve.element).minutes === 0) continue;
+
+        const eleven = out.filter((pick) => pick.multiplier > 0 && pick !== starter).map(positionOf);
+        eleven.push(reservePosition);
+        const legal = (Object.keys(MIN_IN_XI) as Position[]).every(
+          (position) => eleven.filter((p) => p === position).length >= MIN_IN_XI[position],
+        );
+        if (!legal) continue;
+
+        reserve.multiplier = 1;
+        starter.multiplier = 0;
+        used.add(reserve.element);
+        subs.push({ out: starter.element, in: reserve.element });
+        break;
+      }
+    }
+  }
+
+  // The armband: if the captain did not play, the vice-captain takes its
+  // multiplier, provided he is in the eleven (perhaps by a substitution
+  // above). If he then does not play either, double nothing is nothing.
+  const captain = out.find((pick) => pick.is_captain);
+  const vice = out.find((pick) => pick.is_vice_captain);
+  const armband = picks.find((pick) => pick.is_captain)?.multiplier ?? 0;
+  if (captain && vice && armband > 1 && vice.multiplier > 0 && didNotPlay(captain.element, snapshot)) {
+    vice.multiplier = armband;
+    if (captain.multiplier > 0) captain.multiplier = 1;
+  }
+
+  return { picks: out, subs };
+}
+
 /**
  * Score one manager's picks against a live snapshot.
  *
@@ -139,10 +254,12 @@ export function livePoints(stat: LivePlayerStat): number {
  * @param transferCost Points deducted for extra transfers, as a positive number.
  */
 export function scorePicks(
-  picks: Pick[],
+  original: Pick[],
   snapshot: LiveSnapshot,
   transferCost = 0,
+  chip: string | null = null,
 ): EntryScore {
+  const { picks, subs } = autoSubs(original, snapshot, chip);
   let points = 0;
   let provisionalBonus = 0;
   let benchPoints = 0;
@@ -168,7 +285,7 @@ export function scorePicks(
     else if (state === "live") live += 1;
     else toPlay += 1;
 
-    if (pick.is_captain) {
+    if (pick.multiplier > 1) {
       captain = { element: pick.element, points: scored * pick.multiplier, multiplier: pick.multiplier };
     }
   }
@@ -183,6 +300,7 @@ export function scorePicks(
     live,
     toPlay,
     captain,
+    ...(subs.length > 0 ? { autoSubs: subs } : {}),
   };
 }
 
@@ -221,6 +339,8 @@ export interface LiveStanding extends Standing {
 export function rankLive(
   standings: Standing[],
   scores: Map<number, EntryScore>,
+  /** Places above this page of the table, for page two onwards. */
+  offset = 0,
 ): LiveStanding[] {
   const withTotals = standings.map((standing) => {
     const score = scores.get(standing.entry) ?? null;
@@ -236,7 +356,7 @@ export function rankLive(
 
   return withTotals.map((row, index) => ({
     ...row,
-    livePosition: index + 1,
-    movement: row.rank - (index + 1),
+    livePosition: offset + index + 1,
+    movement: row.rank - (offset + index + 1),
   }));
 }

@@ -1,4 +1,5 @@
 import {
+  CACHE_SECONDS,
   clientKey,
   COST,
   fetchUpstream,
@@ -24,12 +25,18 @@ import { buildSnapshot } from "@/lib/live-snapshot";
  * fifty round trips over a mobile connection; doing it here means one. It also
  * means a single cached response serves everyone refreshing the same league.
  *
- * Capped at the first standings page. Beyond that a "live table" becomes a
- * few hundred upstream requests per viewer, which is not a reasonable thing to
- * do to an API that costs nothing to use.
+ * One standings page (fifty managers) at a time: `?page=2` is 51 to 100, and
+ * so on. Scoring a whole large league at once would be a few hundred upstream
+ * requests per viewer, which is not a reasonable thing to do to an API that
+ * costs nothing to use. Live positions are re-ranked within the page.
+ *
+ * A gameweek whose matches are all over is settled, so its picks and the
+ * response are cached like any static FPL data rather than for seconds.
  */
 
 const MAX_ENTRIES = 50;
+/** Far enough for any league worth a live table; a bound on what one URL can cost. */
+const MAX_PAGE = 200;
 const CONCURRENCY = 6;
 
 // Fifty managers at six at a time, each with a 10s timeout, is a worst case
@@ -69,14 +76,16 @@ export async function GET(
   const { id, gw } = await params;
   const leagueId = parseId(id);
   const gameweek = parseId(gw);
+  const rawPage = new URL(request.url).searchParams.get("page");
+  const page = rawPage === null ? 1 : parseId(rawPage);
 
-  if (leagueId === null || gameweek === null || gameweek > 38) {
-    return jsonError("Invalid league ID or gameweek.", 400);
+  if (leagueId === null || gameweek === null || gameweek > 38 || page === null || page > MAX_PAGE) {
+    return jsonError("Invalid league ID, gameweek or page.", 400);
   }
 
   try {
     const [leagueResponse, snapshot] = await Promise.all([
-      fetchUpstream(`leagues-classic/${leagueId}/standings/`, LIVE),
+      fetchUpstream(`leagues-classic/${leagueId}/standings/?page_standings=${page}`, LIVE),
       buildSnapshot(gameweek),
     ]);
 
@@ -94,6 +103,7 @@ export async function GET(
 
     const results = league.standings?.results ?? [];
     const scored = results.slice(0, MAX_ENTRIES);
+    const settled = snapshot.fixtures.length > 0 && snapshot.fixtures.every((f) => f.finished);
 
     const standings: Standing[] = scored.map((row) => ({
       entry: row.entry,
@@ -115,7 +125,7 @@ export async function GET(
       try {
         const response = await fetchUpstream(
           `entry/${row.entry}/event/${gameweek}/picks/`,
-          LIVE,
+          settled ? CACHE_SECONDS : LIVE,
         );
 
         // A manager with no picks for this gameweek — joined late, or the
@@ -127,7 +137,12 @@ export async function GET(
 
         scores.set(
           row.entry,
-          scorePicks(picks.picks, snapshot, picks.entry_history?.event_transfers_cost ?? 0),
+          scorePicks(
+            picks.picks,
+            snapshot,
+            picks.entry_history?.event_transfers_cost ?? 0,
+            picks.active_chip ?? null,
+          ),
         );
       } catch {
         unscored += 1;
@@ -140,11 +155,12 @@ export async function GET(
         gameweek,
         updatedAt: snapshot.updatedAt,
         fixtures: snapshot.fixtures,
-        standings: rankLive(standings, scores),
+        standings: rankLive(standings, scores, (page - 1) * MAX_ENTRIES),
+        page,
         truncated: results.length > MAX_ENTRIES || Boolean(league.standings?.has_next),
         unscored,
       },
-      LIVE_CACHE_SECONDS,
+      settled ? CACHE_SECONDS : LIVE_CACHE_SECONDS,
     );
   } catch (error) {
     return upstreamFailure(error);

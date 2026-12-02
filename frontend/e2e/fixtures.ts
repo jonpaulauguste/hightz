@@ -40,6 +40,8 @@ export const test = base.extend<{ errors: string[] }>({
                 ? mocks.entry
                 : /^\/api\/league\/\d+\/live\/\d+$/.test(path)
                   ? mocks.leagueLive
+                  : /^\/api\/h2h\/\d+\/live\/\d+$/.test(path)
+                    ? mocks.h2hLive
                   : /^\/api\/picks\/\d+\/\d+$/.test(path)
                     ? mocks.picks
                     : null;

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { PlayerLink } from "@/components/player-link";
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
-import { livePoints, playerStat, type LiveSnapshot, type Pick } from "@/lib/live";
+import { autoSubs, livePoints, playerStat, type LiveSnapshot, type Pick } from "@/lib/live";
 import type { SetPiece } from "@/lib/set-pieces";
 import type { Position } from "@/lib/types";
 
@@ -94,10 +94,18 @@ export function TeamBreakdown({
   if (state === null) return <p className="py-6 font-mono text-xs text-faint">Fetching the team sheet…</p>;
   if ("error" in state) return <p className="py-6 text-sm text-flare">{state.error}</p>;
 
-  const { picks, live } = state;
-  const starters = picks.picks.filter((p) => p.position <= 11);
-  const bench = picks.picks.filter((p) => p.position > 11);
-  const subbedIn = new Set(picks.automatic_subs?.map((s) => s.element_in));
+  const { picks: sheet, live } = state;
+  // Once a gameweek is final FPL's picks already show its substitutions;
+  // until then, make the ones that are certain.
+  const provisional = autoSubs(sheet.picks, live, sheet.active_chip);
+  const picks = { ...sheet, picks: provisional.picks };
+  // With Bench Boost everyone scores, so the bench is where the manager put it.
+  const starters = picks.picks.filter((p) => (sheet.active_chip === "bboost" ? p.position <= 11 : p.multiplier > 0));
+  const bench = picks.picks.filter((p) => !starters.includes(p));
+  const subbedIn = new Set([
+    ...(sheet.automatic_subs ?? []).map((s) => s.element_in),
+    ...provisional.subs.map((s) => s.in),
+  ]);
   const chip = picks.active_chip ? CHIPS[picks.active_chip] ?? picks.active_chip : null;
   const focus = selected === null ? null : picks.picks.find((p) => p.element === selected) ?? null;
 
@@ -147,6 +155,16 @@ export function TeamBreakdown({
 
   return (
     <div className="py-4">
+      {provisional.subs.length > 0 && (
+        <p className="mb-3 font-mono text-xs text-dim">
+          Provisional auto-subs:{" "}
+          {provisional.subs
+            .map((sub) => `${roster[sub.in]?.web_name ?? `#${sub.in}`} for ${roster[sub.out]?.web_name ?? `#${sub.out}`}`)
+            .join(", ")}
+          .
+        </p>
+      )}
+
       {(chip || (picks.entry_history?.event_transfers_cost ?? 0) > 0) && (
         <p className="mb-3 font-mono text-xs text-dim">
           {chip && <span className="text-lime">{chip} played. </span>}

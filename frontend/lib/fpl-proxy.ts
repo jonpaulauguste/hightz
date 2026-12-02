@@ -20,7 +20,7 @@
 const FPL_BASE = "https://fantasy.premierleague.com/api";
 
 const UPSTREAM_TIMEOUT_MS = 10_000;
-const CACHE_SECONDS = 300;
+export const CACHE_SECONDS = 300;
 
 // How long our own response may be reused by the CDN. Long enough that a
 // crowd watching the same league shares one upstream request, short enough
