@@ -548,6 +548,70 @@ his change in fixture. Check whether the "similar players" start rate for
 returning players, and the proportional scaling for doubtful ones, hold up.
 
 
+### Experiment 9 — The minutes model in the Scout
+**Date:** 2026-12-02
+**Hypothesis:** The Scout's chance of playing an hour (`p60`) came from a
+heuristic in `src/features/scout.py`: this season's starts and minutes, shrunk
+toward last season's. Experiment 1 built a better instrument, a classifier
+over out/cameo/full with a Brier score 25% below a naive baseline, but it never
+reached the Scout, because it needs per-gameweek features most players lack
+for the first few weeks. Swapping it in from gameweek 6 should sharpen the
+probabilities, and with them the shortlist, since every points source but
+goals and assists is multiplied by `p60`.
+
+**What changed:**
+- `scripts/minutes_in_scout.py`: walk-forward through 2024-25 and 2025-26
+  from gameweek 6. The model is trained on every earlier period, past
+  seasons included, refitted every four gameweeks. The heuristic is computed
+  exactly as the Scout's back-test computes it. Both are scored on every
+  player-match, then the Scout's twenty-player back-test (Experiment 2) is run
+  once with each.
+- `src/models/scout_eval.py`: `project_gameweek` and `backtest` take an
+  optional playing-time override.
+
+**Results:**
+
+| | Brier P(60+) | log loss | shortlist pts/pick | rank corr. |
+|---|---|---|---|---|
+| 2024-25 heuristic | 0.1133 | 0.3524 | 4.81 | 0.633 |
+| 2024-25 **model** | **0.0878** | **0.2794** | **5.06** | **0.716** |
+| 2025-26 heuristic | 0.1060 | 0.3288 | 4.52 | 0.655 |
+| 2025-26 **model** | **0.0772** | **0.2476** | **4.78** | **0.729** |
+
+Picking by most points so far scored 4.27 and 4.18; by ownership 4.18 and
+3.88. Averaging the two estimates was worse than the model alone in both
+seasons (Brier 0.0927 and 0.0842), so the heuristic adds nothing once the
+model has data. Both are well calibrated through the middle; the heuristic is
+too high at the top (it says 0.95, 0.91 happen) and too high around 0.65.
+
+**What I learned:** The heuristic answers "how often has he started", and the
+Scout needs "will he start *next*". Those differ most for exactly the players
+a manager is weighing: someone back from injury (Solanke, 0.54 to 0.79 on the
+day this shipped), someone who has just lost his place, someone eased in
+after a transfer. The model reads last week's minutes and the last three
+separately, so it sees a change the season average smooths away. The gain in
+rank correlation (0.63 to 0.72) is larger than the gain in the top twenty,
+which says the whole ordering improved, not just the obvious picks.
+
+Neither knows about injury flags or suspensions: a suspended player keeps his
+usual figure. That was true before and is unchanged here; it is the obvious
+next feature.
+
+**Shipped:** `src/models/minutes_live.py` trains on the archive plus this
+season's finished matches. It predicts each player's next match from a row
+built by the same feature code as the training rows (tested to match a real
+row exactly). Every projection uses it: the Scout, the planner's figures,
+captaincy and lineups. `scout.json` records `minutesModel`. The scheduled
+refreshes now import the archive (cached, about 20MB) and train in about 25
+seconds. If the import fails, the Scout keeps the heuristic rather than
+failing.
+
+**Next step:** Add FPL's status flag and chance of playing as features, which
+needs those flags archived per gameweek (the snapshots have them from August).
+Then re-run the captaincy and lineups back-tests on the new `p60`, which
+inherit it but were validated on the heuristic.
+
+
 ### Experiment 10 — Forecasting tonight's price changes
 **Date:** 2026-12-02
 **Hypothesis:** The price watch page ranked players by transfer pressure (net

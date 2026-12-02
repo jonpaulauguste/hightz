@@ -60,7 +60,7 @@ export const PAGES = {
       body: "A player's own numbers only start outweighing their history once they have played about six matches, so until then the projection leans on where they left off and who they face next. It gets sharper every week.",
     },
     footnote:
-      "Back-tested over four seasons: a twenty-player shortlist picked this way went on to average 4.67 points each per gameweek, against 4.40 for picking whoever had the most points so far and 4.13 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused.",
+      "Back-tested over the last two seasons, a gameweek at a time: a twenty-player shortlist picked this way went on to average 4.92 points each per gameweek, against 4.23 for picking whoever had the most points so far and 4.03 for picking whoever was most owned. The league average is 1.16. Every pick who did not play counts as zero, so rotation risks are punished rather than excused. The chance of playing an hour comes from a model trained on four seasons of who played, which beat the rule of thumb it replaced on every measure.",
   },
 
   luck: {

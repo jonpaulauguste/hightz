@@ -90,10 +90,10 @@ export function reasons(pick: ScoutPick): Reason[] {
   } else if (e.p60 < ROTATION_RISK) {
     out.push({
       kind: "warning",
-      text: `Started ${Math.round(e.p60 * 100)}% of the time — the rest of this assumes he plays`,
+      text: `A ${Math.round(e.p60 * 100)}% chance of playing an hour next time — the rest of this assumes he plays`,
     });
   } else if (e.p60 >= NAILED) {
-    out.push({ kind: "minutes", text: "Starts every week" });
+    out.push({ kind: "minutes", text: "As near certain to start as anyone" });
   }
 
   // For defenders and keepers, the case is defensive first: clean sheets and
