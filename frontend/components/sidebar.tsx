@@ -85,6 +85,14 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
 ];
 
 
+/* Hover timing. Opening waits just long enough that a pointer sweeping
+   across the rail on its way elsewhere doesn't flash it open; closing waits a
+   little longer, so a wobble past the edge doesn't snap it shut. */
+const PEEK_OPEN_MS = 40;
+const PEEK_CLOSE_MS = 150;
+
+const moved = (event: React.PointerEvent) => event.movementX !== 0 || event.movementY !== 0;
+
 /*
  * The attribute on <html> is the single source of truth, read as an external
  * store: React never keeps its own copy, so the two cannot disagree.
@@ -196,22 +204,26 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
         id="site-nav"
         inert={phone && !open}
         data-peek={peeking || undefined}
+        // Only a pointer that actually moved counts. The browser sends a
+        // motionless "move" when a page loads under a resting pointer; acting
+        // on it opened the rail over whatever was clicked next. Ignoring it
+        // is what lets the open delay be this short.
         onPointerEnter={(event) => {
-          if (event.pointerType !== "mouse") return;
+          if (event.pointerType !== "mouse" || !moved(event)) return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, 120);
+          if (canPeek) schedulePeek(true, PEEK_OPEN_MS);
         }}
         // A pointer already resting on the rail when the page loads never
-        // "enters" it, so the first movement inside counts as the entry.
+        // "enters" it, so the first real movement inside counts as the entry.
         onPointerMove={(event) => {
-          if (event.pointerType !== "mouse" || hovering.current) return;
+          if (event.pointerType !== "mouse" || hovering.current || !moved(event)) return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, 120);
+          if (canPeek) schedulePeek(true, PEEK_OPEN_MS);
         }}
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;
           hovering.current = false;
-          schedulePeek(false, 220);
+          schedulePeek(false, PEEK_CLOSE_MS);
         }}
         onFocus={() => {
           if (!canPeek) return;
@@ -228,7 +240,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
             (document.activeElement as HTMLElement | null)?.blur();
           }
         }}
-        className={`fixed inset-y-0 left-0 z-50 flex w-52 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-ink transition-[translate,box-shadow] duration-150 ease-out md:h-dvh md:translate-x-0 md:transition-[width,box-shadow] md:duration-150 md:collapsed:w-[57px] md:data-[peek]:shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)] ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-52 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-ink transition-[translate,box-shadow] duration-100 ease-out md:h-dvh md:translate-x-0 md:transition-[width,box-shadow] md:duration-100 md:collapsed:w-[57px] md:data-[peek]:shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)] ${
           open ? "translate-x-0 shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)]" : "-translate-x-full"
         }`}
       >
@@ -309,7 +321,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
       {/* Holds the sidebar's place in the layout: the rail's width when it is
           a rail, even while it peeks open over the page, so the content never
           reflows on hover. Only pinning it open changes this width. */}
-      <div aria-hidden className="hidden md:block w-52 shrink-0 transition-[width] duration-150 ease-out md:railed:w-[57px]" />
+      <div aria-hidden className="hidden md:block w-52 shrink-0 transition-[width] duration-100 ease-out md:railed:w-[57px]" />
     </>
   );
 }
