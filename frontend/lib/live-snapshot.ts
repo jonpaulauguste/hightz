@@ -14,6 +14,7 @@ import { pendingBonus } from "@/lib/bonus";
 import { getPlayers, getTeams } from "@/lib/data";
 import { fetchUpstream, LIVE } from "@/lib/fpl-proxy";
 import type { LiveFixture, LiveSnapshot, PointsLine } from "@/lib/live";
+import type { Position } from "@/lib/types";
 
 /** Shape of the fields we read from `event/{gw}/live/`. */
 export interface UpstreamElement {
@@ -60,6 +61,16 @@ export function elementTeams(): Record<string, number> {
 
   teamsByElement = mapping;
   return mapping;
+}
+
+let positionsByElement: Record<string, Position> | null = null;
+
+/** Element id to position, for auto-substitution's formation rule. Cached like the teams. */
+export function elementPositions(): Record<string, Position> {
+  if (!positionsByElement) {
+    positionsByElement = Object.fromEntries(getPlayers().map((player) => [String(player.id), player.position]));
+  }
+  return positionsByElement;
 }
 
 function toFixture(fixture: UpstreamFixture): LiveFixture {
@@ -149,5 +160,6 @@ export async function buildSnapshot(gameweek: number): Promise<LiveSnapshot | nu
     fixtures: rawFixtures.map(toFixture),
     players,
     teams: elementTeams(),
+    positions: elementPositions(),
   };
 }
