@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T04:45:24.700355+00:00",
+ "generated_at": "2026-12-03T04:45:22.756671+00:00",
  "gameweek": 14,
  "evidence": {
   "odds": {
@@ -540,11 +540,11 @@
       "news": ""
      },
      {
-      "id": 42,
-      "name": "Guessand",
-      "code": 485337,
+      "id": 211,
+      "name": "Yeremy",
+      "code": 488024,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -559,6 +559,28 @@
      }
     ],
     "changes": [
+     {
+      "out": {
+       "id": 42,
+       "name": "Guessand",
+       "code": 485337,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Ineligible to face parent club - Expected back 13 Dec"
+      },
+      "reason": "Ineligible to face parent club - Expected back 13 Dec",
+      "in": {
+       "id": 211,
+       "name": "Yeremy",
+       "code": 488024,
+       "position": "MID",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     },
      {
       "out": {
        "id": 153,
@@ -593,17 +615,6 @@
       "news": ""
      },
      {
-      "id": 42,
-      "name": "Guessand",
-      "code": 485337,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "pushing": [
-     {
       "id": 211,
       "name": "Yeremy",
       "code": 488024,
@@ -611,7 +622,9 @@
       "p": 0.4,
       "flag": false,
       "news": ""
-     },
+     }
+    ],
+    "pushing": [
      {
       "id": 644,
       "name": "Timber",
@@ -747,7 +760,17 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 70,
+      "name": "Kluivert",
+      "code": 222683,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": []
    },
    "away": {
@@ -851,9 +874,9 @@
       "name": "McBurnie",
       "code": 169432,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.0,
+      "flag": true,
+      "news": "Suspended until 14 Dec"
      }
     ],
     "changes": [],
@@ -875,6 +898,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 295,
+      "name": "McBurnie",
+      "code": 169432,
+      "position": "FWD",
+      "p": 0.0,
+      "flag": true,
+      "news": "Suspended until 14 Dec"
      }
     ],
     "pushing": [
@@ -920,9 +952,9 @@
       "news": ""
      },
      {
-      "id": 332,
-      "name": "Justin",
-      "code": 220627,
+      "id": 330,
+      "name": "Bogle",
+      "code": 226182,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -938,9 +970,9 @@
       "news": ""
      },
      {
-      "id": 331,
-      "name": "Gudmundsson",
-      "code": 243526,
+      "id": 332,
+      "name": "Justin",
+      "code": 220627,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -956,13 +988,13 @@
       "news": ""
      },
      {
-      "id": 327,
-      "name": "Bijol",
-      "code": 434752,
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
       "position": "DEF",
-      "p": 0.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Back injury - 75% chance of playing"
      },
      {
       "id": 338,
@@ -1010,41 +1042,8 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 330,
-       "name": "Bogle",
-       "code": 226182,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 5 Dec"
-      },
-      "reason": "Suspended until 5 Dec",
-      "in": {
-       "id": 327,
-       "name": "Bijol",
-       "code": 434752,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
-    "risks": [
-     {
-      "id": 327,
-      "name": "Bijol",
-      "code": 434752,
-      "position": "DEF",
-      "p": 0.0,
-      "flag": false,
-      "news": ""
-     }
-    ],
+    "changes": [],
+    "risks": [],
     "pushing": [],
     "picks": []
    },
@@ -1236,11 +1235,11 @@
       "news": ""
      },
      {
-      "id": 416,
-      "name": "De Ligt",
-      "code": 209365,
+      "id": 418,
+      "name": "Maguire",
+      "code": 95658,
       "position": "DEF",
-      "p": 0.25,
+      "p": 0.75,
       "flag": false,
       "news": ""
      },
@@ -1299,40 +1298,8 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 418,
-       "name": "Maguire",
-       "code": 95658,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 5 Dec"
-      },
-      "reason": "Suspended until 5 Dec",
-      "in": {
-       "id": 416,
-       "name": "De Ligt",
-       "code": 209365,
-       "position": "DEF",
-       "p": 0.25,
-       "flag": false,
-       "news": ""
-      },
-      "why": "started the last match he missed"
-     }
-    ],
+    "changes": [],
     "risks": [
-     {
-      "id": 416,
-      "name": "De Ligt",
-      "code": 209365,
-      "position": "DEF",
-      "p": 0.25,
-      "flag": false,
-      "news": ""
-     },
      {
       "id": 440,
       "name": "Zirkzee",
@@ -1553,9 +1520,9 @@
       "news": ""
      },
      {
-      "id": 471,
-      "name": "Milenkovi\u0107",
-      "code": 227444,
+      "id": 472,
+      "name": "Murillo",
+      "code": 575476,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1571,15 +1538,6 @@
       "news": ""
      },
      {
-      "id": 472,
-      "name": "Murillo",
-      "code": 575476,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 201,
       "name": "Mu\u00f1oz",
       "code": 247348,
@@ -1587,6 +1545,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 471,
+      "name": "Milenkovi\u0107",
+      "code": 227444,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 480,
@@ -1602,9 +1569,9 @@
       "name": "McAtee",
       "code": 432714,
       "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 558,
@@ -1616,15 +1583,6 @@
       "news": ""
      },
      {
-      "id": 167,
-      "name": "Delap",
-      "code": 463034,
-      "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 491,
       "name": "Igor Jesus",
       "code": 482973,
@@ -1632,6 +1590,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 167,
+      "name": "Delap",
+      "code": 463034,
+      "position": "FWD",
+      "p": 0.0,
+      "flag": true,
+      "news": "Suspended until 13 Dec"
      }
     ],
     "changes": [],
@@ -1644,6 +1611,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 167,
+      "name": "Delap",
+      "code": 463034,
+      "position": "FWD",
+      "p": 0.0,
+      "flag": true,
+      "news": "Suspended until 13 Dec"
      }
     ],
     "pushing": [
@@ -1675,6 +1651,15 @@
       "news": ""
      },
      {
+      "id": 114,
+      "name": "Boscagli",
+      "code": 204120,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 115,
       "name": "De Cuyper",
       "code": 465730,
@@ -1688,9 +1673,9 @@
       "name": "Vuskovic",
       "code": 610799,
       "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "p": 1.0,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 113,
@@ -1707,15 +1692,6 @@
       "code": 454490,
       "position": "DEF",
       "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 119,
-      "name": "Costinha",
-      "code": 451490,
-      "position": "DEF",
-      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -1765,30 +1741,7 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 114,
-       "name": "Boscagli",
-       "code": 204120,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 5 Dec"
-      },
-      "reason": "Suspended until 5 Dec",
-      "in": {
-       "id": 119,
-       "name": "Costinha",
-       "code": 451490,
-       "position": "DEF",
-       "p": 0.4,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
+    "changes": [],
     "risks": [
      {
       "id": 113,
@@ -1807,7 +1760,9 @@
       "p": 0.6,
       "flag": false,
       "news": ""
-     },
+     }
+    ],
+    "pushing": [
      {
       "id": 119,
       "name": "Costinha",
@@ -1818,7 +1773,6 @@
       "news": ""
      }
     ],
-    "pushing": [],
     "picks": []
    },
    "odds": null
@@ -1927,9 +1881,9 @@
       "name": "Thiago",
       "code": 502500,
       "position": "FWD",
-      "p": 0.0,
-      "flag": true,
-      "news": "Suspended until 5 Dec"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      }
     ],
     "changes": [
@@ -1949,9 +1903,9 @@
        "name": "Thiago",
        "code": 502500,
        "position": "FWD",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 5 Dec"
+       "p": 0.15,
+       "flag": false,
+       "news": ""
       },
       "why": "next in line in his position"
      }
@@ -1962,9 +1916,9 @@
       "name": "Thiago",
       "code": 502500,
       "position": "FWD",
-      "p": 0.0,
-      "flag": true,
-      "news": "Suspended until 5 Dec"
+      "p": 0.15,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [],
@@ -2040,15 +1994,6 @@
       "news": ""
      },
      {
-      "id": 481,
-      "name": "Anderson",
-      "code": 215379,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 616,
       "name": "Bouaddi",
       "code": 637238,
@@ -2065,6 +2010,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 481,
+      "name": "Anderson",
+      "code": 215379,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Hip injury - 75% chance of playing"
      },
      {
       "id": 411,
@@ -2244,18 +2198,18 @@
     ],
     "pushing": [
      {
-      "id": 246,
-      "name": "R\u00f6hl",
-      "code": 513466,
+      "id": 244,
+      "name": "Armstrong",
+      "code": 609873,
       "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
      },
      {
-      "id": 244,
-      "name": "Armstrong",
-      "code": 609873,
+      "id": 246,
+      "name": "R\u00f6hl",
+      "code": 513466,
       "position": "MID",
       "p": 0.4,
       "flag": false,
@@ -2563,6 +2517,15 @@
       "news": ""
      },
      {
+      "id": 536,
+      "name": "Reinildo",
+      "code": 434399,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 534,
       "name": "Hume",
       "code": 487676,
@@ -2581,22 +2544,13 @@
       "news": ""
      },
      {
-      "id": 536,
-      "name": "Reinildo",
-      "code": 434399,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 533,
       "name": "Mukiele",
       "code": 200834,
       "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Leg injury - 75% chance of playing"
      },
      {
       "id": 535,
@@ -2985,7 +2939,17 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 13,
+      "name": "Rice",
+      "code": 204480,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": []
    },
    "odds": null
