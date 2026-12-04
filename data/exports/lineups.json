@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T04:45:22.756671+00:00",
+ "generated_at": "2026-12-04T04:37:38.419851+00:00",
  "gameweek": 14,
  "evidence": {
   "odds": {
@@ -468,6 +468,15 @@
       "news": ""
      },
      {
+      "id": 153,
+      "name": "Disasi",
+      "code": 220362,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 202,
       "name": "Richards",
       "code": 427623,
@@ -481,9 +490,9 @@
       "name": "Mitchell",
       "code": 244723,
       "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 207,
@@ -491,15 +500,6 @@
       "code": 242313,
       "position": "DEF",
       "p": 0.75,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 588,
-      "name": "Khalaili",
-      "code": 570794,
-      "position": "DEF",
-      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -580,40 +580,9 @@
        "news": ""
       },
       "why": "next in line in his position"
-     },
-     {
-      "out": {
-       "id": 153,
-       "name": "Disasi",
-       "code": 220362,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Ineligible to face parent club - Expected back 5 Dec"
-      },
-      "reason": "Ineligible to face parent club - Expected back 5 Dec",
-      "in": {
-       "id": 588,
-       "name": "Khalaili",
-       "code": 570794,
-       "position": "DEF",
-       "p": 0.25,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
      }
     ],
     "risks": [
-     {
-      "id": 588,
-      "name": "Khalaili",
-      "code": 570794,
-      "position": "DEF",
-      "p": 0.25,
-      "flag": false,
-      "news": ""
-     },
      {
       "id": 211,
       "name": "Yeremy",
@@ -820,23 +789,14 @@
       "name": "Norton-Cuffy",
       "code": 496181,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
      },
      {
       "id": 290,
       "name": "Slater",
       "code": 243413,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 576,
-      "name": "Stroud",
-      "code": 608227,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -870,6 +830,15 @@
       "news": ""
      },
      {
+      "id": 617,
+      "name": "Cho",
+      "code": 490884,
+      "position": "MID",
+      "p": 0.35,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 295,
       "name": "McBurnie",
       "code": 169432,
@@ -879,16 +848,39 @@
       "news": "Suspended until 14 Dec"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 576,
+       "name": "Stroud",
+       "code": 608227,
+       "position": "MID",
+       "p": 0.25,
+       "flag": true,
+       "news": "Calf injury - 25% chance of playing"
+      },
+      "reason": "Calf injury - 25% chance of playing",
+      "in": {
+       "id": 617,
+       "name": "Cho",
+       "code": 490884,
+       "position": "MID",
+       "p": 0.35,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 638,
       "name": "Norton-Cuffy",
       "code": 496181,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
      },
      {
       "id": 642,
@@ -896,6 +888,15 @@
       "code": 243951,
       "position": "MID",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 617,
+      "name": "Cho",
+      "code": 490884,
+      "position": "MID",
+      "p": 0.35,
       "flag": false,
       "news": ""
      },
@@ -916,15 +917,6 @@
       "code": 193278,
       "position": "DEF",
       "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 617,
-      "name": "Cho",
-      "code": 490884,
-      "position": "MID",
-      "p": 0.35,
       "flag": false,
       "news": ""
      }
@@ -992,9 +984,9 @@
       "name": "Gudmundsson",
       "code": 243526,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.5,
       "flag": true,
-      "news": "Back injury - 75% chance of playing"
+      "news": "Back injury - 50% chance of playing"
      },
      {
       "id": 338,
@@ -1043,7 +1035,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 0.5,
+      "flag": true,
+      "news": "Back injury - 50% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": []
    },
