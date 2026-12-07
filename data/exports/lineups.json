@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T04:37:45.316849+00:00",
+ "generated_at": "2026-12-07T04:40:46.047490+00:00",
  "gameweek": 15,
  "evidence": {
   "odds": {
@@ -79,15 +79,6 @@
       "news": ""
      },
      {
-      "id": 257,
-      "name": "Bassey",
-      "code": 232892,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 256,
       "name": "Tete",
       "code": 167074,
@@ -101,9 +92,9 @@
       "name": "Sessegnon",
       "code": 184349,
       "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Thigh injury - 75% chance of playing"
      },
      {
       "id": 254,
@@ -111,6 +102,15 @@
       "code": 169528,
       "position": "DEF",
       "p": 0.65,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 258,
+      "name": "Castagne",
+      "code": 166477,
+      "position": "DEF",
+      "p": 0.05,
       "flag": false,
       "news": ""
      },
@@ -133,15 +133,6 @@
       "news": ""
      },
      {
-      "id": 268,
-      "name": "King",
-      "code": 577725,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 580,
       "name": "Charles",
       "code": 463210,
@@ -149,6 +140,15 @@
       "p": 1.0,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 268,
+      "name": "King",
+      "code": 577725,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      },
      {
       "id": 271,
@@ -160,7 +160,30 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 257,
+       "name": "Bassey",
+       "code": 232892,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 19 Dec"
+      },
+      "reason": "Suspended until 19 Dec",
+      "in": {
+       "id": 258,
+       "name": "Castagne",
+       "code": 166477,
+       "position": "DEF",
+       "p": 0.05,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 254,
@@ -168,6 +191,15 @@
       "code": 169528,
       "position": "DEF",
       "p": 0.65,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 258,
+      "name": "Castagne",
+      "code": 166477,
+      "position": "DEF",
+      "p": 0.05,
       "flag": false,
       "news": ""
      }
@@ -497,13 +529,13 @@
       "news": ""
      },
      {
-      "id": 593,
-      "name": "Dedi\u0107",
-      "code": 463726,
+      "id": 450,
+      "name": "Livramento",
+      "code": 441191,
       "position": "DEF",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
+      "p": 0.19,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 453,
@@ -560,8 +592,41 @@
       "news": ""
      }
     ],
-    "changes": [],
-    "risks": [],
+    "changes": [
+     {
+      "out": {
+       "id": 593,
+       "name": "Dedi\u0107",
+       "code": 463726,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 19 Dec"
+      },
+      "reason": "Suspended until 19 Dec",
+      "in": {
+       "id": 450,
+       "name": "Livramento",
+       "code": 441191,
+       "position": "DEF",
+       "p": 0.19,
+       "flag": true,
+       "news": "Hamstring injury - 75% chance of playing"
+      },
+      "why": "next in line in his position"
+     }
+    ],
+    "risks": [
+     {
+      "id": 450,
+      "name": "Livramento",
+      "code": 441191,
+      "position": "DEF",
+      "p": 0.19,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": []
    },
@@ -1800,18 +1865,27 @@
       "news": ""
      },
      {
-      "id": 536,
-      "name": "Reinildo",
-      "code": 434399,
+      "id": 534,
+      "name": "Hume",
+      "code": 487676,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 534,
-      "name": "Hume",
-      "code": 487676,
+      "id": 533,
+      "name": "Mukiele",
+      "code": 200834,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 536,
+      "name": "Reinildo",
+      "code": 434399,
       "position": "DEF",
       "p": 1.0,
       "flag": false,
@@ -1825,15 +1899,6 @@
       "p": 1.0,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 533,
-      "name": "Mukiele",
-      "code": 200834,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Leg injury - 75% chance of playing"
      },
      {
       "id": 501,
@@ -2526,15 +2591,6 @@
       "news": ""
      },
      {
-      "id": 432,
-      "name": "Mainoo",
-      "code": 516895,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 415,
       "name": "Dorgu",
       "code": 596777,
@@ -2551,6 +2607,15 @@
       "p": 0.9,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 432,
+      "name": "Mainoo",
+      "code": 516895,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 440,
