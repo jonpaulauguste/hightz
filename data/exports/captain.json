@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T04:37:41.394094+00:00",
+ "generated_at": "2026-12-07T04:40:41.914387+00:00",
  "gameweek": 14,
  "haulLine": 10,
  "options": [
@@ -10,11 +10,11 @@
    "team": "MCI",
    "teamCode": 43,
    "position": "FWD",
-   "price": 15.7,
-   "ownership": 76.9,
-   "xp": 6.14,
-   "pHaul": 0.184,
-   "pBlank": 0.379,
+   "price": 15.8,
+   "ownership": 77.0,
+   "xp": 5.69,
+   "pHaul": 0.171,
+   "pBlank": 0.429,
    "p90": 13.0,
    "fixtures": [
     {
@@ -25,7 +25,7 @@
      "cleanSheet": 0.22
     }
    ],
-   "p60": 0.93,
+   "p60": 0.85,
    "xg90": 0.73,
    "xa90": 0.08
   },
@@ -38,10 +38,10 @@
    "position": "DEF",
    "price": 5.3,
    "ownership": 11.7,
-   "xp": 5.09,
-   "pHaul": 0.061,
-   "pBlank": 0.259,
-   "p90": 8.0,
+   "xp": 5.16,
+   "pHaul": 0.062,
+   "pBlank": 0.249,
+   "p90": 9.0,
    "fixtures": [
     {
      "opponent": "IPS",
@@ -51,61 +51,9 @@
      "cleanSheet": 0.43
     }
    ],
-   "p60": 0.94,
+   "p60": 0.95,
    "xg90": 0.06,
    "xa90": 0.03
-  },
-  {
-   "id": 68,
-   "code": 201658,
-   "name": "Tavernier",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "MID",
-   "price": 7.0,
-   "ownership": 38.4,
-   "xp": 5.08,
-   "pHaul": 0.145,
-   "pBlank": 0.353,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "HUL",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.72,
-     "cleanSheet": 0.32
-    }
-   ],
-   "p60": 0.89,
-   "xg90": 0.35,
-   "xa90": 0.2
-  },
-  {
-   "id": 426,
-   "code": 141746,
-   "name": "B.Fernandes",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 11.6,
-   "ownership": 19.9,
-   "xp": 5.02,
-   "pHaul": 0.151,
-   "pBlank": 0.44,
-   "p90": 12.0,
-   "fixtures": [
-    {
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 2.13,
-     "cleanSheet": 0.18
-    }
-   ],
-   "p60": 0.78,
-   "xg90": 0.35,
-   "xa90": 0.3
   },
   {
    "id": 346,
@@ -114,11 +62,11 @@
    "team": "LEE",
    "teamCode": 2,
    "position": "FWD",
-   "price": 6.2,
-   "ownership": 23.4,
-   "xp": 4.92,
-   "pHaul": 0.135,
-   "pBlank": 0.486,
+   "price": 6.3,
+   "ownership": 23.9,
+   "xp": 4.94,
+   "pHaul": 0.136,
+   "pBlank": 0.484,
    "p90": 11.0,
    "fixtures": [
     {
@@ -129,9 +77,35 @@
      "cleanSheet": 0.43
     }
    ],
-   "p60": 0.89,
+   "p60": 0.9,
    "xg90": 0.52,
    "xa90": 0.05
+  },
+  {
+   "id": 68,
+   "code": 201658,
+   "name": "Tavernier",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "MID",
+   "price": 7.0,
+   "ownership": 38.1,
+   "xp": 4.93,
+   "pHaul": 0.14,
+   "pBlank": 0.372,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "HUL",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.72,
+     "cleanSheet": 0.32
+    }
+   ],
+   "p60": 0.86,
+   "xg90": 0.35,
+   "xa90": 0.2
   },
   {
    "id": 566,
@@ -141,10 +115,10 @@
    "teamCode": 91,
    "position": "DEF",
    "price": 5.2,
-   "ownership": 6.4,
-   "xp": 4.92,
+   "ownership": 6.3,
+   "xp": 4.9,
    "pHaul": 0.08,
-   "pBlank": 0.28,
+   "pBlank": 0.283,
    "p90": 9.0,
    "fixtures": [
     {
@@ -170,7 +144,7 @@
    "ownership": 9.5,
    "xp": 4.89,
    "pHaul": 0.048,
-   "pBlank": 0.206,
+   "pBlank": 0.207,
    "p90": 8.0,
    "fixtures": [
     {
@@ -193,10 +167,10 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.7,
-   "ownership": 13.4,
-   "xp": 4.74,
-   "pHaul": 0.116,
-   "pBlank": 0.484,
+   "ownership": 13.3,
+   "xp": 4.82,
+   "pHaul": 0.118,
+   "pBlank": 0.477,
    "p90": 11.0,
    "fixtures": [
     {
@@ -207,9 +181,35 @@
      "cleanSheet": 0.18
     }
    ],
-   "p60": 0.8,
+   "p60": 0.81,
    "xg90": 0.44,
    "xa90": 0.18
+  },
+  {
+   "id": 426,
+   "code": 141746,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 11.6,
+   "ownership": 20.3,
+   "xp": 4.75,
+   "pHaul": 0.141,
+   "pBlank": 0.48,
+   "p90": 12.0,
+   "fixtures": [
+    {
+     "opponent": "COV",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 2.13,
+     "cleanSheet": 0.18
+    }
+   ],
+   "p60": 0.73,
+   "xg90": 0.35,
+   "xa90": 0.3
   },
   {
    "id": 598,
@@ -219,10 +219,10 @@
    "teamCode": 2,
    "position": "DEF",
    "price": 4.5,
-   "ownership": 0.2,
-   "xp": 4.64,
+   "ownership": 0.3,
+   "xp": 4.7,
    "pHaul": 0.063,
-   "pBlank": 0.356,
+   "pBlank": 0.349,
    "p90": 8.0,
    "fixtures": [
     {
@@ -233,35 +233,35 @@
      "cleanSheet": 0.43
     }
    ],
-   "p60": 0.88,
+   "p60": 0.89,
    "xg90": 0.06,
    "xa90": 0.08
   },
   {
-   "id": 183,
-   "code": 480457,
-   "name": "Rudoni",
-   "team": "COV",
-   "teamCode": 9,
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
    "position": "MID",
-   "price": 5.1,
-   "ownership": 3.5,
-   "xp": 4.57,
-   "pHaul": 0.1,
-   "pBlank": 0.458,
+   "price": 7.9,
+   "ownership": 13.9,
+   "xp": 4.65,
+   "pHaul": 0.096,
+   "pBlank": 0.461,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "MUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.71,
-     "cleanSheet": 0.12
+     "opponent": "BHA",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.43,
+     "cleanSheet": 0.2
     }
    ],
    "p60": 0.88,
-   "xg90": 0.25,
-   "xa90": 0.17
+   "xg90": 0.35,
+   "xa90": 0.18
   }
  ],
  "record": [
