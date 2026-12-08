@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T03:19:05.262106+00:00",
+ "generated_at": "2026-12-08T04:37:24.032849+00:00",
  "gameweek": 15,
  "haulLine": 10,
  "options": [
@@ -12,9 +12,9 @@
    "position": "FWD",
    "price": 15.8,
    "ownership": 77.0,
-   "xp": 6.03,
-   "pHaul": 0.186,
-   "pBlank": 0.389,
+   "xp": 5.6,
+   "pHaul": 0.171,
+   "pBlank": 0.435,
    "p90": 13.0,
    "fixtures": [
     {
@@ -25,7 +25,7 @@
      "cleanSheet": 0.27
     }
    ],
-   "p60": 0.91,
+   "p60": 0.84,
    "xg90": 0.73,
    "xa90": 0.08
   },
@@ -38,9 +38,9 @@
    "position": "MID",
    "price": 11.6,
    "ownership": 20.5,
-   "xp": 5.25,
-   "pHaul": 0.151,
-   "pBlank": 0.415,
+   "xp": 5.23,
+   "pHaul": 0.15,
+   "pBlank": 0.418,
    "p90": 12.0,
    "fixtures": [
     {
@@ -51,7 +51,7 @@
      "cleanSheet": 0.14
     }
    ],
-   "p60": 0.85,
+   "p60": 0.84,
    "xg90": 0.35,
    "xa90": 0.3
   },
@@ -64,9 +64,9 @@
    "position": "MID",
    "price": 6.4,
    "ownership": 21.4,
-   "xp": 4.85,
+   "xp": 4.86,
    "pHaul": 0.084,
-   "pBlank": 0.388,
+   "pBlank": 0.386,
    "p90": 9.0,
    "fixtures": [
     {
@@ -82,6 +82,58 @@
    "xa90": 0.12
   },
   {
+   "id": 533,
+   "code": 200834,
+   "name": "Mukiele",
+   "team": "SUN",
+   "teamCode": 56,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 1.4,
+   "xp": 4.66,
+   "pHaul": 0.086,
+   "pBlank": 0.298,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "NFO",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.47,
+     "cleanSheet": 0.28
+    }
+   ],
+   "p60": 0.91,
+   "xg90": 0.07,
+   "xa90": 0.06
+  },
+  {
+   "id": 223,
+   "code": 231747,
+   "name": "Mateta",
+   "team": "CRY",
+   "teamCode": 31,
+   "position": "FWD",
+   "price": 6.3,
+   "ownership": 1.6,
+   "xp": 4.66,
+   "pHaul": 0.186,
+   "pBlank": 0.559,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "MUN",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.95,
+     "cleanSheet": 0.13
+    }
+   ],
+   "p60": 0.64,
+   "xg90": 0.69,
+   "xa90": 0.04
+  },
+  {
    "id": 4,
    "code": 226597,
    "name": "Gabriel",
@@ -90,9 +142,9 @@
    "position": "DEF",
    "price": 8.2,
    "ownership": 28.3,
-   "xp": 4.72,
-   "pHaul": 0.114,
-   "pBlank": 0.366,
+   "xp": 4.65,
+   "pHaul": 0.112,
+   "pBlank": 0.375,
    "p90": 10.0,
    "fixtures": [
     {
@@ -103,7 +155,7 @@
      "cleanSheet": 0.26
     }
    ],
-   "p60": 0.94,
+   "p60": 0.93,
    "xg90": 0.13,
    "xa90": 0.04
   },
@@ -116,9 +168,9 @@
    "position": "MID",
    "price": 6.4,
    "ownership": 48.1,
-   "xp": 4.6,
-   "pHaul": 0.096,
-   "pBlank": 0.386,
+   "xp": 4.62,
+   "pHaul": 0.097,
+   "pBlank": 0.382,
    "p90": 9.0,
    "fixtures": [
     {
@@ -129,35 +181,35 @@
      "cleanSheet": 0.26
     }
    ],
-   "p60": 0.93,
+   "p60": 0.94,
    "xg90": 0.2,
    "xa90": 0.24
   },
   {
-   "id": 533,
-   "code": 200834,
-   "name": "Mukiele",
-   "team": "SUN",
-   "teamCode": 56,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 1.4,
-   "xp": 4.54,
-   "pHaul": 0.083,
-   "pBlank": 0.319,
-   "p90": 9.0,
+   "id": 95,
+   "code": 533463,
+   "name": "O.Dango",
+   "team": "BRE",
+   "teamCode": 94,
+   "position": "MID",
+   "price": 6.2,
+   "ownership": 1.1,
+   "xp": 4.58,
+   "pHaul": 0.102,
+   "pBlank": 0.416,
+   "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "NFO",
-     "isHome": true,
+     "opponent": "FUL",
+     "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.47,
-     "cleanSheet": 0.28
+     "teamGoals": 1.49,
+     "cleanSheet": 0.19
     }
    ],
-   "p60": 0.88,
-   "xg90": 0.07,
-   "xa90": 0.06
+   "p60": 0.89,
+   "xg90": 0.28,
+   "xa90": 0.16
   },
   {
    "id": 211,
@@ -168,9 +220,9 @@
    "position": "MID",
    "price": 5.5,
    "ownership": 0.3,
-   "xp": 4.54,
-   "pHaul": 0.104,
-   "pBlank": 0.474,
+   "xp": 4.57,
+   "pHaul": 0.105,
+   "pBlank": 0.469,
    "p90": 10.0,
    "fixtures": [
     {
@@ -181,7 +233,7 @@
      "cleanSheet": 0.13
     }
    ],
-   "p60": 0.85,
+   "p60": 0.86,
    "xg90": 0.21,
    "xa90": 0.23
   },
@@ -194,9 +246,9 @@
    "position": "MID",
    "price": 7.7,
    "ownership": 13.3,
-   "xp": 4.54,
-   "pHaul": 0.107,
-   "pBlank": 0.517,
+   "xp": 4.51,
+   "pHaul": 0.105,
+   "pBlank": 0.523,
    "p90": 11.0,
    "fixtures": [
     {
@@ -209,58 +261,6 @@
    ],
    "p60": 0.78,
    "xg90": 0.44,
-   "xa90": 0.18
-  },
-  {
-   "id": 183,
-   "code": 480457,
-   "name": "Rudoni",
-   "team": "COV",
-   "teamCode": 9,
-   "position": "MID",
-   "price": 5.1,
-   "ownership": 3.8,
-   "xp": 4.49,
-   "pHaul": 0.09,
-   "pBlank": 0.446,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "AVL",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.51,
-     "cleanSheet": 0.16
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.25,
-   "xa90": 0.17
-  },
-  {
-   "id": 480,
-   "code": 222531,
-   "name": "Gibbs-White",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "MID",
-   "price": 8.0,
-   "ownership": 14.1,
-   "xp": 4.46,
-   "pHaul": 0.086,
-   "pBlank": 0.459,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.26,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.89,
-   "xg90": 0.35,
    "xa90": 0.18
   }
  ],
