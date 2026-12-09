@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T04:37:28.155927+00:00",
+ "generated_at": "2026-12-09T04:42:25.965825+00:00",
  "gameweek": 15,
  "evidence": {
   "odds": {
@@ -3016,6 +3016,15 @@
       "news": ""
      },
      {
+      "id": 423,
+      "name": "Shaw",
+      "code": 106760,
+      "position": "DEF",
+      "p": 0.85,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 417,
       "name": "Dalot",
       "code": 216051,
@@ -3025,22 +3034,13 @@
       "news": ""
      },
      {
-      "id": 423,
-      "name": "Shaw",
-      "code": 106760,
-      "position": "DEF",
-      "p": 0.64,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     },
-     {
       "id": 418,
       "name": "Maguire",
       "code": 95658,
       "position": "DEF",
-      "p": 0.35,
-      "flag": true,
-      "news": "Unspecified injury - 50% chance of playing"
+      "p": 0.7,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 416,
@@ -3131,24 +3131,6 @@
      }
     ],
     "risks": [
-     {
-      "id": 423,
-      "name": "Shaw",
-      "code": 106760,
-      "position": "DEF",
-      "p": 0.64,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     },
-     {
-      "id": 418,
-      "name": "Maguire",
-      "code": 95658,
-      "position": "DEF",
-      "p": 0.35,
-      "flag": true,
-      "news": "Unspecified injury - 50% chance of playing"
-     },
      {
       "id": 416,
       "name": "De Ligt",
