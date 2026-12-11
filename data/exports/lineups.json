@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T04:42:22.473134+00:00",
+ "generated_at": "2026-12-11T04:41:29.112786+00:00",
  "gameweek": 15,
  "evidence": {
   "odds": {
@@ -626,13 +626,13 @@
       "news": ""
      },
      {
-      "id": 450,
-      "name": "Livramento",
-      "code": 441191,
+      "id": 446,
+      "name": "Sch\u00e4r",
+      "code": 119471,
       "position": "DEF",
-      "p": 0.52,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "p": 0.0,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 453,
@@ -689,16 +689,39 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 450,
+       "name": "Livramento",
+       "code": 441191,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Unknown return date"
+      },
+      "reason": "Hamstring injury - Unknown return date",
+      "in": {
+       "id": 446,
+       "name": "Sch\u00e4r",
+       "code": 119471,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
-      "id": 450,
-      "name": "Livramento",
-      "code": 441191,
+      "id": 446,
+      "name": "Sch\u00e4r",
+      "code": 119471,
       "position": "DEF",
-      "p": 0.52,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "p": 0.0,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [],
@@ -773,15 +796,6 @@
       "news": ""
      },
      {
-      "id": 356,
-      "name": "Virgil",
-      "code": 97032,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 362,
       "name": "Jacquet",
       "code": 606702,
@@ -798,6 +812,15 @@
       "p": 0.9,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 356,
+      "name": "Virgil",
+      "code": 97032,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
      },
      {
       "id": 358,
@@ -2247,9 +2270,9 @@
       "news": ""
      },
      {
-      "id": 545,
-      "name": "Sadiki",
-      "code": 577669,
+      "id": 613,
+      "name": "Ahoka",
+      "code": 696104,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2265,15 +2288,6 @@
       "news": ""
      },
      {
-      "id": 613,
-      "name": "Ahoka",
-      "code": 696104,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 548,
       "name": "Rigg",
       "code": 554197,
@@ -2281,6 +2295,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 545,
+      "name": "Sadiki",
+      "code": 577669,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 553,
@@ -2885,9 +2908,9 @@
       "name": "Chilwell",
       "code": 172850,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 210,
@@ -2942,9 +2965,9 @@
       "name": "Chilwell",
       "code": 172850,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.45,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 647,
