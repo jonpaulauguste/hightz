@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T04:41:29.112786+00:00",
+ "generated_at": "2026-12-12T04:39:56.162436+00:00",
  "gameweek": 15,
  "evidence": {
   "odds": {
@@ -88,15 +88,6 @@
       "news": ""
      },
      {
-      "id": 269,
-      "name": "Sessegnon",
-      "code": 184349,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Thigh injury - 75% chance of playing"
-     },
-     {
       "id": 258,
       "name": "Castagne",
       "code": 166477,
@@ -111,6 +102,15 @@
       "code": 167074,
       "position": "DEF",
       "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 255,
+      "name": "J.Cuenca",
+      "code": 246301,
+      "position": "DEF",
+      "p": 0.0,
       "flag": false,
       "news": ""
      },
@@ -142,13 +142,13 @@
       "news": ""
      },
      {
-      "id": 635,
-      "name": "Larsson",
-      "code": 551050,
+      "id": 261,
+      "name": "Iwobi",
+      "code": 153133,
       "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 271,
@@ -182,6 +182,50 @@
        "news": ""
       },
       "why": "next in line in his position"
+     },
+     {
+      "out": {
+       "id": 269,
+       "name": "Sessegnon",
+       "code": 184349,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Thigh injury - Unknown return date"
+      },
+      "reason": "Thigh injury - Unknown return date",
+      "in": {
+       "id": 255,
+       "name": "J.Cuenca",
+       "code": 246301,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     },
+     {
+      "out": {
+       "id": 635,
+       "name": "Larsson",
+       "code": 551050,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Muscular injury - Expected back 26 Dec"
+      },
+      "reason": "Muscular injury - Expected back 26 Dec",
+      "in": {
+       "id": 261,
+       "name": "Iwobi",
+       "code": 153133,
+       "position": "MID",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
      }
     ],
     "risks": [
@@ -204,6 +248,15 @@
       "news": ""
      },
      {
+      "id": 255,
+      "name": "J.Cuenca",
+      "code": 246301,
+      "position": "DEF",
+      "p": 0.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 570,
       "name": "Palacios",
       "code": 571779,
@@ -212,17 +265,6 @@
       "flag": false,
       "news": ""
      },
-     {
-      "id": 635,
-      "name": "Larsson",
-      "code": 551050,
-      "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     }
-    ],
-    "pushing": [
      {
       "id": 261,
       "name": "Iwobi",
@@ -233,6 +275,7 @@
       "news": ""
      }
     ],
+    "pushing": [],
     "picks": [
      {
       "id": 580,
@@ -814,15 +857,6 @@
       "news": ""
      },
      {
-      "id": 356,
-      "name": "Virgil",
-      "code": 97032,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Knee injury - 75% chance of playing"
-     },
-     {
       "id": 358,
       "name": "Kerkez",
       "code": 544877,
@@ -830,6 +864,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 356,
+      "name": "Virgil",
+      "code": 97032,
+      "position": "DEF",
+      "p": 0.5,
+      "flag": true,
+      "news": "Knee injury - 50% chance of playing"
      },
      {
       "id": 366,
@@ -933,6 +976,15 @@
      }
     ],
     "risks": [
+     {
+      "id": 356,
+      "name": "Virgil",
+      "code": 97032,
+      "position": "DEF",
+      "p": 0.5,
+      "flag": true,
+      "news": "Knee injury - 50% chance of playing"
+     },
      {
       "id": 369,
       "name": "Ngumoha",
@@ -1069,9 +1121,9 @@
       "name": "Okafor",
       "code": 435997,
       "position": "MID",
-      "p": 0.75,
+      "p": 0.0,
       "flag": true,
-      "news": "Knock - 75% chance of playing"
+      "news": "Thigh injury - Expected back 1 Jan"
      },
      {
       "id": 346,
@@ -1084,7 +1136,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 336,
+      "name": "Okafor",
+      "code": 435997,
+      "position": "MID",
+      "p": 0.0,
+      "flag": true,
+      "news": "Thigh injury - Expected back 1 Jan"
+     }
+    ],
     "pushing": [],
     "picks": [
      {
@@ -2243,15 +2305,6 @@
       "news": ""
      },
      {
-      "id": 536,
-      "name": "Reinildo",
-      "code": 434399,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 539,
       "name": "O'Nien",
       "code": 167512,
@@ -2268,6 +2321,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 536,
+      "name": "Reinildo",
+      "code": 434399,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 613,
@@ -2303,7 +2365,7 @@
       "position": "MID",
       "p": 0.75,
       "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "news": "Calf injury - 75% chance of playing"
      },
      {
       "id": 553,
@@ -2443,9 +2505,9 @@
       "name": "Igor Jesus",
       "code": 482973,
       "position": "FWD",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      }
     ],
     "changes": [],
