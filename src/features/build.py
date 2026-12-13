@@ -22,6 +22,8 @@ import sqlite3
 
 import pandas as pd
 
+from src.features.minutes_context import CONTEXT_GROUPS, add_context_features
+
 logger = logging.getLogger(__name__)
 
 # Windows for rolling form, in gameweeks. Three is "current form" as most
@@ -216,6 +218,7 @@ def build_training_table(conn: sqlite3.Connection) -> pd.DataFrame:
     frame = add_lagged_features(frame)
     frame = add_availability_features(frame)
     frame = add_fixture_features(frame)
+    frame = add_context_features(frame)
 
     # A player's first appearance has no prior gameweek to summarise.
     before = len(frame)
@@ -248,6 +251,8 @@ def feature_columns(frame: pd.DataFrame) -> list[str]:
         "is_home",
         "opponent_difficulty",
         "round",
+        # Experiment 11: club form, rest, longer-run reliability and price.
+        *(column for columns in CONTEXT_GROUPS.values() for column in columns),
     }
 
     return [
@@ -341,6 +346,7 @@ def build_history_table(
     frame = add_lagged_features(frame)
     frame = add_availability_features(frame)
     frame = add_fixture_features(frame)
+    frame = add_context_features(frame)
 
     before = len(frame)
     frame = frame[frame["games_played"] > 0].copy()

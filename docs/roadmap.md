@@ -40,12 +40,12 @@
 - [x] Expected points, built on top of P(60+ minutes) — see The Scout
 
 ## Phase 4 — Model iteration (2-4 weeks)
-- [ ] Feature engineering: fixture difficulty, home/away, minutes reliability
+- [x] Feature engineering: fixture difficulty, home/away, minutes reliability — difficulty and home/away were already in; Experiment 11 added team and opponent xG form, rest, reliability and price
 - [x] Try LightGBM / XGBoost — scikit-learn's `HistGradientBoostingClassifier`, the same histogram algorithm, in Experiments 1, 9 and 10
-- [ ] Hyperparameter tuning with cross-validation
-- [ ] Feature importance analysis
+- [x] Hyperparameter tuning with cross-validation — walk-forward grid in Experiment 11
+- [x] Feature importance analysis — permutation importance in Experiment 11
 - [x] Handle position-specific prediction differences — position is a minutes-model feature; the Scout scores and shrinks per position (Experiment 7)
-- [ ] Compare all models properly, pick the best
+- [x] Compare all models properly, pick the best — walk-forward with a gameweek bootstrap interval (Experiment 11)
 - [x] Log all experiments (docs/model-log.md)
 
 ## Phase 5 — API layer (superseded)
