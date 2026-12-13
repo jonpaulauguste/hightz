@@ -91,11 +91,20 @@ jobs:
         # lineups_evidence.json is committed: the back-test needs the archive.
         run: python -m scripts.lineups export
 
+      - name: Freeze this week's predictions and score the record
+        # freeze copies the Scout's shortlist and captain pick into
+        # data/predictions/ until the deadline, then never touches it again:
+        # that file is what the Track record page scores. Runs after the scout
+        # and captaincy exports because it reads them.
+        run: |
+          python -m scripts.track_record freeze
+          python -m scripts.track_record export
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/exports data/snapshots
+          git add data/exports data/snapshots data/predictions
           if git diff --cached --quiet; then
             echo "No export changes."
           else

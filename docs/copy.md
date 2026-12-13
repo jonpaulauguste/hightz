@@ -122,6 +122,39 @@ That is rather the point: noise is what fades. A name at the top of either list 
 Expected points are the goals and assists a player's chances were worth, scored with the real rules: a goal is 6 points to a defender, 5 to a midfielder and 4 to a forward, an assist 3. Keepers are left out — their points come from elsewhere. Players need {minMinutes} minutes to appear.
 ```
 
+## /trackRecord
+
+**title**
+
+```
+Track record — Hightz
+```
+
+**description**
+
+```
+Every gameweek this season: what Hightz's Scout and captaincy picks were, and what those players went on to score.
+```
+
+**kicker**
+
+```
+Track record
+```
+
+**headline**
+
+```
+Marking our
+⏎ own *homework*.
+```
+
+**standfirst**
+
+```
+{weeks} gameweeks of picks, and what they went on to score. The misses stay in.
+```
+
 ## /captain
 
 **title**

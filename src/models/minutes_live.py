@@ -36,7 +36,15 @@ from src.features.build import (
     feature_columns,
     load_gameweeks,
 )
-from src.models.minutes import CLASS_NAMES, FULL, OUT, TARGET, MinutesModel
+from src.models.minutes import (
+    CLASS_NAMES,
+    FULL,
+    FULL_MINUTES,
+    OUT,
+    TARGET,
+    MinutesModel,
+    baseline_probability_full,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -147,3 +155,56 @@ def predict_next(conn: sqlite3.Connection) -> pd.DataFrame:
             "p_play": np.clip(1.0 - proba[CLASS_NAMES[OUT]].to_numpy(), 0.0, 1.0),
         }
     )
+
+
+def season_check(conn: sqlite3.Connection, bins: int = 5) -> dict | None:
+    """How the minutes model has done on this season, which it never trained on.
+
+    One fit on the archive alone, then every finished match this season scored
+    against it, exactly as Experiment 3 did. That makes every row out of
+    sample, at the cost of ignoring what this season has taught the model so
+    far — so this is, if anything, harsher than the model the Scout runs.
+
+    Args:
+        conn: Open connection to fpl.db.
+        bins: Equal-width probability buckets for the calibration table.
+
+    Returns:
+        `rows`, `brier`, `brierNaive` and `calibration` (predicted, observed,
+        count per bucket); None if the archive or this season is missing.
+    """
+    archive = build_history_table(conn)
+    if len(archive) < MIN_ARCHIVE_ROWS:
+        return None
+
+    current = load_gameweeks(conn)
+    if current.empty:
+        return None
+    current = add_fixture_features(add_availability_features(add_lagged_features(current)))
+    current = current[(current["games_played"] > 0) & current[TARGET].notna()]
+    if current.empty:
+        return None
+
+    model = MinutesModel(feature_columns(archive)).fit(archive[archive[TARGET].notna()])
+    p60 = np.clip(model.predict_proba(current)[CLASS_NAMES[FULL]].to_numpy(), 0.0, 1.0)
+    full = (current[TARGET].to_numpy() >= FULL_MINUTES).astype(float)
+    naive = baseline_probability_full(current)
+
+    edges = np.linspace(0, 1, bins + 1)
+    buckets = np.clip(np.digitize(p60, edges[1:-1]), 0, bins - 1)
+    calibration = [
+        {
+            "predicted": round(float(p60[buckets == b].mean()), 3),
+            "observed": round(float(full[buckets == b].mean()), 3),
+            "n": int((buckets == b).sum()),
+        }
+        for b in range(bins)
+        if (buckets == b).any()
+    ]
+
+    return {
+        "rows": len(current),
+        "brier": round(float(((p60 - full) ** 2).mean()), 4),
+        "brierNaive": round(float(((naive - full) ** 2).mean()), 4),
+        "calibration": calibration,
+    }
