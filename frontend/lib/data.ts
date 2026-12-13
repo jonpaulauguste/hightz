@@ -29,7 +29,6 @@ import type {
   Team,
   TickerCell,
   CleanSheets,
-  TrackRecord,
 } from "./types";
 
 const DATA_DIR = join(process.cwd(), "data");
@@ -76,10 +75,6 @@ export const getScout = (): Scout => read<Scout>("scout");
 export function getCleanSheets(): CleanSheets {
   const path = join(DATA_DIR, "clean_sheets.json");
   return existsSync(path) ? read<CleanSheets>("clean_sheets") : { generated_at: "", teams: {} };
-}
-/** Optional: written by scripts.track_record, so absent until that has run once. */
-export function getTrackRecord(): TrackRecord | null {
-  return existsSync(join(DATA_DIR, "track_record.json")) ? read<TrackRecord>("track_record") : null;
 }
 export const getLuck = (): Luck => read<Luck>("luck");
 export const getCaptain = (): Captain => read<Captain>("captain");

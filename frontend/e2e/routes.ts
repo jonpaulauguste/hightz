@@ -13,7 +13,6 @@ export const SIDEBAR = [
   "/captain",
   "/planner",
   "/rotations",
-  "/track-record",
   "/players",
   "/luck",
   "/compare",

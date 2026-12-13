@@ -134,7 +134,6 @@ appears where it encodes something.
 | `/ownership`, `/ownership/template` | Static | Effective ownership by rank band, the top 10k template |
 | `/fixtures`, `/lineups/[id]`, `/teams/[short]` | Static | Ticker, predicted elevens, club pages |
 | `/price`, `/news` | Static | Ownership pressure, injury and status feed |
-| `/track-record` | Static | Every gameweek's picks against what they scored; picks frozen before each deadline |
 | `/api/entry/…`, `/api/league/[id]/live/[gw]`, `/api/live/[gw]`, `/api/now`, `/api/picks/…` | Serverless | Proxies for per-user and live FPL data |
 
 The API routes exist because the FPL API sends no CORS headers, so a browser
