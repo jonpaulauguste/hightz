@@ -262,6 +262,18 @@ describe("differentials", () => {
   });
 });
 
+describe("differentials sort", () => {
+  it("can rank by projected points instead of gain", () => {
+    const players = [
+      { id: 1, position: "FWD", status: "a", chance_of_playing_next_round: null, proj: [8] },
+      { id: 2, position: "FWD", status: "a", chance_of_playing_next_round: null, proj: [5] },
+    ] as unknown as Player[];
+    const eo = { 1: 60, 2: 0 };
+    expect(differentials(players, eo, {}, { weeks: 1, threshold: 100 }).map((r) => r.id)).toEqual([2, 1]);
+    expect(differentials(players, eo, {}, { weeks: 1, threshold: 100, sort: "xp" }).map((r) => r.id)).toEqual([1, 2]);
+  });
+});
+
 describe("bandName", () => {
   it("reads mid-sentence", () => {
     expect(bandName("Top 10k")).toBe("top 10k band");
