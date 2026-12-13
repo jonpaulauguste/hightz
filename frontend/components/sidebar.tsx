@@ -16,7 +16,6 @@ import {
   PanelLeftOpen,
   Shield,
   Shirt,
-  Target,
   Telescope,
   Repeat,
   TrendingUp,
@@ -62,7 +61,6 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
       { href: "/captain", label: "Captain", icon: Crown },
       { href: "/planner", label: "Planner", icon: ClipboardList },
       { href: "/rotations", label: "Rotations", icon: Repeat },
-      { href: "/track-record", label: "Track record", icon: Target },
     ],
   },
   {
