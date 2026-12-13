@@ -7,8 +7,14 @@ import { LEGAL_FORMATIONS } from "./squad";
 import type { EoBand, Player, Position } from "./types";
 
 /** The band containing a rank, or the lowest band for anyone off the end. */
-export function bandForRank<T extends { first: number; last: number }>(rank: number, bands: T[]): T | undefined {
-  return bands.find((band) => band.first <= rank && rank <= band.last) ?? bands[bands.length - 1];
+export function bandForRank<T extends { first: number; last: number }>(
+  rank: number,
+  bands: T[],
+): T | undefined {
+  return (
+    bands.find((band) => band.first <= rank && rank <= band.last) ??
+    bands[bands.length - 1]
+  );
 }
 
 /** One band's range and next gameweek's effective ownership by player id, for the browser. */
@@ -47,7 +53,10 @@ export function rankGain(points: number, eo: number): number {
 }
 
 /** A player's projected points over the first `weeks` gameweeks of his projection. */
-export function pointsAhead(player: Pick<Player, "proj">, weeks: number): number {
+export function pointsAhead(
+  player: Pick<Player, "proj">,
+  weeks: number,
+): number {
   let total = 0;
   for (let i = 0; i < weeks; i++) total += player.proj?.[i] ?? 0;
   return total;
@@ -66,26 +75,52 @@ export interface Differential {
 
 /**
  * Good players the managers you are chasing mostly do not have: projected
- * points over `weeks`, effective ownership in the benchmark band under
- * `threshold`, ranked by what they would gain you on that band. Players
+ * points over `weeks`, effective ownership in the benchmark band at or under
+ * `threshold`, ranked by what they would gain you on that band (or, with
+ * `sort: "xp"`, by projected points alone). Players
  * flagged less than 75% likely to play are left out.
  */
+/** One player's line in the differentials table, whatever his ownership. */
+export function differentialRow(
+  player: Player,
+  benchmark: Record<number, number>,
+  mine: Record<number, number>,
+  weeks: number,
+): Differential {
+  const xp = pointsAhead(player, weeks);
+  const eo = benchmark[player.id] ?? 0;
+  const eoMine = mine[player.id] ?? 0;
+  return {
+    id: player.id,
+    xp,
+    eo,
+    eoMine,
+    gain: rankGain(xp, eo),
+    rising: eo > eoMine,
+  };
+}
+
 export function differentials(
   players: Player[],
   benchmark: Record<number, number>,
   mine: Record<number, number>,
-  { weeks, threshold, limit = 30 }: { weeks: number; threshold: number; limit?: number },
+  {
+    weeks,
+    threshold,
+    limit = 30,
+    sort = "gain",
+  }: { weeks: number; threshold: number; limit?: number; sort?: "gain" | "xp" },
 ): Differential[] {
   return players
-    .filter((player) => chanceNow(player.status, player.chance_of_playing_next_round) >= FIT)
-    .map((player) => {
-      const xp = pointsAhead(player, weeks);
-      const eo = benchmark[player.id] ?? 0;
-      const eoMine = mine[player.id] ?? 0;
-      return { id: player.id, xp, eo, eoMine, gain: rankGain(xp, eo), rising: eo > eoMine };
-    })
-    .filter((row) => row.eo < threshold && row.xp > 0)
-    .sort((a, b) => b.gain - a.gain || a.id - b.id)
+    .filter(
+      (player) =>
+        chanceNow(player.status, player.chance_of_playing_next_round) >= FIT,
+    )
+    .map((player) => differentialRow(player, benchmark, mine, weeks))
+    .filter((row) => row.eo <= threshold && row.xp > 0)
+    .sort(
+      (a, b) => (sort === "xp" ? b.xp - a.xp : b.gain - a.gain) || a.id - b.id,
+    )
     .slice(0, limit);
 }
 
@@ -121,14 +156,24 @@ export function exposure(
   band: EoBand,
   { projected = false }: { projected?: boolean } = {},
 ): Exposure[] {
-  const mine = new Map(picks.map((pick) => [pick.element, pick.multiplier * 100]));
+  const mine = new Map(
+    picks.map((pick) => [pick.element, pick.multiplier * 100]),
+  );
   const ids = new Set([...mine.keys(), ...band.players.map((p) => p.id)]);
-  const eo = new Map(band.players.map((p) => [p.id, projected ? (p.projected ?? p.eo) : p.eo]));
+  const eo = new Map(
+    band.players.map((p) => [p.id, projected ? (p.projected ?? p.eo) : p.eo]),
+  );
 
   return [...ids].map((id) => {
     const own = mine.get(id) ?? 0;
     const theirs = eo.get(id) ?? 0;
-    return { id, mine: own, owned: mine.has(id), eo: theirs, net: Math.round((own - theirs) * 10) / 10 };
+    return {
+      id,
+      mine: own,
+      owned: mine.has(id),
+      eo: theirs,
+      net: Math.round((own - theirs) * 10) / 10,
+    };
   });
 }
 
@@ -161,7 +206,12 @@ const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
  * for every player, so a rate near 0 or 1 moves least, as it should — a nailed
  * premium is started against anyone, and a bench fodder against almost no one.
  */
-export function shiftForFixture(rate: number, from: number, to: number, effect = FIXTURE_EFFECT): number {
+export function shiftForFixture(
+  rate: number,
+  from: number,
+  to: number,
+  effect = FIXTURE_EFFECT,
+): number {
   const clipped = Math.min(Math.max(rate, 0.01), 0.99);
   return sigmoid(logit(clipped) + effect * (to - from));
 }
@@ -206,27 +256,42 @@ export function projectBand(
   fixtures?: { then: FixtureDifficulty; next: FixtureDifficulty },
 ): EoBand {
   const chosen = (p: EoBand["players"][number]) => p.selected ?? p.starting;
-  const hadFixture = (id: number) => !fixtures || fixtures.then.get(id) !== null;
+  const hadFixture = (id: number) =>
+    !fixtures || fixtures.then.get(id) !== null;
   const fit = band.players.filter(
     (p) =>
-      (p.chanceAtDeadline ?? 100) >= FIT && (chances.get(p.id) ?? 100) >= FIT && hadFixture(p.id) && p.owned > 0,
+      (p.chanceAtDeadline ?? 100) >= FIT &&
+      (chances.get(p.id) ?? 100) >= FIT &&
+      hadFixture(p.id) &&
+      p.owned > 0,
   );
 
   // Of all the owners of comparable fit players, the share who started them,
   // and the (owner-weighted) difficulty of the fixtures they were started for.
-  const comparable = (player: EoBand["players"][number]): { rate: number; difficulty: number | null } => {
+  const comparable = (
+    player: EoBand["players"][number],
+  ): { rate: number; difficulty: number | null } => {
     const position = positions.get(player.id);
     const samePosition = fit.filter((p) => positions.get(p.id) === position);
-    const similar = samePosition.filter((p) => p.owned >= player.owned / 2 && p.owned <= player.owned * 2);
+    const similar = samePosition.filter(
+      (p) => p.owned >= player.owned / 2 && p.owned <= player.owned * 2,
+    );
     const pool = similar.length > 0 ? similar : samePosition;
     const owned = pool.reduce((sum, p) => sum + p.owned, 0);
     if (owned === 0) return { rate: 0, difficulty: null };
-    const rated = pool.filter((p) => typeof fixtures?.then.get(p.id) === "number");
+    const rated = pool.filter(
+      (p) => typeof fixtures?.then.get(p.id) === "number",
+    );
     const ratedOwned = rated.reduce((sum, p) => sum + p.owned, 0);
     return {
       rate: pool.reduce((sum, p) => sum + chosen(p), 0) / owned,
       difficulty:
-        ratedOwned > 0 ? rated.reduce((sum, p) => sum + p.owned * (fixtures!.then.get(p.id) as number), 0) / ratedOwned : null,
+        ratedOwned > 0
+          ? rated.reduce(
+              (sum, p) => sum + p.owned * (fixtures!.then.get(p.id) as number),
+              0,
+            ) / ratedOwned
+          : null,
     };
   };
 
@@ -245,10 +310,16 @@ export function projectBand(
       let armband = Math.max((player.intended ?? player.eo) - starts, 0);
       const then = player.chanceAtDeadline ?? 100;
       const now = chances.get(player.id) ?? 100;
-      const returning = (then < FIT && now > then) || (fixtures !== undefined && difficultyThen === null);
+      const returning =
+        (then < FIT && now > then) ||
+        (fixtures !== undefined && difficultyThen === null);
 
       // The fixture: his own start rate, carried to next week's opponent.
-      if (typeof difficultyThen === "number" && typeof difficultyNext === "number" && player.owned > 0) {
+      if (
+        typeof difficultyThen === "number" &&
+        typeof difficultyNext === "number" &&
+        player.owned > 0
+      ) {
         const rate = starts / player.owned;
         const moved = shiftForFixture(rate, difficultyThen, difficultyNext);
         armband = rate > 0 ? armband * (moved / rate) : armband;
@@ -268,16 +339,29 @@ export function projectBand(
         starts = Math.max(starts, player.owned * carried * (now / 100));
       }
 
-      return { ...player, projected: round1(starts + armband), projectedStarting: round1(starts) };
+      return {
+        ...player,
+        projected: round1(starts + armband),
+        projectedStarting: round1(starts),
+      };
     }),
   };
 }
 
 /** The biggest threats (most negative net) and differentials (most positive). */
-export function extremes(rows: Exposure[], limit: number): { threats: Exposure[]; differentials: Exposure[] } {
+export function extremes(
+  rows: Exposure[],
+  limit: number,
+): { threats: Exposure[]; differentials: Exposure[] } {
   return {
-    threats: rows.filter((r) => r.net < 0).sort((a, b) => a.net - b.net).slice(0, limit),
-    differentials: rows.filter((r) => r.net > 0).sort((a, b) => b.net - a.net).slice(0, limit),
+    threats: rows
+      .filter((r) => r.net < 0)
+      .sort((a, b) => a.net - b.net)
+      .slice(0, limit),
+    differentials: rows
+      .filter((r) => r.net > 0)
+      .sort((a, b) => b.net - a.net)
+      .slice(0, limit),
   };
 }
 
@@ -292,19 +376,32 @@ export function templateXI(
   positions: Map<number, Position>,
   starting: Map<number, number>,
 ): { starters: number[]; bench: number[] } {
-  const byPosition: Record<Position, number[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
+  const byPosition: Record<Position, number[]> = {
+    GKP: [],
+    DEF: [],
+    MID: [],
+    FWD: [],
+  };
   for (const id of squad) {
     const position = positions.get(id);
     if (position) byPosition[position].push(id);
   }
   const score = (id: number) => starting.get(id) ?? 0;
-  for (const ids of Object.values(byPosition)) ids.sort((a, b) => score(b) - score(a));
+  for (const ids of Object.values(byPosition))
+    ids.sort((a, b) => score(b) - score(a));
 
   let best: number[] = [];
   let top = -1;
   for (const shape of LEGAL_FORMATIONS) {
-    if ((Object.keys(shape) as Position[]).some((p) => byPosition[p].length < shape[p])) continue;
-    const ids = (Object.keys(shape) as Position[]).flatMap((p) => byPosition[p].slice(0, shape[p]));
+    if (
+      (Object.keys(shape) as Position[]).some(
+        (p) => byPosition[p].length < shape[p],
+      )
+    )
+      continue;
+    const ids = (Object.keys(shape) as Position[]).flatMap((p) =>
+      byPosition[p].slice(0, shape[p]),
+    );
     const total = ids.reduce((sum, id) => sum + score(id), 0);
     if (total > top) {
       top = total;
