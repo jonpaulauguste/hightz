@@ -47,4 +47,5 @@ export const COMPARE_VIEWS = [
 export const OWNERSHIP_VIEWS = [
   { href: "/ownership", label: "By rank" },
   { href: "/ownership/template", label: "Top 10k template" },
+  { href: "/ownership/differentials", label: "Differentials" },
 ];

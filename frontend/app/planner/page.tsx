@@ -6,6 +6,7 @@ import { PAGES } from "@/content/copy";
 import {
   buildTicker,
   getEo,
+  getEoBands,
   getFixtures,
   getHorizon,
   getPlayers,
@@ -59,6 +60,7 @@ export default function PlannerPage() {
       <Planner
         players={pack(getPlayers())}
         ownership={ownership}
+        eoBands={getEoBands()}
         horizon={upcoming.map((gw) => ({ id: gw.id, deadline: gw.deadline_time }))}
         fixturesByTeam={fixturesByTeam}
         chipRules={getRules().chips}

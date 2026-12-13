@@ -251,6 +251,39 @@ The template appears once this gameweek's sample of the top 10k is in.
 From a random sample of {sampled} managers in the top 10k, taken after the deadline; every percentage is within about ±{margin} points of the true figure, 19 times out of 20. Effective ownership counts a start once, a captaincy twice and a triple captain three times.
 ```
 
+## /differentials
+
+**title**
+
+```
+Differentials — Hightz
+```
+
+**description**
+
+```
+Good Fantasy Premier League picks the managers above your rank mostly do not own, ranked by the ground they would gain you.
+```
+
+**kicker**
+
+```
+Differentials
+```
+
+**headline**
+
+```
+Pass them,
+⏎ don't *copy* them.
+```
+
+**standfirst**
+
+```
+Players the band above you has largely ignored for Gameweek {gameweek}, ranked by what they would gain you on it.
+```
+
 ## /ownership
 
 **title**

@@ -24,7 +24,7 @@ export const SIDEBAR = [
   "/news",
 ];
 
-export const VIEWS = ["/players/leaders", "/compare/scatter", "/ownership/template"];
+export const VIEWS = ["/players/leaders", "/compare/scatter", "/ownership/template", "/ownership/differentials"];
 
 export const STATIC_DETAIL = ["/teams/ars"];
 
