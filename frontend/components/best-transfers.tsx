@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { PlayerLink } from "@/components/player-link";
+import { DIFFERENTIALS } from "@/content/copy";
+import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import { type ImportedTeam, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { type Packed, unpack } from "@/lib/packed";
 import {
@@ -40,15 +42,19 @@ const SHOWN = 3;
 export function BestTransfers({
   players: packed,
   horizon,
+  bands,
 }: {
   players: Packed<TransferPlayer>;
   /** Gameweek ids the projections cover, next first. */
   horizon: number[];
+  /** Effective ownership by rank band, for differential suggestions. */
+  bands: EoBandSummary[];
 }) {
   const players = useMemo(() => unpack(packed) as Player[], [packed]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const teamId = useTeamId();
   const [load, setLoad] = useState<Load | null>(null);
+  const [differential, setDifferential] = useState(false);
   const stored = planStore.use();
 
   useEffect(() => {
@@ -77,10 +83,14 @@ export function BestTransfers({
     () => (team && first !== undefined ? resolve(team.plan, [first], byId)[0] : null),
     [team, first, byId],
   );
-  const suggestions = useMemo(
-    () => (state ? suggestTransfers(state, players, byId, horizon.length, SHOWN) : []),
-    [state, players, byId, horizon.length],
-  );
+  // Differential mode measures against the band above your rank.
+  const benchmark = benchmarkBand(team?.plan.rank, bands);
+  const suggestions = useMemo(() => {
+    if (!state) return [];
+    const weight =
+      differential && benchmark ? (p: Player) => 1 - (benchmark.eo[p.id] ?? 0) / 100 : undefined;
+    return suggestTransfers(state, players, byId, horizon.length, SHOWN, { weight });
+  }, [state, players, byId, horizon.length, differential, benchmark]);
 
   if (teamId === null || first === undefined || load === null || load.teamId !== teamId) return null;
   if (load.status === "error") {
@@ -120,6 +130,31 @@ export function BestTransfers({
           {free} free {free === 1 ? "transfer" : "transfers"} · £{state.bank.toFixed(1)}m in the bank
         </p>
       </div>
+      {benchmark && (
+        <div role="group" aria-label={DIFFERENTIALS.kind} className="mt-3 flex flex-wrap items-center gap-1.5">
+          {[
+            { on: false, text: DIFFERENTIALS.safe },
+            { on: true, text: DIFFERENTIALS.differential },
+          ].map((option) => (
+            <button
+              key={option.text}
+              type="button"
+              aria-pressed={differential === option.on}
+              onClick={() => setDifferential(option.on)}
+              className={`px-2.5 py-1 font-mono text-xs border transition-colors ${
+                differential === option.on ? "border-lime text-lime" : "border-line-bright text-dim hover:text-chalk"
+              }`}
+            >
+              {option.text}
+            </button>
+          ))}
+          {differential && (
+            <span className="ml-2 text-xs text-faint">
+              {DIFFERENTIALS.weighted.replace("{band}", bandName(benchmark.label))}
+            </span>
+          )}
+        </div>
+      )}
 
       {suggestions.length === 0 ? (
         <p className="mt-4 text-sm text-dim max-w-2xl">
@@ -151,10 +186,26 @@ export function BestTransfers({
                 </div>
                 <div className="mt-2 flex items-baseline justify-between gap-3">
                   <div>
-                    <span className="font-mono text-lg font-bold tabular-nums text-lime">
-                      +{suggestion.gain.toFixed(1)}
-                    </span>{" "}
-                    <span className="text-xs text-faint">xP over {weeks} GWs</span>
+                    {suggestion.rankGain !== undefined && benchmark ? (
+                      <>
+                        <span className="font-mono text-lg font-bold tabular-nums text-chalk">
+                          {suggestion.rankGain > 0 ? "+" : ""}
+                          {suggestion.rankGain.toFixed(1)}
+                        </span>{" "}
+                        <span className="text-xs text-faint">{DIFFERENTIALS.gainOn.replace("{band}", bandName(benchmark.label))}</span>
+                        <div className="text-xs text-faint">
+                          {suggestion.gain >= 0 ? "+" : ""}
+                          {suggestion.gain.toFixed(1)} xP over {weeks} GWs
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <span className="font-mono text-lg font-bold tabular-nums text-lime">
+                          +{suggestion.gain.toFixed(1)}
+                        </span>{" "}
+                        <span className="text-xs text-faint">xP over {weeks} GWs</span>
+                      </>
+                    )}
                     {hit && (
                       <div className="text-xs text-flare">
                         A −{HIT_COST} hit: {suggestion.net > 0 ? "+" : ""}

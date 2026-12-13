@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
-import { PLANNER } from "@/content/copy";
+import { DIFFERENTIALS, PLANNER } from "@/content/copy";
 import type { Suggestion } from "@/lib/plan";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
@@ -49,6 +49,11 @@ interface PanelProps {
   fixturesByTeam: Record<string, TickerCell[][]>;
   context: PanelContext;
   suggestions: Suggestion[];
+  /** Whether suggestions are weighted by ownership in the band above. */
+  differential: boolean;
+  onDifferential: (on: boolean) => void;
+  /** The band differentials are measured against, as it reads mid-sentence; null without a rank. */
+  benchmarkLabel: string | null;
   byId: Map<number, Player>;
   onChoose: (player: Player) => void;
   onApply: (suggestion: Suggestion) => void;
@@ -288,13 +293,43 @@ export function PlayerPanel(props: PanelProps) {
   );
 }
 
-function Suggestions({ suggestions, byId, onApply }: PanelProps) {
+function Suggestions({ suggestions, byId, onApply, differential, onDifferential, benchmarkLabel }: PanelProps) {
+  const toggle = benchmarkLabel && (
+    <div role="group" aria-label={DIFFERENTIALS.kind} className="mb-3 flex flex-wrap items-center gap-1.5">
+      {[
+        { on: false, text: DIFFERENTIALS.safe },
+        { on: true, text: DIFFERENTIALS.differential },
+      ].map((option) => (
+        <button
+          key={option.text}
+          type="button"
+          aria-pressed={differential === option.on}
+          onClick={() => onDifferential(option.on)}
+          className={`px-2.5 py-1 font-mono text-xs border transition-colors ${
+            differential === option.on ? "border-lime text-lime" : "border-line-bright text-dim hover:text-chalk"
+          }`}
+        >
+          {option.text}
+        </button>
+      ))}
+    </div>
+  );
   if (suggestions.length === 0) {
-    return <p className="p-4 text-sm text-dim">{PLANNER.suggestionsEmpty}</p>;
+    return (
+      <div className="p-4">
+        {toggle}
+        <p className="text-sm text-dim">{PLANNER.suggestionsEmpty}</p>
+      </div>
+    );
   }
   return (
     <div className="p-4">
-      <p className="text-xs text-faint leading-relaxed">{PLANNER.suggestionsBlurb}</p>
+      {toggle}
+      <p className="text-xs text-faint leading-relaxed">
+        {differential && benchmarkLabel
+          ? DIFFERENTIALS.weighted.replace("{band}", benchmarkLabel)
+          : PLANNER.suggestionsBlurb}
+      </p>
       <ul className="mt-3 space-y-2">
         {suggestions.map((s) => {
           const out = byId.get(s.out);
@@ -314,8 +349,23 @@ function Suggestions({ suggestions, byId, onApply }: PanelProps) {
                 </div>
               </div>
               <div className="text-right font-mono tabular-nums">
-                <div className="text-sm font-bold text-lime">+{s.gain.toFixed(1)}</div>
-                {hit && <div className="text-[0.625rem] text-flare">{s.net.toFixed(1)} after −4</div>}
+                {s.rankGain !== undefined ? (
+                  <>
+                    <div className="text-sm font-bold text-chalk" title={`Points gained ${DIFFERENTIALS.gainOn.replace("{band}", benchmarkLabel ?? "")}`}>
+                      {s.rankGain > 0 ? "+" : ""}
+                      {s.rankGain.toFixed(1)}
+                    </div>
+                    <div className="text-[0.625rem] text-faint">
+                      {s.gain >= 0 ? "+" : ""}
+                      {s.gain.toFixed(1)} xP{hit ? " · −4" : ""}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-sm font-bold text-lime">+{s.gain.toFixed(1)}</div>
+                    {hit && <div className="text-[0.625rem] text-flare">{s.net.toFixed(1)} after −4</div>}
+                  </>
+                )}
               </div>
               <button
                 type="button"

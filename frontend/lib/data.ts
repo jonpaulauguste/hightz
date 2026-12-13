@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { lastSeasonWeight } from "./blend";
+import { chanceNow, type EoBandSummary, type FixtureDifficulty, projectBand } from "./eo";
 import type {
   Captain,
   Eo,
@@ -171,4 +172,46 @@ export function runDifficulty(
   });
 
   return scores.reduce((a, b) => a + b, 0) / scores.length;
+}
+
+/**
+ * Effective ownership per rank band, carried forward to the next gameweek.
+ *
+ * Between deadlines, next gameweek's EO is projected from the sampled week's
+ * choices and today's injury news (projectBand). Done at build, so the browser
+ * gets numbers rather than the inputs.
+ */
+export function getProjectedEo(): Eo {
+  const sampled = getEo();
+  const players = getPlayers();
+  const next = getNextGameweek()?.id ?? null;
+  if (next === null || next <= sampled.gameweek) return sampled;
+
+  const chances = new Map(players.map((p) => [p.id, chanceNow(p.status, p.chance_of_playing_next_round)]));
+  const positions = new Map(players.map((p) => [p.id, p.position]));
+  const ticker = buildTicker(getFixtures(), getTeams(), [sampled.gameweek, next]);
+  const difficulty = (gameweek: number): FixtureDifficulty =>
+    new Map(
+      players.map((p) => {
+        const cells = ticker.get(p.team)?.get(gameweek) ?? [];
+        return [p.id, cells.length ? cells.reduce((sum, c) => sum + c.difficulty, 0) / cells.length : null];
+      }),
+    );
+  return {
+    ...sampled,
+    bands: sampled.bands.map((band) =>
+      projectBand(band, chances, positions, { then: difficulty(sampled.gameweek), next: difficulty(next) }),
+    ),
+  };
+}
+
+/** Just each band's range and next gameweek's EO by player: small enough to send to the browser. */
+export function getEoBands(): EoBandSummary[] {
+  return getProjectedEo().bands.map((band) => ({
+    key: band.key,
+    label: band.label,
+    first: band.first,
+    last: band.last,
+    eo: Object.fromEntries(band.players.map((p) => [p.id, Math.round((p.projected ?? p.eo) * 10) / 10])),
+  }));
 }

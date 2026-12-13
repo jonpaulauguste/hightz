@@ -119,6 +119,16 @@ export const PAGES = {
       "From a random sample of {sampled} managers in the top 10k, taken after the deadline; every percentage is within about ±{margin} points of the true figure, 19 times out of 20. Effective ownership counts a start once, a captaincy twice and a triple captain three times.",
   },
 
+  differentials: {
+    title: "Differentials — Hightz",
+    description:
+      "Good Fantasy Premier League picks the managers above your rank mostly do not own, ranked by the ground they would gain you.",
+    kicker: "Differentials",
+    headline: "Pass them,\ndon't *copy* them.",
+    // {gameweek}
+    standfirst: "Players the band above you has largely ignored for Gameweek {gameweek}, ranked by what they would gain you on it.",
+  },
+
   ownership: {
     title: "Ownership near you — Hightz",
     description:
@@ -439,6 +449,34 @@ export const OWNERSHIP = {
   // {rank} {band}
   rankLine: "Ranked {rank} — comparing you with {band}.",
   noPicks: "No picks for that team this gameweek.",
+};
+
+/** The differentials view, below its header. */
+export const DIFFERENTIALS = {
+  // {rank} {band}
+  rankLine: "Ranked {rank}, so you are chasing the {band}. Their ownership is the bar to beat.",
+  noRank: "Connect your team on My team and this picks the band above your rank. Until then, it chases the top 10k.",
+  chasing: "Chasing",
+  over: "Over",
+  under: "EO under",
+  position: "Position",
+  yours: "Yours",
+  risingHint: "The band above owns him more than yours: the climbers are already buying.",
+  none: "Nobody fit is projected to score under that ownership. Loosen the EO limit.",
+  empty: "No ownership sample yet. Differentials appear once a gameweek's picks are in.",
+  // {band} {threshold}
+  caption: "Players under {threshold}% effective ownership in the {band}, by projected points gained on them.",
+  // {band}
+  footnote:
+    "Gain on them is projected points times the share of the {band} who would not score them with you: a 10% EO player's 5 points gain you 4.5 on the average manager there. Effective ownership is projected for the next gameweek from the latest sample; anyone less than 75% likely to play is left out.",
+  // The Safe / Differential toggle on suggested transfers.
+  kind: "Kind of transfer",
+  safe: "Safe",
+  differential: "Differential",
+  // {band}
+  weighted: "Weighted by how few managers in the {band} own each player: points they don't also score.",
+  // {band}
+  gainOn: "on the {band}",
 };
 
 /** The rotations page, below its header. */
