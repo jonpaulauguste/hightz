@@ -45,6 +45,10 @@ export interface Squad {
   /** Ids of the eleven who start. Order is not meaningful. */
   starters: number[];
   captain: number | null;
+  /** Vice-captain: scores double if the captain does not play. */
+  vice?: number | null;
+  /** The three outfield substitutes, first sub first. The keeper is always on the end. */
+  bench?: number[];
 }
 
 export function emptySquad(): Squad {
@@ -492,6 +496,14 @@ export function layout(
     pitch[position] = onPitch.map((tile) => ({ ...tile, onPitch: true }));
     bench.push(...spill, ...benched, ...empty);
   }
+
+  // The keeper first, then the outfield substitutes in the order they come on.
+  const rank = (tile: Tile) => {
+    if (tile.position === "GKP") return -1;
+    const at = tile.playerId === undefined ? -1 : (squad.bench ?? []).indexOf(tile.playerId);
+    return at === -1 ? Number.MAX_SAFE_INTEGER : at;
+  };
+  bench.sort((a, b) => rank(a) - rank(b));
 
   return { pitch, bench };
 }
