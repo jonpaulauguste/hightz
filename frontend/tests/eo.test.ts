@@ -9,7 +9,13 @@ import {
   projectBand,
   shiftForFixture,
   templateXI,
+  bandName,
+  benchmarkBand,
+  differentials,
+  pointsAhead,
+  rankGain,
 } from "@/lib/eo";
+import type { Player } from "@/lib/types";
 import type { EoBand, Position } from "@/lib/types";
 
 const band = (key: string, first: number, last: number, players: EoBand["players"] = []): EoBand =>
@@ -206,5 +212,59 @@ describe("fixture changes", () => {
     const middle = shiftForFixture(0.5, 4, 2, -0.4) - 0.5;
     const edge = shiftForFixture(0.95, 4, 2, -0.4) - 0.95;
     expect(middle).toBeGreaterThan(edge);
+  });
+});
+
+describe("differentials", () => {
+  const bands = [
+    { key: "top10k", first: 1, last: 10_000 },
+    { key: "top100k", first: 10_001, last: 100_000 },
+    { key: "top1m", first: 100_001, last: 1_000_000 },
+    { key: "rest", first: 1_000_001, last: 11_000_000 },
+  ];
+
+  it("benchmarks against the band above yours", () => {
+    expect(benchmarkBand(1, bands)?.key).toBe("top10k");
+    expect(benchmarkBand(10_000, bands)?.key).toBe("top10k");
+    expect(benchmarkBand(10_001, bands)?.key).toBe("top10k");
+    expect(benchmarkBand(15_000, bands)?.key).toBe("top10k");
+    expect(benchmarkBand(250_000, bands)?.key).toBe("top100k");
+    expect(benchmarkBand(5_000_000, bands)?.key).toBe("top1m");
+    expect(benchmarkBand(99_000_000, bands)?.key).toBe("top1m"); // off the end: the last band's neighbour
+    expect(benchmarkBand(null, bands)?.key).toBe("top10k");
+    expect(benchmarkBand(0, bands)?.key).toBe("top10k");
+  });
+
+  it("scores a player by what he gains you on the band", () => {
+    expect(rankGain(5, 10)).toBeCloseTo(4.5);
+    expect(rankGain(5, 0)).toBe(5);
+    expect(rankGain(5, 150)).toBeCloseTo(-2.5);
+  });
+
+  const player = (id: number, proj: number[], status = "a", chance: number | null = null) =>
+    ({ id, proj, status, chance_of_playing_next_round: chance }) as unknown as Player;
+
+  it("lists low-EO players by rank gain, without the injured", () => {
+    const players = [
+      player(1, [6, 6]), // 12 xP, 50% EO: too owned
+      player(2, [5, 5]), // 10 xP, 8% EO -> 9.2
+      player(3, [4, 4]), // 8 xP, 0% EO -> 8
+      player(4, [9, 9], "d", 25), // ruled out
+      player(5, [0, 0]), // nothing projected
+    ];
+    const rows = differentials(players, { 1: 50, 2: 8 }, { 2: 3 }, { weeks: 2, threshold: 10 });
+
+    expect(rows.map((r) => r.id)).toEqual([2, 3]);
+    expect(rows[0]).toMatchObject({ xp: 10, eo: 8, eoMine: 3, rising: true });
+    expect(rows[0].gain).toBeCloseTo(9.2);
+    expect(rows[1].rising).toBe(false);
+    expect(pointsAhead(player(9, [1, 2, 3]), 2)).toBe(3);
+  });
+});
+
+describe("bandName", () => {
+  it("reads mid-sentence", () => {
+    expect(bandName("Top 10k")).toBe("top 10k band");
+    expect(bandName("10k to 100k")).toBe("10k to 100k band");
   });
 });

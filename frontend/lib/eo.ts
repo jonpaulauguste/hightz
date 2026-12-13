@@ -4,11 +4,89 @@
  */
 
 import { LEGAL_FORMATIONS } from "./squad";
-import type { EoBand, Position } from "./types";
+import type { EoBand, Player, Position } from "./types";
 
 /** The band containing a rank, or the lowest band for anyone off the end. */
-export function bandForRank(rank: number, bands: EoBand[]): EoBand | undefined {
+export function bandForRank<T extends { first: number; last: number }>(rank: number, bands: T[]): T | undefined {
   return bands.find((band) => band.first <= rank && rank <= band.last) ?? bands[bands.length - 1];
+}
+
+/** One band's range and next gameweek's effective ownership by player id, for the browser. */
+export interface EoBandSummary {
+  key: string;
+  label: string;
+  first: number;
+  last: number;
+  /** Player id to EO in percent; anyone missing is under 0.1%. */
+  eo: Record<number, number>;
+}
+
+/**
+ * The band to measure differentials against: the one above yours, because
+ * those are the managers you are trying to pass. In the top band, the top
+ * band itself. With no rank known, the top band.
+ */
+export function benchmarkBand<T extends { first: number; last: number }>(
+  rank: number | null | undefined,
+  bands: T[],
+): T | undefined {
+  if (!rank || rank < 1) return bands[0];
+  const at = bands.findIndex((band) => band.first <= rank && rank <= band.last);
+  const index = at === -1 ? bands.length - 1 : at;
+  return bands[Math.max(0, index - 1)];
+}
+
+/**
+ * Points a player's projection is worth against a band, if you own and start
+ * him: each point gains you `1 - EO/100` of a point on the average manager in
+ * it. A 10% EO player's 5 points gain you 4.5; a 150% EO player's lose you
+ * 2.5, because the band captains him and you would not be.
+ */
+export function rankGain(points: number, eo: number): number {
+  return points * (1 - eo / 100);
+}
+
+/** A player's projected points over the first `weeks` gameweeks of his projection. */
+export function pointsAhead(player: Pick<Player, "proj">, weeks: number): number {
+  let total = 0;
+  for (let i = 0; i < weeks; i++) total += player.proj?.[i] ?? 0;
+  return total;
+}
+
+export interface Differential {
+  id: number;
+  xp: number;
+  /** EO in the band you are chasing, and in your own. */
+  eo: number;
+  eoMine: number;
+  gain: number;
+  /** The band above already owns him more than yours: the climbers are buying. */
+  rising: boolean;
+}
+
+/**
+ * Good players the managers you are chasing mostly do not have: projected
+ * points over `weeks`, effective ownership in the benchmark band under
+ * `threshold`, ranked by what they would gain you on that band. Players
+ * flagged less than 75% likely to play are left out.
+ */
+export function differentials(
+  players: Player[],
+  benchmark: Record<number, number>,
+  mine: Record<number, number>,
+  { weeks, threshold, limit = 30 }: { weeks: number; threshold: number; limit?: number },
+): Differential[] {
+  return players
+    .filter((player) => chanceNow(player.status, player.chance_of_playing_next_round) >= FIT)
+    .map((player) => {
+      const xp = pointsAhead(player, weeks);
+      const eo = benchmark[player.id] ?? 0;
+      const eoMine = mine[player.id] ?? 0;
+      return { id: player.id, xp, eo, eoMine, gain: rankGain(xp, eo), rising: eo > eoMine };
+    })
+    .filter((row) => row.eo < threshold && row.xp > 0)
+    .sort((a, b) => b.gain - a.gain || a.id - b.id)
+    .slice(0, limit);
 }
 
 /**
@@ -235,4 +313,9 @@ export function templateXI(
   }
   const chosen = new Set(best);
   return { starters: best, bench: squad.filter((id) => !chosen.has(id)) };
+}
+
+/** A band's label as it reads mid-sentence: "Top 10k" -> "top 10k band". */
+export function bandName(label: string): string {
+  return `${label.charAt(0).toLowerCase()}${label.slice(1)} band`;
 }
