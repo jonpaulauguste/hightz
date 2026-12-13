@@ -457,6 +457,20 @@ export interface Suggestion {
   gain: number;
   /** After a hit, if this would be one. */
   net: number;
+  /**
+   * Differential mode only: projected points gained against a band, each
+   * player's points discounted by that band's ownership of him, after any hit.
+   */
+  rankGain?: number;
+}
+
+export interface SuggestOptions {
+  /**
+   * Weigh each player's projected points, e.g. by `1 - EO/100` against a
+   * rank band. Suggestions are then ranked by the weighted gain, which is
+   * reported as `rankGain`; `gain` stays the plain projected-points gain.
+   */
+  weight?: (player: Player) => number;
 }
 
 /**
@@ -470,6 +484,7 @@ export function suggestTransfers(
   byId: Map<number, Player>,
   horizonLength: number,
   limit = 5,
+  { weight }: SuggestOptions = {},
 ): Suggestion[] {
   const owned = allIds(state.squad);
   const ownedSet = new Set(owned);
@@ -486,6 +501,8 @@ export function suggestTransfers(
   };
 
   const free = state.chip === "wildcard" || state.chip === "freehit" || state.made < state.freeTransfers;
+  const hit = free ? 0 : HIT_COST;
+  const score = (player: Player) => remaining(player) * (weight ? weight(player) : 1);
   const suggestions: Suggestion[] = [];
 
   for (const id of owned) {
@@ -493,23 +510,35 @@ export function suggestTransfers(
     if (!outgoing) continue;
     const budget = state.bank + outgoing.price;
     const baseline = remaining(outgoing);
+    const baseScore = score(outgoing);
 
     let best: Suggestion | null = null;
+    let bestScore = -Infinity;
     for (const candidate of players) {
       if (candidate.position !== outgoing.position || ownedSet.has(candidate.id)) continue;
       if (candidate.price > budget + 1e-9) continue;
       const sameClub = candidate.team === outgoing.team ? 1 : 0;
       if ((clubs.get(candidate.team) ?? 0) - sameClub >= MAX_PER_CLUB) continue;
 
-      const gain = round1(remaining(candidate) - baseline);
-      if (!best || gain > best.gain) {
-        best = { out: id, in: candidate.id, gain, net: round1(gain - (free ? 0 : HIT_COST)) };
+      const value = score(candidate) - baseScore;
+      if (value > bestScore) {
+        bestScore = value;
+        const gain = round1(remaining(candidate) - baseline);
+        best = {
+          out: id,
+          in: candidate.id,
+          gain,
+          net: round1(gain - hit),
+          ...(weight ? { rankGain: round1(value - hit) } : {}),
+        };
       }
     }
-    if (best && best.gain > 0) suggestions.push(best);
+    // Default mode keeps its rule: a gain that rounds to zero is no gain.
+    if (best && (weight ? bestScore > 0 : best.gain > 0)) suggestions.push(best);
   }
 
-  return suggestions.sort((a, b) => b.net - a.net).slice(0, limit);
+  const rank = (s: Suggestion) => (weight ? (s.rankGain ?? 0) : s.net);
+  return suggestions.sort((a, b) => rank(b) - rank(a)).slice(0, limit);
 }
 
 /** A row of `/entry/{id}/history/`'s `current` array. */
