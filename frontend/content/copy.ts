@@ -79,16 +79,6 @@ export const PAGES = {
       "Expected points are the goals and assists a player's chances were worth, scored with the real rules: a goal is 6 points to a defender, 5 to a midfielder and 4 to a forward, an assist 3. Keepers are left out — their points come from elsewhere. Players need {minMinutes} minutes to appear.",
   },
 
-  trackRecord: {
-    title: "Track record — Hightz",
-    description:
-      "Every gameweek this season: what Hightz's Scout and captaincy picks were, and what those players went on to score.",
-    kicker: "Track record",
-    headline: "Marking our\nown *homework*.",
-    // {weeks} — finished gameweeks scored.
-    standfirst: "{weeks} gameweeks of picks, and what they went on to score. The misses stay in.",
-  },
-
   captain: {
     title: "Captaincy — Hightz",
     description:
@@ -390,50 +380,6 @@ export const LUCK = {
     caption:
       "Players grouped into tenths by how lucky their first six gameweeks were. Points per 90 minutes.",
   },
-};
-
-/** The track record page, below its header. */
-export const TRACK_RECORD = {
-  empty: "Nothing to mark yet. The record starts once the first gameweek is played.",
-  headline: {
-    scout: "Scout shortlist",
-    // {naive} — the better naive picker's season mean.
-    scoutNote: "points a pick, against {naive} for the season's top scorers",
-    captain: "Captain picks",
-    // {crowd} — points for the most-captained player.
-    captainNote: "points before the armband, against {crowd} for the crowd's",
-    minutes: "Who plays an hour",
-    minutesNote: "better than counting recent starts",
-    price: "Price rises",
-    // {pressure} — share caught by transfer pressure alone.
-    priceNote: "named the night before, against {pressure} from transfer pressure alone",
-  },
-  scoutTitle: "The Scout, week by week",
-  // {shortlist} — players on the shortlist.
-  scoutBlurb:
-    "Mean points of its top {shortlist} picks, against picking this season's top scorers, last season's, or anyone at all.",
-  // {won} {lost} {played}
-  scoutTally: "Beat the better of the two naive pickers in {won} of {played} weeks, and lost {lost}.",
-  captainTitle: "The armband",
-  captainBlurb: "The top captain pick here against the crowd's most-captained player.",
-  minutesTitle: "Who plays an hour",
-  // {rows} — player-matches scored.
-  minutesBlurb:
-    "Across {rows} player-matches this season. When the model gives a player a chance of playing an hour, this is how often he did.",
-  minutesSaid: "It said",
-  minutesHappened: "It happened",
-  priceTitle: "Overnight price rises",
-  // {nights} {top}
-  priceBlurb: "Over {nights} nights, a nightly top {top} each way, scored against what FPL then did.",
-  replay: "replay",
-  replayNote:
-    "Weeks marked replay were re-run afterwards with only what was known before the deadline, through today's code. Unmarked weeks are exactly what the site published.",
-  missesTitle: "Where it misses",
-  misses: [
-    "Playing time is still most of the error. A player rested without warning scores zero, and no model sees that coming.",
-    "Long shots land more often than the captaincy odds expect, so a haul from an outsider is less of a fluke than it looks.",
-    "Falls are much harder to call than rises: most are players nobody owns, drifting down a few sales at a time.",
-  ],
 };
 
 /** The captaincy page, below its header. */
