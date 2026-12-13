@@ -67,3 +67,19 @@ test("Optimise sets the eleven, both armbands and the bench, and can be undone",
   const undone = await page.evaluate(() => JSON.parse(window.localStorage.getItem("hightz.plan.v3")!).weeks);
   expect(Object.values(undone).every((w) => (w as { vice?: number }).vice === undefined)).toBe(true);
 });
+
+test("My team's Differential toggle weighs transfers by ownership in the band above", async ({ page }) => {
+  await page.goto("/team");
+  const section = page.locator("section", { has: page.getByRole("heading", { name: /^Best transfers for Gameweek/ }) });
+  await expect(section.getByRole("listitem").first()).toBeVisible();
+  await section.getByRole("button", { name: "Differential" }).click();
+  await expect(section.getByRole("button", { name: "Differential" })).toHaveAttribute("aria-pressed", "true");
+  await expect(section.getByText(/Weighted by how few managers in the 10k to 100k band/)).toBeVisible();
+  await expect(section.getByText("on the 10k to 100k band").first()).toBeVisible();
+});
+
+test("the Differentials view chases the band above your rank", async ({ page }) => {
+  await page.goto("/ownership/differentials");
+  await expect(page.getByText(/so you are chasing the 10k to 100k band/)).toBeVisible();
+  await expect(page.getByRole("table")).toBeVisible();
+});
