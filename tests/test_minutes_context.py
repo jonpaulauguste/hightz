@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from src.features.minutes_context import add_context_features
+from src.features.minutes_context import add_context_features, upcoming_context
 
 
 def archive():
@@ -77,3 +77,17 @@ def test_changing_a_later_match_leaves_earlier_rows_alone():
 def test_price_is_in_millions():
     out = add_context_features(archive())
     assert by(out, 1, 2)["price"] == pytest.approx(10.2)
+
+
+def test_upcoming_context_uses_every_match_so_far():
+    played = archive().rename(columns={"fixture": "fixture_id"}).drop(columns=["season"])
+    played["team_h"] = played["round"].map({1: 1, 2: 2, 3: 1})  # 1 Arsenal, 2 Leeds
+    played["team_a"] = played["round"].map({1: 2, 2: 1, 3: 2})
+    upcoming = pd.DataFrame(
+        {"team_id": [1, 2], "opponent": [2, 1], "kickoff_time": ["2025-08-30T14:00:00Z"] * 2}
+    )
+    out = upcoming_context(played, upcoming)
+    assert out.loc[1, "team_xg_last"] == pytest.approx((2.0 + 1.0 + 0.2) / 3)
+    assert out.loc[1, "opp_xg_last"] == pytest.approx((0.5 + 1.5 + 3.0) / 3)
+    assert out.loc[2, "opp_xg_last"] == out.loc[1, "team_xg_last"]
+    assert out.loc[1, "rest_days"] == pytest.approx(3.792, abs=1e-3)
