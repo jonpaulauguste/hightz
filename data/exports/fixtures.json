@@ -1686,8 +1686,8 @@
   "finished":0,
   "home":"FUL",
   "away":"BRE",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":0.0,
+  "team_a_score":2.0,
   "team_h_difficulty":3,
   "team_a_difficulty":3
  },
@@ -1698,8 +1698,8 @@
   "finished":0,
   "home":"IPS",
   "away":"NEW",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":0.0,
+  "team_a_score":3.0,
   "team_h_difficulty":3,
   "team_a_difficulty":2
  },
@@ -1710,8 +1710,8 @@
   "finished":0,
   "home":"LIV",
   "away":"LEE",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":0.0,
+  "team_a_score":0.0,
   "team_h_difficulty":3,
   "team_a_difficulty":4
  },
@@ -1722,8 +1722,8 @@
   "finished":0,
   "home":"MCI",
   "away":"CHE",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":3.0,
+  "team_a_score":3.0,
   "team_h_difficulty":4,
   "team_a_difficulty":5
  },

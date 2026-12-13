@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T04:39:54.006406+00:00",
+ "generated_at": "2026-12-13T04:42:10.760945+00:00",
  "gameweek": 15,
  "haulLine": 10,
  "options": [
@@ -11,23 +11,23 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.8,
-   "ownership": 77.3,
-   "xp": 5.6,
-   "pHaul": 0.171,
-   "pBlank": 0.435,
+   "ownership": 77.6,
+   "xp": 6.38,
+   "pHaul": 0.215,
+   "pBlank": 0.367,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "CHE",
      "isHome": true,
      "difficulty": 4,
-     "teamGoals": 1.82,
-     "cleanSheet": 0.27
+     "teamGoals": 2.13,
+     "cleanSheet": 0.29
     }
    ],
-   "p60": 0.84,
-   "xg90": 0.73,
-   "xa90": 0.08
+   "p60": 0.91,
+   "xg90": 0.77,
+   "xa90": 0.07
   },
   {
    "id": 426,
@@ -36,11 +36,11 @@
    "team": "MUN",
    "teamCode": 1,
    "position": "MID",
-   "price": 11.6,
-   "ownership": 21.7,
+   "price": 11.7,
+   "ownership": 21.4,
    "xp": 5.23,
    "pHaul": 0.15,
-   "pBlank": 0.418,
+   "pBlank": 0.419,
    "p90": 12.0,
    "fixtures": [
     {
@@ -56,110 +56,6 @@
    "xa90": 0.3
   },
   {
-   "id": 453,
-   "code": 201666,
-   "name": "Barnes",
-   "team": "NEW",
-   "teamCode": 4,
-   "position": "MID",
-   "price": 6.4,
-   "ownership": 23.7,
-   "xp": 4.86,
-   "pHaul": 0.084,
-   "pBlank": 0.386,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "IPS",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.6,
-     "cleanSheet": 0.31
-    }
-   ],
-   "p60": 0.96,
-   "xg90": 0.33,
-   "xa90": 0.12
-  },
-  {
-   "id": 533,
-   "code": 200834,
-   "name": "Mukiele",
-   "team": "SUN",
-   "teamCode": 56,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 1.5,
-   "xp": 4.66,
-   "pHaul": 0.086,
-   "pBlank": 0.298,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "NFO",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.47,
-     "cleanSheet": 0.28
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.07,
-   "xa90": 0.06
-  },
-  {
-   "id": 223,
-   "code": 231747,
-   "name": "Mateta",
-   "team": "CRY",
-   "teamCode": 31,
-   "position": "FWD",
-   "price": 6.3,
-   "ownership": 2.6,
-   "xp": 4.66,
-   "pHaul": 0.186,
-   "pBlank": 0.559,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "MUN",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.95,
-     "cleanSheet": 0.13
-    }
-   ],
-   "p60": 0.64,
-   "xg90": 0.69,
-   "xa90": 0.04
-  },
-  {
-   "id": 4,
-   "code": 226597,
-   "name": "Gabriel",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "DEF",
-   "price": 8.2,
-   "ownership": 29.0,
-   "xp": 4.65,
-   "pHaul": 0.112,
-   "pBlank": 0.375,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "BOU",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.56,
-     "cleanSheet": 0.26
-    }
-   ],
-   "p60": 0.93,
-   "xg90": 0.13,
-   "xa90": 0.04
-  },
-  {
    "id": 124,
    "code": 60307,
    "name": "Gro\u00df",
@@ -167,10 +63,10 @@
    "teamCode": 36,
    "position": "MID",
    "price": 6.3,
-   "ownership": 47.6,
-   "xp": 4.62,
-   "pHaul": 0.097,
-   "pBlank": 0.382,
+   "ownership": 47.8,
+   "xp": 4.65,
+   "pHaul": 0.098,
+   "pBlank": 0.379,
    "p90": 9.0,
    "fixtures": [
     {
@@ -181,35 +77,139 @@
      "cleanSheet": 0.26
     }
    ],
-   "p60": 0.94,
+   "p60": 0.95,
    "xg90": 0.2,
    "xa90": 0.24
   },
   {
-   "id": 95,
-   "code": 533463,
-   "name": "O.Dango",
-   "team": "BRE",
-   "teamCode": 94,
-   "position": "MID",
-   "price": 6.2,
-   "ownership": 1.7,
-   "xp": 4.58,
-   "pHaul": 0.102,
-   "pBlank": 0.416,
+   "id": 4,
+   "code": 226597,
+   "name": "Gabriel",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "DEF",
+   "price": 8.3,
+   "ownership": 29.2,
+   "xp": 4.61,
+   "pHaul": 0.111,
+   "pBlank": 0.38,
    "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "FUL",
-     "isHome": false,
+     "opponent": "BOU",
+     "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.49,
-     "cleanSheet": 0.19
+     "teamGoals": 1.56,
+     "cleanSheet": 0.26
     }
    ],
-   "p60": 0.89,
-   "xg90": 0.28,
-   "xa90": 0.16
+   "p60": 0.92,
+   "xg90": 0.13,
+   "xa90": 0.04
+  },
+  {
+   "id": 223,
+   "code": 231747,
+   "name": "Mateta",
+   "team": "CRY",
+   "teamCode": 31,
+   "position": "FWD",
+   "price": 6.4,
+   "ownership": 2.6,
+   "xp": 4.56,
+   "pHaul": 0.181,
+   "pBlank": 0.57,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "MUN",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.95,
+     "cleanSheet": 0.13
+    }
+   ],
+   "p60": 0.62,
+   "xg90": 0.69,
+   "xa90": 0.04
+  },
+  {
+   "id": 183,
+   "code": 480457,
+   "name": "Rudoni",
+   "team": "COV",
+   "teamCode": 9,
+   "position": "MID",
+   "price": 5.1,
+   "ownership": 4.7,
+   "xp": 4.53,
+   "pHaul": 0.091,
+   "pBlank": 0.44,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "AVL",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.51,
+     "cleanSheet": 0.16
+    }
+   ],
+   "p60": 0.92,
+   "xg90": 0.25,
+   "xa90": 0.17
+  },
+  {
+   "id": 449,
+   "code": 487838,
+   "name": "Hall",
+   "team": "NEW",
+   "teamCode": 4,
+   "position": "DEF",
+   "price": 5.2,
+   "ownership": 17.5,
+   "xp": 4.52,
+   "pHaul": 0.073,
+   "pBlank": 0.374,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "IPS",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 1.61,
+     "cleanSheet": 0.35
+    }
+   ],
+   "p60": 0.94,
+   "xg90": 0.05,
+   "xa90": 0.1
+  },
+  {
+   "id": 533,
+   "code": 200834,
+   "name": "Mukiele",
+   "team": "SUN",
+   "teamCode": 56,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 1.5,
+   "xp": 4.5,
+   "pHaul": 0.082,
+   "pBlank": 0.325,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "NFO",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.47,
+     "cleanSheet": 0.28
+    }
+   ],
+   "p60": 0.87,
+   "xg90": 0.07,
+   "xa90": 0.06
   },
   {
    "id": 211,
@@ -220,9 +220,9 @@
    "position": "MID",
    "price": 5.5,
    "ownership": 0.5,
-   "xp": 4.57,
-   "pHaul": 0.105,
-   "pBlank": 0.469,
+   "xp": 4.49,
+   "pHaul": 0.102,
+   "pBlank": 0.481,
    "p90": 10.0,
    "fixtures": [
     {
@@ -233,35 +233,35 @@
      "cleanSheet": 0.13
     }
    ],
-   "p60": 0.86,
+   "p60": 0.84,
    "xg90": 0.21,
    "xa90": 0.23
   },
   {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
+   "id": 155,
+   "code": 448047,
+   "name": "Enzo",
+   "team": "MCI",
+   "teamCode": 43,
    "position": "MID",
-   "price": 7.6,
-   "ownership": 12.9,
-   "xp": 4.51,
-   "pHaul": 0.105,
-   "pBlank": 0.523,
-   "p90": 11.0,
+   "price": 6.8,
+   "ownership": 4.0,
+   "xp": 4.47,
+   "pHaul": 0.083,
+   "pBlank": 0.436,
+   "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 2.04,
-     "cleanSheet": 0.14
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 2.13,
+     "cleanSheet": 0.29
     }
    ],
-   "p60": 0.78,
-   "xg90": 0.44,
-   "xa90": 0.18
+   "p60": 0.88,
+   "xg90": 0.28,
+   "xa90": 0.19
   }
  ],
  "record": [
