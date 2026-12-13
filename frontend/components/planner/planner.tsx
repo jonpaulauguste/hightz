@@ -7,7 +7,7 @@ import { loadEntry } from "@/lib/entry-cache";
 import { confirmedGameweek, type EntryResponse, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { createLocalStore } from "@/lib/local-store";
 import {
-  bestLineup,
+  optimiseWeek,
   CHIP_LABELS,
   chipOptions,
   EMPTY_WEEK,
@@ -90,6 +90,8 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
   const [active, setActive] = useState(0);
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // The week as it was before Optimise, for one-click undo.
+  const [undo, setUndo] = useState<{ gameweek: number; week: WeekPlan } | null>(null);
   const teamId = useTeamId();
 
   // A team ID saved anywhere on the site opens the planner on that team.
@@ -212,7 +214,19 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
 
   function clickPlayer(id: number) {
     setNotice(null);
+    setUndo(null);
     if (selection?.kind === "player" && selection.id !== id) {
+      // Two substitutes: swap their places in the order they come on.
+      const bench = state.squad.bench ?? [];
+      const a = bench.indexOf(selection.id);
+      const b = bench.indexOf(id);
+      if (a !== -1 && b !== -1) {
+        const order = [...bench];
+        [order[a], order[b]] = [order[b], order[a]];
+        saveWeek({ ...week, bench: order });
+        setSelection(null);
+        return;
+      }
       // A second player picked: try a substitution in this week's eleven.
       const swapped =
         substitute(state.squad, selection.id, id, byId) ?? substitute(state.squad, id, selection.id, byId);
@@ -292,7 +306,24 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
           </button>
         </div>
 
-        {notice && <p className="border-l-2 border-lime pl-3 text-sm text-dim">{notice}</p>}
+        {notice && (
+          <p className="border-l-2 border-lime pl-3 text-sm text-dim">
+            {notice}
+            {undo && undo.gameweek === state.gameweek && (
+              <button
+                type="button"
+                onClick={() => {
+                  saveWeek(undo.week);
+                  setUndo(null);
+                  setNotice(null);
+                }}
+                className="ml-3 font-mono text-xs text-lime hover:underline"
+              >
+                Undo
+              </button>
+            )}
+          </p>
+        )}
         {building && <p className="text-sm text-dim max-w-2xl">{PLANNER.building}</p>}
 
         <Timeline
@@ -358,12 +389,23 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
             <button
               type="button"
               onClick={() => {
-                const lineup = bestLineup(state.squad, byId, state.index);
-                saveWeek({ ...week, starters: lineup.starters, captain: lineup.captain });
+                const next = optimiseWeek(week, state.squad, byId, state.index);
+                const before = state.xp;
+                saveWeek(next);
+                setSelection(null);
+                setUndo({ gameweek: state.gameweek, week });
+                const after = resolve({ ...plan, weeks: { ...plan.weeks, [key]: next } }, gameweeks, byId)[active]?.xp ?? before;
+                const gain = Math.round((after - before) * 10) / 10;
+                setNotice(
+                  `Optimised GW${state.gameweek}: best eleven, captain, vice-captain and bench order${
+                    gain > 0 ? `, +${gain.toFixed(1)} xP` : ", already at its best"
+                  }.`,
+                );
               }}
-              className="px-3 py-1.5 text-xs font-medium border border-line-bright text-dim hover:text-chalk"
+              title="Pick the highest-projected legal eleven, captain and vice-captain, and order the bench"
+              className="px-3 py-1.5 text-xs font-medium border border-lime text-lime hover:bg-lime hover:text-ink"
             >
-              Best XI &amp; captain
+              Optimise
             </button>
           )}
         </div>
@@ -399,6 +441,21 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
                 Make captain
               </button>
             )}
+            {!building &&
+              state.squad.starters.includes(selectedPlayer.id) &&
+              state.squad.captain !== selectedPlayer.id &&
+              state.squad.vice !== selectedPlayer.id && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    saveWeek({ ...week, vice: selectedPlayer.id });
+                    setSelection(null);
+                  }}
+                  className="font-mono text-xs border border-line-bright px-2 py-1 text-dim hover:text-chalk"
+                >
+                  Make vice-captain
+                </button>
+              )}
             {building && (
               <button
                 type="button"
