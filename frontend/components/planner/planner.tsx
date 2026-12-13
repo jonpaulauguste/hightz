@@ -41,6 +41,7 @@ import { TeamIdField } from "../team-id-field";
 
 import { Pitch, type Selection } from "./pitch";
 import { type PanelContext, PlayerPanel } from "./player-panel";
+import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import { Timeline } from "./timeline";
 import { type Packed, unpack } from "@/lib/packed";
 
@@ -63,13 +64,15 @@ export interface BandOwnership {
 export interface PlannerProps {
   players: Packed<Player>;
   ownership: BandOwnership[];
+  /** Effective ownership by rank band, for differential suggestions. */
+  eoBands: EoBandSummary[];
   horizon: Array<{ id: number; deadline: string }>;
   fixturesByTeam: Record<string, TickerCell[][]>;
   chipRules: ChipRule[];
   teams: string[];
 }
 
-export function Planner({ players: packed, ownership, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
+export function Planner({ players: packed, ownership, eoBands, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
   const players = useMemo(() => unpack(packed), [packed]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const cheapest = useMemo(() => cheapestByPosition(players), [players]);
@@ -92,6 +95,7 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
   const [notice, setNotice] = useState<string | null>(null);
   // The week as it was before Optimise, for one-click undo.
   const [undo, setUndo] = useState<{ gameweek: number; week: WeekPlan } | null>(null);
+  const [differential, setDifferential] = useState(false);
   const teamId = useTeamId();
 
   // A team ID saved anywhere on the site opens the planner on that team.
@@ -150,10 +154,15 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
   const save = (next: Plan) => planStore.set(next);
   const saveWeek = (next: WeekPlan) => save({ ...plan, weeks: { ...plan.weeks, [key]: next } });
 
-  const suggestions = useMemo(
-    () => (building || !state ? [] : suggestTransfers(state, players, byId, gameweeks.length)),
-    [building, state, players, byId, gameweeks.length],
-  );
+  // Differential suggestions weigh each player by how few of the band
+  // above your rank own him.
+  const benchmark = benchmarkBand(plan.rank, eoBands);
+  const suggestions = useMemo(() => {
+    if (building || !state) return [];
+    const weight =
+      differential && benchmark ? (p: Player) => 1 - (benchmark.eo[p.id] ?? 0) / 100 : undefined;
+    return suggestTransfers(state, players, byId, gameweeks.length, 5, { weight });
+  }, [building, state, players, byId, gameweeks.length, differential, benchmark]);
 
   if (!state) return null;
 
@@ -518,6 +527,9 @@ export function Planner({ players: packed, ownership, horizon, fixturesByTeam, c
           fixturesByTeam={fixturesByTeam}
           context={context}
           suggestions={suggestions}
+          differential={differential}
+          onDifferential={setDifferential}
+          benchmarkLabel={benchmark ? bandName(benchmark.label) : null}
           byId={byId}
           onChoose={choose}
           onApply={(s) => saveWeek(withTransfer(week, s.out, s.in))}

@@ -242,6 +242,24 @@ describe("suggestTransfers", () => {
     expect(best.in).toBe(40);
     expect(best.out).toBe(13); // the weakest forward
     expect(best.net).toBe(best.gain); // one free transfer, so no hit
+    expect(best.rankGain).toBeUndefined();
+  });
+
+  it("in differential mode, prefers the player the band above does not own", () => {
+    const template = player(40, "FWD", 5.5, [30, 30, 30], "WOL"); // 90 xP, 120% EO
+    const differential = player(42, "FWD", 5.5, [25, 25, 25], "NEW"); // 75 xP, 4% EO
+    const { plan, byId, players } = setup([template, differential]);
+    const [week] = resolve(plan, [6, 7, 8], byId);
+    const eo: Record<number, number> = { 40: 120, 42: 4 };
+
+    const [plain] = suggestTransfers(week, players, byId, 3);
+    expect(plain.in).toBe(40);
+
+    const [best] = suggestTransfers(week, players, byId, 3, 5, { weight: (p) => 1 - (eo[p.id] ?? 0) / 100 });
+    expect(best.in).toBe(42);
+    expect(best.out).toBe(13);
+    expect(best.gain).toBe(75 - 39); // plain xP still reported: player 13 projects 13 a week
+    expect(best.rankGain).toBeCloseTo(75 * 0.96 - 39);
   });
 });
 
