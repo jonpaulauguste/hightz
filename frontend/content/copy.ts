@@ -458,14 +458,23 @@ export const DIFFERENTIALS = {
   noRank: "Connect your team on My team and this picks the band above your rank. Until then, it chases the top 10k.",
   chasing: "Chasing",
   over: "Over",
-  under: "EO under",
+  under: "EO up to",
+  selling: "Selling",
+  sort: "Sort by",
+  sortGain: "Gain on them",
+  nobody: "Nobody: show every position",
+  // {budget}
+  affordable: "Only players up to £{budget}m (his price plus your bank)",
+  // {name} {xp} {eo} {band} {gain}
+  sellerLine:
+    "{name}: {xp} xP at {eo}% EO in the {band}, so +{gain} on them. The last column is what each replacement gains you over keeping him.",
   position: "Position",
   yours: "Yours",
   risingHint: "The band above owns him more than yours: the climbers are already buying.",
-  none: "Nobody fit is projected to score under that ownership. Loosen the EO limit.",
+  none: "Nobody fit is projected to score at or under that ownership. Raise the EO limit.",
   empty: "No ownership sample yet. Differentials appear once a gameweek's picks are in.",
   // {band} {threshold}
-  caption: "Players under {threshold}% effective ownership in the {band}, by projected points gained on them.",
+  caption: "Players at or under {threshold}% effective ownership in the {band}, by projected points gained on them.",
   // {band}
   footnote:
     "Gain on them is projected points times the share of the {band} who would not score them with you: a 10% EO player's 5 points gain you 4.5 on the average manager there. Effective ownership is projected for the next gameweek from the latest sample; anyone less than 75% likely to play is left out.",
@@ -477,6 +486,15 @@ export const DIFFERENTIALS = {
   weighted: "Weighted by how few managers in the {band} own each player: points they don't also score.",
   // {band}
   gainOn: "on the {band}",
+};
+
+/** Best transfers on My team. */
+export const TRANSFERS = {
+  moves: "Moves",
+  over: "Over",
+  // {size} {span}
+  noSets:
+    "No set of {size} transfers beats rolling over the next {span}, once hits are counted. Try fewer moves or a longer run.",
 };
 
 /** The rotations page, below its header. */
