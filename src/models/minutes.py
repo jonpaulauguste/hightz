@@ -67,6 +67,17 @@ TARGET = "minutes"
 POSITION_CODES = {"GKP": 0, "DEF": 1, "MID": 2, "FWD": 3}
 
 
+# The booster's settings. Experiment 11 tuned these over a small grid; see
+# docs/model-log.md.
+HYPERPARAMETERS = {
+    "max_iter": 200,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+}
+
+
 def minute_class(minutes: pd.Series) -> pd.Series:
     """Bucket minutes into out / cameo / full.
 
@@ -92,21 +103,20 @@ class MinutesModel:
     player *did not play*, when the truth is that nobody knows yet.
     """
 
-    def __init__(self, features: list[str], random_state: int = 0) -> None:
+    def __init__(
+        self, features: list[str], random_state: int = 0, params: dict | None = None
+    ) -> None:
         """Set up an unfitted model.
 
         Args:
             features: Column names to train on. Must be backward-looking —
                 see src.features.build for how that is enforced.
             random_state: Seed, so a re-run reproduces the same numbers.
+            params: Overrides for HYPERPARAMETERS, for tuning.
         """
         self.features = features
         self.classifier = HistGradientBoostingClassifier(
-            max_iter=200,
-            learning_rate=0.06,
-            max_leaf_nodes=31,
-            min_samples_leaf=40,
-            l2_regularization=1.0,
+            **{**HYPERPARAMETERS, **(params or {})},
             early_stopping=False,
             random_state=random_state,
         )

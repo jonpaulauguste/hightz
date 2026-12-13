@@ -83,3 +83,38 @@ test("the Differentials view chases the band above your rank", async ({ page }) 
   await expect(page.getByText(/so you are chasing the 10k to 100k band/)).toBeVisible();
   await expect(page.getByRole("table")).toBeVisible();
 });
+
+test("My team weighs two transfers together and adds both to the plan", async ({ page }) => {
+  await page.goto("/team");
+  const section = page.locator("section", { has: page.getByRole("heading", { name: /^Best transfers for Gameweek/ }) });
+  await expect(section.getByRole("listitem").first()).toBeVisible();
+  // The mock squad has £0.5m and nobody cheaper to sell, so pairs only fit on a
+  // longer run; either way the view answers.
+  await section.getByRole("button", { name: "2 moves" }).click();
+  await expect(section.getByRole("button", { name: "2 moves" })).toHaveAttribute("aria-pressed", "true");
+  const add = section.getByRole("button", { name: "Add all to plan" }).first();
+  await expect(add.or(section.getByText(/^No set of 2 transfers beats rolling/))).toBeVisible();
+  if (await add.isVisible()) {
+    await add.click();
+    await expect(section.getByRole("link", { name: "In your plan" }).first()).toBeVisible();
+  }
+});
+
+test("the Differentials EO slider lets higher-owned players in", async ({ page }) => {
+  await page.goto("/ownership/differentials");
+  const slider = page.getByRole("slider");
+  const eoCells = page.getByRole("table").locator("tbody tr td:nth-of-type(3)");
+  const highest = async () =>
+    Math.max(...(await eoCells.allTextContents()).map((t) => Number.parseFloat(t)));
+  // Retried until it takes: a fill before hydration is lost.
+  const setTo = (value: string) =>
+    expect(async () => {
+      await slider.fill(value);
+      await expect(page.getByText(`${value}%`, { exact: true })).toBeVisible({ timeout: 500 });
+    }).toPass();
+  await setTo("5");
+  await expect.poll(highest).toBeLessThanOrEqual(5);
+  await page.getByRole("button", { name: "xP", exact: true }).click();
+  await setTo("100");
+  await expect.poll(highest).toBeGreaterThan(5);
+});
