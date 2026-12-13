@@ -67,8 +67,12 @@ export function Pitch(props: PitchProps) {
       <div className="border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
         <div className="kicker mb-2 text-center !text-[0.5625rem]">Bench</div>
         <div className="flex justify-center gap-1.5 sm:gap-3">
-          {bench.map((tile) => (
-            <TileCard key={`${tile.position}-${tile.index}`} tile={tile} {...props} />
+          {bench.map((tile, at) => (
+            <div key={`${tile.position}-${tile.index}`} className="flex flex-col items-center gap-1">
+              {/* Keeper, then subs 1-3 in the order they come on. */}
+              <span className="font-mono text-[0.5625rem] text-faint">{at === 0 ? "GK" : at}</span>
+              <TileCard tile={tile} {...props} />
+            </div>
           ))}
         </div>
       </div>
@@ -130,7 +134,7 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
         name={player.web_name}
         photoCode={player.code}
         team={player.team}
-        marker={captain ? (props.tripleCaptain ? "3" : "C") : undefined}
+        marker={captain ? (props.tripleCaptain ? "3" : "C") : props.squad.vice === player.id ? "V" : undefined}
         corner={props.incoming.has(player.id) ? "IN" : undefined}
         flag={flagged ? ((player.chance_of_playing_next_round ?? 0) >= 50 ? "doubt" : "out") : undefined}
         fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
