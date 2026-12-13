@@ -662,3 +662,59 @@ export interface PlayerLuck {
   gap: number;
   p: number;
 }
+
+/** Where a track-record week's picks came from: frozen before the deadline, or replayed since. */
+export type RecordSource = "frozen" | "replay";
+
+export interface ScoutRecordWeek {
+  round: number;
+  source: RecordSource;
+  /** Mean points the shortlist scored. */
+  scout: number;
+  /** Mean points it expected to. */
+  scoutXp: number;
+  /** Mean points of the top scorers so far, and of last season's; null with nothing to rank. */
+  pointsSoFar: number | null;
+  lastSeason: number | null;
+  league: number;
+  rho: number;
+}
+
+export interface CaptainRecordWeek extends CaptainWeek {
+  source: RecordSource;
+}
+
+export interface PriceRecordSide {
+  moves: number;
+  caught: number;
+  caught_by_pressure: number;
+  bands: Array<{ from: number; to: number; called: number; observed: number }>;
+}
+
+export interface TrackRecord {
+  generated_at: string;
+  shortlist: number;
+  summary: {
+    weeks: number;
+    frozenWeeks: number;
+    scout?: number;
+    scoutXp?: number;
+    pointsSoFar?: number | null;
+    lastSeason?: number | null;
+    league?: number;
+    rho?: number;
+    captainPoints?: number;
+    crowdPoints?: number;
+    captainBeatCrowd?: number;
+    captainLostToCrowd?: number;
+  };
+  scout: ScoutRecordWeek[];
+  captain: CaptainRecordWeek[];
+  minutes: {
+    rows: number;
+    brier: number;
+    brierNaive: number;
+    calibration: Array<{ predicted: number; observed: number; n: number }>;
+  } | null;
+  price: { nights: number; top: number; rise: PriceRecordSide; fall: PriceRecordSide } | null;
+}

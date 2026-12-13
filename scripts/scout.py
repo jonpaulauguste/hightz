@@ -105,7 +105,7 @@ def run_backtest(conn: sqlite3.Connection) -> int:
     return 0
 
 
-def run_live(conn: sqlite3.Connection) -> int:
+def replay(conn: sqlite3.Connection) -> list[dict]:
     """Replay the shipped scout over every finished gameweek of this season.
 
     The backtest runs on past seasons and waits five gameweeks for team form,
@@ -117,23 +117,19 @@ def run_live(conn: sqlite3.Connection) -> int:
     One small leak, accepted: the roster is today's, so a player who changed
     clubs on deadline day is projected at his new club for gameweeks he played
     at his old one. It affects a handful of players, never the shortlist logic.
+
+    Returns:
+        One score_gameweek() result per finished gameweek, plus its `round`.
     """
     current = load_current(conn)
     if current.empty:
-        raise SystemExit("No gameweeks this season yet — run src.ingestion.pull_data --gameweeks.")
+        return []
 
     roster = load_roster(conn)
     prior_totals, prior_strength = load_priors()
     last_season = prior_totals.set_index("player_key")["total_points"]
 
     finished = [row[0] for row in conn.execute("SELECT id FROM gameweeks WHERE finished = 1")]
-
-    heading = f"The Scout, live — mean points of a {SHORTLIST}-player shortlist, this season"
-    print(f"\n{'=' * 84}\n{heading}\n{'=' * 84}")
-    print(
-        f"{'GW':>3}  {'scout':>6}  {'(xP)':>6}  {'pts so far':>10}  {'last season':>11}"
-        f"  {'league':>6}  {'rho':>5}"
-    )
 
     results = []
     for gameweek in sorted(finished):
@@ -152,20 +148,35 @@ def run_live(conn: sqlite3.Connection) -> int:
                 "last season": last_season,
             },
         )
-        results.append(result)
+        results.append({"round": int(gameweek), **result})
+    return results
+
+
+def run_live(conn: sqlite3.Connection) -> int:
+    """Print replay() as a table."""
+    results = replay(conn)
+    if not results:
+        raise SystemExit("No gameweeks this season yet — run src.ingestion.pull_data --gameweeks.")
+
+    heading = f"The Scout, live — mean points of a {SHORTLIST}-player shortlist, this season"
+    print(f"\n{'=' * 84}\n{heading}\n{'=' * 84}")
+    print(
+        f"{'GW':>3}  {'scout':>6}  {'(xP)':>6}  {'pts so far':>10}  {'last season':>11}"
+        f"  {'league':>6}  {'rho':>5}"
+    )
+    for result in results:
         print(
-            f"{gameweek:>3}  {result['scout']:6.2f}  {result['scout_xp']:6.2f}"
+            f"{result['round']:>3}  {result['scout']:6.2f}  {result['scout_xp']:6.2f}"
             f"  {result['points so far']:10.2f}  {result['last season']:11.2f}"
             f"  {result['league']:6.2f}  {result['rho']:5.2f}"
         )
 
-    if results:
-        mean = pd.DataFrame(results).mean()
-        print(
-            f"{'all':>3}  {mean['scout']:6.2f}  {mean['scout_xp']:6.2f}"
-            f"  {mean['points so far']:10.2f}  {mean['last season']:11.2f}"
-            f"  {mean['league']:6.2f}  {mean['rho']:5.2f}"
-        )
+    mean = pd.DataFrame(results).drop(columns="round").mean()
+    print(
+        f"{'all':>3}  {mean['scout']:6.2f}  {mean['scout_xp']:6.2f}"
+        f"  {mean['points so far']:10.2f}  {mean['last season']:11.2f}"
+        f"  {mean['league']:6.2f}  {mean['rho']:5.2f}"
+    )
 
     print(
         "\n(xP) is what the scout expected its shortlist to score. Far above 'scout'\n"
