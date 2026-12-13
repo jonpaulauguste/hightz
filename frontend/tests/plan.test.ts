@@ -17,6 +17,7 @@ import {
   optimiseWeek,
   type Plan,
   resolve,
+  suggestMoves,
   suggestTransfers,
   transferRejection,
   weekPoints,
@@ -260,6 +261,52 @@ describe("suggestTransfers", () => {
     expect(best.out).toBe(13);
     expect(best.gain).toBe(75 - 39); // plain xP still reported: player 13 projects 13 a week
     expect(best.rankGain).toBeCloseTo(75 * 0.96 - 39);
+  });
+});
+
+describe("suggestMoves", () => {
+  // A £9.0m forward only fits if a defender is sold for a £2.0m one.
+  const premium = player(40, "FWD", 9.0, [30, 30, 30], "WOL");
+  const enabler = player(41, "DEF", 2.0, [3, 3, 3], "NEW");
+
+  it("pools the budget, so a downgrade can pay for an upgrade", () => {
+    const { plan, byId, players } = setup([premium, enabler]);
+    const [week] = resolve(plan, [6, 7, 8], byId);
+    expect(suggestTransfers(week, players, byId, 3).some((s) => s.in === 40)).toBe(false);
+
+    const [best] = suggestMoves(week, players, byId, 3, 2);
+    expect(best.moves).toEqual(expect.arrayContaining([{ out: 13, in: 40 }, { out: 3, in: 41 }]));
+    expect(best.gain).toBe(90 - 39); // the defender swap is level
+    expect(best.hits).toBe(4); // one free transfer, two moves
+    expect(best.net).toBe(47);
+    expect(best.bank).toBe(0);
+  });
+
+  it("charges no hit when the free transfers cover every move", () => {
+    const { plan, byId, players } = setup([premium, enabler]);
+    const [week] = resolve({ ...plan, freeTransfers: 2 }, [6, 7, 8], byId);
+    const [best] = suggestMoves(week, players, byId, 3, 2);
+    expect(best.hits).toBe(0);
+    expect(best.net).toBe(best.gain);
+  });
+
+  it("never includes a losing move the budget does not need", () => {
+    const { plan, byId, players } = setup([player(42, "FWD", 5.5, [20, 20, 20], "WOL"), enabler]);
+    const [week] = resolve({ ...plan, freeTransfers: 2 }, [6, 7, 8], byId);
+    for (const set of suggestMoves(week, players, byId, 3, 2)) {
+      expect(set.moves.some((m) => m.in === 41)).toBe(false);
+    }
+  });
+
+  it("finds three moves, and no two sets sell the same players", () => {
+    const extras = [premium, enabler, player(43, "MID", 5.0, [20, 20, 20], "WOL")];
+    const { plan, byId, players } = setup(extras);
+    const [week] = resolve({ ...plan, freeTransfers: 3 }, [6, 7, 8], byId);
+    const sets = suggestMoves(week, players, byId, 3, 3);
+    expect(sets[0].moves).toHaveLength(3);
+    expect(sets[0].moves.map((m) => m.in).sort()).toEqual([40, 41, 43]);
+    const outs = sets.map((set) => set.moves.map((m) => m.out).sort().join());
+    expect(new Set(outs).size).toBe(outs.length);
   });
 });
 

@@ -541,6 +541,156 @@ export function suggestTransfers(
   return suggestions.sort((a, b) => rank(b) - rank(a)).slice(0, limit);
 }
 
+/** Two or three transfers made together, judged as one. */
+export interface MoveSet {
+  moves: Array<{ out: number; in: number }>;
+  /** Projected points gained over the horizon, all moves together. */
+  gain: number;
+  /** Points spent on hits: −4 for each move beyond the free transfers. */
+  hits: number;
+  /** `gain` less `hits`. */
+  net: number;
+  /** Differential mode only: the weighted gain, after hits. */
+  rankGain?: number;
+  /** £m left in the bank after every move. */
+  bank: number;
+}
+
+// How many replacements per outgoing player the combined search considers:
+// the best by projected gain, plus a few cheaper "enablers" that free money
+// for another move.
+const PER_OUT = 10;
+const ENABLERS = 3;
+const ENABLER_SAVING = 1;
+// Never consider a replacement this much dearer than the player leaving,
+// however much another move could free.
+const MAX_STRETCH = 8;
+const POOL = { 2: 200, 3: 90 } as const;
+
+/**
+ * The best sets of `size` transfers made in the same week.
+ *
+ * Unlike suggestTransfers, the budget is pooled: one sale can pay for another
+ * purchase, so a downgrade that funds a big upgrade is found. A set counts
+ * hits for every move beyond the free transfers left, keeps to three per
+ * club, and only includes a move that loses points if the set cannot be
+ * afforded without it. Two sets never share the same outgoing players.
+ */
+export function suggestMoves(
+  state: WeekState,
+  players: Player[],
+  byId: Map<number, Player>,
+  horizonLength: number,
+  size: 2 | 3,
+  { weight, limit = 3 }: SuggestOptions & { limit?: number } = {},
+): MoveSet[] {
+  const owned = allIds(state.squad);
+  const ownedSet = new Set(owned);
+  const clubs = new Map<string, number>();
+  for (const id of owned) {
+    const team = byId.get(id)?.team;
+    if (team) clubs.set(team, (clubs.get(team) ?? 0) + 1);
+  }
+  const remaining = (player: Player) => {
+    let total = 0;
+    for (let i = state.index; i < horizonLength; i++) total += proj(player, i);
+    return total;
+  };
+  const score = (player: Player) => remaining(player) * (weight ? weight(player) : 1);
+
+  type Move = { out: Player; in: Player; value: number; gain: number; cost: number };
+  const moves: Move[] = [];
+  for (const id of owned) {
+    const outgoing = byId.get(id);
+    if (!outgoing) continue;
+    const candidates: Move[] = [];
+    for (const candidate of players) {
+      if (candidate.position !== outgoing.position || ownedSet.has(candidate.id)) continue;
+      const cost = round1(candidate.price - outgoing.price);
+      if (cost > state.bank + MAX_STRETCH) continue;
+      candidates.push({
+        out: outgoing,
+        in: candidate,
+        value: score(candidate) - score(outgoing),
+        gain: remaining(candidate) - remaining(outgoing),
+        cost,
+      });
+    }
+    candidates.sort((a, b) => b.value - a.value);
+    moves.push(...candidates.slice(0, PER_OUT));
+    moves.push(...candidates.filter((m) => m.cost <= -ENABLER_SAVING).slice(0, ENABLERS));
+  }
+  moves.sort((a, b) => b.value - a.value);
+  const pool = [...new Set(moves)].slice(0, POOL[size]);
+
+  const freeLeft =
+    state.chip === "wildcard" || state.chip === "freehit"
+      ? Infinity
+      : Math.max(0, state.freeTransfers - state.made);
+  const hits = Math.max(0, size - freeLeft) * HIT_COST;
+
+  const affordable = (set: Move[]) => set.reduce((sum, m) => sum + m.cost, 0) <= state.bank + 1e-9;
+  const legal = (set: Move[]) => {
+    const outs = new Set(set.map((m) => m.out.id));
+    const ins = new Set(set.map((m) => m.in.id));
+    if (outs.size !== set.length || ins.size !== set.length) return false;
+    if (!affordable(set)) return false;
+    const count = new Map(clubs);
+    for (const m of set) count.set(m.out.team, (count.get(m.out.team) ?? 0) - 1);
+    for (const m of set) {
+      const n = (count.get(m.in.team) ?? 0) + 1;
+      if (n > MAX_PER_CLUB) return false;
+      count.set(m.in.team, n);
+    }
+    // A move that loses points has to be paying for another one.
+    return set.every((m) => m.value > 0 || !affordable(set.filter((other) => other !== m)));
+  };
+
+  const found: Array<{ set: Move[]; value: number }> = [];
+  const consider = (set: Move[]) => {
+    if (!legal(set)) return;
+    const value = set.reduce((sum, m) => sum + m.value, 0);
+    if (value - hits <= 0) return;
+    found.push({ set, value });
+  };
+  for (let i = 0; i < pool.length; i++) {
+    for (let j = i + 1; j < pool.length; j++) {
+      if (pool[i].out === pool[j].out) continue;
+      if (size === 2) {
+        consider([pool[i], pool[j]]);
+        continue;
+      }
+      for (let k = j + 1; k < pool.length; k++) {
+        if (pool[k].out === pool[i].out || pool[k].out === pool[j].out) continue;
+        consider([pool[i], pool[j], pool[k]]);
+      }
+    }
+  }
+
+  found.sort((a, b) => b.value - a.value);
+  const seen = new Set<string>();
+  const result: MoveSet[] = [];
+  for (const { set, value } of found) {
+    const outs = set
+      .map((m) => m.out.id)
+      .sort((a, b) => a - b)
+      .join(",");
+    if (seen.has(outs)) continue;
+    seen.add(outs);
+    const gain = round1(set.reduce((sum, m) => sum + m.gain, 0));
+    result.push({
+      moves: set.map((m) => ({ out: m.out.id, in: m.in.id })),
+      gain,
+      hits,
+      net: round1(gain - hits),
+      ...(weight ? { rankGain: round1(value - hits) } : {}),
+      bank: round1(state.bank - set.reduce((sum, m) => sum + m.cost, 0)),
+    });
+    if (result.length === limit) break;
+  }
+  return result;
+}
+
 /** A row of `/entry/{id}/history/`'s `current` array. */
 export interface HistoryWeek {
   event: number;
