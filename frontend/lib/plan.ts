@@ -57,6 +57,9 @@ export interface WeekPlan {
   /** A chosen eleven for this week; repaired if transfers make it illegal. */
   starters?: number[];
   captain?: number | null;
+  vice?: number | null;
+  /** Outfield substitutes in the order they come on. */
+  bench?: number[];
 }
 
 export interface Plan {
@@ -161,6 +164,59 @@ export function bestCaptain(squad: Squad, byId: Map<number, Player>, index: numb
     }
   }
   return best;
+}
+
+/**
+ * The vice-captain: the best starter after the captain, preferring one from
+ * another club, so a postponed match or a rested front line cannot take out
+ * both armbands at once.
+ */
+export function bestVice(squad: Squad, byId: Map<number, Player>, index: number): number | null {
+  const captainTeam = squad.captain === null ? undefined : byId.get(squad.captain)?.team;
+  const ranked = squad.starters
+    .filter((id) => id !== squad.captain)
+    .sort((a, b) => proj(byId.get(b), index) - proj(byId.get(a), index) || a - b);
+  return ranked.find((id) => byId.get(id)?.team !== captainTeam) ?? ranked[0] ?? null;
+}
+
+/**
+ * The outfield substitutes in the order they come on: any the reader has
+ * ordered first, as they ordered them, then the rest by projection.
+ */
+export function benchOrder(
+  squad: Squad,
+  byId: Map<number, Player>,
+  index: number,
+  wanted: number[] = [],
+): number[] {
+  const starting = new Set(squad.starters);
+  const outfield = allIds(squad).filter((id) => !starting.has(id) && byId.get(id)?.position !== "GKP");
+  const kept = wanted.filter((id) => outfield.includes(id));
+  const rest = outfield
+    .filter((id) => !kept.includes(id))
+    .sort((a, b) => proj(byId.get(b), index) - proj(byId.get(a), index) || a - b);
+  return [...kept, ...rest];
+}
+
+/**
+ * Optimise one gameweek: the best legal eleven, the captain and vice-captain,
+ * and the bench in the order it should come on. Replaces any manual choices,
+ * which is the point of pressing the button.
+ */
+export function optimiseWeek(
+  week: WeekPlan,
+  squad: Squad,
+  byId: Map<number, Player>,
+  index: number,
+): WeekPlan {
+  const lineup = bestLineup(squad, byId, index);
+  return {
+    ...week,
+    starters: lineup.starters,
+    captain: lineup.captain,
+    vice: bestVice(lineup, byId, index),
+    bench: benchOrder(lineup, byId, index),
+  };
 }
 
 /** The best legal eleven and captain for one gameweek, ignoring any manual choices. */
@@ -269,6 +325,18 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
         wanted !== null && current.starters.includes(wanted)
           ? wanted
           : bestCaptain(current, byId, index),
+    };
+    const wantedVice = week.vice;
+    current = {
+      ...current,
+      vice:
+        wantedVice !== undefined &&
+        wantedVice !== null &&
+        wantedVice !== current.captain &&
+        current.starters.includes(wantedVice)
+          ? wantedVice
+          : bestVice(current, byId, index),
+      bench: benchOrder(current, byId, index, week.bench),
     };
 
     const owned = allIds(current);
@@ -524,6 +592,8 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
         chip: (CHIP_NAMES as unknown[]).includes(week.chip) ? (week.chip as ChipName) : null,
         ...(Array.isArray(week.starters) ? { starters: week.starters.filter(isId) } : {}),
         ...(isId(week.captain) || week.captain === null ? { captain: week.captain as number | null } : {}),
+        ...(isId(week.vice) || week.vice === null ? { vice: week.vice as number | null } : {}),
+        ...(Array.isArray(week.bench) ? { bench: week.bench.filter(isId) } : {}),
       };
     }
   }

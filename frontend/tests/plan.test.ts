@@ -9,10 +9,12 @@ import {
   plannedPicks,
   bestLineup,
   chipOptions,
+  EMPTY_WEEK,
   freeTransfersAfter,
   freeTransfersFromHistory,
   hitPoints,
   normalisePlan,
+  optimiseWeek,
   type Plan,
   resolve,
   suggestTransfers,
@@ -20,7 +22,7 @@ import {
   weekPoints,
   withTransfer,
 } from "@/lib/plan";
-import { emptySquad, type Squad } from "@/lib/squad";
+import { emptySquad, formationOf, isLegalFormation, layout, type Squad } from "@/lib/squad";
 import type { ChipRule, Player, Position } from "@/lib/types";
 
 const TEAMS = ["ARS", "AVL", "BOU", "BRE", "BHA", "CHE", "CRY", "EVE", "FUL", "LIV"];
@@ -367,5 +369,66 @@ describe("plannedPicks", () => {
   it("returns nothing for an incomplete or tampered plan", () => {
     expect(plannedPicks(null, 6, known)).toBeNull();
     expect(plannedPicks({ base: { ...base, picks: { ...base.picks, FWD: [13, 14, 999] } } }, 6, known)).toBeNull();
+  });
+});
+
+describe("optimiseWeek", () => {
+  it("picks a legal eleven, the captain, a vice-captain and the bench order", () => {
+    const { plan, byId } = setup();
+    const week = optimiseWeek(EMPTY_WEEK, plan.base, byId, 0);
+
+    // proj = id, so 3-4-3 beats 3-5-2: forwards 13-15 outscore midfielder 8.
+    expect(week.starters?.slice().sort((a, b) => a - b)).toEqual([2, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]);
+    expect(isLegalFormation(formationOf({ ...plan.base, starters: week.starters! }, byId))).toBe(true);
+    expect(week.captain).toBe(15);
+    expect(week.vice).toBe(14);
+    expect(week.bench).toEqual([8, 4, 3]);
+  });
+
+  it("prefers a vice-captain from another club", () => {
+    const { plan, byId } = setup();
+    byId.set(14, { ...byId.get(14)!, team: byId.get(15)!.team });
+    expect(optimiseWeek(EMPTY_WEEK, plan.base, byId, 0).vice).toBe(13);
+  });
+
+  it("replaces manual choices only when asked", () => {
+    const { plan, byId } = setup();
+    const manual = { ...plan, weeks: { "10": { ...EMPTY_WEEK, captain: 13, vice: 12, bench: [3, 4, 8] } } };
+
+    const kept = resolve(manual, [10], byId)[0].squad;
+    expect(kept.captain).toBe(13);
+    expect(kept.vice).toBe(12);
+    expect(kept.bench).toEqual([3, 4, 8]);
+
+    const optimised = optimiseWeek(manual.weeks["10"], kept, byId, 0);
+    const after = resolve({ ...manual, weeks: { "10": optimised } }, [10], byId)[0];
+    expect(after.squad.captain).toBe(15);
+    expect(after.squad.vice).toBe(14);
+    expect(after.squad.bench).toEqual([8, 4, 3]);
+    expect(after.xp).toBeGreaterThan(resolve(manual, [10], byId)[0].xp);
+  });
+
+  it("repairs a stale vice-captain and bench rather than keeping them", () => {
+    const { plan, byId } = setup();
+    // The captain cannot also be vice; a starter cannot be on the bench.
+    const stale = { ...plan, weeks: { "10": { ...EMPTY_WEEK, vice: 15, bench: [15, 4] } } };
+    const squad = resolve(stale, [10], byId)[0].squad;
+    expect(squad.captain).toBe(15);
+    expect(squad.vice).toBe(14);
+    expect(squad.bench).toEqual([4, 8, 3]);
+  });
+
+  it("puts the keeper first on the bench, then the subs in order", () => {
+    const { plan, byId } = setup();
+    const squad = resolve({ ...plan, weeks: { "10": { ...EMPTY_WEEK, bench: [3, 8, 4] } } }, [10], byId)[0].squad;
+    expect(layout(squad, byId).bench.map((tile) => tile.playerId)).toEqual([1, 3, 8, 4]);
+  });
+
+  it("keeps a stored vice-captain and bench through normalisePlan, and drops junk", () => {
+    const { plan, byId } = setup();
+    const raw = JSON.parse(JSON.stringify({ ...plan, weeks: { "10": { transfers: [], chip: null, vice: 14, bench: [8, "x", -1, 4] } } }));
+    const week = normalisePlan(raw, byId).weeks["10"];
+    expect(week.vice).toBe(14);
+    expect(week.bench).toEqual([8, 4]);
   });
 });
