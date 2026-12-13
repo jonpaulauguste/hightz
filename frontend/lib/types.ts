@@ -662,3 +662,4 @@ export interface PlayerLuck {
   gap: number;
   p: number;
 }
+

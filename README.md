@@ -16,7 +16,7 @@ Everything here runs on a free tier or is open source. No paid services.
 | Layer | Technology | Cost |
 |---|---|---|
 | Data pipeline | Python, pandas, SQLite | Free (open source) |
-| Machine learning | scikit-learn, LightGBM | Free (open source) |
+| Machine learning | scikit-learn (gradient-boosted trees) | Free (open source) |
 | Scheduled data refresh | GitHub Actions | Free on public repos |
 | Frontend | Next.js, TypeScript | Free (open source) |
 | Hosting | Vercel Hobby | Free |
