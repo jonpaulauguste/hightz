@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T04:42:14.798586+00:00",
+ "generated_at": "2026-12-14T04:44:57.991518+00:00",
  "gameweek": 16,
  "evidence": {
   "odds": {
@@ -1574,20 +1574,20 @@
       "news": ""
      },
      {
+      "id": 639,
+      "name": "Andr\u00e9s",
+      "code": 592984,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 129,
       "name": "Ayari",
       "code": 509416,
       "position": "MID",
       "p": 0.75,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 123,
-      "name": "Hinshelwood",
-      "code": 532529,
-      "position": "MID",
-      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -1601,41 +1601,8 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 639,
-       "name": "Andr\u00e9s",
-       "code": 592984,
-       "position": "MID",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 20 Dec"
-      },
-      "reason": "Suspended until 20 Dec",
-      "in": {
-       "id": 123,
-       "name": "Hinshelwood",
-       "code": 532529,
-       "position": "MID",
-       "p": 0.25,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
-    "risks": [
-     {
-      "id": 123,
-      "name": "Hinshelwood",
-      "code": 532529,
-      "position": "MID",
-      "p": 0.25,
-      "flag": false,
-      "news": ""
-     }
-    ],
+    "changes": [],
+    "risks": [],
     "pushing": [],
     "picks": []
    },
@@ -1808,15 +1775,6 @@
       "news": ""
      },
      {
-      "id": 472,
-      "name": "Murillo",
-      "code": 575476,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 474,
       "name": "Jair Cunha",
       "code": 575458,
@@ -1831,6 +1789,15 @@
       "code": 568420,
       "position": "DEF",
       "p": 0.85,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 471,
+      "name": "Milenkovi\u0107",
+      "code": 227444,
+      "position": "DEF",
+      "p": 0.15,
       "flag": false,
       "news": ""
      },
@@ -1880,8 +1847,40 @@
       "news": "Illness - 75% chance of playing"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 472,
+       "name": "Murillo",
+       "code": 575476,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 27 Dec"
+      },
+      "reason": "Suspended until 27 Dec",
+      "in": {
+       "id": 471,
+       "name": "Milenkovi\u0107",
+       "code": 227444,
+       "position": "DEF",
+       "p": 0.15,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
+     {
+      "id": 471,
+      "name": "Milenkovi\u0107",
+      "code": 227444,
+      "position": "DEF",
+      "p": 0.15,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 483,
       "name": "Ndoye",
@@ -2065,6 +2064,15 @@
       "news": ""
      },
      {
+      "id": 536,
+      "name": "Reinildo",
+      "code": 434399,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 539,
       "name": "O'Nien",
       "code": 167512,
@@ -2083,27 +2091,9 @@
       "news": ""
      },
      {
-      "id": 536,
-      "name": "Reinildo",
-      "code": 434399,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     },
-     {
       "id": 613,
       "name": "Ahoka",
       "code": 696104,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 549,
-      "name": "Talbi",
-      "code": 549912,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2119,6 +2109,15 @@
       "news": ""
      },
      {
+      "id": 549,
+      "name": "Talbi",
+      "code": 549912,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
+     },
+     {
       "id": 545,
       "name": "Sadiki",
       "code": 577669,
@@ -2132,9 +2131,9 @@
       "name": "Isidor",
       "code": 437505,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      }
     ],
     "changes": [],
@@ -2185,22 +2184,22 @@
       "news": ""
      },
      {
-      "id": 207,
-      "name": "Mingueza",
-      "code": 242313,
-      "position": "DEF",
-      "p": 0.7,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 643,
       "name": "Chilwell",
       "code": 172850,
       "position": "DEF",
-      "p": 0.45,
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 207,
+      "name": "Mingueza",
+      "code": 242313,
+      "position": "DEF",
+      "p": 0.52,
       "flag": true,
-      "news": "Illness - 75% chance of playing"
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 210,
@@ -2255,9 +2254,18 @@
       "name": "Chilwell",
       "code": 172850,
       "position": "DEF",
-      "p": 0.45,
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 207,
+      "name": "Mingueza",
+      "code": 242313,
+      "position": "DEF",
+      "p": 0.52,
       "flag": true,
-      "news": "Illness - 75% chance of playing"
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 647,
@@ -2474,9 +2482,9 @@
       "name": "De Ligt",
       "code": 209365,
       "position": "DEF",
-      "p": 0.3,
-      "flag": false,
-      "news": ""
+      "p": 0.22,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 43,
@@ -2506,15 +2514,6 @@
       "news": ""
      },
      {
-      "id": 428,
-      "name": "Cunha",
-      "code": 430871,
-      "position": "MID",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 162,
       "name": "Andrey Santos",
       "code": 532605,
@@ -2531,6 +2530,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 428,
+      "name": "Cunha",
+      "code": 430871,
+      "position": "MID",
+      "p": 0.49,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      }
     ],
     "changes": [
@@ -2550,9 +2558,9 @@
        "name": "De Ligt",
        "code": 209365,
        "position": "DEF",
-       "p": 0.3,
-       "flag": false,
-       "news": ""
+       "p": 0.22,
+       "flag": true,
+       "news": "Unspecified injury - 75% chance of playing"
       },
       "why": "next in line in his position"
      }
@@ -2563,23 +2571,14 @@
       "name": "De Ligt",
       "code": 209365,
       "position": "DEF",
-      "p": 0.3,
-      "flag": false,
-      "news": ""
+      "p": 0.22,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 427,
       "name": "Mbeumo",
       "code": 446008,
-      "position": "MID",
-      "p": 0.65,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 428,
-      "name": "Cunha",
-      "code": 430871,
       "position": "MID",
       "p": 0.65,
       "flag": false,
@@ -2602,9 +2601,27 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 428,
+      "name": "Cunha",
+      "code": 430871,
+      "position": "MID",
+      "p": 0.49,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      }
     ],
     "pushing": [
+     {
+      "id": 432,
+      "name": "Mainoo",
+      "code": 516895,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 415,
       "name": "Dorgu",
@@ -2710,15 +2727,6 @@
       "news": ""
      },
      {
-      "id": 159,
-      "name": "Caicedo",
-      "code": 486672,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 161,
       "name": "Lavia",
       "code": 514356,
@@ -2735,6 +2743,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 159,
+      "name": "Caicedo",
+      "code": 486672,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Back injury - 75% chance of playing"
      },
      {
       "id": 136,
@@ -2805,15 +2822,6 @@
       "news": ""
      },
      {
-      "id": 37,
-      "name": "Lindel\u00f6f",
-      "code": 184667,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 32,
       "name": "Cash",
       "code": 199796,
@@ -2830,6 +2838,15 @@
       "p": 0.75,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 37,
+      "name": "Lindel\u00f6f",
+      "code": 184667,
+      "position": "DEF",
+      "p": 0.71,
+      "flag": true,
+      "news": "Hamstring injury - 75% chance of playing"
      },
      {
       "id": 53,
