@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T03:20:06.927163+00:00",
+ "generated_at": "2026-12-15T04:42:50.533488+00:00",
  "gameweek": 15,
  "haulLine": 10,
  "options": [
@@ -12,9 +12,9 @@
    "position": "FWD",
    "price": 15.8,
    "ownership": 77.9,
-   "xp": 6.39,
-   "pHaul": 0.215,
-   "pBlank": 0.365,
+   "xp": 6.34,
+   "pHaul": 0.214,
+   "pBlank": 0.371,
    "p90": 13.0,
    "fixtures": [
     {
@@ -38,9 +38,9 @@
    "position": "FWD",
    "price": 6.4,
    "ownership": 3.0,
-   "xp": 5.66,
-   "pHaul": 0.231,
-   "pBlank": 0.45,
+   "xp": 6.01,
+   "pHaul": 0.246,
+   "pBlank": 0.412,
    "p90": 12.0,
    "fixtures": [
     {
@@ -51,7 +51,7 @@
      "cleanSheet": 0.12
     }
    ],
-   "p60": 0.78,
+   "p60": 0.84,
    "xg90": 0.77,
    "xa90": 0.04
   },
@@ -64,9 +64,9 @@
    "position": "MID",
    "price": 11.7,
    "ownership": 21.0,
-   "xp": 5.56,
-   "pHaul": 0.156,
-   "pBlank": 0.365,
+   "xp": 5.41,
+   "pHaul": 0.151,
+   "pBlank": 0.385,
    "p90": 12.0,
    "fixtures": [
     {
@@ -77,7 +77,7 @@
      "cleanSheet": 0.13
     }
    ],
-   "p60": 0.94,
+   "p60": 0.91,
    "xg90": 0.34,
    "xa90": 0.31
   },
@@ -90,9 +90,9 @@
    "position": "MID",
    "price": 6.3,
    "ownership": 48.4,
-   "xp": 4.82,
-   "pHaul": 0.117,
-   "pBlank": 0.358,
+   "xp": 4.86,
+   "pHaul": 0.118,
+   "pBlank": 0.353,
    "p90": 10.0,
    "fixtures": [
     {
@@ -103,7 +103,7 @@
      "cleanSheet": 0.31
     }
    ],
-   "p60": 0.93,
+   "p60": 0.94,
    "xg90": 0.22,
    "xa90": 0.24
   },
@@ -116,9 +116,9 @@
    "position": "DEF",
    "price": 5.7,
    "ownership": 53.3,
-   "xp": 4.76,
-   "pHaul": 0.148,
-   "pBlank": 0.485,
+   "xp": 4.82,
+   "pHaul": 0.151,
+   "pBlank": 0.476,
    "p90": 10.0,
    "fixtures": [
     {
@@ -129,7 +129,7 @@
      "cleanSheet": 0.31
     }
    ],
-   "p60": 0.83,
+   "p60": 0.85,
    "xg90": 0.2,
    "xa90": 0.23
   },
@@ -160,58 +160,6 @@
    "xa90": 0.04
   },
   {
-   "id": 449,
-   "code": 487838,
-   "name": "Hall",
-   "team": "NEW",
-   "teamCode": 4,
-   "position": "DEF",
-   "price": 5.2,
-   "ownership": 17.6,
-   "xp": 4.56,
-   "pHaul": 0.074,
-   "pBlank": 0.366,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "IPS",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.61,
-     "cleanSheet": 0.35
-    }
-   ],
-   "p60": 0.95,
-   "xg90": 0.05,
-   "xa90": 0.1
-  },
-  {
-   "id": 480,
-   "code": 222531,
-   "name": "Gibbs-White",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "MID",
-   "price": 8.0,
-   "ownership": 16.2,
-   "xp": 4.55,
-   "pHaul": 0.089,
-   "pBlank": 0.469,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.44,
-     "cleanSheet": 0.19
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.34,
-   "xa90": 0.18
-  },
-  {
    "id": 533,
    "code": 200834,
    "name": "Mukiele",
@@ -220,9 +168,9 @@
    "position": "DEF",
    "price": 5.3,
    "ownership": 1.6,
-   "xp": 4.49,
+   "xp": 4.52,
    "pHaul": 0.082,
-   "pBlank": 0.325,
+   "pBlank": 0.322,
    "p90": 9.0,
    "fixtures": [
     {
@@ -238,17 +186,17 @@
    "xa90": 0.08
   },
   {
-   "id": 445,
-   "code": 465642,
-   "name": "Thiaw",
+   "id": 449,
+   "code": 487838,
+   "name": "Hall",
    "team": "NEW",
    "teamCode": 4,
    "position": "DEF",
-   "price": 4.9,
-   "ownership": 2.1,
-   "xp": 4.41,
-   "pHaul": 0.067,
-   "pBlank": 0.388,
+   "price": 5.2,
+   "ownership": 17.6,
+   "xp": 4.5,
+   "pHaul": 0.072,
+   "pBlank": 0.376,
    "p90": 9.0,
    "fixtures": [
     {
@@ -259,9 +207,61 @@
      "cleanSheet": 0.35
     }
    ],
-   "p60": 0.89,
-   "xg90": 0.09,
-   "xa90": 0.06
+   "p60": 0.94,
+   "xg90": 0.05,
+   "xa90": 0.1
+  },
+  {
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "MID",
+   "price": 8.0,
+   "ownership": 16.2,
+   "xp": 4.48,
+   "pHaul": 0.087,
+   "pBlank": 0.478,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "SUN",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.44,
+     "cleanSheet": 0.19
+    }
+   ],
+   "p60": 0.9,
+   "xg90": 0.34,
+   "xa90": 0.18
+  },
+  {
+   "id": 155,
+   "code": 448047,
+   "name": "Enzo",
+   "team": "MCI",
+   "teamCode": 43,
+   "position": "MID",
+   "price": 6.8,
+   "ownership": 4.1,
+   "xp": 4.4,
+   "pHaul": 0.081,
+   "pBlank": 0.447,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "CHE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 2.13,
+     "cleanSheet": 0.29
+    }
+   ],
+   "p60": 0.86,
+   "xg90": 0.28,
+   "xa90": 0.19
   }
  ],
  "record": [
