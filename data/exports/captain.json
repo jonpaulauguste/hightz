@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T04:44:55.396359+00:00",
+ "generated_at": "2026-12-15T03:20:06.927163+00:00",
  "gameweek": 15,
  "haulLine": 10,
  "options": [
@@ -11,21 +11,21 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.8,
-   "ownership": 77.8,
-   "xp": 6.48,
-   "pHaul": 0.218,
-   "pBlank": 0.357,
+   "ownership": 77.9,
+   "xp": 6.39,
+   "pHaul": 0.215,
+   "pBlank": 0.365,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "CHE",
      "isHome": true,
-     "difficulty": 4,
+     "difficulty": 3,
      "teamGoals": 2.13,
      "cleanSheet": 0.29
     }
    ],
-   "p60": 0.93,
+   "p60": 0.91,
    "xg90": 0.77,
    "xa90": 0.07
   },
@@ -37,21 +37,21 @@
    "teamCode": 31,
    "position": "FWD",
    "price": 6.4,
-   "ownership": 2.8,
-   "xp": 5.87,
-   "pHaul": 0.24,
-   "pBlank": 0.427,
+   "ownership": 3.0,
+   "xp": 5.66,
+   "pHaul": 0.231,
+   "pBlank": 0.45,
    "p90": 12.0,
    "fixtures": [
     {
      "opponent": "MUN",
      "isHome": true,
-     "difficulty": 3,
+     "difficulty": 2,
      "teamGoals": 2.05,
      "cleanSheet": 0.12
     }
    ],
-   "p60": 0.81,
+   "p60": 0.78,
    "xg90": 0.77,
    "xa90": 0.04
   },
@@ -63,10 +63,10 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 21.2,
-   "xp": 5.33,
-   "pHaul": 0.149,
-   "pBlank": 0.397,
+   "ownership": 21.0,
+   "xp": 5.56,
+   "pHaul": 0.156,
+   "pBlank": 0.365,
    "p90": 12.0,
    "fixtures": [
     {
@@ -77,9 +77,35 @@
      "cleanSheet": 0.13
     }
    ],
-   "p60": 0.89,
+   "p60": 0.94,
    "xg90": 0.34,
    "xa90": 0.31
+  },
+  {
+   "id": 124,
+   "code": 60307,
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "MID",
+   "price": 6.3,
+   "ownership": 48.4,
+   "xp": 4.82,
+   "pHaul": 0.117,
+   "pBlank": 0.358,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "EVE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.92,
+     "cleanSheet": 0.31
+    }
+   ],
+   "p60": 0.93,
+   "xg90": 0.22,
+   "xa90": 0.24
   },
   {
    "id": 115,
@@ -89,10 +115,10 @@
    "teamCode": 36,
    "position": "DEF",
    "price": 5.7,
-   "ownership": 53.2,
-   "xp": 4.74,
-   "pHaul": 0.146,
-   "pBlank": 0.489,
+   "ownership": 53.3,
+   "xp": 4.76,
+   "pHaul": 0.148,
+   "pBlank": 0.485,
    "p90": 10.0,
    "fixtures": [
     {
@@ -108,32 +134,6 @@
    "xa90": 0.23
   },
   {
-   "id": 124,
-   "code": 60307,
-   "name": "Gro\u00df",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "MID",
-   "price": 6.3,
-   "ownership": 48.1,
-   "xp": 4.61,
-   "pHaul": 0.112,
-   "pBlank": 0.389,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.92,
-     "cleanSheet": 0.31
-    }
-   ],
-   "p60": 0.88,
-   "xg90": 0.22,
-   "xa90": 0.24
-  },
-  {
    "id": 4,
    "code": 226597,
    "name": "Gabriel",
@@ -141,8 +141,8 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.3,
-   "ownership": 29.3,
-   "xp": 4.58,
+   "ownership": 29.5,
+   "xp": 4.59,
    "pHaul": 0.116,
    "pBlank": 0.385,
    "p90": 10.0,
@@ -160,32 +160,6 @@
    "xa90": 0.04
   },
   {
-   "id": 533,
-   "code": 200834,
-   "name": "Mukiele",
-   "team": "SUN",
-   "teamCode": 56,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 1.6,
-   "xp": 4.53,
-   "pHaul": 0.083,
-   "pBlank": 0.318,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "NFO",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.63,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.92,
-   "xg90": 0.07,
-   "xa90": 0.08
-  },
-  {
    "id": 449,
    "code": 487838,
    "name": "Hall",
@@ -193,10 +167,10 @@
    "teamCode": 4,
    "position": "DEF",
    "price": 5.2,
-   "ownership": 17.5,
-   "xp": 4.49,
-   "pHaul": 0.072,
-   "pBlank": 0.376,
+   "ownership": 17.6,
+   "xp": 4.56,
+   "pHaul": 0.074,
+   "pBlank": 0.366,
    "p90": 9.0,
    "fixtures": [
     {
@@ -207,7 +181,7 @@
      "cleanSheet": 0.35
     }
    ],
-   "p60": 0.94,
+   "p60": 0.95,
    "xg90": 0.05,
    "xa90": 0.1
   },
@@ -220,9 +194,9 @@
    "position": "MID",
    "price": 8.0,
    "ownership": 16.2,
-   "xp": 4.48,
-   "pHaul": 0.088,
-   "pBlank": 0.477,
+   "xp": 4.55,
+   "pHaul": 0.089,
+   "pBlank": 0.469,
    "p90": 9.0,
    "fixtures": [
     {
@@ -233,9 +207,35 @@
      "cleanSheet": 0.19
     }
    ],
-   "p60": 0.9,
+   "p60": 0.91,
    "xg90": 0.34,
    "xa90": 0.18
+  },
+  {
+   "id": 533,
+   "code": 200834,
+   "name": "Mukiele",
+   "team": "SUN",
+   "teamCode": 56,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 1.6,
+   "xp": 4.49,
+   "pHaul": 0.082,
+   "pBlank": 0.325,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "NFO",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.91,
+   "xg90": 0.07,
+   "xa90": 0.08
   },
   {
    "id": 445,
@@ -246,9 +246,9 @@
    "position": "DEF",
    "price": 4.9,
    "ownership": 2.1,
-   "xp": 4.43,
+   "xp": 4.41,
    "pHaul": 0.067,
-   "pBlank": 0.385,
+   "pBlank": 0.388,
    "p90": 9.0,
    "fixtures": [
     {
@@ -259,7 +259,7 @@
      "cleanSheet": 0.35
     }
    ],
-   "p60": 0.9,
+   "p60": 0.89,
    "xg90": 0.09,
    "xa90": 0.06
   }

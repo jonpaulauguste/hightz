@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T04:44:57.991518+00:00",
+ "generated_at": "2026-12-15T03:20:09.613509+00:00",
  "gameweek": 16,
  "evidence": {
   "odds": {
@@ -1204,15 +1204,6 @@
     ],
     "pushing": [
      {
-      "id": 295,
-      "name": "McBurnie",
-      "code": 169432,
-      "position": "FWD",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 286,
       "name": "Belloumi",
       "code": 540324,
@@ -1376,15 +1367,6 @@
       "news": ""
      },
      {
-      "id": 112,
-      "name": "Van Hecke",
-      "code": 469142,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 503,
       "name": "Van de Ven",
       "code": 491279,
@@ -1403,20 +1385,20 @@
       "news": ""
      },
      {
+      "id": 112,
+      "name": "Van Hecke",
+      "code": 469142,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
+     },
+     {
       "id": 502,
       "name": "Robertson",
       "code": 122798,
       "position": "DEF",
       "p": 0.7,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 455,
-      "name": "Tonali",
-      "code": 432422,
-      "position": "MID",
-      "p": 0.95,
       "flag": false,
       "news": ""
      },
@@ -1430,6 +1412,15 @@
       "news": ""
      },
      {
+      "id": 512,
+      "name": "Kudus",
+      "code": 460842,
+      "position": "MID",
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 515,
       "name": "Maddison",
       "code": 172780,
@@ -1439,13 +1430,13 @@
       "news": ""
      },
      {
-      "id": 512,
-      "name": "Kudus",
-      "code": 460842,
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
       "position": "MID",
-      "p": 0.75,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 516,
