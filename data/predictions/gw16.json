@@ -1,0 +1,173 @@
+{
+ "gameweek": 16,
+ "deadline": "2026-12-19T11:00:00+00:00",
+ "frozenAt": "2026-12-16T04:35:24.098673+00:00",
+ "minutesModel": true,
+ "shortlist": [
+  {
+   "id": 411,
+   "name": "Haaland",
+   "team": "MCI",
+   "position": "FWD",
+   "xp": 6.1,
+   "p60": 0.94
+  },
+  {
+   "id": 115,
+   "name": "De Cuyper",
+   "team": "BHA",
+   "position": "DEF",
+   "xp": 5.51,
+   "p60": 0.87
+  },
+  {
+   "id": 68,
+   "name": "Tavernier",
+   "team": "BOU",
+   "position": "MID",
+   "xp": 5.46,
+   "p60": 0.89
+  },
+  {
+   "id": 480,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "position": "MID",
+   "xp": 5.14,
+   "p60": 0.94
+  },
+  {
+   "id": 124,
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "position": "MID",
+   "xp": 5.13,
+   "p60": 0.94
+  },
+  {
+   "id": 504,
+   "name": "Vuskovic",
+   "team": "BHA",
+   "position": "DEF",
+   "xp": 5.01,
+   "p60": 0.92
+  },
+  {
+   "id": 223,
+   "name": "Mateta",
+   "team": "CRY",
+   "position": "FWD",
+   "xp": 4.86,
+   "p60": 0.82
+  },
+  {
+   "id": 127,
+   "name": "Gomez",
+   "team": "BHA",
+   "position": "MID",
+   "xp": 4.77,
+   "p60": 0.94
+  },
+  {
+   "id": 334,
+   "name": "Muharemovi\u0107",
+   "team": "LEE",
+   "position": "DEF",
+   "xp": 4.74,
+   "p60": 0.96
+  },
+  {
+   "id": 533,
+   "name": "Mukiele",
+   "team": "SUN",
+   "position": "DEF",
+   "xp": 4.74,
+   "p60": 0.96
+  },
+  {
+   "id": 566,
+   "name": "Silva",
+   "team": "BOU",
+   "position": "DEF",
+   "xp": 4.65,
+   "p60": 0.94
+  },
+  {
+   "id": 4,
+   "name": "Gabriel",
+   "team": "ARS",
+   "position": "DEF",
+   "xp": 4.63,
+   "p60": 0.95
+  },
+  {
+   "id": 166,
+   "name": "N.Jackson",
+   "team": "AVL",
+   "position": "FWD",
+   "xp": 4.59,
+   "p60": 0.89
+  },
+  {
+   "id": 346,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "position": "FWD",
+   "xp": 4.59,
+   "p60": 0.9
+  },
+  {
+   "id": 426,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "position": "MID",
+   "xp": 4.57,
+   "p60": 0.89
+  },
+  {
+   "id": 60,
+   "name": "Hill",
+   "team": "BOU",
+   "position": "DEF",
+   "xp": 4.51,
+   "p60": 0.92
+  },
+  {
+   "id": 236,
+   "name": "Dewsbury-Hall",
+   "team": "EVE",
+   "position": "MID",
+   "xp": 4.51,
+   "p60": 0.95
+  },
+  {
+   "id": 15,
+   "name": "\u00d8degaard",
+   "team": "ARS",
+   "position": "MID",
+   "xp": 4.48,
+   "p60": 0.88
+  },
+  {
+   "id": 249,
+   "name": "Barry",
+   "team": "EVE",
+   "position": "FWD",
+   "xp": 4.38,
+   "p60": 0.8
+  },
+  {
+   "id": 328,
+   "name": "Struijk",
+   "team": "BHA",
+   "position": "DEF",
+   "xp": 4.34,
+   "p60": 0.85
+  }
+ ],
+ "captain": {
+  "id": 411,
+  "name": "Haaland",
+  "xp": 6.1
+ }
+}

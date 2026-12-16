@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-15T04:41:13.237884+00:00",
+ "generated_at": "2026-12-16T04:33:54.626272+00:00",
  "teams": {
   "ARS": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "LIV",
-     "isHome": false,
-     "xg": 0.97,
-     "xgc": 1.04,
-     "goals": 1,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "HUL",
@@ -56,35 +47,35 @@
      "xgc": 1.52,
      "goals": 1,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "BOU",
+     "isHome": true,
+     "xg": 3.71,
+     "xgc": 1.74,
+     "goals": 4,
+     "conceded": 1
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.68,
-    "xgc": 0.95,
-    "goals": 1.5,
-    "conceded": 0.79,
+    "played": 15,
+    "xg": 1.81,
+    "xgc": 1.0,
+    "goals": 1.67,
+    "conceded": 0.8,
     "cleanSheets": 7,
-    "rankXg": 7,
+    "rankXg": 6,
     "rankXgc": 1
    },
    "window": {
     "matches": 6,
-    "xg": 1.6,
-    "xgc": 1.18
+    "xg": 2.06,
+    "xgc": 1.3
    }
   },
   "AVL": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "FUL",
-     "isHome": true,
-     "xg": 1.84,
-     "xgc": 2.33,
-     "goals": 1,
-     "conceded": 1
-    },
     {
      "round": 10,
      "opponent": "MUN",
@@ -129,35 +120,35 @@
      "xgc": 0.62,
      "goals": 3,
      "conceded": 3
+    },
+    {
+     "round": 15,
+     "opponent": "COV",
+     "isHome": false,
+     "xg": 3.3,
+     "xgc": 0.87,
+     "goals": 6,
+     "conceded": 0
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.48,
-    "xgc": 1.61,
-    "goals": 1.5,
-    "conceded": 1.64,
-    "cleanSheets": 3,
-    "rankXg": 9,
-    "rankXgc": 13
+    "played": 15,
+    "xg": 1.6,
+    "xgc": 1.56,
+    "goals": 1.8,
+    "conceded": 1.53,
+    "cleanSheets": 4,
+    "rankXg": 8,
+    "rankXgc": 11
    },
    "window": {
     "matches": 6,
-    "xg": 1.94,
-    "xgc": 1.61
+    "xg": 2.19,
+    "xgc": 1.36
    }
   },
   "BOU": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "LEE",
-     "isHome": true,
-     "xg": 1.28,
-     "xgc": 0.72,
-     "goals": 2,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "IPS",
@@ -202,35 +193,35 @@
      "xgc": 0.82,
      "goals": 0,
      "conceded": 2
+    },
+    {
+     "round": 15,
+     "opponent": "ARS",
+     "isHome": false,
+     "xg": 1.74,
+     "xgc": 3.71,
+     "goals": 1,
+     "conceded": 4
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.84,
-    "xgc": 1.21,
-    "goals": 1.43,
-    "conceded": 1.21,
+    "played": 15,
+    "xg": 1.83,
+    "xgc": 1.38,
+    "goals": 1.4,
+    "conceded": 1.4,
     "cleanSheets": 5,
-    "rankXg": 3,
-    "rankXgc": 4
+    "rankXg": 4,
+    "rankXgc": 6
    },
    "window": {
     "matches": 6,
-    "xg": 1.86,
-    "xgc": 1.27
+    "xg": 1.94,
+    "xgc": 1.77
    }
   },
   "BRE": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "NFO",
-     "isHome": true,
-     "xg": 0.45,
-     "xgc": 0.87,
-     "goals": 2,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "BHA",
@@ -275,35 +266,35 @@
      "xgc": 2.39,
      "goals": 1,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "FUL",
+     "isHome": false,
+     "xg": 1.77,
+     "xgc": 2.02,
+     "goals": 2,
+     "conceded": 0
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.68,
-    "xgc": 1.64,
-    "goals": 1.86,
-    "conceded": 0.93,
-    "cleanSheets": 5,
-    "rankXg": 6,
+    "played": 15,
+    "xg": 1.69,
+    "xgc": 1.66,
+    "goals": 1.87,
+    "conceded": 0.87,
+    "cleanSheets": 6,
+    "rankXg": 7,
     "rankXgc": 16
    },
    "window": {
     "matches": 6,
-    "xg": 1.61,
-    "xgc": 1.83
+    "xg": 1.83,
+    "xgc": 2.02
    }
   },
   "BHA": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "MCI",
-     "isHome": false,
-     "xg": 1.0,
-     "xgc": 1.66,
-     "goals": 1,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "BRE",
@@ -348,35 +339,35 @@
      "xgc": 1.73,
      "goals": 0,
      "conceded": 0
+    },
+    {
+     "round": 15,
+     "opponent": "EVE",
+     "isHome": true,
+     "xg": 2.05,
+     "xgc": 0.74,
+     "goals": 2,
+     "conceded": 1
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.89,
-    "xgc": 1.42,
-    "goals": 1.86,
-    "conceded": 0.71,
+    "played": 15,
+    "xg": 1.9,
+    "xgc": 1.38,
+    "goals": 1.87,
+    "conceded": 0.73,
     "cleanSheets": 9,
-    "rankXg": 1,
-    "rankXgc": 8
+    "rankXg": 2,
+    "rankXgc": 7
    },
    "window": {
     "matches": 6,
-    "xg": 1.64,
-    "xgc": 1.38
+    "xg": 1.82,
+    "xgc": 1.22
    }
   },
   "CHE": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "MUN",
-     "isHome": true,
-     "xg": 3.0,
-     "xgc": 1.24,
-     "goals": 2,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "SUN",
@@ -421,35 +412,35 @@
      "xgc": 0.65,
      "goals": 3,
      "conceded": 0
+    },
+    {
+     "round": 15,
+     "opponent": "MCI",
+     "isHome": false,
+     "xg": 1.52,
+     "xgc": 3.23,
+     "goals": 3,
+     "conceded": 3
     }
    ],
    "season": {
-    "played": 14,
+    "played": 15,
     "xg": 1.48,
-    "xgc": 1.53,
-    "goals": 1.93,
-    "conceded": 1.71,
+    "xgc": 1.64,
+    "goals": 2.0,
+    "conceded": 1.8,
     "cleanSheets": 3,
     "rankXg": 10,
-    "rankXgc": 11
+    "rankXgc": 14
    },
    "window": {
     "matches": 6,
-    "xg": 1.71,
-    "xgc": 1.61
+    "xg": 1.46,
+    "xgc": 1.94
    }
   },
   "COV": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "SUN",
-     "isHome": true,
-     "xg": 0.69,
-     "xgc": 1.83,
-     "goals": 3,
-     "conceded": 1
-    },
     {
      "round": 10,
      "opponent": "EVE",
@@ -494,35 +485,35 @@
      "xgc": 2.22,
      "goals": 1,
      "conceded": 3
+    },
+    {
+     "round": 15,
+     "opponent": "AVL",
+     "isHome": true,
+     "xg": 0.87,
+     "xgc": 3.3,
+     "goals": 0,
+     "conceded": 6
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.11,
-    "xgc": 1.64,
-    "goals": 1.14,
-    "conceded": 1.93,
+    "played": 15,
+    "xg": 1.09,
+    "xgc": 1.75,
+    "goals": 1.07,
+    "conceded": 2.2,
     "cleanSheets": 2,
-    "rankXg": 19,
+    "rankXg": 20,
     "rankXgc": 17
    },
    "window": {
     "matches": 6,
-    "xg": 1.31,
-    "xgc": 1.85
+    "xg": 1.34,
+    "xgc": 2.1
    }
   },
   "CRY": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "TOT",
-     "isHome": false,
-     "xg": 0.15,
-     "xgc": 3.46,
-     "goals": 0,
-     "conceded": 2
-    },
     {
      "round": 10,
      "opponent": "LIV",
@@ -567,35 +558,35 @@
      "xgc": 1.95,
      "goals": 3,
      "conceded": 3
+    },
+    {
+     "round": 15,
+     "opponent": "MUN",
+     "isHome": true,
+     "xg": 1.89,
+     "xgc": 2.78,
+     "goals": 2,
+     "conceded": 1
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.36,
-    "xgc": 2.08,
-    "goals": 1.29,
-    "conceded": 2.5,
+    "played": 15,
+    "xg": 1.39,
+    "xgc": 2.13,
+    "goals": 1.33,
+    "conceded": 2.4,
     "cleanSheets": 1,
-    "rankXg": 14,
+    "rankXg": 13,
     "rankXgc": 20
    },
    "window": {
     "matches": 6,
-    "xg": 1.25,
-    "xgc": 2.21
+    "xg": 1.54,
+    "xgc": 2.1
    }
   },
   "EVE": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "NEW",
-     "isHome": false,
-     "xg": 2.44,
-     "xgc": 1.3,
-     "goals": 1,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "COV",
@@ -640,35 +631,35 @@
      "xgc": 1.63,
      "goals": 2,
      "conceded": 2
+    },
+    {
+     "round": 15,
+     "opponent": "BHA",
+     "isHome": false,
+     "xg": 0.74,
+     "xgc": 2.05,
+     "goals": 1,
+     "conceded": 2
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.39,
-    "xgc": 1.57,
-    "goals": 1.14,
-    "conceded": 1.36,
+    "played": 15,
+    "xg": 1.34,
+    "xgc": 1.6,
+    "goals": 1.13,
+    "conceded": 1.4,
     "cleanSheets": 4,
-    "rankXg": 13,
-    "rankXgc": 12
+    "rankXg": 15,
+    "rankXgc": 13
    },
    "window": {
     "matches": 6,
-    "xg": 1.59,
-    "xgc": 1.66
+    "xg": 1.3,
+    "xgc": 1.79
    }
   },
   "FUL": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "AVL",
-     "isHome": false,
-     "xg": 2.33,
-     "xgc": 1.84,
-     "goals": 1,
-     "conceded": 1
-    },
     {
      "round": 10,
      "opponent": "NEW",
@@ -713,35 +704,35 @@
      "xgc": 2.64,
      "goals": 2,
      "conceded": 2
+    },
+    {
+     "round": 15,
+     "opponent": "BRE",
+     "isHome": true,
+     "xg": 2.02,
+     "xgc": 1.77,
+     "goals": 0,
+     "conceded": 2
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.39,
-    "xgc": 1.48,
-    "goals": 1.07,
-    "conceded": 1.29,
+    "played": 15,
+    "xg": 1.43,
+    "xgc": 1.5,
+    "goals": 1.0,
+    "conceded": 1.33,
     "cleanSheets": 3,
     "rankXg": 12,
     "rankXgc": 10
    },
    "window": {
     "matches": 6,
-    "xg": 1.31,
-    "xgc": 1.64
+    "xg": 1.26,
+    "xgc": 1.63
    }
   },
   "HUL": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "IPS",
-     "isHome": true,
-     "xg": 0.78,
-     "xgc": 1.05,
-     "goals": 2,
-     "conceded": 2
-    },
     {
      "round": 10,
      "opponent": "ARS",
@@ -786,35 +777,35 @@
      "xgc": 1.46,
      "goals": 2,
      "conceded": 0
+    },
+    {
+     "round": 15,
+     "opponent": "TOT",
+     "isHome": true,
+     "xg": 1.36,
+     "xgc": 1.63,
+     "goals": 2,
+     "conceded": 0
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.1,
-    "xgc": 1.46,
-    "goals": 1.36,
-    "conceded": 1.0,
-    "cleanSheets": 5,
-    "rankXg": 20,
+    "played": 15,
+    "xg": 1.12,
+    "xgc": 1.47,
+    "goals": 1.4,
+    "conceded": 0.93,
+    "cleanSheets": 6,
+    "rankXg": 19,
     "rankXgc": 9
    },
    "window": {
     "matches": 6,
-    "xg": 1.17,
-    "xgc": 1.37
+    "xg": 1.27,
+    "xgc": 1.47
    }
   },
   "IPS": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "HUL",
-     "isHome": false,
-     "xg": 1.05,
-     "xgc": 0.78,
-     "goals": 2,
-     "conceded": 2
-    },
     {
      "round": 10,
      "opponent": "BOU",
@@ -859,35 +850,35 @@
      "xgc": 1.14,
      "goals": 1,
      "conceded": 2
+    },
+    {
+     "round": 15,
+     "opponent": "NEW",
+     "isHome": true,
+     "xg": 0.76,
+     "xgc": 1.13,
+     "goals": 0,
+     "conceded": 3
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.17,
-    "xgc": 2.0,
-    "goals": 1.29,
-    "conceded": 2.0,
+    "played": 15,
+    "xg": 1.14,
+    "xgc": 1.94,
+    "goals": 1.2,
+    "conceded": 2.07,
     "cleanSheets": 0,
     "rankXg": 18,
-    "rankXgc": 19
+    "rankXgc": 18
    },
    "window": {
     "matches": 6,
-    "xg": 0.85,
-    "xgc": 1.86
+    "xg": 0.81,
+    "xgc": 1.92
    }
   },
   "LEE": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "BOU",
-     "isHome": false,
-     "xg": 0.72,
-     "xgc": 1.28,
-     "goals": 0,
-     "conceded": 2
-    },
     {
      "round": 10,
      "opponent": "TOT",
@@ -932,35 +923,35 @@
      "xgc": 0.44,
      "goals": 2,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "LIV",
+     "isHome": false,
+     "xg": 1.17,
+     "xgc": 2.5,
+     "goals": 0,
+     "conceded": 0
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.47,
-    "xgc": 1.09,
-    "goals": 1.36,
-    "conceded": 0.86,
-    "cleanSheets": 5,
+    "played": 15,
+    "xg": 1.45,
+    "xgc": 1.18,
+    "goals": 1.27,
+    "conceded": 0.8,
+    "cleanSheets": 6,
     "rankXg": 11,
     "rankXgc": 3
    },
    "window": {
     "matches": 6,
-    "xg": 1.65,
-    "xgc": 0.78
+    "xg": 1.72,
+    "xgc": 0.99
    }
   },
   "LIV": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "ARS",
-     "isHome": true,
-     "xg": 1.04,
-     "xgc": 0.97,
-     "goals": 0,
-     "conceded": 1
-    },
     {
      "round": 10,
      "opponent": "CRY",
@@ -1005,35 +996,35 @@
      "xgc": 2.91,
      "goals": 0,
      "conceded": 3
+    },
+    {
+     "round": 15,
+     "opponent": "LEE",
+     "isHome": true,
+     "xg": 2.5,
+     "xgc": 1.17,
+     "goals": 0,
+     "conceded": 0
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.8,
-    "xgc": 1.3,
-    "goals": 1.5,
-    "conceded": 1.07,
-    "cleanSheets": 5,
-    "rankXg": 4,
-    "rankXgc": 5
+    "played": 15,
+    "xg": 1.84,
+    "xgc": 1.29,
+    "goals": 1.4,
+    "conceded": 1.0,
+    "cleanSheets": 6,
+    "rankXg": 3,
+    "rankXgc": 4
    },
    "window": {
     "matches": 6,
-    "xg": 2.16,
-    "xgc": 1.42
+    "xg": 2.41,
+    "xgc": 1.46
    }
   },
   "MCI": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "BHA",
-     "isHome": true,
-     "xg": 1.66,
-     "xgc": 1.0,
-     "goals": 0,
-     "conceded": 1
-    },
     {
      "round": 10,
      "opponent": "NFO",
@@ -1078,35 +1069,35 @@
      "xgc": 2.23,
      "goals": 1,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "CHE",
+     "isHome": true,
+     "xg": 3.23,
+     "xgc": 1.52,
+     "goals": 3,
+     "conceded": 3
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.89,
-    "xgc": 1.31,
-    "goals": 1.93,
-    "conceded": 1.21,
+    "played": 15,
+    "xg": 1.98,
+    "xgc": 1.32,
+    "goals": 2.0,
+    "conceded": 1.33,
     "cleanSheets": 4,
-    "rankXg": 2,
-    "rankXgc": 6
+    "rankXg": 1,
+    "rankXgc": 5
    },
    "window": {
     "matches": 6,
-    "xg": 1.63,
-    "xgc": 1.26
+    "xg": 1.89,
+    "xgc": 1.35
    }
   },
   "MUN": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "CHE",
-     "isHome": false,
-     "xg": 1.24,
-     "xgc": 3.0,
-     "goals": 0,
-     "conceded": 2
-    },
     {
      "round": 10,
      "opponent": "AVL",
@@ -1151,35 +1142,35 @@
      "xgc": 1.19,
      "goals": 3,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "CRY",
+     "isHome": false,
+     "xg": 2.78,
+     "xgc": 1.89,
+     "goals": 1,
+     "conceded": 2
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.76,
+    "played": 15,
+    "xg": 1.83,
     "xgc": 1.99,
-    "goals": 1.29,
-    "conceded": 2.14,
+    "goals": 1.27,
+    "conceded": 2.13,
     "cleanSheets": 0,
-    "rankXg": 5,
-    "rankXgc": 18
+    "rankXg": 4,
+    "rankXgc": 19
    },
    "window": {
     "matches": 6,
-    "xg": 1.92,
-    "xgc": 2.64
+    "xg": 2.18,
+    "xgc": 2.46
    }
   },
   "NEW": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "EVE",
-     "isHome": true,
-     "xg": 1.3,
-     "xgc": 2.44,
-     "goals": 0,
-     "conceded": 1
-    },
     {
      "round": 10,
      "opponent": "FUL",
@@ -1224,35 +1215,35 @@
      "xgc": 1.03,
      "goals": 0,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "IPS",
+     "isHome": false,
+     "xg": 1.13,
+     "xgc": 0.76,
+     "goals": 3,
+     "conceded": 0
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.25,
-    "xgc": 1.61,
-    "goals": 1.29,
-    "conceded": 1.43,
-    "cleanSheets": 3,
+    "played": 15,
+    "xg": 1.24,
+    "xgc": 1.56,
+    "goals": 1.4,
+    "conceded": 1.33,
+    "cleanSheets": 4,
     "rankXg": 17,
-    "rankXgc": 14
+    "rankXgc": 12
    },
    "window": {
     "matches": 6,
-    "xg": 1.4,
-    "xgc": 1.47
+    "xg": 1.37,
+    "xgc": 1.19
    }
   },
   "NFO": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "BRE",
-     "isHome": false,
-     "xg": 0.87,
-     "xgc": 0.45,
-     "goals": 0,
-     "conceded": 2
-    },
     {
      "round": 10,
      "opponent": "MCI",
@@ -1297,35 +1288,35 @@
      "xgc": 1.56,
      "goals": 0,
      "conceded": 0
+    },
+    {
+     "round": 15,
+     "opponent": "SUN",
+     "isHome": false,
+     "xg": 2.08,
+     "xgc": 2.26,
+     "goals": 2,
+     "conceded": 2
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.56,
-    "xgc": 1.34,
-    "goals": 0.93,
-    "conceded": 1.29,
+    "played": 15,
+    "xg": 1.6,
+    "xgc": 1.4,
+    "goals": 1.0,
+    "conceded": 1.33,
     "cleanSheets": 2,
-    "rankXg": 8,
-    "rankXgc": 7
+    "rankXg": 9,
+    "rankXgc": 8
    },
    "window": {
     "matches": 6,
-    "xg": 1.35,
-    "xgc": 1.63
+    "xg": 1.55,
+    "xgc": 1.93
    }
   },
   "TOT": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "CRY",
-     "isHome": true,
-     "xg": 3.46,
-     "xgc": 0.15,
-     "goals": 2,
-     "conceded": 0
-    },
     {
      "round": 10,
      "opponent": "LEE",
@@ -1370,35 +1361,35 @@
      "xgc": 0.92,
      "goals": 1,
      "conceded": 1
+    },
+    {
+     "round": 15,
+     "opponent": "HUL",
+     "isHome": false,
+     "xg": 1.63,
+     "xgc": 1.36,
+     "goals": 0,
+     "conceded": 2
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.32,
-    "xgc": 1.07,
-    "goals": 1.14,
-    "conceded": 0.93,
+    "played": 15,
+    "xg": 1.34,
+    "xgc": 1.09,
+    "goals": 1.07,
+    "conceded": 1.0,
     "cleanSheets": 6,
-    "rankXg": 15,
+    "rankXg": 16,
     "rankXgc": 2
    },
    "window": {
     "matches": 6,
-    "xg": 1.71,
-    "xgc": 0.85
+    "xg": 1.4,
+    "xgc": 1.05
    }
   },
   "SUN": {
    "recent": [
-    {
-     "round": 9,
-     "opponent": "COV",
-     "isHome": false,
-     "xg": 1.83,
-     "xgc": 0.69,
-     "goals": 1,
-     "conceded": 3
-    },
     {
      "round": 10,
      "opponent": "CHE",
@@ -1443,22 +1434,31 @@
      "xgc": 1.28,
      "goals": 1,
      "conceded": 0
+    },
+    {
+     "round": 15,
+     "opponent": "NFO",
+     "isHome": true,
+     "xg": 2.26,
+     "xgc": 2.08,
+     "goals": 2,
+     "conceded": 2
     }
    ],
    "season": {
-    "played": 14,
-    "xg": 1.31,
-    "xgc": 1.63,
-    "goals": 0.71,
-    "conceded": 1.5,
+    "played": 15,
+    "xg": 1.38,
+    "xgc": 1.66,
+    "goals": 0.8,
+    "conceded": 1.53,
     "cleanSheets": 5,
-    "rankXg": 16,
+    "rankXg": 14,
     "rankXgc": 15
    },
    "window": {
     "matches": 6,
-    "xg": 1.16,
-    "xgc": 1.29
+    "xg": 1.23,
+    "xgc": 1.53
    }
   }
  }
