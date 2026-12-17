@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T04:35:02.330368+00:00",
+ "generated_at": "2026-12-17T04:35:45.425136+00:00",
  "gameweek": 16,
  "evidence": {
   "odds": {
@@ -2592,6 +2592,15 @@
       "news": ""
      },
      {
+      "id": 207,
+      "name": "Mingueza",
+      "code": 242313,
+      "position": "DEF",
+      "p": 0.9,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 643,
       "name": "Chilwell",
       "code": 172850,
@@ -2599,15 +2608,6 @@
       "p": 0.85,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 207,
-      "name": "Mingueza",
-      "code": 242313,
-      "position": "DEF",
-      "p": 0.68,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 210,
@@ -2656,17 +2656,7 @@
      }
     ],
     "changes": [],
-    "risks": [
-     {
-      "id": 207,
-      "name": "Mingueza",
-      "code": 242313,
-      "position": "DEF",
-      "p": 0.68,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     }
-    ],
+    "risks": [],
     "pushing": [],
     "picks": [
      {
