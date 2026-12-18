@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T04:35:45.425136+00:00",
+ "generated_at": "2026-12-18T04:35:36.138398+00:00",
  "gameweek": 16,
  "evidence": {
   "odds": {
@@ -759,15 +759,6 @@
       "news": ""
      },
      {
-      "id": 332,
-      "name": "Justin",
-      "code": 220627,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 598,
       "name": "Elvedi",
       "code": 173774,
@@ -786,15 +777,6 @@
       "news": ""
      },
      {
-      "id": 331,
-      "name": "Gudmundsson",
-      "code": 243526,
-      "position": "DEF",
-      "p": 0.9,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 330,
       "name": "Bogle",
       "code": 226182,
@@ -802,6 +784,24 @@
       "p": 0.9,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 332,
+      "name": "Justin",
+      "code": 220627,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
+     },
+     {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 0.68,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
      },
      {
       "id": 345,
@@ -844,13 +844,22 @@
       "name": "Calvert-Lewin",
       "code": 177815,
       "position": "FWD",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
+      "p": 0.75,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
      }
     ],
     "changes": [],
     "risks": [
+     {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 0.68,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
+     },
      {
       "id": 260,
       "name": "Wilson",
@@ -1274,20 +1283,20 @@
       "news": ""
      },
      {
-      "id": 282,
-      "name": "Giles",
-      "code": 232351,
-      "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 280,
       "name": "Coyle",
       "code": 193278,
       "position": "DEF",
       "p": 0.7,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 638,
+      "name": "Norton-Cuffy",
+      "code": 496181,
+      "position": "DEF",
+      "p": 0.3,
       "flag": false,
       "news": ""
      },
@@ -1332,21 +1341,53 @@
       "name": "McBurnie",
       "code": 169432,
       "position": "FWD",
-      "p": 0.56,
+      "p": 0.0,
       "flag": true,
-      "news": "Thigh injury - 75% chance of playing"
+      "news": "Thigh injury - Unknown return date"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 282,
+       "name": "Giles",
+       "code": 232351,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Calf injury - Expected back 26 Dec"
+      },
+      "reason": "Calf injury - Expected back 26 Dec",
+      "in": {
+       "id": 638,
+       "name": "Norton-Cuffy",
+       "code": 496181,
+       "position": "DEF",
+       "p": 0.3,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
+     {
+      "id": 638,
+      "name": "Norton-Cuffy",
+      "code": 496181,
+      "position": "DEF",
+      "p": 0.3,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 295,
       "name": "McBurnie",
       "code": 169432,
       "position": "FWD",
-      "p": 0.56,
+      "p": 0.0,
       "flag": true,
-      "news": "Thigh injury - 75% chance of playing"
+      "news": "Thigh injury - Unknown return date"
      }
     ],
     "pushing": [],
@@ -2480,18 +2521,9 @@
       "name": "Rigg",
       "code": 554197,
       "position": "MID",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 549,
-      "name": "Talbi",
-      "code": 549912,
-      "position": "MID",
-      "p": 0.75,
+      "p": 0.71,
       "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 551,
@@ -2501,6 +2533,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 545,
+      "name": "Sadiki",
+      "code": 577669,
+      "position": "MID",
+      "p": 0.3,
+      "flag": true,
+      "news": "Calf injury - 75% chance of playing"
      },
      {
       "id": 553,
@@ -2512,7 +2553,30 @@
       "news": "Hamstring injury - 75% chance of playing"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 549,
+       "name": "Talbi",
+       "code": 549912,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Expected back 16 Jan"
+      },
+      "reason": "Hamstring injury - Expected back 16 Jan",
+      "in": {
+       "id": 545,
+       "name": "Sadiki",
+       "code": 577669,
+       "position": "MID",
+       "p": 0.3,
+       "flag": true,
+       "news": "Calf injury - 75% chance of playing"
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 551,
@@ -2522,6 +2586,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 545,
+      "name": "Sadiki",
+      "code": 577669,
+      "position": "MID",
+      "p": 0.3,
+      "flag": true,
+      "news": "Calf injury - 75% chance of playing"
      }
     ],
     "pushing": [],
@@ -3132,30 +3205,53 @@
       "name": "Caicedo",
       "code": 486672,
       "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Back injury - 75% chance of playing"
+      "p": 1.0,
+      "flag": false,
+      "news": ""
      },
      {
-      "id": 170,
-      "name": "Emegha",
-      "code": 503037,
+      "id": 136,
+      "name": "Welbeck",
+      "code": 50175,
       "position": "FWD",
-      "p": 0.35,
-      "flag": true,
-      "news": "Hamstring injury - 50% chance of playing"
+      "p": 0.3,
+      "flag": false,
+      "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 170,
+       "name": "Emegha",
+       "code": 503037,
+       "position": "FWD",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Unknown return date"
+      },
+      "reason": "Hamstring injury - Unknown return date",
+      "in": {
+       "id": 136,
+       "name": "Welbeck",
+       "code": 50175,
+       "position": "FWD",
+       "p": 0.3,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
-      "id": 170,
-      "name": "Emegha",
-      "code": 503037,
+      "id": 136,
+      "name": "Welbeck",
+      "code": 50175,
       "position": "FWD",
-      "p": 0.35,
-      "flag": true,
-      "news": "Hamstring injury - 50% chance of playing"
+      "p": 0.3,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [],
