@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T04:35:36.138398+00:00",
+ "generated_at": "2026-12-19T04:37:09.346714+00:00",
  "gameweek": 16,
  "evidence": {
   "odds": {
@@ -146,9 +146,9 @@
       "name": "Yarmoliuk",
       "code": 508395,
       "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Concussion - 75% chance of playing"
+      "p": 0.6,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 106,
@@ -167,12 +167,22 @@
       "name": "Yarmoliuk",
       "code": 508395,
       "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Concussion - 75% chance of playing"
+      "p": 0.6,
+      "flag": false,
+      "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 87,
+      "name": "Ajer",
+      "code": 191866,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": [
      {
       "id": 106,
@@ -1641,20 +1651,11 @@
       "news": ""
      },
      {
-      "id": 147,
-      "name": "Tosin",
-      "code": 109646,
+      "id": 112,
+      "name": "Van Hecke",
+      "code": 469142,
       "position": "DEF",
-      "p": 0.45,
-      "flag": true,
-      "news": "Calf injury - 75% chance of playing"
-     },
-     {
-      "id": 601,
-      "name": "Williams-Barnett",
-      "code": 611917,
-      "position": "MID",
-      "p": 0.95,
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -1662,15 +1663,6 @@
       "id": 512,
       "name": "Kudus",
       "code": 460842,
-      "position": "MID",
-      "p": 0.9,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 516,
-      "name": "Bentancur",
-      "code": 202993,
       "position": "MID",
       "p": 0.9,
       "flag": false,
@@ -1686,11 +1678,29 @@
       "news": ""
      },
      {
+      "id": 516,
+      "name": "Bentancur",
+      "code": 202993,
+      "position": "MID",
+      "p": 0.9,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 522,
       "name": "Gray",
       "code": 547701,
       "position": "MID",
       "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
+      "position": "MID",
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -1704,16 +1714,70 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 147,
+       "name": "Tosin",
+       "code": 109646,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Calf injury - Unknown return date"
+      },
+      "reason": "Calf injury - Unknown return date",
+      "in": {
+       "id": 112,
+       "name": "Van Hecke",
+       "code": 469142,
+       "position": "DEF",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     },
+     {
+      "out": {
+       "id": 601,
+       "name": "Williams-Barnett",
+       "code": 611917,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Fatigue - Expected back 26 Dec"
+      },
+      "reason": "Fatigue - Expected back 26 Dec",
+      "in": {
+       "id": 455,
+       "name": "Tonali",
+       "code": 432422,
+       "position": "MID",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
-      "id": 147,
-      "name": "Tosin",
-      "code": 109646,
+      "id": 112,
+      "name": "Van Hecke",
+      "code": 469142,
       "position": "DEF",
-      "p": 0.45,
-      "flag": true,
-      "news": "Calf injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [],
@@ -1819,9 +1883,9 @@
       "name": "Struijk",
       "code": 222694,
       "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 114,
@@ -2248,7 +2312,17 @@
       "news": ""
      }
     ],
-    "pushing": [],
+    "pushing": [
+     {
+      "id": 491,
+      "name": "Igor Jesus",
+      "code": 482973,
+      "position": "FWD",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     }
+    ],
     "picks": [
      {
       "id": 480,
@@ -2334,15 +2408,6 @@
       "news": ""
      },
      {
-      "id": 247,
-      "name": "Hackney",
-      "code": 244860,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 239,
       "name": "Garner",
       "code": 232928,
@@ -2368,6 +2433,15 @@
       "p": 0.9,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 247,
+      "name": "Hackney",
+      "code": 244860,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Knock - 75% chance of playing"
      },
      {
       "id": 249,
@@ -3313,20 +3387,20 @@
       "news": ""
      },
      {
-      "id": 37,
-      "name": "Lindel\u00f6f",
-      "code": 184667,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Hamstring injury - 75% chance of playing"
-     },
-     {
       "id": 33,
       "name": "Mings",
       "code": 149484,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 34,
+      "name": "Pau",
+      "code": 244954,
+      "position": "DEF",
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -3367,13 +3441,13 @@
       "news": ""
      },
      {
-      "id": 618,
-      "name": "Goretzka",
-      "code": 119090,
+      "id": 54,
+      "name": "Gomes",
+      "code": 448089,
       "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 166,
@@ -3385,7 +3459,52 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 37,
+       "name": "Lindel\u00f6f",
+       "code": 184667,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Expected back 2 Jan"
+      },
+      "reason": "Hamstring injury - Expected back 2 Jan",
+      "in": {
+       "id": 34,
+       "name": "Pau",
+       "code": 244954,
+       "position": "DEF",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     },
+     {
+      "out": {
+       "id": 618,
+       "name": "Goretzka",
+       "code": 119090,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Unspecified injury - Expected back 16 Jan"
+      },
+      "reason": "Unspecified injury - Expected back 16 Jan",
+      "in": {
+       "id": 54,
+       "name": "Gomes",
+       "code": 448089,
+       "position": "MID",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 33,
@@ -3393,6 +3512,15 @@
       "code": 149484,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 34,
+      "name": "Pau",
+      "code": 244954,
+      "position": "DEF",
+      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -3406,26 +3534,6 @@
       "news": ""
      },
      {
-      "id": 618,
-      "name": "Goretzka",
-      "code": 119090,
-      "position": "MID",
-      "p": 0.45,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
-     }
-    ],
-    "pushing": [
-     {
-      "id": 34,
-      "name": "Pau",
-      "code": 244954,
-      "position": "DEF",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 54,
       "name": "Gomes",
       "code": 448089,
@@ -3433,7 +3541,9 @@
       "p": 0.4,
       "flag": false,
       "news": ""
-     },
+     }
+    ],
+    "pushing": [
      {
       "id": 32,
       "name": "Cash",
