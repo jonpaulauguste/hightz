@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T04:35:42.900210+00:00",
+ "generated_at": "2026-12-21T04:37:29.681324+00:00",
  "gameweek": 16,
  "haulLine": 10,
  "options": [
@@ -11,10 +11,10 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.9,
-   "ownership": 78.6,
-   "xp": 6.53,
-   "pHaul": 0.208,
-   "pBlank": 0.342,
+   "ownership": 78.7,
+   "xp": 6.63,
+   "pHaul": 0.212,
+   "pBlank": 0.332,
    "p90": 13.0,
    "fixtures": [
     {
@@ -25,7 +25,7 @@
      "cleanSheet": 0.31
     }
    ],
-   "p60": 0.96,
+   "p60": 0.98,
    "xg90": 0.79,
    "xa90": 0.07
   },
@@ -37,22 +37,22 @@
    "teamCode": 36,
    "position": "DEF",
    "price": 5.8,
-   "ownership": 54.2,
-   "xp": 5.49,
-   "pHaul": 0.185,
-   "pBlank": 0.405,
+   "ownership": 54.5,
+   "xp": 5.63,
+   "pHaul": 0.197,
+   "pBlank": 0.406,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "IPS",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.09,
-     "cleanSheet": 0.4
+     "teamGoals": 2.33,
+     "cleanSheet": 0.38
     }
    ],
-   "p60": 0.86,
-   "xg90": 0.2,
+   "p60": 0.87,
+   "xg90": 0.21,
    "xa90": 0.23
   },
   {
@@ -62,11 +62,11 @@
    "team": "LEE",
    "teamCode": 2,
    "position": "FWD",
-   "price": 6.4,
-   "ownership": 26.9,
-   "xp": 5.34,
-   "pHaul": 0.157,
-   "pBlank": 0.444,
+   "price": 6.5,
+   "ownership": 27.9,
+   "xp": 5.33,
+   "pHaul": 0.156,
+   "pBlank": 0.446,
    "p90": 12.0,
    "fixtures": [
     {
@@ -77,9 +77,35 @@
      "cleanSheet": 0.35
     }
    ],
-   "p60": 0.93,
+   "p60": 0.92,
    "xg90": 0.61,
    "xa90": 0.04
+  },
+  {
+   "id": 124,
+   "code": 60307,
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "MID",
+   "price": 6.4,
+   "ownership": 49.7,
+   "xp": 5.27,
+   "pHaul": 0.133,
+   "pBlank": 0.294,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "IPS",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 2.33,
+     "cleanSheet": 0.38
+    }
+   ],
+   "p60": 0.96,
+   "xg90": 0.22,
+   "xa90": 0.25
   },
   {
    "id": 68,
@@ -89,10 +115,10 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.9,
-   "ownership": 37.4,
-   "xp": 5.25,
-   "pHaul": 0.154,
-   "pBlank": 0.389,
+   "ownership": 36.7,
+   "xp": 5.1,
+   "pHaul": 0.148,
+   "pBlank": 0.41,
    "p90": 12.0,
    "fixtures": [
     {
@@ -103,35 +129,87 @@
      "cleanSheet": 0.24
     }
    ],
-   "p60": 0.85,
+   "p60": 0.82,
    "xg90": 0.33,
    "xa90": 0.19
   },
   {
-   "id": 124,
-   "code": 60307,
-   "name": "Gro\u00df",
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "MID",
+   "price": 8.0,
+   "ownership": 15.5,
+   "xp": 5.05,
+   "pHaul": 0.113,
+   "pBlank": 0.407,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "EVE",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 2.02,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.92,
+   "xg90": 0.33,
+   "xa90": 0.19
+  },
+  {
+   "id": 504,
+   "code": 610799,
+   "name": "Vuskovic",
    "team": "BHA",
    "teamCode": 36,
-   "position": "MID",
-   "price": 6.4,
-   "ownership": 49.6,
-   "xp": 5.11,
-   "pHaul": 0.135,
-   "pBlank": 0.309,
-   "p90": 10.0,
+   "position": "DEF",
+   "price": 5.6,
+   "ownership": 14.7,
+   "xp": 4.91,
+   "pHaul": 0.087,
+   "pBlank": 0.339,
+   "p90": 9.0,
    "fixtures": [
     {
      "opponent": "IPS",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.09,
-     "cleanSheet": 0.4
+     "teamGoals": 2.33,
+     "cleanSheet": 0.38
     }
    ],
-   "p60": 0.94,
-   "xg90": 0.22,
-   "xa90": 0.24
+   "p60": 0.93,
+   "xg90": 0.09,
+   "xa90": 0.04
+  },
+  {
+   "id": 426,
+   "code": 141746,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 11.7,
+   "ownership": 19.8,
+   "xp": 4.86,
+   "pHaul": 0.127,
+   "pBlank": 0.44,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "ARS",
+     "isHome": false,
+     "difficulty": 5,
+     "teamGoals": 1.69,
+     "cleanSheet": 0.1
+    }
+   ],
+   "p60": 0.85,
+   "xg90": 0.39,
+   "xa90": 0.31
   },
   {
    "id": 566,
@@ -141,10 +219,10 @@
    "teamCode": 91,
    "position": "DEF",
    "price": 5.3,
-   "ownership": 7.4,
-   "xp": 4.94,
-   "pHaul": 0.119,
-   "pBlank": 0.311,
+   "ownership": 7.5,
+   "xp": 4.81,
+   "pHaul": 0.113,
+   "pBlank": 0.33,
    "p90": 10.0,
    "fixtures": [
     {
@@ -155,113 +233,35 @@
      "cleanSheet": 0.24
     }
    ],
-   "p60": 0.95,
+   "p60": 0.92,
    "xg90": 0.15,
    "xa90": 0.05
   },
   {
-   "id": 504,
-   "code": 610799,
-   "name": "Vuskovic",
-   "team": "BHA",
-   "teamCode": 36,
+   "id": 533,
+   "code": 200834,
+   "name": "Mukiele",
+   "team": "SUN",
+   "teamCode": 56,
    "position": "DEF",
-   "price": 5.6,
-   "ownership": 14.5,
-   "xp": 4.93,
-   "pHaul": 0.088,
-   "pBlank": 0.338,
+   "price": 5.3,
+   "ownership": 1.6,
+   "xp": 4.78,
+   "pHaul": 0.095,
+   "pBlank": 0.3,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "IPS",
+     "opponent": "CRY",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.09,
-     "cleanSheet": 0.4
+     "teamGoals": 1.5,
+     "cleanSheet": 0.26
     }
    ],
-   "p60": 0.9,
-   "xg90": 0.1,
-   "xa90": 0.04
-  },
-  {
-   "id": 480,
-   "code": 222531,
-   "name": "Gibbs-White",
-   "team": "NFO",
-   "teamCode": 17,
-   "position": "MID",
-   "price": 8.0,
-   "ownership": 15.8,
-   "xp": 4.9,
-   "pHaul": 0.108,
-   "pBlank": 0.439,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.76,
-     "cleanSheet": 0.22
-    }
-   ],
-   "p60": 0.89,
-   "xg90": 0.34,
-   "xa90": 0.18
-  },
-  {
-   "id": 223,
-   "code": 231747,
-   "name": "Mateta",
-   "team": "CRY",
-   "teamCode": 31,
-   "position": "FWD",
-   "price": 6.4,
-   "ownership": 3.7,
-   "xp": 4.87,
-   "pHaul": 0.145,
-   "pBlank": 0.503,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.44,
-     "cleanSheet": 0.18
-    }
-   ],
-   "p60": 0.83,
-   "xg90": 0.77,
-   "xa90": 0.04
-  },
-  {
-   "id": 127,
-   "code": 514254,
-   "name": "Gomez",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "MID",
-   "price": 5.0,
-   "ownership": 4.7,
-   "xp": 4.7,
-   "pHaul": 0.1,
-   "pBlank": 0.31,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "IPS",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 2.09,
-     "cleanSheet": 0.4
-    }
-   ],
-   "p60": 0.92,
-   "xg90": 0.23,
-   "xa90": 0.12
+   "p60": 0.93,
+   "xg90": 0.08,
+   "xa90": 0.08
   }
  ],
  "record": [
