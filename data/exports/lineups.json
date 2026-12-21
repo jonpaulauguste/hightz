@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T04:35:45.365705+00:00",
+ "generated_at": "2026-12-21T04:37:33.319393+00:00",
  "gameweek": 17,
  "evidence": {
   "odds": {
@@ -476,9 +476,9 @@
       "news": ""
      },
      {
-      "id": 239,
-      "name": "Garner",
-      "code": 232928,
+      "id": 247,
+      "name": "Hackney",
+      "code": 244860,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -503,13 +503,13 @@
       "news": ""
      },
      {
-      "id": 247,
-      "name": "Hackney",
-      "code": 244860,
+      "id": 209,
+      "name": "Johnson",
+      "code": 242898,
       "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Knock - 75% chance of playing"
+      "p": 0.0,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 249,
@@ -521,7 +521,30 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 239,
+       "name": "Garner",
+       "code": 232928,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 29 Dec"
+      },
+      "reason": "Suspended until 29 Dec",
+      "in": {
+       "id": 209,
+       "name": "Johnson",
+       "code": 242898,
+       "position": "MID",
+       "p": 0.0,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
      {
       "id": 229,
@@ -529,6 +552,15 @@
       "code": 17761,
       "position": "DEF",
       "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 209,
+      "name": "Johnson",
+      "code": 242898,
+      "position": "MID",
+      "p": 0.0,
       "flag": false,
       "news": ""
      }
@@ -628,9 +660,9 @@
       "name": "Sadiki",
       "code": 577669,
       "position": "MID",
-      "p": 0.3,
-      "flag": true,
-      "news": "Calf injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 553,
@@ -659,9 +691,9 @@
        "name": "Sadiki",
        "code": 577669,
        "position": "MID",
-       "p": 0.3,
-       "flag": true,
-       "news": "Calf injury - 75% chance of playing"
+       "p": 0.4,
+       "flag": false,
+       "news": ""
       },
       "why": "next in line in his position"
      }
@@ -681,9 +713,9 @@
       "name": "Sadiki",
       "code": 577669,
       "position": "MID",
-      "p": 0.3,
-      "flag": true,
-      "news": "Calf injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      }
     ],
     "pushing": [],
@@ -934,9 +966,9 @@
       "name": "Struijk",
       "code": 222694,
       "position": "DEF",
-      "p": 0.71,
-      "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "p": 0.95,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 114,
@@ -1075,15 +1107,6 @@
       "news": ""
      },
      {
-      "id": 305,
-      "name": "Davis",
-      "code": 455084,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 592,
       "name": "Ouattara",
       "code": 572584,
@@ -1100,6 +1123,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 305,
+      "name": "Davis",
+      "code": 455084,
+      "position": "DEF",
+      "p": 0.75,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 267,
@@ -2542,18 +2574,18 @@
       "news": ""
      },
      {
-      "id": 417,
-      "name": "Dalot",
-      "code": 216051,
+      "id": 418,
+      "name": "Maguire",
+      "code": 95658,
       "position": "DEF",
       "p": 0.9,
       "flag": false,
       "news": ""
      },
      {
-      "id": 418,
-      "name": "Maguire",
-      "code": 95658,
+      "id": 417,
+      "name": "Dalot",
+      "code": 216051,
       "position": "DEF",
       "p": 0.9,
       "flag": false,
@@ -2672,6 +2704,15 @@
       "news": ""
      },
      {
+      "id": 472,
+      "name": "Murillo",
+      "code": 575476,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 474,
       "name": "Jair Cunha",
       "code": 575458,
@@ -2686,15 +2727,6 @@
       "code": 568420,
       "position": "DEF",
       "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 471,
-      "name": "Milenkovi\u0107",
-      "code": 227444,
-      "position": "DEF",
-      "p": 0.05,
       "flag": false,
       "news": ""
      },
@@ -2744,41 +2776,8 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 472,
-       "name": "Murillo",
-       "code": 575476,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 27 Dec"
-      },
-      "reason": "Suspended until 27 Dec",
-      "in": {
-       "id": 471,
-       "name": "Milenkovi\u0107",
-       "code": 227444,
-       "position": "DEF",
-       "p": 0.05,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
-    "risks": [
-     {
-      "id": 471,
-      "name": "Milenkovi\u0107",
-      "code": 227444,
-      "position": "DEF",
-      "p": 0.05,
-      "flag": false,
-      "news": ""
-     }
-    ],
+    "changes": [],
+    "risks": [],
     "pushing": [
      {
       "id": 491,
@@ -2822,15 +2821,6 @@
       "news": ""
      },
      {
-      "id": 203,
-      "name": "Canvot",
-      "code": 651426,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 153,
       "name": "Disasi",
       "code": 220362,
@@ -2849,13 +2839,22 @@
       "news": ""
      },
      {
+      "id": 203,
+      "name": "Canvot",
+      "code": 651426,
+      "position": "DEF",
+      "p": 0.71,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
+     },
+     {
       "id": 643,
       "name": "Chilwell",
       "code": 172850,
       "position": "DEF",
-      "p": 0.85,
-      "flag": false,
-      "news": ""
+      "p": 0.64,
+      "flag": true,
+      "news": "Leg injury - 75% chance of playing"
      },
      {
       "id": 210,
@@ -2898,13 +2897,23 @@
       "name": "Mateta",
       "code": 231747,
       "position": "FWD",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Thigh injury - 75% chance of playing"
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 643,
+      "name": "Chilwell",
+      "code": 172850,
+      "position": "DEF",
+      "p": 0.64,
+      "flag": true,
+      "news": "Leg injury - 75% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": []
    },
