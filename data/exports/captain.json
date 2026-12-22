@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T04:37:29.681324+00:00",
+ "generated_at": "2026-12-22T03:17:54.476118+00:00",
  "gameweek": 16,
  "haulLine": 10,
  "options": [
@@ -11,10 +11,10 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.9,
-   "ownership": 78.7,
-   "xp": 6.63,
-   "pHaul": 0.212,
-   "pBlank": 0.332,
+   "ownership": 78.8,
+   "xp": 6.58,
+   "pHaul": 0.21,
+   "pBlank": 0.337,
    "p90": 13.0,
    "fixtures": [
     {
@@ -25,7 +25,7 @@
      "cleanSheet": 0.31
     }
    ],
-   "p60": 0.98,
+   "p60": 0.97,
    "xg90": 0.79,
    "xa90": 0.07
   },
@@ -37,10 +37,10 @@
    "teamCode": 36,
    "position": "DEF",
    "price": 5.8,
-   "ownership": 54.5,
-   "xp": 5.63,
-   "pHaul": 0.197,
-   "pBlank": 0.406,
+   "ownership": 54.7,
+   "xp": 5.32,
+   "pHaul": 0.185,
+   "pBlank": 0.445,
    "p90": 13.0,
    "fixtures": [
     {
@@ -51,35 +51,35 @@
      "cleanSheet": 0.38
     }
    ],
-   "p60": 0.87,
+   "p60": 0.81,
    "xg90": 0.21,
    "xa90": 0.23
   },
   {
-   "id": 346,
-   "code": 177815,
-   "name": "Calvert-Lewin",
-   "team": "LEE",
-   "teamCode": 2,
-   "position": "FWD",
-   "price": 6.5,
-   "ownership": 27.9,
-   "xp": 5.33,
-   "pHaul": 0.156,
-   "pBlank": 0.446,
+   "id": 68,
+   "code": 201658,
+   "name": "Tavernier",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "MID",
+   "price": 6.8,
+   "ownership": 35.9,
+   "xp": 5.31,
+   "pHaul": 0.155,
+   "pBlank": 0.382,
    "p90": 12.0,
    "fixtures": [
     {
-     "opponent": "FUL",
+     "opponent": "COV",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.16,
-     "cleanSheet": 0.35
+     "teamGoals": 2.32,
+     "cleanSheet": 0.24
     }
    ],
-   "p60": 0.92,
-   "xg90": 0.61,
-   "xa90": 0.04
+   "p60": 0.86,
+   "xg90": 0.33,
+   "xa90": 0.19
   },
   {
    "id": 124,
@@ -89,10 +89,10 @@
    "teamCode": 36,
    "position": "MID",
    "price": 6.4,
-   "ownership": 49.7,
-   "xp": 5.27,
+   "ownership": 49.8,
+   "xp": 5.25,
    "pHaul": 0.133,
-   "pBlank": 0.294,
+   "pBlank": 0.296,
    "p90": 10.0,
    "fixtures": [
     {
@@ -108,30 +108,30 @@
    "xa90": 0.25
   },
   {
-   "id": 68,
-   "code": 201658,
-   "name": "Tavernier",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "MID",
-   "price": 6.9,
-   "ownership": 36.7,
-   "xp": 5.1,
-   "pHaul": 0.148,
-   "pBlank": 0.41,
+   "id": 346,
+   "code": 177815,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "teamCode": 2,
+   "position": "FWD",
+   "price": 6.5,
+   "ownership": 28.4,
+   "xp": 5.2,
+   "pHaul": 0.153,
+   "pBlank": 0.458,
    "p90": 12.0,
    "fixtures": [
     {
-     "opponent": "COV",
+     "opponent": "FUL",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.32,
-     "cleanSheet": 0.24
+     "teamGoals": 2.16,
+     "cleanSheet": 0.35
     }
    ],
-   "p60": 0.82,
-   "xg90": 0.33,
-   "xa90": 0.19
+   "p60": 0.9,
+   "xg90": 0.61,
+   "xa90": 0.04
   },
   {
    "id": 480,
@@ -141,10 +141,10 @@
    "teamCode": 17,
    "position": "MID",
    "price": 8.0,
-   "ownership": 15.5,
+   "ownership": 15.3,
    "xp": 5.05,
    "pHaul": 0.113,
-   "pBlank": 0.407,
+   "pBlank": 0.405,
    "p90": 10.0,
    "fixtures": [
     {
@@ -160,30 +160,30 @@
    "xa90": 0.19
   },
   {
-   "id": 504,
-   "code": 610799,
-   "name": "Vuskovic",
-   "team": "BHA",
-   "teamCode": 36,
+   "id": 566,
+   "code": 483067,
+   "name": "Silva",
+   "team": "BOU",
+   "teamCode": 91,
    "position": "DEF",
-   "price": 5.6,
-   "ownership": 14.7,
-   "xp": 4.91,
-   "pHaul": 0.087,
-   "pBlank": 0.339,
-   "p90": 9.0,
+   "price": 5.3,
+   "ownership": 7.6,
+   "xp": 4.88,
+   "pHaul": 0.116,
+   "pBlank": 0.319,
+   "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "IPS",
+     "opponent": "COV",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.33,
-     "cleanSheet": 0.38
+     "teamGoals": 2.32,
+     "cleanSheet": 0.24
     }
    ],
    "p60": 0.93,
-   "xg90": 0.09,
-   "xa90": 0.04
+   "xg90": 0.15,
+   "xa90": 0.05
   },
   {
    "id": 426,
@@ -193,10 +193,10 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 19.8,
-   "xp": 4.86,
-   "pHaul": 0.127,
-   "pBlank": 0.44,
+   "ownership": 20.1,
+   "xp": 4.84,
+   "pHaul": 0.126,
+   "pBlank": 0.441,
    "p90": 10.0,
    "fixtures": [
     {
@@ -212,32 +212,6 @@
    "xa90": 0.31
   },
   {
-   "id": 566,
-   "code": 483067,
-   "name": "Silva",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 7.5,
-   "xp": 4.81,
-   "pHaul": 0.113,
-   "pBlank": 0.33,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "COV",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 2.32,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.92,
-   "xg90": 0.15,
-   "xa90": 0.05
-  },
-  {
    "id": 533,
    "code": 200834,
    "name": "Mukiele",
@@ -246,9 +220,9 @@
    "position": "DEF",
    "price": 5.3,
    "ownership": 1.6,
-   "xp": 4.78,
-   "pHaul": 0.095,
-   "pBlank": 0.3,
+   "xp": 4.81,
+   "pHaul": 0.096,
+   "pBlank": 0.295,
    "p90": 9.0,
    "fixtures": [
     {
@@ -259,9 +233,35 @@
      "cleanSheet": 0.26
     }
    ],
-   "p60": 0.93,
+   "p60": 0.94,
    "xg90": 0.08,
    "xa90": 0.08
+  },
+  {
+   "id": 504,
+   "code": 610799,
+   "name": "Vuskovic",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "DEF",
+   "price": 5.6,
+   "ownership": 14.7,
+   "xp": 4.71,
+   "pHaul": 0.082,
+   "pBlank": 0.366,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "IPS",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 2.33,
+     "cleanSheet": 0.38
+    }
+   ],
+   "p60": 0.89,
+   "xg90": 0.09,
+   "xa90": 0.04
   }
  ],
  "record": [
