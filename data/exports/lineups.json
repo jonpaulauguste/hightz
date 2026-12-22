@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T04:37:33.319393+00:00",
+ "generated_at": "2026-12-22T03:17:56.473324+00:00",
  "gameweek": 17,
  "evidence": {
   "odds": {
@@ -142,11 +142,11 @@
       "news": ""
      },
      {
-      "id": 54,
-      "name": "Gomes",
-      "code": 448089,
+      "id": 41,
+      "name": "Buend\u00eda",
+      "code": 195546,
       "position": "MID",
-      "p": 0.4,
+      "p": 0.25,
       "flag": false,
       "news": ""
      },
@@ -195,11 +195,11 @@
       },
       "reason": "Unspecified injury - Expected back 16 Jan",
       "in": {
-       "id": 54,
-       "name": "Gomes",
-       "code": 448089,
+       "id": 41,
+       "name": "Buend\u00eda",
+       "code": 195546,
        "position": "MID",
-       "p": 0.4,
+       "p": 0.25,
        "flag": false,
        "news": ""
       },
@@ -235,11 +235,11 @@
       "news": ""
      },
      {
-      "id": 54,
-      "name": "Gomes",
-      "code": 448089,
+      "id": 41,
+      "name": "Buend\u00eda",
+      "code": 195546,
       "position": "MID",
-      "p": 0.4,
+      "p": 0.25,
       "flag": false,
       "news": ""
      }
@@ -1131,7 +1131,7 @@
       "position": "DEF",
       "p": 0.75,
       "flag": true,
-      "news": "Unspecified injury - 75% chance of playing"
+      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 267,
@@ -2425,15 +2425,6 @@
       "news": ""
      },
      {
-      "id": 149,
-      "name": "Colwill",
-      "code": 460028,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 151,
       "name": "Acheampong",
       "code": 577016,
@@ -2448,6 +2439,15 @@
       "code": 620109,
       "position": "DEF",
       "p": 0.85,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 144,
+      "name": "Gusto",
+      "code": 482609,
+      "position": "DEF",
+      "p": 0.1,
       "flag": false,
       "news": ""
      },
@@ -2509,6 +2509,28 @@
     "changes": [
      {
       "out": {
+       "id": 149,
+       "name": "Colwill",
+       "code": 460028,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 30 Dec"
+      },
+      "reason": "Suspended until 30 Dec",
+      "in": {
+       "id": 144,
+       "name": "Gusto",
+       "code": 482609,
+       "position": "DEF",
+       "p": 0.1,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     },
+     {
+      "out": {
        "id": 170,
        "name": "Emegha",
        "code": 503037,
@@ -2531,6 +2553,15 @@
      }
     ],
     "risks": [
+     {
+      "id": 144,
+      "name": "Gusto",
+      "code": 482609,
+      "position": "DEF",
+      "p": 0.1,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 136,
       "name": "Welbeck",
