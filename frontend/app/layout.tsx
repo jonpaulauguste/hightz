@@ -36,14 +36,15 @@ export const viewport: Viewport = {
 /**
  * Applies the reader's sidebar preference before first paint.
  *
- * The desktop sidebar is an icon rail that opens on hover unless the reader
- * has pinned it open. Runs inline in <head>, ahead of any rendering, so the
- * rail is a rail from the first frame instead of springing open and snapping
- * shut.
+ * The desktop sidebar is open, with its labels, unless the reader collapsed it
+ * to an icon rail. Under 1024px, where it would take a quarter of the screen,
+ * the rail is the default instead. Runs inline in <head>, ahead of any
+ * rendering, so a rail is a rail from the first frame instead of springing
+ * open and snapping shut.
  * A constant string: nothing from a request, a URL or storage is ever written
  * into it, so it is not an injection point (see docs/security.md).
  */
-const SIDEBAR_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(SIDEBAR_KEY)})!=="open")document.documentElement.dataset.sidebar="collapsed"}catch(e){document.documentElement.dataset.sidebar="collapsed"}`;
+const SIDEBAR_SCRIPT = `(function(){var s=null;try{s=localStorage.getItem(${JSON.stringify(SIDEBAR_KEY)})}catch(e){}if(s==="collapsed"||(s!=="open"&&matchMedia("(max-width: 1023.98px)").matches))document.documentElement.dataset.sidebar="collapsed"})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const manifest = getManifest();
@@ -61,8 +62,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh antialiased md:flex">
         <Sidebar gameweeks={getGameweeks()} />
-        {/* The page and its footer fade in together (components/page-transition). */}
-        <PageTransition className="flex min-h-dvh min-w-0 flex-1 flex-col">
+        {/* The page and its footer fade in together (components/page-transition).
+            The bottom padding clears the phone's tab bar. */}
+        <PageTransition className="flex min-h-dvh min-w-0 flex-1 flex-col pb-16 md:pb-0">
           <main className="flex-1">{children}</main>
           <Colophon generatedAt={manifest.generated_at} />
         </PageTransition>
