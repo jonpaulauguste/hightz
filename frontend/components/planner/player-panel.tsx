@@ -8,7 +8,8 @@ import type { Suggestion } from "@/lib/plan";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
-const PRICES = [15.5, 12, 10, 8.5, 7, 6, 5.5, 5, 4.5];
+/** Infinity is "Any price": a fixed top would hide whoever rises past it. */
+const PRICES = [Infinity, 15, 12, 10, 8.5, 7, 6, 5.5, 5, 4.5];
 const PAGE = 50;
 
 /**
@@ -71,7 +72,7 @@ export function PlayerPanel(props: PanelProps) {
   const [tab, setTab] = useState<"players" | "suggestions">("players");
   const [position, setPosition] = useState<Position | "ALL">("ALL");
   const [team, setTeam] = useState("ALL");
-  const [maxPrice, setMaxPrice] = useState(15.5);
+  const [maxPrice, setMaxPrice] = useState(Infinity);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("xp");
 
@@ -177,7 +178,7 @@ export function PlayerPanel(props: PanelProps) {
               <Select label="Max price" value={String(maxPrice)} onChange={(v) => setMaxPrice(Number(v))}>
                 {PRICES.map((price) => (
                   <option key={price} value={price}>
-                    Up to £{price.toFixed(1)}m
+                    {price === Infinity ? "Any price" : `Up to £${price.toFixed(1)}m`}
                   </option>
                 ))}
               </Select>
