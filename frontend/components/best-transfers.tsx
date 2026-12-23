@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { PlayerLink } from "@/components/player-link";
+import { BookingNote, RollNote } from "@/components/transfer-notes";
 import { DIFFERENTIALS, fill, TRANSFERS } from "@/content/copy";
 import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import {
@@ -20,13 +21,13 @@ import {
   type MoveSet,
   normalisePlan,
   resolve,
-  type Suggestion,
   suggestMoves,
   suggestTransfers,
   withTransfer,
 } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
 import type { Player } from "@/lib/types";
+import { type Outlook, rollVerdict, deadlinesInRun, CONGESTED_DEADLINES, NAILED } from "@/lib/transfer-outlook";
 import { useTeamId } from "@/lib/use-team-id";
 
 /** What a suggestion needs of a player: who, where, the price and the projection. */
@@ -51,15 +52,20 @@ const SHOWN = 3;
  */
 export function BestTransfers({
   players: packed,
-  horizon,
+  horizon: weeksAhead,
   bands,
+  outlook,
 }: {
   players: Packed<TransferPlayer>;
-  /** Gameweek ids the projections cover, next first. */
-  horizon: number[];
+  /** Gameweeks the projections cover, next first. */
+  horizon: Array<{ id: number; deadline: string }>;
   /** Effective ownership by rank band, for differential suggestions. */
   bands: EoBandSummary[];
+  outlook: Outlook;
 }) {
+  const horizon = useMemo(() => weeksAhead.map((gw) => gw.id), [weeksAhead]);
+  const deadlines = deadlinesInRun(weeksAhead.map((gw) => gw.deadline));
+  const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
   const players = useMemo(() => unpack(packed) as Player[], [packed]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const teamId = useTeamId();
@@ -108,13 +114,15 @@ export function BestTransfers({
     differential && benchmark
       ? (p: Player) => 1 - (benchmark.eo[p.id] ?? 0) / 100
       : undefined;
-  const suggestions =
-    state && size === 1
-      ? suggestTransfers(state, players, byId, weeks, SHOWN, { weight })
-      : [];
+  // Every player's best move, so the roll verdict weighs all of them.
+  const all = state
+    ? suggestTransfers(state, players, byId, weeks, 15, { weight, outlook, nailedOnly })
+    : [];
+  const suggestions = size === 1 ? all.slice(0, SHOWN) : [];
+  const verdict = state ? rollVerdict(state, all, deadlines) : null;
   const sets =
     state && size > 1
-      ? suggestMoves(state, players, byId, weeks, size as 2 | 3, { weight })
+      ? suggestMoves(state, players, byId, weeks, size as 2 | 3, { weight, outlook, nailedOnly })
       : [];
 
   if (
@@ -217,6 +225,8 @@ export function BestTransfers({
         </p>
       )}
 
+      {verdict && <RollNote verdict={verdict} />}
+
       {size > 1 ? (
         sets.length === 0 ? (
           <p className="mt-4 text-sm text-dim max-w-2xl">
@@ -232,6 +242,7 @@ export function BestTransfers({
                 key={set.moves.map((m) => `${m.out}-${m.in}`).join()}
                 set={set}
                 byId={byId}
+                outlook={outlook}
                 weeks={weeks}
                 gainOn={gainOn}
                 added={set.moves.every((m) => added.has(`${m.out}-${m.in}`))}
@@ -272,6 +283,8 @@ export function BestTransfers({
                   {incoming.team} · £{out.price.toFixed(1)}m → £
                   {incoming.price.toFixed(1)}m
                 </div>
+                <BookingNote player={incoming} outlook={outlook} />
+                <BookingNote player={out} outlook={outlook} />
                 <div className="mt-2 flex items-baseline justify-between gap-3">
                   <div>
                     {suggestion.rankGain !== undefined && benchmark ? (
@@ -399,6 +412,7 @@ function Toggle({
 function MoveSetCard({
   set,
   byId,
+  outlook,
   weeks,
   gainOn,
   added,
@@ -406,6 +420,7 @@ function MoveSetCard({
 }: {
   set: MoveSet;
   byId: Map<number, Player>;
+  outlook: Outlook;
   weeks: number;
   gainOn: string;
   added: boolean;
@@ -435,6 +450,8 @@ function MoveSetCard({
                 {incoming.team} · £{out.price.toFixed(1)}m → £
                 {incoming.price.toFixed(1)}m
               </span>
+              <BookingNote player={incoming} outlook={outlook} />
+              <BookingNote player={out} outlook={outlook} />
             </li>
           );
         })}

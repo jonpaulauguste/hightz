@@ -11,6 +11,7 @@ import { join } from "node:path";
 
 import { lastSeasonWeight } from "./blend";
 import { chanceNow, type EoBandSummary, type FixtureDifficulty, projectBand } from "./eo";
+import { banOutlook, type Outlook, recentHours } from "./transfer-outlook";
 import type {
   Captain,
   Eo,
@@ -109,6 +110,13 @@ export function getHorizon(): Gameweek[] {
   return getGameweeks()
     .filter((gw) => (next ? gw.id >= next.id : gw.finished === 0))
     .slice(0, HORIZON);
+}
+
+/** Recent minutes and players a booking from a ban, for suggested transfers. */
+export function getTransferOutlook(): Outlook {
+  const rows = getPlayerGameweeks();
+  const horizon = getHorizon().map((gw) => gw.id);
+  return { hours: recentHours(rows), bans: banOutlook(getPlayers(), rows, getFixtures(), horizon) };
 }
 
 /** Fixtures in one gameweek, earliest kickoff first. */
