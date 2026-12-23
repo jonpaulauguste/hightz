@@ -37,6 +37,7 @@ from src.features.build import (
     load_gameweeks,
 )
 from src.features.minutes_context import add_context_features, upcoming_context
+from src.ingestion.database import STILL_TO_PICK
 from src.models.minutes import (
     CLASS_NAMES,
     FULL,
@@ -118,11 +119,12 @@ def training_table(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def next_fixtures(conn: sqlite3.Connection) -> pd.DataFrame:
-    """Each club's next unplayed match: home or away, opponent, kick-off and FPL's difficulty."""
+    """Each club's first match after the next deadline: venue, opponent, kick-off, difficulty."""
     fixtures = pd.read_sql(
-        """
+        f"""
         SELECT event, kickoff_time, team_h, team_a, team_h_difficulty, team_a_difficulty
         FROM fixtures WHERE finished = 0 AND event IS NOT NULL
+          AND {STILL_TO_PICK.format(event="event")}
         ORDER BY event, kickoff_time
         """,
         conn,
