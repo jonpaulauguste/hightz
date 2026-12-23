@@ -7,7 +7,7 @@ import { LiveScore } from "@/components/live-score";
 import { PageHeader } from "@/components/page-header";
 import type { RosterPlayer } from "@/components/team-breakdown";
 import { PAGES } from "@/content/copy";
-import { getEoBands, getGameweeks, getHorizon, getPlayers } from "@/lib/data";
+import { getEoBands, getGameweeks, getHorizon, getPlayers, getTransferOutlook } from "@/lib/data";
 import { pack } from "@/lib/packed";
 import { setPieces } from "@/lib/set-pieces";
 
@@ -46,7 +46,8 @@ export default function TeamPage() {
           />
           <BestTransfers
             players={pack(getPlayers(), ["id", "web_name", "team", "position", "price", "proj"])}
-            horizon={getHorizon().map((gw) => gw.id)}
+            horizon={getHorizon().map((gw) => ({ id: gw.id, deadline: gw.deadline_time }))}
+            outlook={getTransferOutlook()}
             bands={getEoBands()}
           />
           <section className="mt-12">
