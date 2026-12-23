@@ -771,3 +771,39 @@ season's rows train with it rather than leaving it blank. Beyond that, the
 remaining error is mostly news the data does not hold: injuries announced at
 a press conference, a manager's comments.
 
+### Experiment 12 — What a rolled transfer is worth, and who is nailed in a busy run
+**Date:** 2026-12-23
+**Hypothesis:** Suggested transfers undervalue saving the transfer. In a
+congested run regulars are rotated more, so nailed players matter more.
+
+**What changed:** Measured on league matches, 2022-23 to 2026-27 GW16.
+
+| Hour played in last 6 | Hour next, normal rest | Hour next, 4 days or less |
+|---|---|---|
+| 6 | 88.2% | 87.8% |
+| 5 | 72.7% | 71.2% |
+| 4 | 58.4% | 57.4% |
+| 3 | 47.7% | 48.7% |
+
+**Results:** A short turnaround barely changes who plays. A regular (an hour in
+each of his last three) plays no part next time in 6.6% of matches, and is
+booked in 14.7% of those he plays.
+
+**What I learned:** The rotation half of the hypothesis is wrong for league
+matches; European and cup ties are not in the data. Being nailed matters just
+as much in any week. The rolling half holds, for a different reason: a move
+made next week still earns the rest of its gain, so waiting gives up only the
+first week's.
+
+**Shipped:** (`frontend/lib/transfer-outlook.ts`)
+- Rolling is advised when the extra transfer is worth more than the best move
+  adds this week. Its worth is the hits it avoids over the deadlines in the
+  next fortnight, if each regular who drops out must be replaced. That is an
+  estimate, not a backtest: a good bench needs fewer replacements, and
+  transfers also buy upgrades.
+- With three or more deadlines in a fortnight, only players with an hour in
+  five of their last six are suggested. That cut-off is a judgement.
+- One yellow from a ban (5 by the club's 19th match, 10 by its 32nd) takes the
+  expected cost of the ban off the projection, and is flagged.
+
+**Next step:** Backtest rolling against moving on past seasons' projections.

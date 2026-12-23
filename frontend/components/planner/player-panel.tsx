@@ -1,10 +1,12 @@
 "use client";
 
+import { BookingNote, RollNote } from "@/components/transfer-notes";
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { DIFFERENTIALS, PLANNER } from "@/content/copy";
 import type { Suggestion } from "@/lib/plan";
+import type { Outlook, RollVerdict } from "@/lib/transfer-outlook";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
@@ -50,6 +52,8 @@ interface PanelProps {
   fixturesByTeam: Record<string, TickerCell[][]>;
   context: PanelContext;
   suggestions: Suggestion[];
+  verdict: RollVerdict | null;
+  outlook: Outlook;
   /** Whether suggestions are weighted by ownership in the band above. */
   differential: boolean;
   onDifferential: (on: boolean) => void;
@@ -294,7 +298,7 @@ export function PlayerPanel(props: PanelProps) {
   );
 }
 
-function Suggestions({ suggestions, byId, onApply, differential, onDifferential, benchmarkLabel }: PanelProps) {
+function Suggestions({ suggestions, verdict, outlook, byId, onApply, differential, onDifferential, benchmarkLabel }: PanelProps) {
   const toggle = benchmarkLabel && (
     <div role="group" aria-label={DIFFERENTIALS.kind} className="mb-3 flex flex-wrap items-center gap-1.5">
       {[
@@ -319,14 +323,16 @@ function Suggestions({ suggestions, byId, onApply, differential, onDifferential,
     return (
       <div className="p-4">
         {toggle}
-        <p className="text-sm text-dim">{PLANNER.suggestionsEmpty}</p>
+        {verdict && <RollNote verdict={verdict} />}
+        <p className="mt-3 text-sm text-dim">{PLANNER.suggestionsEmpty}</p>
       </div>
     );
   }
   return (
     <div className="p-4">
       {toggle}
-      <p className="text-xs text-faint leading-relaxed">
+      {verdict && <RollNote verdict={verdict} />}
+      <p className="mt-3 text-xs text-faint leading-relaxed">
         {differential && benchmarkLabel
           ? DIFFERENTIALS.weighted.replace("{band}", benchmarkLabel)
           : PLANNER.suggestionsBlurb}
@@ -348,6 +354,8 @@ function Suggestions({ suggestions, byId, onApply, differential, onDifferential,
                 <div className="mt-0.5 font-mono text-2xs text-faint">
                   £{out.price.toFixed(1)}m → £{incoming.price.toFixed(1)}m · {incoming.team}
                 </div>
+                <BookingNote player={incoming} outlook={outlook} />
+                <BookingNote player={out} outlook={outlook} />
               </div>
               <div className="text-right font-mono tabular-nums">
                 {s.rankGain !== undefined ? (

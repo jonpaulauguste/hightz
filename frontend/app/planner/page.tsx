@@ -12,6 +12,7 @@ import {
   getPlayers,
   getRules,
   getTeams,
+  getTransferOutlook,
 } from "@/lib/data";
 import { pack } from "@/lib/packed";
 import type { TickerCell } from "@/lib/types";
@@ -61,6 +62,7 @@ export default function PlannerPage() {
         players={pack(getPlayers())}
         ownership={ownership}
         eoBands={getEoBands()}
+        outlook={getTransferOutlook()}
         horizon={upcoming.map((gw) => ({ id: gw.id, deadline: gw.deadline_time }))}
         fixturesByTeam={fixturesByTeam}
         chipRules={getRules().chips}

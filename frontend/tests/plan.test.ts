@@ -246,6 +246,20 @@ describe("suggestTransfers", () => {
     expect(best.rankGain).toBeUndefined();
   });
 
+  it("reports this week's share of the gain, takes a likely ban off it, and can insist on regulars", () => {
+    const booked = player(40, "FWD", 5.5, [20, 30, 30], "WOL");
+    const { plan, byId, players } = setup([booked]);
+    const [week] = resolve(plan, [6, 7, 8], byId);
+    const outlook = { hours: { 40: 4 }, bans: { 40: { yellows: 4, chance: [0, 0.5, 0] } } };
+
+    const [plain] = suggestTransfers(week, players, byId, 3);
+    expect(plain.now).toBe(20 - 13);
+    const [best] = suggestTransfers(week, players, byId, 3, 5, { outlook });
+    expect(best.gain).toBe(plain.gain - 15);
+    const regulars = suggestTransfers(week, players, byId, 3, 5, { outlook, nailedOnly: 5 });
+    expect(regulars.some((s) => s.in === 40)).toBe(false);
+  });
+
   it("in differential mode, prefers the player the band above does not own", () => {
     const template = player(40, "FWD", 5.5, [30, 30, 30], "WOL"); // 90 xP, 120% EO
     const differential = player(42, "FWD", 5.5, [25, 25, 25], "NEW"); // 75 xP, 4% EO
