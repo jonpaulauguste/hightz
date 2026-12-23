@@ -35,6 +35,7 @@ import {
 } from "@/lib/squad";
 import type { ChipRule, Player, Position, TickerCell } from "@/lib/types";
 import { planStore } from "@/lib/plan-store";
+import { CONGESTED_DEADLINES, deadlinesInRun, NAILED, type Outlook, rollVerdict } from "@/lib/transfer-outlook";
 import { useTeamId } from "@/lib/use-team-id";
 
 import { TeamIdField } from "../team-id-field";
@@ -66,13 +67,14 @@ export interface PlannerProps {
   ownership: BandOwnership[];
   /** Effective ownership by rank band, for differential suggestions. */
   eoBands: EoBandSummary[];
+  outlook: Outlook;
   horizon: Array<{ id: number; deadline: string }>;
   fixturesByTeam: Record<string, TickerCell[][]>;
   chipRules: ChipRule[];
   teams: string[];
 }
 
-export function Planner({ players: packed, ownership, eoBands, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
+export function Planner({ players: packed, ownership, eoBands, outlook, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
   const players = useMemo(() => unpack(packed), [packed]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const cheapest = useMemo(() => cheapestByPosition(players), [players]);
@@ -154,6 +156,9 @@ export function Planner({ players: packed, ownership, eoBands, horizon, fixtures
   const save = (next: Plan) => planStore.set(next);
   const saveWeek = (next: WeekPlan) => save({ ...plan, weeks: { ...plan.weeks, [key]: next } });
 
+  const deadlines = deadlinesInRun(horizon.slice(active).map((gw) => gw.deadline));
+  const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
+
   // Differential suggestions weigh each player by how few of the band
   // above your rank own him.
   const benchmark = benchmarkBand(plan.rank, eoBands);
@@ -161,8 +166,9 @@ export function Planner({ players: packed, ownership, eoBands, horizon, fixtures
     if (building || !state) return [];
     const weight =
       differential && benchmark ? (p: Player) => 1 - (benchmark.eo[p.id] ?? 0) / 100 : undefined;
-    return suggestTransfers(state, players, byId, gameweeks.length, 5, { weight });
-  }, [building, state, players, byId, gameweeks.length, differential, benchmark]);
+    return suggestTransfers(state, players, byId, gameweeks.length, 15, { weight, outlook, nailedOnly });
+  }, [building, state, players, byId, gameweeks.length, differential, benchmark, outlook, nailedOnly]);
+  const verdict = state && !building ? rollVerdict(state, suggestions, deadlines) : null;
 
   if (!state) return null;
 
@@ -526,7 +532,9 @@ export function Planner({ players: packed, ownership, eoBands, horizon, fixtures
           horizonLength={gameweeks.length}
           fixturesByTeam={fixturesByTeam}
           context={context}
-          suggestions={suggestions}
+          suggestions={suggestions.slice(0, 5)}
+          verdict={verdict}
+          outlook={outlook}
           differential={differential}
           onDifferential={setDifferential}
           benchmarkLabel={benchmark ? bandName(benchmark.label) : null}

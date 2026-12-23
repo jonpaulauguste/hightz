@@ -16,6 +16,7 @@
  *   Wildcard or Free Hit** (the rules since 2024/25).
  */
 
+import type { Outlook } from "@/lib/transfer-outlook";
 import {
   allIds,
   BUDGET,
@@ -457,6 +458,8 @@ export interface Suggestion {
   gain: number;
   /** After a hit, if this would be one. */
   net: number;
+  /** The part of `gain` from the first gameweek alone: all that waiting a week gives up. */
+  now: number;
   /**
    * Differential mode only: projected points gained against a band, each
    * player's points discounted by that band's ownership of him, after any hit.
@@ -471,6 +474,18 @@ export interface SuggestOptions {
    * reported as `rankGain`; `gain` stays the plain projected-points gain.
    */
   weight?: (player: Player) => number;
+  /** Bookings and recent minutes: a likely ban is taken off the projection. */
+  outlook?: Outlook;
+  /** Leave out anyone with an hour in fewer than this many recent matches. Needs `outlook`. */
+  nailedOnly?: number;
+}
+
+/** Projected points over a run of gameweeks, less what a ban is likely to cost. */
+function projected(player: Player, from: number, to: number, outlook?: Outlook): number {
+  const ban = outlook?.bans[player.id]?.chance;
+  let total = 0;
+  for (let i = from; i < to; i++) total += proj(player, i) * (1 - (ban?.[i] ?? 0));
+  return total;
 }
 
 /**
@@ -484,7 +499,7 @@ export function suggestTransfers(
   byId: Map<number, Player>,
   horizonLength: number,
   limit = 5,
-  { weight }: SuggestOptions = {},
+  { weight, outlook, nailedOnly }: SuggestOptions = {},
 ): Suggestion[] {
   const owned = allIds(state.squad);
   const ownedSet = new Set(owned);
@@ -494,11 +509,7 @@ export function suggestTransfers(
     if (team) clubs.set(team, (clubs.get(team) ?? 0) + 1);
   }
 
-  const remaining = (player: Player) => {
-    let total = 0;
-    for (let i = state.index; i < horizonLength; i++) total += proj(player, i);
-    return total;
-  };
+  const remaining = (player: Player) => projected(player, state.index, horizonLength, outlook);
 
   const free = state.chip === "wildcard" || state.chip === "freehit" || state.made < state.freeTransfers;
   const hit = free ? 0 : HIT_COST;
@@ -516,6 +527,7 @@ export function suggestTransfers(
     let bestScore = -Infinity;
     for (const candidate of players) {
       if (candidate.position !== outgoing.position || ownedSet.has(candidate.id)) continue;
+      if (nailedOnly !== undefined && (outlook?.hours[candidate.id] ?? 0) < nailedOnly) continue;
       if (candidate.price > budget + 1e-9) continue;
       const sameClub = candidate.team === outgoing.team ? 1 : 0;
       if ((clubs.get(candidate.team) ?? 0) - sameClub >= MAX_PER_CLUB) continue;
@@ -529,6 +541,10 @@ export function suggestTransfers(
           in: candidate.id,
           gain,
           net: round1(gain - hit),
+          now: round1(
+            projected(candidate, state.index, state.index + 1, outlook) -
+              projected(outgoing, state.index, state.index + 1, outlook),
+          ),
           ...(weight ? { rankGain: round1(value - hit) } : {}),
         };
       }
@@ -582,7 +598,7 @@ export function suggestMoves(
   byId: Map<number, Player>,
   horizonLength: number,
   size: 2 | 3,
-  { weight, limit = 3 }: SuggestOptions & { limit?: number } = {},
+  { weight, outlook, nailedOnly, limit = 3 }: SuggestOptions & { limit?: number } = {},
 ): MoveSet[] {
   const owned = allIds(state.squad);
   const ownedSet = new Set(owned);
@@ -591,11 +607,7 @@ export function suggestMoves(
     const team = byId.get(id)?.team;
     if (team) clubs.set(team, (clubs.get(team) ?? 0) + 1);
   }
-  const remaining = (player: Player) => {
-    let total = 0;
-    for (let i = state.index; i < horizonLength; i++) total += proj(player, i);
-    return total;
-  };
+  const remaining = (player: Player) => projected(player, state.index, horizonLength, outlook);
   const score = (player: Player) => remaining(player) * (weight ? weight(player) : 1);
 
   type Move = { out: Player; in: Player; value: number; gain: number; cost: number };
@@ -606,6 +618,7 @@ export function suggestMoves(
     const candidates: Move[] = [];
     for (const candidate of players) {
       if (candidate.position !== outgoing.position || ownedSet.has(candidate.id)) continue;
+      if (nailedOnly !== undefined && (outlook?.hours[candidate.id] ?? 0) < nailedOnly) continue;
       const cost = round1(candidate.price - outgoing.price);
       if (cost > state.bank + MAX_STRETCH) continue;
       candidates.push({
