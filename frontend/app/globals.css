@@ -173,6 +173,33 @@
   }
 }
 
+/* Fingers need about 44px; a mouse does not, and desktop stays compact. Set
+   once here rather than on every control. Inside a table body it would double
+   the row height, so those controls keep the row as their target. */
+@layer base {
+  @media (pointer: coarse) {
+    button,
+    select,
+    summary,
+    input:not([type="checkbox"], [type="radio"]),
+    label:has(> input[type="checkbox"]) {
+      min-height: 2.75rem;
+    }
+    button {
+      min-width: 2.75rem;
+    }
+    summary {
+      align-content: center;
+    }
+    table button {
+      min-width: 0;
+    }
+    tbody button {
+      min-height: 0;
+    }
+  }
+}
+
 @layer components {
   /* Small-caps label. Used above every block instead of a heading, the way a
      newspaper standfirst sits above a story. */
@@ -345,9 +372,30 @@
     padding-bottom: 0.125rem;
     transition: border-color 0.12s, color 0.12s;
   }
+  /* On touch, grow the area around the link instead of the link itself, which
+     would drop its rule far below the words. */
+  @media (pointer: coarse) {
+    .link-rule {
+      position: relative;
+      min-height: 0;
+    }
+    .link-rule::after {
+      content: "";
+      position: absolute;
+      inset: -0.75rem 0;
+    }
+  }
   .link-rule:hover {
     color: var(--color-lime);
     border-color: var(--color-lime);
+  }
+}
+
+/* iOS zooms the page when a field with text under 16px is focused, and does not
+   zoom back out. Unlayered, so it wins over the text-sm on each field. */
+@media (pointer: coarse) {
+  :is(input, select).text-sm {
+    font-size: 1rem;
   }
 }
 

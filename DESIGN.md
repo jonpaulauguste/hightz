@@ -160,7 +160,7 @@ A restrained dark palette with a single light source. Chromatic colour is spent 
 
 ## Layout
 
-A left sidebar beside a scrolling content column. On desktop it is a 57px icon rail by default that opens to 15rem over the page on hover (after 120ms; it closes 220ms after the pointer leaves) and on keyboard focus, like the Claude app's. The page underneath never reflows, and no icon moves as it opens. The button at its top left pins it open; that choice is remembered per reader and applied before first paint. Below md the sidebar becomes a slide-in drawer under a 3.5rem sticky top bar. Page content opens with the standard header block, then the data.
+A left sidebar beside a scrolling content column. On desktop it is open (13rem) with its labels by default; under 1024px, or once the reader collapses it with the button at its top left, it is a 57px icon rail that opens over the page on hover and on keyboard focus, like the Claude app's. The page underneath never reflows, and no icon moves as it opens. The reader's choice is remembered and applied before first paint. Below md there is a 3.5rem sticky top bar with the wordmark and countdown, and a 4rem bar fixed to the bottom with Home, My team, Scout, Planner and Menu; Menu slides the full list in from the right. Page content opens with the standard header block, then the data.
 
 Wide tables and the fixture ticker scroll inside their own container with a frozen first column. The page itself never scrolls sideways. Scrollbars are styled and visible, so more to the right is obvious.
 
@@ -196,6 +196,9 @@ Components are plain and typographic.
 
 ### Navigation
 - 17px line icons at 1.75 stroke beside medium-weight labels; every row is the same height whether the label shows or not. Items are Dim and lift to Chalk on a Raised Ink fill on hover. The active item is Lime on Raised Ink and carries `aria-current="page"`. Groups are headed by kickers (kept invisible in the rail so rows do not shift). In the rail, labels stay available to screen readers.
+
+### Touch targets
+- On a touch screen every control is at least 44px tall, set once in `globals.css` under `pointer: coarse`; with a mouse they stay compact. Underlined links grow an invisible area instead, and controls inside a table body are exempt so rows stay dense. Fields use 16px text on touch, or iOS zooms the page.
 
 ### Page header and note
 - Kicker, display headline, Dim standfirst. The caveat note sits under it with a 2px lime left rule, a bold Chalk lead-in, and Dim body text.
