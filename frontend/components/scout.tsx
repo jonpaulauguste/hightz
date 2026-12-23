@@ -31,7 +31,13 @@ const REASON_TONE: Record<Reason["kind"], string> = {
 
 export function ScoutBoard({ scout }: { scout: Scout }) {
   const [position, setPosition] = useState<Position | "ALL">("ALL");
-  const [maxPrice, setMaxPrice] = useState(15.5);
+  // The slider's top is the dearest player, rounded up to a step: a fixed top
+  // silently drops anyone whose price rises past it.
+  const topPrice = useMemo(
+    () => Math.ceil(Math.max(4, ...scout.players.map((pick) => pick.price)) * 2) / 2,
+    [scout.players],
+  );
+  const [maxPrice, setMaxPrice] = useState(topPrice);
 
   const pool = useMemo(
     () =>
@@ -75,7 +81,7 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
           <input
             type="range"
             min={4}
-            max={15.5}
+            max={topPrice}
             step={0.5}
             value={maxPrice}
             onChange={(e) => setMaxPrice(Number(e.target.value))}

@@ -132,9 +132,9 @@ export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; 
   return (
     <section>
       <div className="rule flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
           <span className="kicker">Type</span>
-          <div className="flex">
+          <div className="flex max-w-full overflow-x-auto">
             {KINDS.map((k) => (
               <button
                 key={k}
