@@ -13,13 +13,15 @@
  * a gap. The pages that use them still prerender statically; only these leaves
  * hydrate, and they carry almost no JavaScript.
  *
- * URL patterns verified against the live CDN on 2026-08-18:
+ * URL patterns verified against the live CDN on 2026-12-23:
  *   badges  /premierleague/badges/{70,100}/t{team.code}.png (100 checked 2026-09-24)
- *   photos  /premierleague/photos/players/110x140/p{player.code}.png
+ *   photos  /premierleague25/photos/players/110x140/{player.code}.png
+ *           (no "p" prefix; the older /premierleague/ path lacks newer signings
+ *           and shows some players in a former club's kit)
  * Note both key off `code`, not `id`. Using `id` returns 403.
  */
 
-const CDN = "https://resources.premierleague.com/premierleague";
+const CDN = "https://resources.premierleague.com";
 
 export function Badge({
   teamCode,
@@ -40,7 +42,7 @@ export function Badge({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       // 70px covers every small badge on a 2x screen; bigger ones take 100px.
-      src={`${CDN}/badges/${size > 35 ? 100 : 70}/t${teamCode}.png`}
+      src={`${CDN}/premierleague/badges/${size > 35 ? 100 : 70}/t${teamCode}.png`}
       alt=""
       aria-hidden
       width={size}
@@ -87,7 +89,7 @@ export function PlayerPhoto({
       {playerCode ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={`${CDN}/photos/players/110x140/p${playerCode}.png`}
+          src={`${CDN}/premierleague25/photos/players/110x140/${playerCode}.png`}
           alt=""
           aria-hidden
           loading="lazy"

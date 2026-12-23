@@ -18,6 +18,7 @@ import logging
 import numpy as np
 import pandas as pd
 
+from src.ingestion.database import STILL_TO_PICK
 from src.models.minutes import FULL_MINUTES
 from src.models.scout import POSITIONS, SHRINK_PERSONAL, SHRINK_POSITIONAL, shrink
 
@@ -441,11 +442,11 @@ def blend_strength(
 def upcoming_fixtures(conn: object, horizon: int) -> pd.DataFrame:
     """The next `horizon` gameweeks of fixtures, one row per team per match.
 
-    Takes every gameweek from the earliest unfinished fixture onwards, so a
-    gameweek that is halfway through still appears — a manager planning
-    transfers cares about the matches that have not been played yet.
+    Starts at the next deadline (see STILL_TO_PICK). A gameweek under way is
+    skipped even though some of it is unplayed: its teams are locked, and FPL
+    can leave its matches unfinished for a day or two after the last whistle.
     """
-    fixtures = _load_fixtures(conn, "f.finished = 0")
+    fixtures = _load_fixtures(conn, f"f.finished = 0 AND {STILL_TO_PICK.format(event='f.event')}")
 
     if fixtures.empty:
         return _team_fixtures(fixtures)
