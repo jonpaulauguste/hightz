@@ -36,6 +36,7 @@ from src.features.build import (
     feature_columns,
     load_gameweeks,
 )
+from src.features.minutes_context import add_context_features, upcoming_context
 from src.ingestion.database import STILL_TO_PICK
 from src.models.minutes import (
     CLASS_NAMES,
@@ -56,13 +57,23 @@ MIN_ARCHIVE_ROWS = 50_000
 _FIXTURE_COLUMNS = ("team_h_difficulty", "team_a_difficulty", "fixture_id", "team_h", "team_a")
 
 
-def next_rows(played: pd.DataFrame, next_fixture: pd.DataFrame) -> pd.DataFrame:
+def _features(frame: pd.DataFrame) -> pd.DataFrame:
+    """Every feature the model trains on, for this season's table."""
+    frame = add_fixture_features(add_availability_features(add_lagged_features(frame)))
+    return add_context_features(frame)
+
+
+def next_rows(
+    played: pd.DataFrame, next_fixture: pd.DataFrame, prices: pd.Series | None = None
+) -> pd.DataFrame:
     """One outcome-free row per player, after his last match, with features computed.
 
     Args:
         played: load_gameweeks() for this season.
-        next_fixture: `team_id`, `is_home`, `opponent_difficulty` for each
-            club's next match.
+        next_fixture: `team_id`, `is_home`, `opponent_difficulty`,
+            `opponent` and `kickoff_time` for each club's next match.
+        prices: Current price in £m by player id. This season's table holds
+            none, so the row being predicted takes today's.
 
     Returns:
         One row per player who has played this season, carrying the model's
@@ -75,14 +86,19 @@ def next_rows(played: pd.DataFrame, next_fixture: pd.DataFrame) -> pd.DataFrame:
     future["_next"] = True
 
     frame = pd.concat([played.assign(_next=False), future], ignore_index=True)
-    frame = add_lagged_features(frame)
-    frame = add_availability_features(frame)
-    frame = add_fixture_features(frame)
+    frame = _features(frame)
 
     rows = frame[frame["_next"]].drop(columns=["_next"]).copy()
     fixture = next_fixture.drop_duplicates("team_id").set_index("team_id")
     rows["is_home"] = rows["team_id"].map(fixture["is_home"]).astype(float)
     rows["opponent_difficulty"] = rows["team_id"].map(fixture["opponent_difficulty"]).astype(float)
+
+    if {"opponent", "kickoff_time"} <= set(next_fixture.columns):
+        context = upcoming_context(played, next_fixture.drop_duplicates("team_id"))
+        for column in context.columns:
+            rows[column] = rows["team_id"].map(context[column]).astype(float)
+    if prices is not None:
+        rows["price"] = rows["player_id"].map(prices).astype(float)
     return rows
 
 
@@ -94,7 +110,7 @@ def training_table(conn: sqlite3.Connection) -> pd.DataFrame:
 
     current = load_gameweeks(conn)
     if not current.empty:
-        current = add_fixture_features(add_availability_features(add_lagged_features(current)))
+        current = _features(current)
         current = current[current["games_played"] > 0]
         # Career features are within a season in the archive (player ids are
         # season-scoped there); this season's are already, so they line up.
@@ -103,24 +119,33 @@ def training_table(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def next_fixtures(conn: sqlite3.Connection) -> pd.DataFrame:
-    """Each club's first match after the next deadline: venue, and FPL's difficulty for it."""
+    """Each club's first match after the next deadline: venue, opponent, kick-off, difficulty."""
     fixtures = pd.read_sql(
         f"""
-        SELECT event, team_h, team_a, team_h_difficulty, team_a_difficulty
+        SELECT event, kickoff_time, team_h, team_a, team_h_difficulty, team_a_difficulty
         FROM fixtures WHERE finished = 0 AND event IS NOT NULL
           AND {STILL_TO_PICK.format(event="event")}
         ORDER BY event, kickoff_time
         """,
         conn,
     )
+    keep = ["event", "team_id", "is_home", "opponent_difficulty", "opponent", "kickoff_time"]
     home = fixtures.rename(
-        columns={"team_h": "team_id", "team_h_difficulty": "opponent_difficulty"}
+        columns={
+            "team_h": "team_id",
+            "team_a": "opponent",
+            "team_h_difficulty": "opponent_difficulty",
+        }
     )
-    home = home.assign(is_home=1)[["event", "team_id", "is_home", "opponent_difficulty"]]
+    home = home.assign(is_home=1)[keep]
     away = fixtures.rename(
-        columns={"team_a": "team_id", "team_a_difficulty": "opponent_difficulty"}
+        columns={
+            "team_a": "team_id",
+            "team_h": "opponent",
+            "team_a_difficulty": "opponent_difficulty",
+        }
     )
-    away = away.assign(is_home=0)[["event", "team_id", "is_home", "opponent_difficulty"]]
+    away = away.assign(is_home=0)[keep]
     both = pd.concat([home, away]).sort_values("event", kind="stable")
     return both.drop_duplicates("team_id")
 
@@ -146,7 +171,8 @@ def predict_next(conn: sqlite3.Connection) -> pd.DataFrame:
 
     features = feature_columns(train)
     model = MinutesModel(features).fit(train[train[TARGET].notna()])
-    rows = next_rows(played, next_fixtures(conn))
+    prices = pd.read_sql("SELECT id, now_cost FROM players", conn).set_index("id")["now_cost"] / 10
+    rows = next_rows(played, next_fixtures(conn), prices)
     proba = model.predict_proba(rows)
     logger.info("minutes model: trained on %d rows, predicted %d players", len(train), len(rows))
 
@@ -182,7 +208,7 @@ def season_check(conn: sqlite3.Connection, bins: int = 5) -> dict | None:
     current = load_gameweeks(conn)
     if current.empty:
         return None
-    current = add_fixture_features(add_availability_features(add_lagged_features(current)))
+    current = _features(current)
     current = current[(current["games_played"] > 0) & current[TARGET].notna()]
     if current.empty:
         return None
