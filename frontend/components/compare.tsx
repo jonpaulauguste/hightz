@@ -129,7 +129,7 @@ export function Compare({ players: packed }: { players: Packed<Player> }) {
                     <span className="block font-display font-semibold text-sm tracking-tight truncate">
                       {player.web_name}
                     </span>
-                    <span className="flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
+                    <span className="flex items-center gap-1.5 font-mono text-2xs text-faint">
                       <Badge teamCode={player.team_code} team={player.team} size={11} />
                       {player.team} · £{player.price.toFixed(1)}
                     </span>

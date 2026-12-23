@@ -181,13 +181,13 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
               <g key={t}>
                 <text
                   x={toX(xv)} y={PAD.top + plotH + 16} textAnchor="middle"
-                  className="font-mono" fontSize={9} fill="var(--color-faint)"
+                  className="font-mono" fontSize={11} fill="var(--color-faint)"
                 >
                   {xMetric.format(xv)}
                 </text>
                 <text
                   x={PAD.left - 8} y={toY(yv)} textAnchor="end" dominantBaseline="middle"
-                  className="font-mono" fontSize={9} fill="var(--color-faint)"
+                  className="font-mono" fontSize={11} fill="var(--color-faint)"
                 >
                   {yMetric.format(yv)}
                 </text>
@@ -197,14 +197,14 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
 
           <text
             x={PAD.left + plotW / 2} y={HEIGHT - 8} textAnchor="middle"
-            className="font-mono" fontSize={10} fill="var(--color-dim)"
+            className="font-mono" fontSize={12} fill="var(--color-dim)"
           >
             {xMetric.label.toUpperCase()}
           </text>
           <text
             x={14} y={PAD.top + plotH / 2} textAnchor="middle"
             transform={`rotate(-90 14 ${PAD.top + plotH / 2})`}
-            className="font-mono" fontSize={10} fill="var(--color-dim)"
+            className="font-mono" fontSize={12} fill="var(--color-dim)"
           >
             {yMetric.label.toUpperCase()}
           </text>
@@ -243,10 +243,12 @@ export function Scatter({ players: packed }: { players: Packed<Player> }) {
             .map(({ player, x, y }) => (
               <text
                 key={player.id}
-                x={toX(x) + 8}
+                // Near the right edge the name goes on the dot's left, or it is cut off.
+                x={toX(x) + (toX(x) > WIDTH * 0.85 ? -8 : 8)}
+                textAnchor={toX(x) > WIDTH * 0.85 ? "end" : "start"}
                 y={toY(y) - 6}
                 className="font-display"
-                fontSize={10}
+                fontSize={12}
                 fontWeight={600}
                 fill="var(--color-chalk)"
               >

@@ -123,7 +123,7 @@ function FixturePicker({ fixtures, active }: { fixtures: Fixture[]; active: numb
               <Badge teamCode={f.away.code} team={f.away.team} size={14} />
             </span>
             {f.kickoff && (
-              <span className="mt-0.5 block font-mono text-[0.625rem] text-faint">
+              <span className="mt-0.5 block font-mono text-2xs text-faint">
                 {shortDate(f.kickoff)} · {time(f.kickoff)}
               </span>
             )}
@@ -234,7 +234,7 @@ function Odds({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[0.625rem] text-faint">{label}</dt>
+      <dt className="text-2xs text-faint">{label}</dt>
       <dd className="mt-0.5 text-sm text-chalk">{value}</dd>
     </div>
   );
@@ -255,8 +255,8 @@ function Picks({ side }: { side: LineupSide }) {
             <PlayerLink id={pick.id} className="flex-1 truncate">
               {pick.name}
             </PlayerLink>
-            <span className="font-mono text-[0.625rem] text-faint">{pick.position}</span>
-            <span className="w-10 text-right font-mono font-bold tabular-nums text-lime">{pick.xp.toFixed(1)}</span>
+            <span className="font-mono text-2xs text-faint">{pick.position}</span>
+            <span className="w-10 text-right font-mono font-bold tabular-nums">{pick.xp.toFixed(1)}</span>
           </li>
         ))}
       </ul>
@@ -286,7 +286,7 @@ function News({ side }: { side: LineupSide }) {
               {change.in && (
                 <>
                   <span className="text-faint"> → </span>
-                  <span className="text-lime">In:</span>{" "}
+                  <span className="text-rise">In:</span>{" "}
                   <PlayerLink id={change.in.id} className="font-semibold">
                     {change.in.name}
                   </PlayerLink>
@@ -296,13 +296,13 @@ function News({ side }: { side: LineupSide }) {
             </li>
           ))}
           {side.risks.length > 0 && (
-            <li className="font-mono text-[0.6875rem] text-dim">
+            <li className="font-mono text-2xs text-dim">
               <span className="text-caution">Rotation risk:</span>{" "}
               {side.risks.map((p) => `${p.name} ${pct(p.p)}`).join(", ")}
             </li>
           )}
           {side.pushing.length > 0 && (
-            <li className="font-mono text-[0.6875rem] text-dim">
+            <li className="font-mono text-2xs text-dim">
               Could start: {side.pushing.map((p) => `${p.name} ${pct(p.p)}`).join(", ")}
             </li>
           )}

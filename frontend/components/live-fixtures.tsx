@@ -112,13 +112,13 @@ export function LiveFixtures({
             →
           </button>
           {offset !== 0 && (
-            <button type="button" onClick={() => setOffset(0)} className="ml-1 font-mono text-[0.625rem] text-faint hover:text-chalk">
+            <button type="button" onClick={() => setOffset(0)} className="ml-1 font-mono text-2xs text-faint hover:text-chalk">
               Back to now
             </button>
           )}
         </div>
         {inPlay && (
-          <span className="flex items-center gap-1.5 font-mono text-[0.625rem] text-lime">
+          <span className="flex items-center gap-1.5 font-mono text-2xs text-lime">
             <span className="h-1.5 w-1.5 bg-lime animate-pulse" aria-hidden />
             Live
           </span>

@@ -193,13 +193,13 @@ export function PlayerPanel(props: PanelProps) {
           </div>
 
           <div className="grid grid-cols-[1fr_3rem_3rem_3.25rem] sm:grid-cols-[1fr_3rem_3rem_3.25rem_6.5rem] gap-x-2 border-b border-line px-4 py-2">
-            <span className="kicker !text-[0.5625rem]">Player</span>
-            <span className="kicker !text-[0.5625rem] text-right">xP</span>
-            <span className="kicker !text-[0.5625rem] text-right" title="Expected points from this gameweek to the end of the plan">
+            <span className="kicker">Player</span>
+            <span className="kicker text-right">xP</span>
+            <span className="kicker text-right" title="Expected points from this gameweek to the end of the plan">
               xP+
             </span>
-            <span className="kicker !text-[0.5625rem] text-right">£</span>
-            <span className="kicker !text-[0.5625rem] hidden sm:block text-center">Next 3</span>
+            <span className="kicker text-right">£</span>
+            <span className="kicker hidden sm:block text-center">Next 3</span>
           </div>
 
           <ul className="max-h-[70vh] overflow-y-auto">
@@ -230,14 +230,14 @@ export function PlayerPanel(props: PanelProps) {
                             />
                           )}
                         </span>
-                        <span className="flex items-center gap-1 font-mono text-[0.5625rem] text-faint">
+                        <span className="flex items-center gap-1 font-mono text-2xs text-faint">
                           <Badge teamCode={player.team_code} team={player.team} size={10} />
                           {player.team} · {player.position} · {player.selected_by_percent.toFixed(1)}%
                         </span>
-                        {reason && <span className="block truncate font-mono text-[0.5625rem] text-flare">{reason}</span>}
+                        {reason && <span className="block truncate font-mono text-2xs text-flare">{reason}</span>}
                       </span>
                     </span>
-                    <span className="text-right font-mono text-sm font-bold tabular-nums text-lime">
+                    <span className="text-right font-mono text-sm font-bold tabular-nums">
                       {(player.proj?.[props.index] ?? 0).toFixed(1)}
                     </span>
                     <span className="text-right font-mono text-xs tabular-nums text-dim">{xp5.toFixed(1)}</span>
@@ -248,7 +248,7 @@ export function PlayerPanel(props: PanelProps) {
                         if (cells === undefined) return <span key={offset} className="flex-1" />;
                         if (cells.length === 0) {
                           return (
-                            <span key={offset} className="flex-1 bg-ink py-0.5 text-center font-mono text-[0.5rem] text-faint">
+                            <span key={offset} className="flex-1 bg-ink py-0.5 text-center font-mono text-2xs text-faint">
                               —
                             </span>
                           );
@@ -258,7 +258,7 @@ export function PlayerPanel(props: PanelProps) {
                             {cells.map((cell) => (
                               <span
                                 key={`${cell.opponent}-${cell.isHome}`}
-                                className={`border-b-2 bg-ink py-0.5 text-center font-mono text-[0.5rem] text-dim ${DIFFICULTY_LINE[Math.round(cell.difficulty)] ?? DIFFICULTY_LINE[3]}`}
+                                className={`border-b-2 bg-ink py-0.5 text-center font-mono text-2xs text-dim ${DIFFICULTY_LINE[Math.round(cell.difficulty)] ?? DIFFICULTY_LINE[3]}`}
                                 title={`Difficulty ${cell.difficulty} of 5`}
                               >
                                 {cell.isHome ? cell.opponent.toUpperCase() : cell.opponent.toLowerCase()}
@@ -345,7 +345,7 @@ function Suggestions({ suggestions, byId, onApply, differential, onDifferential,
                   →
                 </span>
                 <span className="font-semibold text-chalk">{incoming.web_name}</span>
-                <div className="mt-0.5 font-mono text-[0.625rem] text-faint">
+                <div className="mt-0.5 font-mono text-2xs text-faint">
                   £{out.price.toFixed(1)}m → £{incoming.price.toFixed(1)}m · {incoming.team}
                 </div>
               </div>
@@ -356,15 +356,15 @@ function Suggestions({ suggestions, byId, onApply, differential, onDifferential,
                       {s.rankGain > 0 ? "+" : ""}
                       {s.rankGain.toFixed(1)}
                     </div>
-                    <div className="text-[0.625rem] text-faint">
+                    <div className="text-2xs text-faint">
                       {s.gain >= 0 ? "+" : ""}
                       {s.gain.toFixed(1)} xP{hit ? " · −4" : ""}
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="text-sm font-bold text-lime">+{s.gain.toFixed(1)}</div>
-                    {hit && <div className="text-[0.625rem] text-flare">{s.net.toFixed(1)} after −4</div>}
+                    <div className="text-sm font-bold text-rise">+{s.gain.toFixed(1)}</div>
+                    {hit && <div className="text-2xs text-flare">{s.net.toFixed(1)} after −4</div>}
                   </>
                 )}
               </div>

@@ -13,8 +13,8 @@
    2. Structure comes from hairlines and alignment. Corners are softened —
       6px on controls, 8px on cards — but nothing floats: the one shadow is
       the sidebar's, while it opens over the page.
-   3. Colour encodes meaning or it does not appear. Lime is interactive,
-      the difficulty ramp is data. Nothing is coloured for decoration.
+   3. Colour encodes meaning or it does not appear. Lime is what you can act
+      on, what you picked and what is live; the difficulty ramp is data. Nothing is coloured for decoration.
 
    No gradients anywhere. Every fill is flat.
    ========================================================================= */
@@ -89,6 +89,15 @@
      check (green and orange do not). */
   --color-xg-for: #6b8fd6;
   --color-xg-against: #e0603a;
+
+  /* One series on its own needs no hue, only to stand off its track. Lime is
+     for things you can act on, so plain figures are chalk and plain bars are
+     this. */
+  --color-data: #c3c8cd;
+
+  /* The smallest text on the site: 11px. Tables on a phone tempt you lower;
+     drop a column or wrap a line instead. */
+  --text-2xs: 0.6875rem;
 
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;

@@ -23,7 +23,7 @@ export function FixtureStrip({
   compact?: boolean;
 }) {
   const height = compact ? "h-3.5" : "h-4";
-  const text = compact ? "text-[0.5rem]" : "text-[0.5625rem]";
+  const text = compact ? "text-2xs" : "text-2xs";
 
   return (
     <div className="flex gap-px w-full">
