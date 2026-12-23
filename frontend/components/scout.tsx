@@ -171,7 +171,7 @@ function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
         <span className="w-4 shrink-0 font-mono text-xs tabular-nums text-faint">{rank}</span>
         <PlayerPhoto playerCode={pick.code} name={pick.name} size={36} />
 
-        <div className="min-w-0 flex-1 xl:grid xl:grid-cols-2 xl:items-center xl:gap-6">
+        <div className="min-w-0 flex-1 xl:grid xl:grid-cols-[12.5rem_minmax(0,1fr)] xl:items-center xl:gap-4">
           <div className="min-w-0">
             <h3 className="flex items-center gap-1.5 font-display font-semibold tracking-tight">
               <PlayerLink id={pick.id} className="truncate">

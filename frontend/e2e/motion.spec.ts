@@ -44,7 +44,7 @@ test("the first page load does not animate", async ({ page }) => {
 
 test("navigating fades the new page in once, with no view transition", async ({ page, isMobile }) => {
   await page.goto("/luck");
-  if (isMobile) await page.getByRole("button", { name: "Open navigation" }).click();
+  if (isMobile) await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.locator('#site-nav a[href="/fixtures"]').click();
   await expect(page).toHaveURL(/\/fixtures$/);
   await page.waitForTimeout(400);

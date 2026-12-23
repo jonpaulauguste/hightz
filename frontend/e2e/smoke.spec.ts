@@ -73,6 +73,45 @@ test("My team shows a saved team and its league", async ({ page }) => {
   await expect(page.getByRole("heading", { name: LEAGUE_NAME })).toBeVisible();
 });
 
+test.describe("phone bottom bar", () => {
+  test.skip(({ isMobile }) => !isMobile, "the bar only exists below md");
+
+  test("goes to a page, marks it, and never covers the end of the page", async ({ page }) => {
+    await page.goto("/fixtures");
+    const bar = page.getByRole("navigation", { name: "Quick links" });
+    await bar.getByRole("link", { name: "Scout" }).click();
+    await expect(page).toHaveURL(/\/scout$/);
+    await expect(bar.getByRole("link", { name: "Scout" })).toHaveAttribute("aria-current", "page");
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const footer = (await page.locator("footer").last().boundingBox())!;
+    expect(footer.y + footer.height).toBeLessThanOrEqual((await bar.boundingBox())!.y + 1);
+  });
+
+  test("closing the menu returns focus to its button", async ({ page }) => {
+    await page.goto("/fixtures");
+    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    await menu.click();
+    await page.getByRole("button", { name: "Close navigation" }).click();
+    await expect(menu).toBeFocused();
+  });
+
+  for (const route of ["/", "/scout", "/planner", "/players", "/luck", "/fixtures", "/news"]) {
+    test(`${route} has controls big enough for a finger`, async ({ page }) => {
+      await page.goto(route);
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("button, select, summary, input:not([type=checkbox])")]
+          // A table row is its own target; a .link-rule grows an invisible area.
+          .filter((el) => !el.closest("tbody") && !el.classList.contains("link-rule"))
+          .map((el) => ({ el, box: el.getBoundingClientRect() }))
+          .filter(({ box }) => box.width > 0 && box.height < 43.5)
+          .map(({ el, box }) => `${el.textContent?.trim().slice(0, 30)} ${box.height}px`),
+      );
+      expect(small).toEqual([]);
+    });
+  }
+});
+
 test.describe("phone drawer", () => {
   test.skip(({ isMobile }) => !isMobile, "the drawer only exists below md");
 
@@ -80,7 +119,7 @@ test.describe("phone drawer", () => {
     await page.goto("/fixtures");
     const drawer = page.locator("#site-nav");
     await expect(drawer).toHaveAttribute("inert", "");
-    await page.getByRole("button", { name: "Open navigation" }).click();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
     await expect(drawer).not.toHaveAttribute("inert");
     await drawer.getByRole("link", { name: "Luck" }).click();
     await expect(page).toHaveURL(/\/luck$/);
