@@ -40,6 +40,7 @@ from src.features.price_nights import nights, tonight
 from src.features.scout import load_current
 from src.features.team_form import match_rows, summarise
 from src.features.teams import match_totals
+from src.ingestion.database import STILL_TO_PICK
 from src.models.price import forecast
 
 logger = logging.getLogger(__name__)
@@ -136,10 +137,10 @@ def upcoming_gameweeks(conn: sqlite3.Connection, count: int) -> list[int]:
     falls back to whatever is unfinished.
     """
     rows = conn.execute(
-        """
+        f"""
         SELECT id FROM gameweeks
         WHERE finished = 0
-          AND id >= COALESCE((SELECT id FROM gameweeks WHERE is_next = 1), 0)
+          AND {STILL_TO_PICK.format(event="id")}
         ORDER BY id LIMIT ?
         """,
         (count,),
@@ -175,14 +176,7 @@ def add_projection(players: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataFr
         double gameweek summed, a blank gameweek zero.
     """
     upcoming = upcoming_gameweeks(conn, PROJECTION_GAMEWEEKS)
-
-    # The scout counts rounds from the earliest unplayed fixture, which during
-    # a live gameweek is that gameweek: ask for enough rounds to reach the last.
-    rounds = conn.execute(
-        "SELECT COUNT(DISTINCT event) FROM fixtures WHERE finished = 0 AND event <= ?",
-        (upcoming[-1] if upcoming else 0,),
-    ).fetchone()[0]
-    projection, _ = scout.project(conn, max(rounds, PROJECTION_GAMEWEEKS))
+    projection, _ = scout.project(conn, PROJECTION_GAMEWEEKS)
     per_round = (
         projection.groupby(["player_key", "round"])["xp"].sum()
         if not projection.empty
