@@ -488,8 +488,17 @@ export const DIFFERENTIALS = {
   gainOn: "on the {band}",
 };
 
-/** Best transfers on My team. */
+/** Best transfers on My team, and Suggestions in the planner. */
 export const TRANSFERS = {
+  rollTitle: "Roll it",
+  // {cost} {value} {deadlines}
+  roll: "Waiting a week costs {cost} points at most. The extra free transfer is worth about {value}, with {deadlines} deadlines in the next two weeks.",
+  moveTitle: "Worth making now",
+  move: "Waiting a week would cost up to {cost} points. An extra free transfer is worth about {value}, with {deadlines} deadlines in the next two weeks.",
+  moveFull: "You already have five free transfers, the most you can hold, so an unused one is lost.",
+  congested: "Only players with an hour in at least {nailed} of their last {recent} matches are suggested while games come this fast.",
+  // {name} {yellows}
+  booking: "{name} is on {yellows} yellows: one more is a ban",
   moves: "Moves",
   over: "Over",
   // {size} {span}

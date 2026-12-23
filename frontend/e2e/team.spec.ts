@@ -17,6 +17,8 @@ test("My team suggests transfers and adds one to the plan", async ({ page }) => 
   await expect(section).toBeVisible();
   await expect(section.getByRole("listitem")).toHaveCount(3);
 
+  await expect(section.getByRole("note")).toContainText(/Roll it|Worth making now/);
+
   const first = section.getByRole("listitem").first();
   const incoming = (await first.getByRole("link").first().textContent())!.trim();
   await first.getByRole("button", { name: "Add to plan" }).click();
