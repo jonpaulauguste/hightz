@@ -31,10 +31,11 @@ import { SIDEBAR_KEY } from "@/lib/sidebar-key";
 import { CountdownChip, type Deadline } from "./countdown";
 
 /**
- * The site's navigation: a sidebar on desktop, a drawer on a phone.
+ * The site's navigation: a sidebar on desktop; on a phone, a bar along the
+ * bottom with the pages used before a deadline, and a drawer with the rest.
  *
- * On a desktop it is an icon rail by default that opens over the page on
- * hover, like the Claude app's; the button at its top pins it open (and back).
+ * On a desktop it is open by default. The button at its top collapses it to an
+ * icon rail that opens over the page on hover, like the Claude app's.
  * The pinned/rail state lives on <html> as `data-sidebar`, set before first
  * paint by the script in app/layout.tsx and read by the `collapsed:` and
  * `railed:` variants in globals.css, so the rail never springs open and snaps
@@ -84,12 +85,18 @@ const GROUPS: Array<{ title?: string; items: NavItem[] }> = [
   },
 ];
 
+/** The phone's bottom bar: what a manager opens in the last hour, then Menu. */
+const TAB_HREFS = ["/", "/team", "/scout", "/planner"];
+const TABS = TAB_HREFS.map((href) => GROUPS.flatMap((g) => g.items).find((item) => item.href === href)!);
 
 /* Hover timing. Opening waits just long enough that a pointer sweeping
    across the rail on its way elsewhere doesn't flash it open; closing waits a
    little longer, so a wobble past the edge doesn't snap it shut. */
 const PEEK_OPEN_MS = 40;
 const PEEK_CLOSE_MS = 150;
+
+/** One cell of the phone's bottom bar. */
+const TAB = "flex flex-col items-center justify-center gap-1 text-2xs font-medium transition-colors";
 
 const moved = (event: React.PointerEvent) => event.movementX !== 0 || event.movementY !== 0;
 
@@ -135,6 +142,11 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   const [peek, setPeek] = useState(false);
   const peekTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hovering = useRef(false);
+  // `peek` is recorded whatever the sidebar's state, and only acted on when it
+  // is a rail. The handlers must not check that themselves: while the page
+  // loads, React replays an early hover or focus before `collapsed` has its
+  // real value, and a check there ignored the pointer until it left and came
+  // back.
   const canPeek = collapsed && !phone;
   const peeking = peek && canPeek;
   const schedulePeek = (next: boolean, delay: number) => {
@@ -143,7 +155,13 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   };
   useEffect(() => () => clearTimeout(peekTimer.current), []);
 
-  const openDrawer = () => setOpen(true);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  // Closing makes the drawer inert, which would drop keyboard focus on the
+  // floor; hand it back to the button that opened it.
+  const closeDrawer = () => {
+    setOpen(false);
+    menuButton.current?.focus();
+  };
   const followLink = (href: string) => (event: React.MouseEvent) => {
     setOpen(false);
     // A modified click opens a new tab; this page is not going anywhere.
@@ -154,7 +172,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
   // Escape closes the phone drawer, as any overlay should.
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && closeDrawer();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -181,20 +199,40 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
     <>
       <header className="md:hidden sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-line bg-ink px-4">
         <Wordmark onClick={() => setOpen(false)} />
-        <div className="flex items-center gap-2">
-          {gameweeks.length > 0 && <CountdownChip gameweeks={gameweeks} />}
-          <button
-            type="button"
-            onClick={openDrawer}
-            aria-label="Open navigation"
-            aria-expanded={open}
-            aria-controls="site-nav"
-            className="-mr-2 p-2 text-dim hover:text-chalk"
-          >
-            <Menu size={20} aria-hidden />
-          </button>
-        </div>
+        {gameweeks.length > 0 && <CountdownChip gameweeks={gameweeks} />}
       </header>
+
+      <nav
+        aria-label="Quick links"
+        className="md:hidden fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-5 border-t border-line bg-ink"
+      >
+        {TABS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={followLink(item.href)}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`${TAB} ${looksActive(item.href) ? "text-lime" : "text-dim"}`}
+            >
+              <Icon size={20} strokeWidth={1.75} aria-hidden />
+              {item.label}
+            </Link>
+          );
+        })}
+        <button
+          ref={menuButton}
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          className={`${TAB} ${TABS.some((item) => looksActive(item.href)) ? "text-dim" : "text-lime"}`}
+        >
+          <Menu size={20} strokeWidth={1.75} aria-hidden />
+          Menu
+        </button>
+      </nav>
 
       {open && (
         <div aria-hidden className="md:hidden fixed inset-0 z-40 bg-ink/70" onClick={() => setOpen(false)} />
@@ -211,14 +249,14 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
         onPointerEnter={(event) => {
           if (event.pointerType !== "mouse" || !moved(event)) return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, PEEK_OPEN_MS);
+          schedulePeek(true, PEEK_OPEN_MS);
         }}
         // A pointer already resting on the rail when the page loads never
         // "enters" it, so the first real movement inside counts as the entry.
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse" || hovering.current || !moved(event)) return;
           hovering.current = true;
-          if (canPeek) schedulePeek(true, PEEK_OPEN_MS);
+          schedulePeek(true, PEEK_OPEN_MS);
         }}
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;
@@ -226,7 +264,6 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
           schedulePeek(false, PEEK_CLOSE_MS);
         }}
         onFocus={() => {
-          if (!canPeek) return;
           clearTimeout(peekTimer.current);
           setPeek(true);
         }}
@@ -240,8 +277,8 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
             (document.activeElement as HTMLElement | null)?.blur();
           }
         }}
-        className={`fixed inset-y-0 left-0 z-50 flex w-52 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-ink transition-[translate,box-shadow] duration-100 ease-out md:h-dvh md:translate-x-0 md:transition-[width,box-shadow] md:duration-100 md:collapsed:w-[57px] md:data-[peek]:shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)] ${
-          open ? "translate-x-0 shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)]" : "-translate-x-full"
+        className={`fixed inset-y-0 right-0 z-50 flex w-64 shrink-0 flex-col overflow-hidden whitespace-nowrap border-l border-line bg-ink transition-[translate,box-shadow] duration-100 ease-out md:left-0 md:right-auto md:h-dvh md:w-52 md:border-l-0 md:border-r md:translate-x-0 md:transition-[width,box-shadow] md:duration-100 md:collapsed:w-[57px] md:data-[peek]:shadow-[12px_0_32px_-8px_rgb(0_0_0/0.7)] ${
+          open ? "translate-x-0 shadow-[-12px_0_32px_-8px_rgb(0_0_0/0.7)]" : "translate-x-full"
         }`}
       >
         {/* The pin button sits at the top left in every state, centred over
@@ -264,9 +301,9 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
           </span>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={closeDrawer}
             aria-label="Close navigation"
-            className="md:hidden ml-auto -mr-2 p-2 text-dim hover:text-chalk"
+            className="md:hidden ml-auto -mr-2 grid size-11 place-items-center text-dim hover:text-chalk"
           >
             <X size={20} aria-hidden />
           </button>
@@ -278,7 +315,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
             labels; no icon moves. */}
         <nav aria-label="Main" className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4">
           {GROUPS.map((group, index) => (
-            <div key={group.title ?? index} className={index > 0 ? "mt-6" : undefined}>
+            <div key={group.title ?? index} className={index > 0 ? "mt-4 md:mt-6" : undefined}>
               {group.title && (
                 <div className="kicker mb-2 px-2 md:collapsed:invisible">{group.title}</div>
               )}
@@ -294,7 +331,7 @@ export function Sidebar({ gameweeks }: { gameweeks: Deadline[] }) {
                         onClick={followLink(item.href)}
                         aria-current={active ? "page" : undefined}
                         title={item.label}
-                        className={`flex min-h-8 items-center gap-3 rounded-md px-2 py-1.5 text-sm font-medium tracking-tight transition-colors ${
+                        className={`flex min-h-8 items-center gap-3 pointer-coarse:min-h-11 rounded-md px-2 py-1.5 text-sm font-medium tracking-tight transition-colors ${
                           lit
                             ? "bg-ink-raised text-lime"
                             : "text-dim hover:bg-ink-raised hover:text-chalk"
