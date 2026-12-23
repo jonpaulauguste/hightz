@@ -96,5 +96,5 @@ jobs:
             echo "No data changes."
           else
             git commit -m "data: weekly history refresh $(date -u +'%Y-%m-%d')"
-            git push
+            bash scripts/push_data.sh
           fi
