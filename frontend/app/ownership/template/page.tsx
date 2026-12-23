@@ -57,7 +57,7 @@ export default function TemplatePage() {
             </div>
           </div>
           <div className="rounded-b-md border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
-            <div className="kicker mb-2 text-center !text-[0.5625rem]">Bench</div>
+            <div className="kicker mb-2 text-center">Bench</div>
             <div className="flex justify-center gap-1.5 sm:gap-3">
               {bench.map((id) => (
                 <Card key={id} player={players.get(id)!} stat={stats.get(id)} captain={false} />
@@ -98,9 +98,18 @@ function Card({ player, stat, captain }: { player: Player; stat: EoPlayer | unde
               <span className="text-ink/70">EO</span>
               <span className="text-[0.75rem] font-bold">{stat ? `${stat.eo.toFixed(0)}%` : "—"}</span>
             </span>
-            <span className="block truncate text-[0.5rem] text-ink/70">
-              {stat ? `${stat.owned.toFixed(0)}% own · ${stat.captain.toFixed(0)}% C` : ""}
-            </span>
+            {stat && (
+              <>
+                <span className="flex justify-between gap-1 text-ink/70">
+                  <span>Own</span>
+                  <span>{stat.owned.toFixed(0)}%</span>
+                </span>
+                <span className="flex justify-between gap-1 text-ink/70">
+                  <span>Cap</span>
+                  <span>{stat.captain.toFixed(0)}%</span>
+                </span>
+              </>
+            )}
           </>
         }
       />

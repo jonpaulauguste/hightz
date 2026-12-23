@@ -86,7 +86,7 @@ export function FixtureTicker({
               <span
                 key={d}
                 title={FDR_LABEL[d]}
-                className={`${FDR_STYLE[d]} font-mono text-[0.625rem] font-bold w-6 h-5 grid place-items-center`}
+                className={`${FDR_STYLE[d]} font-mono text-2xs font-bold w-6 h-5 grid place-items-center`}
               >
                 {d}
               </span>
@@ -132,7 +132,7 @@ export function FixtureTicker({
                       <span className="block font-display font-bold text-sm tracking-tight">
                         {row.short}
                       </span>
-                      <span className="hidden lg:block text-[0.6875rem] text-faint truncate max-w-[8rem]">
+                      <span className="hidden lg:block text-2xs text-faint truncate max-w-[8rem]">
                         {row.name}
                       </span>
                     </span>
@@ -144,7 +144,7 @@ export function FixtureTicker({
                     <div>
                       {cells.length === 0 ? (
                         <div className="h-9 grid place-items-center border border-dashed border-line-bright">
-                          <span className="font-mono text-[0.625rem] text-faint">BLANK</span>
+                          <span className="font-mono text-2xs text-faint">BLANK</span>
                         </div>
                       ) : (
                         <div className="flex flex-col gap-0.5">
@@ -159,7 +159,7 @@ export function FixtureTicker({
                               {/* No badge here on purpose: the fill already carries
                                   difficulty, and a crest on top of saturated colour
                                   fights it. Identity lives in the club column. */}
-                              <span className="font-mono text-[0.6875rem] font-bold leading-none tracking-tight">
+                              <span className="font-mono text-2xs font-bold leading-none tracking-tight">
                                 {cell.isHome
                                   ? cell.opponent.toUpperCase()
                                   : cell.opponent.toLowerCase()}

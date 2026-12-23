@@ -228,7 +228,7 @@ export function PlayerRadar({
                           <span className={leads ? "text-chalk font-bold" : "text-dim"}>
                             {metric?.format(value.raw) ?? value.raw.toFixed(1)}
                           </span>
-                          <span className="ml-2 text-[0.625rem] text-faint">
+                          <span className="ml-2 text-2xs text-faint">
                             {Math.round(value.fraction * 100)}
                             <span className="opacity-60">%</span>
                           </span>

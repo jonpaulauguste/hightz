@@ -112,7 +112,7 @@ function Tile({
     <div className="bg-ink p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="kicker">{title}</h2>
-        <Link href={href} className="font-mono text-[0.625rem] text-faint hover:text-lime transition-colors">
+        <Link href={href} className="font-mono text-2xs text-faint hover:text-lime transition-colors">
           {label} <span aria-hidden>→</span>
         </Link>
       </div>

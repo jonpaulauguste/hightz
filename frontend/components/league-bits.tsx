@@ -33,7 +33,7 @@ export function Movement({ places }: { places: number }) {
 
   return (
     <span
-      className={`ml-1.5 text-[0.625rem] ${places > 0 ? "text-rise" : "text-flare"}`}
+      className={`ml-1.5 text-2xs ${places > 0 ? "text-rise" : "text-flare"}`}
       title={places > 0 ? `Up ${places}` : `Down ${-places}`}
     >
       {places > 0 ? "▲" : "▼"}

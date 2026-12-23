@@ -65,12 +65,12 @@ export function Pitch(props: PitchProps) {
       </div>
 
       <div className="border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
-        <div className="kicker mb-2 text-center !text-[0.5625rem]">Bench</div>
+        <div className="kicker mb-2 text-center">Bench</div>
         <div className="flex justify-center gap-1.5 sm:gap-3">
           {bench.map((tile, at) => (
             <div key={`${tile.position}-${tile.index}`} className="flex flex-col items-center gap-1">
               {/* Keeper, then subs 1-3 in the order they come on. */}
-              <span className="font-mono text-[0.5625rem] text-faint">{at === 0 ? "GK" : at}</span>
+              <span className="font-mono text-2xs text-faint">{at === 0 ? "GK" : at}</span>
               <TileCard tile={tile} {...props} />
             </div>
           ))}
@@ -99,7 +99,7 @@ function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
         }`}
       >
         <span aria-hidden className="text-xl leading-none">+</span>
-        <span className="font-mono text-[0.5625rem]">{tile.position}</span>
+        <span className="font-mono text-2xs">{tile.position}</span>
       </button>
     );
   }
@@ -146,8 +146,8 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
               <span className="font-bold">{xp.toFixed(1)}</span>
             </span>
             {props.near && (
-              <span className="block truncate text-[0.5rem] text-ink/70">
-                {near === undefined ? "<1" : near.toFixed(0)}% near you
+              <span className="block truncate text-2xs text-ink/70">
+                {near === undefined ? "<1" : near.toFixed(0)}% near<span className="hidden sm:inline"> you</span>
               </span>
             )}
           </>
