@@ -122,7 +122,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             {player.web_name}
           </h1>
           {setPieceDuties.length > 0 && (
-            <p className="mt-2 font-mono text-xs text-lime">
+            <p className="mt-2 font-mono text-xs text-chalk">
               {fill(PLAYER.setPieces, { duties: describeDuties(setPieceDuties) })}
             </p>
           )}
@@ -162,17 +162,17 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                 const cells = ticker?.get(gw) ?? [];
                 return (
                   <div key={gw} className="rounded-md border border-line bg-ink-raised px-1.5 py-2 text-center">
-                    <div className="font-mono text-[0.5625rem] text-faint">GW{gw}</div>
-                    <div className="mt-1 truncate font-mono text-[0.6875rem] text-dim">
+                    <div className="font-mono text-2xs text-faint">GW{gw}</div>
+                    <div className="mt-1 truncate font-mono text-2xs text-dim">
                       {cells.length === 0
                         ? "—"
                         : cells.map((c) => (c.isHome ? c.opponent.toUpperCase() : c.opponent.toLowerCase())).join(" ")}
                     </div>
-                    <div className="mt-1 font-mono text-sm font-bold tabular-nums text-lime">
+                    <div className="mt-1 font-mono text-sm font-bold tabular-nums">
                       {(player.proj?.[i] ?? 0).toFixed(1)}
                     </div>
                     {defensive && (
-                      <div className="mt-0.5 font-mono text-[0.625rem] tabular-nums text-rise" title="Clean-sheet chance">
+                      <div className="mt-0.5 font-mono text-2xs tabular-nums text-rise" title="Clean-sheet chance">
                         {cleanSheets
                           .filter((f) => f.round === gw)
                           .map((f) => `${Math.round(f.p * 100)}%`)
@@ -216,7 +216,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                           <span className="flex items-center gap-2">
                             <span className="h-1.5 flex-1 bg-line">
                               <span
-                                className="block h-full rounded-r-sm bg-lime"
+                                className="block h-full rounded-r-sm bg-data"
                                 style={{ width: `${(Math.max(row.points, 0) / maxPoints) * 100}%` }}
                               />
                             </span>
@@ -261,7 +261,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                       values={series.price}
                       days={history.days}
                       kind="price"
-                      colour="var(--color-lime)"
+                      colour="var(--color-data)"
                       label="Price"
                     />
                   </div>
@@ -317,7 +317,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                 <Cell label="Chances were worth" value={luck.xPoints.toFixed(1)} />
               </dl>
               <p className="mt-3 text-sm text-dim">
-                <span className={`font-mono font-bold ${luck.gap > 0 ? "text-lime" : luck.gap < 0 ? "text-flare" : "text-chalk"}`}>
+                <span className={`font-mono font-bold ${luck.gap > 0 ? "text-rise" : luck.gap < 0 ? "text-flare" : "text-chalk"}`}>
                   {signed(luck.gap)} pts
                 </span>{" "}
                 {(() => {
@@ -341,11 +341,11 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                 <li key={row.key} className="grid grid-cols-[8rem_1fr_3.5rem] items-center gap-3" title={row.hint}>
                   <span className="truncate text-xs text-dim">{row.label}</span>
                   <span className="relative h-2.5 border border-line bg-ink">
-                    <span className="absolute inset-y-0 left-0 bg-lime/80" style={{ width: `${Math.max(row.pct * 100, 1.5)}%` }} />
+                    <span className="absolute inset-y-0 left-0 bg-data" style={{ width: `${Math.max(row.pct * 100, 1.5)}%` }} />
                   </span>
                   <span className="text-right font-mono text-xs tabular-nums">
                     {row.value}
-                    <span className="ml-1 text-[0.5625rem] text-faint">{Math.round(row.pct * 100)}</span>
+                    <span className="ml-1 text-2xs text-faint">{Math.round(row.pct * 100)}</span>
                   </span>
                 </li>
               ))}
@@ -401,7 +401,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 function Cell({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-line px-2.5 py-2">
-      <dt className="text-[0.5625rem] text-faint">{label}</dt>
+      <dt className="text-2xs text-faint">{label}</dt>
       <dd className="mt-0.5 text-sm text-chalk">{value}</dd>
     </div>
   );

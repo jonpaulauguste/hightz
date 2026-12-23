@@ -24,6 +24,7 @@ colors:
   luck-expected: "#6b8fd6"
   luck-next: "#7d9f1f"
   luck-next-line: "#c3c8cd"
+  data: "#c3c8cd"
   pitch: "#10391f"
 typography:
   display:
@@ -50,6 +51,8 @@ typography:
 rounded:
   none: "0px"
   sm: "2px"
+  md: "6px"
+  lg: "8px"
 spacing:
   sm: "8px"
   md: "16px"
@@ -58,21 +61,21 @@ components:
   button-primary:
     backgroundColor: "{colors.lime}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "10px 20px"
   button-primary-hover:
     backgroundColor: "{colors.lime-sunk}"
   chip-off:
     textColor: "{colors.dim}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
   chip-on:
     backgroundColor: "{colors.lime}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
   input:
     backgroundColor: "{colors.ink-raised}"
     textColor: "{colors.chalk}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: "10px 12px"
   nav-item:
     textColor: "{colors.dim}"
@@ -96,7 +99,7 @@ Structure comes from hairlines and alignment, never from rounded boxes with shad
 - Near-black surfaces, one interactive colour, flat fills only.
 - Hairline rules and alignment do the structural work.
 - Mono type for labels and figures, heavy grotesque for headlines.
-- Square corners throughout.
+- Lightly softened corners: 6px on controls, 8px on cards.
 - Figures never shift width: every number sits in a comparable column.
 
 ## Colors
@@ -104,7 +107,7 @@ Structure comes from hairlines and alignment, never from rounded boxes with shad
 A restrained dark palette with a single light source. Chromatic colour is spent on meaning: interaction, fixture difficulty, price movement, and chart series.
 
 ### Primary
-- **Floodlight Lime** (#c7f53f): the only interactive colour. Links on hover, active nav, selected chips, primary buttons, focus rings, text selection, the note rule. Pressed or hovered fills step to **Turf Lime** (#92b82a).
+- **Floodlight Lime** (#c7f53f): the only interactive colour. Links on hover, active nav, selected chips, primary buttons, focus rings, text selection, the note rule. It also marks what is yours or live: your row in a league, the captain's armband, a match being played. Pressed or hovered fills step to **Turf Lime** (#92b82a).
 
 ### Secondary
 - **Rise Green** (#2fd97a): price rises, returns, good news.
@@ -122,13 +125,14 @@ A restrained dark palette with a single light source. Chromatic colour is spent 
 - **Faint** (#777e85): kickers and tertiary labels. Lifted from #565d64 so small text passes WCAG AA: 4.85:1 on Ink, 4.63:1 on Raised Ink.
 
 ### Data palettes
+- **Data Grey:** #c3c8cd (`--color-data`), for a bar or line that is the only series on its chart.
 - **Fixture difficulty ramp:** #1ed760, #5d9e72, #3d4449, #d42218, #8e0b16 for 1 (easiest) to 5 (hardest). Green to grey to red to blood red, so hard reads as heavier, not just louder. Kept clear of pinks and of the brand lime. Text on a cell is Ink on the two greens and Chalk on the rest, all WCAG AA at the cells' small sizes; step 4 was darkened from #e8261c so Chalk passes on it (4.68:1).
 - **Luck series:** scored #e0603a, expected #6b8fd6, next #7d9f1f, next-six line #c3c8cd. Validated as a set; change one, recheck all.
 - **Expected goals:** for #6b8fd6, against #e0603a. Blue and orange survive every colour-blindness check; green and orange do not.
 - **Pitch:** #10391f, dark and desaturated so it sits inside the page without becoming the loudest thing on it.
 
 ### Named Rules
-**The One Light Rule.** Lime means "you can act on this". It never decorates, and it never encodes data.
+**The One Light Rule.** Lime means "you can act on this", "this is yours" or "this is live". It never decorates, and it never encodes data: expected points are Chalk, a gain is Rise Green, and a single-series bar is Data Grey.
 
 **The Meaning-Only Rule.** If a colour does not encode meaning, it does not appear.
 
@@ -145,7 +149,11 @@ A restrained dark palette with a single light source. Chromatic colour is spent 
 - **Label** (mono 500, 0.6875rem, 0.18em tracking, uppercase, Faint): the kicker above every block, used in place of a heading.
 - **Figure** (mono 700, -0.04em tracking, line height 0.85): the countdown and big stats. Tight and heavy.
 
+- **Small** (mono 400, 0.6875rem, `text-2xs`): club, position and price under a name, fixture chips, chart axes.
+
 ### Named Rules
+**The 11px Floor.** Nothing is set smaller than `text-2xs`. Where a phone has no room, drop a column or wrap a line instead.
+
 **The Tabular Rule.** Every table, input, select and figure uses tabular numerals. A number that changes width breaks a column comparison.
 
 **The Kicker Rule.** A mono, uppercase kicker sits above each block like a newspaper standfirst, instead of a second heading.
@@ -160,21 +168,21 @@ Spacing is a plain 4px-based scale, with generous top margins around headline bl
 
 ## Elevation & Depth
 
-Flat. There are no shadows and no gradients. Depth comes from three ink tones (sunk, base, raised) and bright hairlines. Tooltips and popovers are Ink with a Bright Hairline border, not a shadowed card. The only gradient-like constructs are the pitch markings and mown bands, and they are built from hard stops.
+Flat. There are no gradients, and the only shadow is the sidebar's while it is open over the page. Depth comes from three ink tones (sunk, base, raised) and bright hairlines. Tooltips and popovers are Ink with a Bright Hairline border, not a shadowed card. The only gradient-like constructs are the pitch markings and mown bands, and they are built from hard stops.
 
 ### Named Rules
 **The Nothing Floats Rule.** No drop shadows, no glass, no gradient fills. A thing is above another thing because it is on a lighter ink, or because it has a rule around it.
 
 ## Shapes
 
-Square. Controls, chips, inputs, tables and buttons have no radius. The small amount of rounding in the codebase is limited to avatars, status dots and a few small marks. Borders are 1px hairlines, with a 2px lime rule down the left of the page note as the one heavier stroke. Selection and focus use a 2px lime outline with a 2px offset.
+Lightly softened: 6px on controls and inputs, 8px on cards, square inner joins in a segmented group. Tables and data cells stay square. Borders are 1px hairlines, with a 2px lime rule down the left of the page note as the one heavier stroke. Selection and focus use a 2px lime outline with a 2px offset.
 
 ## Components
 
 Components are plain and typographic.
 
 ### Buttons
-- **Shape:** square, no radius.
+- **Shape:** 6px radius.
 - **Primary:** Floodlight Lime fill, Ink text, bold Archivo, 10px 20px padding.
 - **Hover:** fill steps to Turf Lime over a short colour transition.
 
@@ -194,6 +202,9 @@ Components are plain and typographic.
 
 ### Fixture ticker and difficulty cells
 - Team rows by gameweek columns, each cell filled with its difficulty colour. Blank and double gameweeks have explicit cell states.
+
+### Ranked shelf
+- The Scout's pattern for a ranked list: the top pick is a card with its full case made, and the rest are hairline rows with one reason each. A 44px chevron opens a row's full reasoning. Use it before reaching for a grid of equal cards.
 
 ### Text link
 - Editorial link with a 1px Bright Hairline underline that turns lime on hover.

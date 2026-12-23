@@ -71,7 +71,7 @@ export default function CaptainPage() {
                           <PlayerLink id={option.id} className="font-display font-semibold text-sm tracking-tight">
                             {option.name}
                           </PlayerLink>
-                          <span className="ml-2 font-mono text-[0.625rem] text-faint">
+                          <span className="ml-2 whitespace-nowrap font-mono text-2xs text-faint">
                             {option.team} · {option.position}
                           </span>
                         </th>
@@ -161,20 +161,20 @@ function OptionCard({ option, rank, haul }: { option: CaptainOption; rank: numbe
         </div>
       }
       xpExtra={
-        <div className="mt-1 font-mono text-[0.625rem] text-faint tabular-nums">
+        <div className="mt-1 font-mono text-2xs text-faint tabular-nums">
           {(option.xp * 2).toFixed(1)} as captain
         </div>
       }
     >
       <div className="px-5 pb-4">
         <OutcomeBar split={split} haul={haul} />
-        <div className="mt-1.5 flex justify-between font-mono text-[0.625rem] tabular-nums">
+        <div className="mt-1.5 flex justify-between font-mono text-2xs tabular-nums">
           <span className="text-dim">Blank {pct(split.blank)}</span>
           <span className="text-dim">Haul {pct(split.haul)}</span>
         </div>
       </div>
 
-      <dl className="mt-auto grid grid-cols-4 border-t border-line font-mono text-[0.625rem] tabular-nums">
+      <dl className="mt-auto grid grid-cols-4 border-t border-line font-mono text-2xs tabular-nums">
         <Stat label="Starts" value={pct(option.p60)} hint="Chance of playing 60 minutes or more" />
         <Stat label="xG/90" value={option.xg90.toFixed(2)} hint="Expected goals per 90, this season blended with last" />
         <Stat label="xA/90" value={option.xa90.toFixed(2)} hint="Expected assists per 90" />
@@ -240,7 +240,7 @@ function Fixtures({ option }: { option: CaptainOption }) {
       {option.fixtures.map((f) => (
         <span
           key={`${f.opponent}-${f.isHome}`}
-          className={`font-mono text-[0.625rem] px-1.5 py-0.5 ${fdrStyle(f.difficulty)}`}
+          className={`font-mono text-2xs px-1.5 py-0.5 ${fdrStyle(f.difficulty)}`}
           title={`${f.isHome ? "Home" : "Away"} to ${f.opponent} · clean-sheet chance ${pct(f.cleanSheet)}`}
         >
           {f.isHome ? f.opponent.toUpperCase() : f.opponent.toLowerCase()} ({f.isHome ? "H" : "A"})

@@ -132,7 +132,7 @@ function ForecastList({
                 <PlayerLink id={p.id} className="font-display font-semibold text-sm tracking-tight">
                   {p.web_name}
                 </PlayerLink>
-                <span className="ml-2 font-mono text-[0.625rem] text-faint">
+                <span className="ml-2 font-mono text-2xs text-faint">
                   {p.team} · {p.position} · £{p.price.toFixed(1)}
                 </span>
               </span>
@@ -223,7 +223,7 @@ function MoverTable({
                 <PlayerLink id={m.id} className="font-display font-semibold text-sm tracking-tight">
                   {m.web_name}
                 </PlayerLink>
-                <span className="ml-2 font-mono text-[0.625rem] text-faint">
+                <span className="ml-2 font-mono text-2xs text-faint">
                   {m.team} · {m.position} · £{m.price.toFixed(1)}
                 </span>
               </th>

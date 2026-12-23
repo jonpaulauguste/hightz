@@ -8,8 +8,8 @@ import { fdrStyle } from "@/lib/fdr";
 import type { SetPiece } from "@/lib/set-pieces";
 import type { TickerCell } from "@/lib/types";
 
-/** Card widths, shared with the empty slots that sit in the same rows. */
-export const CARD_SIZE = "w-[4.5rem] sm:w-[6.5rem]";
+/** Card widths, shrinking when five share a phone's row; shared with the empty slots that sit in the same rows. */
+export const CARD_SIZE = "w-[4.5rem] min-w-0 sm:w-[6.5rem]";
 
 /**
  * One player on a pitch: the planner's cards and a manager's points breakdown.
@@ -55,14 +55,14 @@ export function SquadCard({
     <div className="relative flex h-full flex-col overflow-hidden rounded-md text-left shadow-[0_1px_0_rgb(0_0_0/0.25)]">
       {marker && (
         <span role="img"
-          className="absolute left-1 top-1 z-10 flex size-5 items-center justify-center rounded-full bg-ink font-mono text-[0.625rem] font-bold text-lime"
+          className="absolute left-1 top-1 z-10 flex size-5 items-center justify-center rounded-full bg-ink font-mono text-2xs font-bold text-lime"
           aria-label={marker === "C" ? "Captain" : marker === "V" ? "Vice captain" : "Triple captain"}
         >
           {marker}
         </span>
       )}
       {corner && (
-        <span className="absolute right-1 top-1 z-10 rounded-sm bg-ink px-1 font-mono text-[0.5625rem] font-bold text-lime">
+        <span className="absolute right-1 top-1 z-10 rounded-sm bg-ink px-1 font-mono text-2xs font-bold text-lime">
           {corner}
         </span>
       )}
@@ -84,11 +84,11 @@ export function SquadCard({
         <PlayerPhoto playerCode={photoCode} name={name} size={52} className="!bg-transparent" />
         <SetPieceTags roles={setPieces} className="absolute bottom-0.5 left-1" />
       </div>
-      <div className="truncate bg-[#dfe3e7] px-1 py-1 text-center text-[0.6875rem] font-semibold text-ink">
+      <div className="truncate bg-[#dfe3e7] px-1 py-1 text-center text-2xs font-semibold text-ink">
         {playerId === undefined ? name : <PlayerLink id={playerId}>{name}</PlayerLink>}
       </div>
       {fixtures && <FixtureChips fixtures={fixtures} />}
-      <div className="flex-1 bg-[#c4cbd1] px-1.5 py-1 font-mono text-[0.5625rem] tabular-nums text-ink">{footer}</div>
+      <div className="flex-1 bg-[#c4cbd1] px-1.5 py-1 font-mono text-2xs tabular-nums text-ink">{footer}</div>
     </div>
   );
 }
@@ -103,13 +103,13 @@ function FixtureChips({ fixtures }: { fixtures: TickerCell[][] }) {
       {fixtures.map((gameweek, i) => (
         <div key={i} className="flex min-w-0 flex-1 gap-px">
           {gameweek.length === 0 ? (
-            <span className="flex-1 bg-fdr-3 py-0.5 text-center font-mono text-[0.5rem] text-chalk/60">—</span>
+            <span className="flex-1 bg-fdr-3 py-0.5 text-center font-mono text-2xs text-chalk/60">—</span>
           ) : (
             gameweek.map((f, j) => (
               <span
                 key={j}
                 title={`${f.opponent} (${f.isHome ? "home" : "away"}), difficulty ${f.difficulty}`}
-                className={`min-w-0 flex-1 overflow-hidden py-0.5 text-center font-mono text-[0.5rem] font-bold leading-tight ${fdrStyle(f.difficulty)}`}
+                className={`min-w-0 flex-1 overflow-hidden py-0.5 text-center font-mono text-2xs font-bold leading-tight ${fdrStyle(f.difficulty)}`}
               >
                 {label(f, gameweek.length > 1)}
               </span>

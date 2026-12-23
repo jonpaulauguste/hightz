@@ -18,7 +18,7 @@ export function SetPieceTags({ roles, className = "" }: { roles: readonly SetPie
           key={role}
           title={SET_PIECE_TAGS[role].label}
           aria-hidden
-          className="rounded-sm bg-ink px-1 font-mono text-[0.5rem] font-bold leading-[1.5] text-lime no-underline"
+          className="rounded-sm bg-ink px-1 font-mono text-2xs font-bold leading-[1.5] text-chalk no-underline"
         >
           {SET_PIECE_TAGS[role].tag}
         </abbr>

@@ -82,7 +82,7 @@ export function DayChart({
   return (
     <figure>
       <div className="grid grid-cols-[3.25rem_1fr_3.5rem] items-stretch gap-2">
-        <div className="flex flex-col justify-between py-0.5 text-right font-mono text-[0.625rem] tabular-nums text-faint">
+        <div className="flex flex-col justify-between py-0.5 text-right font-mono text-2xs tabular-nums text-faint">
           <span>{format(high)}</span>
           <span>{format(low)}</span>
         </div>
@@ -132,7 +132,7 @@ export function DayChart({
                 />
               )}
               <span
-                className={`pointer-events-none absolute -top-6 whitespace-nowrap rounded-sm border border-line bg-ink-raised px-1.5 py-0.5 font-mono text-[0.625rem] tabular-nums ${
+                className={`pointer-events-none absolute -top-6 whitespace-nowrap rounded-sm border border-line bg-ink-raised px-1.5 py-0.5 font-mono text-2xs tabular-nums ${
                   left < 15 ? "" : left > 85 ? "-translate-x-full" : "-translate-x-1/2"
                 }`}
                 style={{ left: `${left}%` }}
@@ -145,7 +145,7 @@ export function DayChart({
         </div>
         <div className="flex items-center font-mono text-xs font-bold tabular-nums text-chalk">{format(latest)}</div>
       </div>
-      <figcaption className="mt-1 ml-[3.75rem] mr-[4rem] flex justify-between font-mono text-[0.625rem] text-faint">
+      <figcaption className="mt-1 ml-[3.75rem] mr-[4rem] flex justify-between font-mono text-2xs text-faint">
         <span>{dayMonth(`${days[0]}T12:00:00Z`)}</span>
         <span>{dayMonth(`${days[last]}T12:00:00Z`)}</span>
       </figcaption>
