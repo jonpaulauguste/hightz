@@ -38,7 +38,10 @@ jobs:
         # is checked on every run rather than on a schedule nobody reads.
         run: |
           pip install pip-audit
-          pip-audit --requirement requirements.txt --strict
+          # CVE-2026-137940: a crash in Pillow's ImageMath, with no fixed release
+          # yet. Pillow is only here through matplotlib and nothing calls
+          # ImageMath. Remove this once Pillow ships a fix.
+          pip-audit --requirement requirements.txt --strict --ignore-vuln CVE-2026-137940
 
   frontend:
     runs-on: ubuntu-latest
