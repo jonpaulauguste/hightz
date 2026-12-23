@@ -173,7 +173,7 @@ export function Leaders({ players: packed }: { players: Packed<Player> }) {
                     <PlayerLink id={player.id} className="block font-display font-semibold text-sm tracking-tight truncate">
                       {player.web_name}
                     </PlayerLink>
-                    <span className="flex items-center gap-1 font-mono text-[0.625rem] text-faint">
+                    <span className="flex items-center gap-1 font-mono text-2xs text-faint">
                       <Badge teamCode={player.team_code} team={player.team} size={11} />
                       {player.team} · {player.position}
                     </span>
@@ -181,7 +181,7 @@ export function Leaders({ players: packed }: { players: Packed<Player> }) {
 
                   <span
                     className={`font-mono tabular-nums ${
-                      index === 0 ? "text-lime font-bold" : "text-chalk"
+                      index === 0 ? "font-bold text-chalk" : "text-dim"
                     }`}
                   >
                     {board.format(board.get(player))}

@@ -36,3 +36,25 @@ test("the News filters stay inside the screen", async ({ page }) => {
   expect(box!.x + box!.width).toBeLessThanOrEqual(width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
+
+test("a Scout row opens to show the full reasoning", async ({ page }) => {
+  await page.goto("/scout");
+  const why = page.getByRole("button", { name: /^Why / }).first();
+  await expect(why).toHaveAttribute("aria-expanded", "false");
+  const detail = page.locator(`#${await why.getAttribute("aria-controls")}`);
+  await expect(detail).toBeHidden();
+  await why.click();
+  await expect(why).toHaveAttribute("aria-expanded", "true");
+  await expect(detail).toBeVisible();
+});
+
+for (const route of ["/scout", "/captain", "/players", "/planner"]) {
+  test(`${route} never scrolls sideways`, async ({ page }) => {
+    await page.goto(route);
+    const [content, screen] = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.documentElement.clientWidth,
+    ]);
+    expect(content).toBeLessThanOrEqual(screen);
+  });
+}

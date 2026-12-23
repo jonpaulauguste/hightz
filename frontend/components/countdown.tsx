@@ -129,7 +129,7 @@ export function CountdownChip({ gameweeks }: { gameweeks: Deadline[] }) {
 
   return (
     <div className="flex items-baseline gap-2 rounded-md border border-line-bright px-2.5 py-1">
-      <span className="kicker hidden sm:inline !text-[0.625rem]">
+      <span className="kicker hidden sm:inline">
         {gameweek?.name.replace("Gameweek", "GW") ?? "Next"}
       </span>
       <span className="font-mono text-sm font-bold tabular-nums text-lime">

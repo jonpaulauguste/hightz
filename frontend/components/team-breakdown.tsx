@@ -142,7 +142,7 @@ export function TeamBreakdown({
           footer={
             <span className="flex items-center justify-between gap-1">
               <span className="text-ink/70">{stat.minutes}&apos;</span>
-              <span className="text-[0.6875rem] font-bold">
+              <span className="text-2xs font-bold">
                 {counted}
                 {stat.provisionalBonus > 0 && <span className="text-ink/50">*</span>}
               </span>
@@ -187,7 +187,7 @@ export function TeamBreakdown({
             </div>
           </div>
           <div className="rounded-b-md border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
-            <div className="kicker mb-2 text-center !text-[0.5625rem]">Bench</div>
+            <div className="kicker mb-2 text-center">Bench</div>
             <div className="flex justify-center gap-1.5 sm:gap-3">{bench.map(card)}</div>
           </div>
         </div>

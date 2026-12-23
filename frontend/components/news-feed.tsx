@@ -65,13 +65,13 @@ function NewsCard({ item }: { item: NewsItem }) {
               <PlayerLink id={player.id}>{player.web_name}</PlayerLink>
             </h3>
             <span
-              className={`shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.12em] ${newsTone(item.kind)}`}
+              className={`shrink-0 font-mono text-2xs uppercase tracking-[0.12em] ${newsTone(item.kind)}`}
             >
               {newsLabel(item.kind)}
             </span>
           </div>
 
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
+          <div className="mt-1 flex items-center gap-1.5 font-mono text-2xs text-faint">
             <Badge teamCode={player.team_code} team={player.team} size={12} />
             {player.team} · {player.position} · £{player.price.toFixed(1)}m
           </div>
@@ -80,7 +80,7 @@ function NewsCard({ item }: { item: NewsItem }) {
 
       <p className="px-5 pb-4 text-sm text-dim leading-snug">{item.text}</p>
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-2.5 font-mono text-[0.625rem] text-faint">
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-2.5 font-mono text-2xs text-faint">
         {item.addedAt && (
           <span className="tabular-nums">
             {time(item.addedAt)} {ukZoneLabel(item.addedAt)}
@@ -211,7 +211,7 @@ export function NewsFeed({ players: packed, teams }: { players: Packed<Player>; 
               <div className="kicker">
                 {day === "unknown" ? "Undated" : longDate(`${day}T12:00:00Z`)}
               </div>
-              <div className="font-mono text-[0.625rem] text-faint tabular-nums">
+              <div className="font-mono text-2xs text-faint tabular-nums">
                 {items.length}
               </div>
             </div>
