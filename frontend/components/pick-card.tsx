@@ -22,6 +22,7 @@ export function PickCard({
   ownership,
   xp,
   large = false,
+  hero = false,
   nameExtra,
   belowMeta,
   xpExtra,
@@ -41,6 +42,8 @@ export function PickCard({
   ownership: number;
   xp: number;
   large?: boolean;
+  /** The one pick a list leads with: photo, name and points at display size. */
+  hero?: boolean;
   nameExtra?: React.ReactNode;
   belowMeta?: React.ReactNode;
   xpExtra?: React.ReactNode;
@@ -55,28 +58,32 @@ export function PickCard({
       />
 
       <div className="flex items-start gap-3 p-4 pl-5">
-        <span className={`font-mono text-xs tabular-nums pt-1 w-4 ${leader ? "text-lime" : "text-faint"}`}>
+        <span className={`font-mono text-xs tabular-nums pt-1 w-4 ${leader ? "font-bold text-chalk" : "text-faint"}`}>
           {rank}
         </span>
-        <PlayerPhoto playerCode={code} name={name} size={large ? 44 : 40} />
+        <PlayerPhoto playerCode={code} name={name} size={hero ? 64 : large ? 44 : 40} />
 
         <div className="min-w-0 flex-1">
-          <h3 className={`font-display font-semibold tracking-tight truncate ${large ? "text-lg" : ""}`}>
+          <h3 className={`font-display tracking-tight truncate ${
+              hero ? "text-2xl font-black" : large ? "text-lg font-semibold" : "font-semibold"
+            }`}>
             <PlayerLink id={id}>{name}</PlayerLink>
             {nameExtra}
           </h3>
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
-            <Badge teamCode={teamCode} team={team} size={12} />
-            {team} · {position} · £{price.toFixed(1)}m · {ownership.toFixed(1)}%
+          <div className="mt-1 flex items-start gap-1.5 font-mono text-2xs text-dim">
+            <Badge teamCode={teamCode} team={team} size={12} className="mt-0.5" />
+            <span>
+              {team} · {position} · £{price.toFixed(1)}m · {ownership.toFixed(1)}%
+            </span>
           </div>
           {belowMeta}
         </div>
 
         <div className="text-right shrink-0">
-          <div className="font-mono text-2xl font-bold tabular-nums text-lime leading-none">
+          <div className={`font-mono font-bold tabular-nums leading-none ${hero ? "text-4xl tracking-tight" : "text-2xl"}`}>
             {xp.toFixed(1)}
           </div>
-          <div className="kicker mt-1 !text-[0.5625rem]">xPts</div>
+          <div className="kicker mt-1">xPts</div>
           {xpExtra}
         </div>
       </div>

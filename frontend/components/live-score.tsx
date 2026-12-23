@@ -195,10 +195,10 @@ function PickRow({ row, player }: { row: LivePlayerRow; player: LivePlayer | und
       <span className="min-w-0 flex-1">
         <span className="block font-display font-semibold text-sm tracking-tight truncate">
           {player?.web_name ?? `Player ${row.element}`}
-          {row.isCaptain && <span className="ml-1.5 font-mono text-[0.625rem] text-lime">C</span>}
-          {row.isViceCaptain && <span className="ml-1.5 font-mono text-[0.625rem] text-faint">V</span>}
+          {row.isCaptain && <span className="ml-1.5 font-mono text-2xs text-lime">C</span>}
+          {row.isViceCaptain && <span className="ml-1.5 font-mono text-2xs text-faint">V</span>}
         </span>
-        <span className="flex items-center gap-1 font-mono text-[0.625rem] text-faint">
+        <span className="flex items-center gap-1 font-mono text-2xs text-faint">
           {player && <Badge teamCode={player.team_code} team={player.team} size={11} />}
           {player?.team ?? "—"} · {row.minutes}&apos;
           <span className="sr-only">{STATE_LABEL[row.state]}</span>
@@ -209,7 +209,7 @@ function PickRow({ row, player }: { row: LivePlayerRow; player: LivePlayer | und
         {scored}
         {row.provisionalBonus > 0 && (
           <span
-            className="ml-1 text-[0.625rem] text-lime"
+            className="ml-1 text-2xs text-lime"
             title={`${row.provisionalBonus * row.multiplier} of these are provisional bonus`}
           >
             ~{row.provisionalBonus * row.multiplier}

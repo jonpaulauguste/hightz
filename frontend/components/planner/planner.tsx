@@ -348,7 +348,7 @@ export function Planner({ players: packed, ownership, eoBands, horizon, fixtures
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
           <Figure label="Bank" value={`£${state.bank.toFixed(1)}m`} tone={state.bank < 0 ? "bad" : undefined} />
           <div className="bg-ink px-3 py-2">
-            <div className="kicker !text-[0.5625rem]">Free transfers</div>
+            <div className="kicker">Free transfers</div>
             {active === 0 && !building ? (
               <select
                 aria-label="Free transfers this gameweek"
@@ -371,7 +371,7 @@ export function Planner({ players: packed, ownership, eoBands, horizon, fixtures
             value={state.hitPoints > 0 ? `−${state.hitPoints}` : "0"}
             tone={state.hitPoints > 0 ? "bad" : undefined}
           />
-          <Figure label={`GW${state.gameweek} xP`} value={state.xp.toFixed(1)} tone="good" />
+          <Figure label={`GW${state.gameweek} xP`} value={state.xp.toFixed(1)} />
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -540,11 +540,11 @@ export function Planner({ players: packed, ownership, eoBands, horizon, fixtures
   );
 }
 
-function Figure({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" }) {
-  const colour = tone === "good" ? "text-lime" : tone === "bad" ? "text-flare" : "text-chalk";
+function Figure({ label, value, tone }: { label: string; value: string; tone?: "bad" }) {
+  const colour = tone === "bad" ? "text-flare" : "text-chalk";
   return (
     <div className="bg-ink px-3 py-2">
-      <div className="kicker !text-[0.5625rem]">{label}</div>
+      <div className="kicker">{label}</div>
       <div className={`mt-0.5 font-mono text-lg font-bold tabular-nums ${colour}`}>{value}</div>
     </div>
   );

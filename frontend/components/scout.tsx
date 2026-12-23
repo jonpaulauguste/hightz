@@ -2,11 +2,15 @@
 
 import { useMemo, useState } from "react";
 
+import { ChevronDown } from "lucide-react";
+
+import { Badge, PlayerPhoto } from "@/components/crest";
 import { PickCard } from "@/components/pick-card";
+import { PlayerLink } from "@/components/player-link";
 import { SetPieceTags } from "@/components/set-piece-tags";
 import { SCOUT_BANDS } from "@/content/copy";
 import { fdrStyle } from "@/lib/fdr";
-import { type Reason, reasons } from "@/lib/scout-reasons";
+import { headlineReason, type Reason, reasons } from "@/lib/scout-reasons";
 import type { Position, Scout, ScoutPick } from "@/lib/types";
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
@@ -21,7 +25,7 @@ const BANDS = [
 ];
 
 const REASON_TONE: Record<Reason["kind"], string> = {
-  attack: "text-lime",
+  attack: "text-chalk",
   defence: "text-rise",
   minutes: "text-dim",
   fixtures: "text-fdr-2",
@@ -110,10 +114,15 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
                 Nothing in this band matches those filters.
               </p>
             ) : (
-              <div className="mt-5 grid gap-3 lg:grid-cols-2 xl:grid-cols-3">
-                {picks.map((pick, index) => (
-                  <ScoutCard key={pick.id} pick={pick} rank={index + 1} />
-                ))}
+              <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
+                <LeadPick pick={picks[0]} />
+                {picks.length > 1 && (
+                  <ol className="rule">
+                    {picks.slice(1).map((pick, index) => (
+                      <PickRow key={pick.id} pick={pick} rank={index + 2} />
+                    ))}
+                  </ol>
+                )}
               </div>
             )}
           </div>
@@ -123,12 +132,12 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
   );
 }
 
-function ScoutCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
-  const why = reasons(pick);
-
+/** Each shelf's best pick, with the whole case made in the open. */
+function LeadPick({ pick }: { pick: ScoutPick }) {
   return (
     <PickCard
-      rank={rank}
+      hero
+      rank={1}
       id={pick.id}
       name={pick.name}
       code={pick.code}
@@ -138,30 +147,106 @@ function ScoutCard({ pick, rank }: { pick: ScoutPick; rank: number }) {
       price={pick.price}
       ownership={pick.ownership}
       xp={pick.xp}
-      nameExtra={<SetPieceTags roles={pick.evidence.setPieces ?? []} className="ml-1.5 align-middle" />}
+      belowMeta={<SetPieceTags roles={pick.evidence.setPieces ?? []} className="mt-2" />}
     >
-      <ul className="px-5 pb-3 space-y-1">
-        {why.map((reason) => (
-          <li key={reason.text} className="flex gap-2 text-xs leading-snug">
-            <span className={`${REASON_TONE[reason.kind]} shrink-0`} aria-hidden>
-              —
-            </span>
-            <span className="text-dim">{reason.text}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-auto flex items-center gap-1 border-t border-line px-5 py-2.5">
-        {pick.fixtures.map((fixture) => (
-          <span
-            key={`${fixture.round}-${fixture.opponent}`}
-            className={`flex-1 text-center font-mono text-[0.625rem] py-1 ${fdrStyle(fixture.difficulty)}`}
-            title={`GW${fixture.round}: ${fixture.opponent} ${fixture.isHome ? "(H)" : "(A)"} — ${fixture.xp.toFixed(1)} xPts`}
-          >
-            {fixture.isHome ? fixture.opponent.toUpperCase() : fixture.opponent.toLowerCase()}
-          </span>
-        ))}
-      </div>
+      <Reasons pick={pick} className="px-5 pb-4 text-sm" />
+      <Fixtures pick={pick} className="mt-auto border-t border-line px-5 py-3" />
     </PickCard>
+  );
+}
+
+/**
+ * The rest of the shelf: a line each, so six picks compare at a glance.
+ *
+ * The line carries the one reason that says most; the button opens the rest.
+ */
+function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
+  const [open, setOpen] = useState(false);
+  const headline = headlineReason(reasons(pick));
+  const detail = `scout-${pick.id}`;
+
+  return (
+    <li className="border-b border-line">
+      <div className="flex items-center gap-3 py-2.5">
+        <span className="w-4 shrink-0 font-mono text-xs tabular-nums text-faint">{rank}</span>
+        <PlayerPhoto playerCode={pick.code} name={pick.name} size={36} />
+
+        <div className="min-w-0 flex-1 xl:grid xl:grid-cols-2 xl:items-center xl:gap-6">
+          <div className="min-w-0">
+            <h3 className="flex items-center gap-1.5 font-display font-semibold tracking-tight">
+              <PlayerLink id={pick.id} className="truncate">
+                {pick.name}
+              </PlayerLink>
+              <SetPieceTags roles={pick.evidence.setPieces ?? []} className="shrink-0" />
+            </h3>
+            <div className="mt-0.5 flex items-start gap-1.5 font-mono text-2xs text-dim">
+              <Badge teamCode={pick.teamCode} team={pick.team} size={12} className="mt-0.5" />
+              <span>
+                {pick.team} · {pick.position} · £{pick.price.toFixed(1)}m · {pick.ownership.toFixed(1)}%
+              </span>
+            </div>
+          </div>
+          <p
+            className={`mt-1 text-xs leading-snug xl:mt-0 ${
+              headline.kind === "warning" ? "text-flare" : "text-dim"
+            }`}
+          >
+            {headline.text}
+          </p>
+        </div>
+
+        <Fixtures pick={pick} className="hidden w-56 shrink-0 md:flex" />
+
+        <span className="w-12 shrink-0 text-right font-mono text-lg font-bold tabular-nums leading-none">
+          {pick.xp.toFixed(1)}
+        </span>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls={detail}
+          aria-label={`Why ${pick.name}`}
+          className="-my-1 -mr-2 grid size-11 shrink-0 place-items-center text-dim transition-colors hover:text-lime"
+        >
+          <ChevronDown size={18} aria-hidden className={open ? "rotate-180" : ""} />
+        </button>
+      </div>
+
+      <div id={detail} hidden={!open} className="hz-unfold pb-4 pl-7 pr-2 md:pl-[4.75rem]">
+        <Reasons pick={pick} className="text-sm" />
+        <Fixtures pick={pick} className="mt-3 md:hidden" />
+      </div>
+    </li>
+  );
+}
+
+function Reasons({ pick, className = "" }: { pick: ScoutPick; className?: string }) {
+  return (
+    <ul className={`space-y-1.5 ${className}`}>
+      {reasons(pick).map((reason) => (
+        <li key={reason.text} className="flex gap-2 leading-snug">
+          <span className={`${REASON_TONE[reason.kind]} shrink-0`} aria-hidden>
+            —
+          </span>
+          <span className="text-dim">{reason.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Fixtures({ pick, className = "" }: { pick: ScoutPick; className?: string }) {
+  return (
+    <div className={`flex items-center gap-1 ${className}`}>
+      {pick.fixtures.map((fixture) => (
+        <span
+          key={`${fixture.round}-${fixture.opponent}`}
+          className={`flex-1 py-1 text-center font-mono text-2xs ${fdrStyle(fixture.difficulty)}`}
+          title={`GW${fixture.round}: ${fixture.opponent} ${fixture.isHome ? "(H)" : "(A)"} — ${fixture.xp.toFixed(1)} xPts`}
+        >
+          {fixture.isHome ? fixture.opponent.toUpperCase() : fixture.opponent.toLowerCase()}
+        </span>
+      ))}
+    </div>
   );
 }

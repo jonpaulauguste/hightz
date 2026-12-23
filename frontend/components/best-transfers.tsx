@@ -288,7 +288,7 @@ export function BestTransfers({
                       </>
                     ) : (
                       <>
-                        <span className="font-mono text-lg font-bold tabular-nums text-lime">
+                        <span className="font-mono text-lg font-bold tabular-nums text-rise">
                           +{suggestion.gain.toFixed(1)}
                         </span>{" "}
                         <span className="text-xs text-faint">
@@ -431,7 +431,7 @@ function MoveSetCard({
               <PlayerLink id={incoming.id} className="font-semibold">
                 {incoming.web_name}
               </PlayerLink>
-              <span className="ml-2 font-mono text-[0.625rem] text-faint">
+              <span className="ml-2 font-mono text-2xs text-faint">
                 {incoming.team} · £{out.price.toFixed(1)}m → £
                 {incoming.price.toFixed(1)}m
               </span>
@@ -455,7 +455,7 @@ function MoveSetCard({
             </>
           ) : (
             <>
-              <span className="font-mono text-lg font-bold tabular-nums text-lime">
+              <span className="font-mono text-lg font-bold tabular-nums text-rise">
                 +{set.gain.toFixed(1)}
               </span>{" "}
               <span className="text-xs text-faint">xP over {span}</span>
@@ -467,7 +467,7 @@ function MoveSetCard({
               {set.net.toFixed(1)} after them
             </div>
           )}
-          <div className="font-mono text-[0.625rem] text-faint">
+          <div className="font-mono text-2xs text-faint">
             £{set.bank.toFixed(1)}m left in the bank
           </div>
         </div>

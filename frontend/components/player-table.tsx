@@ -305,7 +305,7 @@ export function PlayerTable({
                         {player.web_name}
                         {statusMark(player)}
                       </button>
-                      <div className="flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
+                      <div className="flex items-center gap-1.5 font-mono text-2xs text-faint">
                         <Badge teamCode={player.team_code} team={player.team} size={12} />
                         {player.team} · {player.position}
                       </div>

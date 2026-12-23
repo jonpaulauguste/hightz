@@ -230,11 +230,11 @@ function PlayerRow({
           </h3>
           <span className="font-mono text-lg font-bold tabular-nums text-chalk leading-none">
             {signed(player.gap)}
-            <span className="ml-1 text-[0.625rem] font-normal text-faint">pts</span>
+            <span className="ml-1 text-2xs font-normal text-faint">pts</span>
           </span>
         </div>
 
-        <div className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] text-faint">
+        <div className="mt-1 flex items-center gap-1.5 font-mono text-2xs text-faint">
           <Badge teamCode={player.teamCode} team={player.team} size={12} />
           {player.team} · {player.position} · £{player.price.toFixed(1)}m ·{" "}
           {player.ownership.toFixed(1)}% · {player.minutes} min
@@ -267,7 +267,7 @@ function PlayerRow({
 
         <Dumbbell scored={player.points} expected={player.xPoints} scale={scale} />
 
-        <div className="mt-1.5 flex items-baseline justify-between gap-3 font-mono text-[0.625rem] tabular-nums">
+        <div className="mt-1.5 flex items-baseline justify-between gap-3 font-mono text-2xs tabular-nums">
           <span className="text-faint">
             {player.points} pts from chances worth {player.xPoints.toFixed(1)}
           </span>
@@ -443,7 +443,7 @@ function SortTh({
         className={`kicker inline-flex items-center gap-1 transition-colors hover:text-chalk ${active ? "!text-lime" : ""}`}
       >
         {label}
-        <span aria-hidden className="text-[0.5rem]">
+        <span aria-hidden className="text-2xs">
           {active ? (direction === "asc" ? "▲" : "▼") : ""}
         </span>
       </button>

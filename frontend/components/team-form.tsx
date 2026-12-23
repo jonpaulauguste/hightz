@@ -40,7 +40,7 @@ export function TeamForm({
         {form.season.cleanSheets === 1 ? "sheet" : "sheets"} in {form.season.played}.
       </p>
 
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-dim" aria-label="Legend">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-2xs text-dim" aria-label="Legend">
         <li className="flex items-center gap-1.5">
           <span aria-hidden className="inline-block h-1.5 w-3 rounded-sm" style={{ background: "var(--color-xg-for)" }} />
           xG created
@@ -57,7 +57,7 @@ export function TeamForm({
           return (
             <li
               key={`${match.round}-${match.opponent}`}
-              className="grid grid-cols-[2.25rem_3.25rem_2.75rem_1fr] items-center gap-2 border-b border-line py-1.5 font-mono text-[0.6875rem] tabular-nums"
+              className="grid grid-cols-[2.25rem_3.25rem_2.75rem_1fr] items-center gap-2 border-b border-line py-1.5 font-mono text-2xs tabular-nums"
             >
               <span className="text-faint">GW{match.round}</span>
               <span className="text-dim">
