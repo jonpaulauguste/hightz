@@ -28,6 +28,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
+# "A manager can still pick a team for this gameweek": the one definition every
+# projection starts from. Asking for unfinished gameweeks is not the same thing.
+# A gameweek stays unfinished for days after its deadline, and projecting from it
+# put last week's captain under next week's countdown. With no next deadline (the
+# season is over) every gameweek passes. Fill in {event} with a column name.
+STILL_TO_PICK = "{event} >= COALESCE((SELECT id FROM gameweeks WHERE is_next = 1), 0)"
+
 # SQLite cannot parameterise a table or column name, so those have to be
 # formatted into the statement. Every value still goes through a `?` binding —
 # the interpolation here is identifiers only, and this pattern is what keeps

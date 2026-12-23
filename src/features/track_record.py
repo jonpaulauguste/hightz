@@ -35,10 +35,9 @@ def deadline_of(gameweeks: list[dict], gameweek: int) -> datetime | None:
 def gameweek_to_freeze(scout: dict, gameweeks: list[dict], now: datetime) -> int | None:
     """The gameweek the current scout.json is a prediction for, if its deadline is still ahead.
 
-    The Scout projects from the first unfinished gameweek. Once that week's
-    deadline has passed, its projection keeps updating as matches are played
-    and is no longer a prediction, so nothing is frozen until the export moves
-    on to the next week.
+    The Scout projects from the next deadline. If scout.json is older than that
+    deadline, its first week has already started and is no longer a
+    prediction, so nothing is frozen until the export catches up.
     """
     upcoming = scout.get("gameweeks") or []
     if not upcoming:
