@@ -683,3 +683,91 @@ the number of owners who would sell at all (a player owned by 0.2% has
 almost no sellers left). Re-test calibration once there are 150 nights. If
 the top band stays near 50%, try isotonic calibration on the walk-forward
 predictions instead of printing band rates.
+
+### Experiment 11 — Context for the minutes model, and tuning it
+**Date:** 2026-12-13
+**Hypothesis:** The minutes model (Experiments 1 and 9) reads a team sheet almost
+entirely from the player's own recent minutes. Managers also rotate on things
+the model cannot see: a short turnaround, an easy opponent, a side already
+comfortable. Adding that context, plus a longer view of how reliably he
+starts, should sharpen P(60+). The booster's settings were never tuned either.
+
+**What changed:**
+- `src/features/minutes_context.py`, five groups, each known before kick-off:
+  - **own team:** rolling xG for and against and points per match, from
+    `src.features.teams`
+  - **opponent:** the same three for the other side of the fixture
+  - **rest:** days since the club's previous league match, capped at 21
+  - **reliability:** share of the last ten matches' minutes, and starts in a row
+  - **price:** what the game charges for him
+- `scripts/minutes_experiment11.py`: Experiment 9's walk-forward (2024-25 and
+  2025-26 from gameweek 6, refitted every four gameweeks on everything
+  before), 50,008 player-matches. The Brier difference to the shipped model
+  gets a 95% interval from a bootstrap that resamples whole gameweeks, since
+  one team sheet moves many rows at once.
+
+**Results:**
+
+| features | Brier P(60+) | log loss | Δ Brier (95% interval) |
+|---|---|---|---|
+| shipped (Experiment 9) | 0.0823 | 0.2628 | — |
+| + opponent | 0.0823 | 0.2627 | −0.00004 (−0.00023 to +0.00015) |
+| + own team | 0.0822 | 0.2626 | −0.00009 (−0.00030 to +0.00012) |
+| + rest | 0.0821 | 0.2623 | −0.00017 (−0.00040 to +0.00004) |
+| + reliability | 0.0823 | 0.2627 | −0.00003 (−0.00025 to +0.00020) |
+| + price | 0.0823 | 0.2624 | −0.00004 (−0.00020 to +0.00014) |
+| **+ all five** | **0.0819** | **0.2612** | **−0.00045 (−0.00070 to −0.00022)** |
+
+No group clears the noise alone, but together they do. Permutation importance
+(fitted on the seasons before 2025-26, 2025-26 shuffled one column at a time)
+puts last week's minutes far ahead of everything (+0.065 Brier when
+shuffled). The three-match average comes next at +0.007. Of the new columns,
+starts in a row (+0.0020) and the ten-match share (+0.0009) rank fourth and
+seventh, then price (+0.0004) and rest (+0.0004). Opponent strength is not in
+the top fifteen.
+
+Tuning, all five groups added, same folds (18 settings; the extremes shown):
+
+| learning rate | leaves | L2 | Brier | Δ vs 0.06 / 31 / 1.0 |
+|---|---|---|---|---|
+| **0.03** | **15** | **1.0** | **0.0814** | **−0.00050 (−0.00073 to −0.00029)** |
+| 0.03 | 31 | 1.0 | 0.0814 | −0.00047 |
+| 0.06 | 15 | 1.0 | 0.0815 | −0.00037 |
+| 0.06 | 31 | 1.0 | 0.0819 | (old settings) |
+| 0.06 | 63 | 0.0 | 0.0828 | +0.00093 |
+| 0.1 | 63 | 0.0 | 0.0845 | +0.00261 |
+
+Every slower or smaller setting beat the old one, and every faster or larger
+one lost. The old settings sat at the edge of overfitting.
+
+**What I learned:** Context helps a little, and only in combination: a short
+turnaround matters more for a player who has started six in a row than for one
+who has not. The trees can only use that interaction if both columns are
+there. The bigger lesson is the tuning. Half the gain came from making the
+model *smaller*: with 100,000 noisy rows, a 31-leaf booster at 0.06 was
+fitting chance. The settings were picked on the same folds they are scored
+on, so −0.0009 overall slightly flatters the model. The direction is
+consistent across all 18 settings, though, so the choice is not luck.
+
+In context: −0.0009 is about 1% of the Brier score. It is not a
+step change, and nothing will look different on the Scout. Most of what is
+knowable about who plays is already in last week's minutes.
+
+**Shipped:**
+- `feature_columns()` includes all five groups.
+- The archive and this season's tables build them.
+- `MinutesModel` defaults to learning rate 0.03 and 15 leaves.
+- For the row being predicted, the live path (`src/models/minutes_live.py`)
+  uses:
+  - each club's form including its last match, and the next opponent's
+  - days to the next kick-off
+  - today's price, because this season's table stores none
+- On this season, which the model never trained on, `season_check` moves from
+  0.0884 to **0.0875** against the naive 0.1166, and calibration holds in
+  every band.
+
+**Next step:** The live table should store each gameweek's price, so this
+season's rows train with it rather than leaving it blank. Beyond that, the
+remaining error is mostly news the data does not hold: injuries announced at
+a press conference, a manager's comments.
+

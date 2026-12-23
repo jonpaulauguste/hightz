@@ -67,12 +67,12 @@ TARGET = "minutes"
 POSITION_CODES = {"GKP": 0, "DEF": 1, "MID": 2, "FWD": 3}
 
 
-# The booster's settings. Experiment 11 tuned these over a small grid; see
-# docs/model-log.md.
+# The booster's settings. Experiment 11 tuned these over a small grid: a
+# slower, smaller model beat the old 0.06 / 31 leaves. See docs/model-log.md.
 HYPERPARAMETERS = {
     "max_iter": 200,
-    "learning_rate": 0.06,
-    "max_leaf_nodes": 31,
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 15,
     "min_samples_leaf": 40,
     "l2_regularization": 1.0,
 }
