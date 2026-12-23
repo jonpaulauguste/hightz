@@ -58,5 +58,5 @@ jobs:
             echo "No snapshot changes."
           else
             git commit -m "data: snapshot + price watch $(date -u +'%Y-%m-%dT%H:%MZ')"
-            git push
+            bash scripts/push_data.sh
           fi
