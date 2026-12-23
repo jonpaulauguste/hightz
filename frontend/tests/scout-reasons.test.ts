@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { attackingShare, reasons } from "@/lib/scout-reasons";
+import { attackingShare, reasons, headlineReason } from "@/lib/scout-reasons";
 import type { ScoutPick } from "@/lib/types";
 
 function pick(overrides: Partial<ScoutPick> = {}): ScoutPick {
@@ -300,5 +300,20 @@ describe("attackingShare", () => {
       expect(firstDefence).toBeGreaterThanOrEqual(0);
       expect(firstAttack === -1 || firstDefence < firstAttack).toBe(true);
     });
+  });
+});
+
+describe("headlineReason", () => {
+  const nailed = { kind: "minutes", text: "nailed" } as const;
+  const attack = { kind: "attack", text: "attack" } as const;
+  const warning = { kind: "warning", text: "warning" } as const;
+
+  it("puts a warning ahead of everything", () => {
+    expect(headlineReason([nailed, attack, warning])).toBe(warning);
+  });
+
+  it("prefers what sets a player apart over his place in the side", () => {
+    expect(headlineReason([nailed, attack])).toBe(attack);
+    expect(headlineReason([nailed])).toBe(nailed);
   });
 });

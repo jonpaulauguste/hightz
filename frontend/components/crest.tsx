@@ -85,7 +85,7 @@ export function PlayerPhoto({
     >
       {/* Initials sit underneath as the fallback, so a missing photo degrades
           to something readable rather than an empty box. */}
-      <span className="absolute font-mono text-[0.625rem] text-faint">{initials}</span>
+      <span className="absolute font-mono text-2xs text-faint">{initials}</span>
       {playerCode ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

@@ -130,7 +130,7 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
                 stroke="var(--color-line)"
                 strokeWidth={1}
               />
-              <text x={pad.left - 10} y={y(tick)} dy="0.32em" textAnchor="end" className="fill-faint font-mono text-[11px]">
+              <text x={pad.left - 10} y={y(tick)} dy="0.32em" textAnchor="end" className="fill-faint font-mono text-2xs">
                 {tick}
               </text>
             </g>
@@ -142,15 +142,15 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
               x={x(i)}
               y={pad.top + plotHeight + 18}
               textAnchor="middle"
-              className="fill-faint font-mono text-[11px] tabular-nums"
+              className="fill-faint font-mono text-2xs tabular-nums"
             >
               {i + 1}
             </text>
           ))}
-          <text x={pad.left} y={HEIGHT - 8} className="fill-dim text-[11px]">
+          <text x={pad.left} y={HEIGHT - 8} className="fill-dim text-2xs">
             ← Unluckiest tenth
           </text>
-          <text x={pad.left + plotWidth} y={HEIGHT - 8} textAnchor="end" className="fill-dim text-[11px]">
+          <text x={pad.left + plotWidth} y={HEIGHT - 8} textAnchor="end" className="fill-dim text-2xs">
             Luckiest tenth →
           </text>
 
@@ -201,7 +201,7 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
                   strokeWidth={2}
                   strokeLinecap="round"
                 />
-                <text x={x(last) + 22} y={s.y} dy="0.32em" className="fill-dim text-[11px]">
+                <text x={x(last) + 22} y={s.y} dy="0.32em" className="fill-dim text-2xs">
                   {s.label}
                 </text>
               </g>
@@ -219,7 +219,7 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
                 : { left: x(active) + 12 }),
             }}
           >
-            <div className="kicker !text-[0.5625rem]">
+            <div className="kicker">
               {active === 0 ? "Unluckiest tenth" : active === last ? "Luckiest tenth" : `Tenth ${active + 1}`}
             </div>
             <ul className="mt-1.5 space-y-1">
@@ -233,7 +233,7 @@ export function LuckChart({ deciles, title }: { deciles: LuckDecile[]; title: st
                 </li>
               ))}
             </ul>
-            <div className="mt-1.5 font-mono text-[0.625rem] text-faint">
+            <div className="mt-1.5 font-mono text-2xs text-faint">
               {point.n} players · gap {point.gap90 > 0 ? "+" : ""}
               {twoPlaces(point.gap90)}/90
             </div>

@@ -293,7 +293,7 @@ function LeaguePicker({
                 >
                   {league.name}
                   {league.kind === "h2h" && (
-                    <span className={`ml-1.5 font-mono text-[0.625rem] ${on ? "text-ink/70" : "text-faint"}`}>H2H</span>
+                    <span className={`ml-1.5 font-mono text-2xs ${on ? "text-ink/70" : "text-faint"}`}>H2H</span>
                   )}
                 </button>
               );
@@ -569,12 +569,12 @@ function Row({
           aria-expanded={open}
           className={`block max-w-full truncate text-left font-display font-semibold tracking-tight underline-offset-4 decoration-lime/70 hover:underline ${isYou ? "text-lime" : ""}`}
         >
-          <span aria-hidden className="mr-1.5 inline-block font-mono text-[0.625rem] text-faint">
+          <span aria-hidden className="mr-1.5 inline-block font-mono text-2xs text-faint">
             {open ? "▾" : "▸"}
           </span>
           {row.entryName}
         </button>
-        <div className="font-mono text-[0.625rem] text-faint truncate">{row.playerName}</div>
+        <div className="font-mono text-2xs text-faint truncate">{row.playerName}</div>
       </td>
 
       <td className="py-2.5 px-3 text-right font-mono tabular-nums">
@@ -583,7 +583,7 @@ function Row({
             {score.points}
             {score.provisionalBonus > 0 && (
               <span
-                className="ml-1 text-[0.625rem] text-lime"
+                className="ml-1 text-2xs text-lime"
                 title={`${score.provisionalBonus} of these points are bonus the game has not applied yet`}
               >
                 ~{score.provisionalBonus}

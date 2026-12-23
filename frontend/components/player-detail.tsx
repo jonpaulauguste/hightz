@@ -138,7 +138,7 @@ export function PlayerDetail({
                   </span>
                   <span className="font-mono text-xs tabular-nums text-right">
                     {metric.format(value)}
-                    <span className="ml-1.5 text-[0.625rem] text-faint">
+                    <span className="ml-1.5 text-2xs text-faint">
                       {Math.round(pct * 100)}
                     </span>
                   </span>
@@ -146,7 +146,7 @@ export function PlayerDetail({
               );
             })}
           </ul>
-          <p className="mt-3 text-[0.6875rem] text-faint leading-relaxed">
+          <p className="mt-3 text-2xs text-faint leading-relaxed">
             Bars are percentiles against {player.position}s with {MIN_MINUTES_FOR_RANKING}+
             minutes. The number on the right is the real value; the small grey one is the
             percentile.

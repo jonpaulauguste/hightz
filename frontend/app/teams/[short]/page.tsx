@@ -164,16 +164,16 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
             if (cells.length === 0) {
               return (
                 <div key={gw} className="shrink-0 w-20">
-                  <div className="kicker text-center !text-[0.5625rem]">GW{gw}</div>
+                  <div className="kicker text-center">GW{gw}</div>
                   <div className="mt-1 h-12 grid place-items-center border border-dashed border-line-bright">
-                    <span className="font-mono text-[0.625rem] text-faint">BLANK</span>
+                    <span className="font-mono text-2xs text-faint">BLANK</span>
                   </div>
                 </div>
               );
             }
             return (
               <div key={gw} className="shrink-0 w-20">
-                <div className="kicker text-center !text-[0.5625rem]">GW{gw}</div>
+                <div className="kicker text-center">GW{gw}</div>
                 <div className="mt-1 flex flex-col gap-0.5">
                   {cells.map((cell, i) => (
                     <div
@@ -182,7 +182,7 @@ export default async function TeamPage({ params }: { params: Promise<{ short: st
                         cells.length > 1 ? "h-[1.4375rem]" : "h-12"
                       } grid place-items-center`}
                     >
-                      <span className="font-mono text-[0.6875rem] font-bold leading-none">
+                      <span className="font-mono text-2xs font-bold leading-none">
                         {cell.opponent}
                         <span className="opacity-60">{cell.isHome ? " H" : " A"}</span>
                       </span>
@@ -293,7 +293,7 @@ function PlayerRow({ player }: { player: Player }) {
 function NextStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-line px-2 py-1.5">
-      <dt className="text-[0.5625rem] text-faint">{label}</dt>
+      <dt className="text-2xs text-faint">{label}</dt>
       <dd className="mt-0.5 text-sm text-chalk">{value}</dd>
     </div>
   );

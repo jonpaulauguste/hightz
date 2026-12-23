@@ -47,11 +47,11 @@ export function Timeline({
             <div className="mt-1 font-mono text-lg font-bold tabular-nums leading-none">
               {state.xp.toFixed(1)}
             </div>
-            <div className="mt-1.5 font-mono text-[0.625rem] text-faint tabular-nums">
+            <div className="mt-1.5 font-mono text-2xs text-faint tabular-nums">
               {state.made}/{state.chip === "wildcard" || state.chip === "freehit" ? "∞" : state.freeTransfers} FT
               {state.hitPoints > 0 && <span className="text-flare"> −{state.hitPoints}</span>}
             </div>
-            <div className="mt-0.5 truncate font-mono text-[0.625rem]">
+            <div className="mt-0.5 truncate font-mono text-2xs">
               {state.chip ? (
                 <span className="text-lime">{CHIP_LABELS[state.chip]}</span>
               ) : (
@@ -63,10 +63,10 @@ export function Timeline({
       })}
       <div className="min-w-[4.5rem] border border-dashed border-line px-2 py-2">
         <div className="font-mono text-xs text-faint">Total</div>
-        <div className="mt-1 font-mono text-lg font-bold tabular-nums leading-none text-lime">
+        <div className="mt-1 font-mono text-lg font-bold tabular-nums leading-none">
           {total.toFixed(1)}
         </div>
-        <div className="mt-1.5 font-mono text-[0.625rem] text-faint">after hits</div>
+        <div className="mt-1.5 font-mono text-2xs text-faint">after hits</div>
       </div>
     </div>
   );

@@ -282,11 +282,11 @@ export function Differentials({
                         >
                           {player.web_name}
                         </PlayerLink>
-                        <span className="font-mono text-[0.625rem] text-faint">
+                        <span className="font-mono text-2xs text-faint">
                           {player.team} · {player.position}
                         </span>
                         {owned.has(player.id) && (
-                          <span className="border border-line-bright px-1 font-mono text-[0.5625rem] uppercase tracking-wider text-dim">
+                          <span className="border border-line-bright px-1 font-mono text-2xs uppercase tracking-wider text-dim">
                             {DIFFERENTIALS.yours}
                           </span>
                         )}

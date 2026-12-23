@@ -267,7 +267,7 @@ function PairCard({
       </header>
 
       <div tabIndex={0} className="mt-4 overflow-x-auto">
-        <table className="border-separate border-spacing-[2px] font-mono text-[0.625rem] tabular-nums">
+        <table className="border-separate border-spacing-[2px] font-mono text-2xs tabular-nums">
           <thead>
             <tr>
               <th />
@@ -308,7 +308,7 @@ function PairCard({
                       }`}
                     >
                       <span className="block leading-tight">{fixture?.label || "—"}</span>
-                      {odds && <span className="block text-[0.5625rem] font-normal leading-tight opacity-80">{odds}</span>}
+                      {odds && <span className="block text-2xs font-normal leading-tight opacity-80">{odds}</span>}
                     </td>
                   );
                 })}
@@ -327,7 +327,7 @@ function PairCard({
                 const options = suggestions(players, side.short, group, { maxPrice, weeks: gameweeks.length, limit: PER_CLUB });
                 if (options.length === 0) {
                   return [
-                    <li key={`${side.short}-none`} className="font-mono text-[0.6875rem] text-faint">
+                    <li key={`${side.short}-none`} className="font-mono text-2xs text-faint">
                       {side.short}: {ROTATIONS.nobody}
                     </li>,
                   ];
@@ -335,13 +335,13 @@ function PairCard({
                 return options.map((player) => (
                   <li key={player.id} className="flex items-baseline justify-between gap-2">
                     <span className="min-w-0 truncate">
-                      <span className="font-mono text-[0.625rem] text-faint">{side.short} </span>
+                      <span className="font-mono text-2xs text-faint">{side.short} </span>
                       <PlayerLink id={player.id} className="font-semibold">
                         {player.name}
                       </PlayerLink>
                       <SetPieceTags roles={player.setPieces} className="ml-1.5 align-middle" />
                     </span>
-                    <span className="shrink-0 font-mono text-[0.6875rem] tabular-nums text-dim">
+                    <span className="shrink-0 font-mono text-2xs tabular-nums text-dim">
                       £{player.price.toFixed(1)}m ·{" "}
                       {player.xp.slice(0, gameweeks.length).reduce((sum, x) => sum + x, 0).toFixed(0)} xP
                     </span>

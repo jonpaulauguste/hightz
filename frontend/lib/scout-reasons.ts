@@ -176,6 +176,17 @@ export function reasons(pick: ScoutPick): Reason[] {
 }
 
 /**
+ * The one reason to print where there is room for one.
+ *
+ * A warning wins: a reader who sees a single line should not have to open the
+ * row to learn it comes with a catch. Otherwise the first thing that sets him
+ * apart, since "certain to start" is true of nearly everyone on the shortlist.
+ */
+export function headlineReason(all: Reason[]): Reason {
+  return all.find((r) => r.kind === "warning") ?? all.find((r) => r.kind !== "minutes") ?? all[0];
+}
+
+/**
  * A defender's or keeper's case: his defensive record and his club's
  * clean-sheet chances in the fixtures actually coming up.
  *

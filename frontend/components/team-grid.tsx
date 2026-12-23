@@ -55,10 +55,10 @@ export function TeamGrid({ teams }: { teams: TeamCard[] }) {
                     <div className="truncate font-display font-bold tracking-tight group-hover:text-lime transition-colors">
                       {team.name}
                     </div>
-                    <div className="font-mono text-[0.625rem] text-faint">{team.short}</div>
+                    <div className="font-mono text-2xs text-faint">{team.short}</div>
                   </div>
                 </div>
-                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[0.6875rem] tabular-nums">
+                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-2xs tabular-nums">
                   {team.ratings.map((rating) => (
                     <div key={rating.label} className="flex justify-between gap-2">
                       <dt className="text-faint">{rating.label}</dt>
@@ -67,7 +67,7 @@ export function TeamGrid({ teams }: { teams: TeamCard[] }) {
                   ))}
                 </dl>
                 {team.next && (
-                  <div className="mt-auto pt-4 font-mono text-[0.6875rem] text-faint">
+                  <div className="mt-auto pt-4 font-mono text-2xs text-faint">
                     GW{team.next.gameweek}: {team.next.isHome ? "" : "at "}
                     <span className="text-chalk">{team.next.opponent}</span>
                     {team.next.isHome ? " (H)" : ""}

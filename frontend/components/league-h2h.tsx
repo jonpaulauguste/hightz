@@ -107,7 +107,7 @@ export function H2HView({
                         type="button"
                         onClick={() => setOpen(open === match.id ? null : match.id)}
                         aria-expanded={open === match.id}
-                        className="link-rule font-mono text-[0.625rem] text-faint hover:text-chalk"
+                        className="link-rule font-mono text-2xs text-faint hover:text-chalk"
                       >
                         {open === match.id ? "Hide teams" : "Teams"}
                       </button>
@@ -175,13 +175,13 @@ export function H2HView({
                         <div className={`truncate font-display font-semibold tracking-tight ${mine ? "text-lime" : ""}`}>
                           {row.entryName}
                         </div>
-                        <div className="font-mono text-[0.625rem] text-faint truncate">{row.playerName}</div>
+                        <div className="font-mono text-2xs text-faint truncate">{row.playerName}</div>
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono tabular-nums text-dim">
                         {row.won}-{row.drawn}-{row.lost}
                         {pending && (
                           <span
-                            className={`ml-1.5 text-[0.625rem] ${pending === "W" ? "text-rise" : pending === "L" ? "text-flare" : "text-faint"}`}
+                            className={`ml-1.5 text-2xs ${pending === "W" ? "text-rise" : pending === "L" ? "text-flare" : "text-faint"}`}
                             title="This gameweek, as it stands"
                           >
                             +{pending}
@@ -238,7 +238,7 @@ function Side({
       >
         {side.entryName}
       </div>
-      <div className={`flex items-center gap-2 font-mono text-[0.625rem] text-faint ${alignEnd ? "justify-end" : ""}`}>
+      <div className={`flex items-center gap-2 font-mono text-2xs text-faint ${alignEnd ? "justify-end" : ""}`}>
         <span className="truncate">{side.playerName}</span>
         {side.score && (
           <span className="hidden sm:inline-flex">

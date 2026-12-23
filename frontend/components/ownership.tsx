@@ -251,7 +251,7 @@ export function OwnershipBoard({
                         <PlayerLink id={row.id} className="font-display text-sm font-semibold tracking-tight">
                           {player?.name ?? `#${row.id}`}
                         </PlayerLink>
-                        <span className="font-mono text-[0.625rem] text-faint">
+                        <span className="font-mono text-2xs text-faint">
                           {player?.team} · {player?.position}
                         </span>
                       </span>
@@ -260,7 +260,7 @@ export function OwnershipBoard({
                       <span className="flex items-center gap-3">
                         <span className="h-1.5 flex-1 bg-line">
                           <span
-                            className="block h-full bg-lime"
+                            className="block h-full bg-data"
                             style={{ width: `${Math.min((row.projected ?? row.eo) / 2, 100)}%` }}
                           />
                         </span>
@@ -341,13 +341,13 @@ function ExposureList({
                 <PlayerLink id={row.id} className="font-semibold">
                   {player?.name ?? `#${row.id}`}
                 </PlayerLink>
-                <span className="ml-2 font-mono text-[0.625rem] text-faint">
+                <span className="ml-2 font-mono text-2xs text-faint">
                   {player?.team} ·{" "}
                   <span className={row.owned && row.mine === 0 ? "text-caution" : ""}>{yourRole(row)}</span> · them{" "}
                   {row.eo.toFixed(0)}% {eoLabel}
                 </span>
               </span>
-              <span className={`font-mono font-bold tabular-nums ${row.net < 0 ? "text-flare" : "text-lime"}`}>
+              <span className={`font-mono font-bold tabular-nums ${row.net < 0 ? "text-flare" : "text-rise"}`}>
                 {row.net > 0 ? "+" : "−"}
                 {Math.abs(row.net).toFixed(0)}
               </span>
@@ -378,7 +378,7 @@ function Th({ children, align = "right" }: { children: React.ReactNode; align?: 
 
 function Td({ children, strong = false }: { children: React.ReactNode; strong?: boolean }) {
   return (
-    <td className={`text-right py-2 px-2 border-b border-line font-mono text-sm tabular-nums whitespace-nowrap ${strong ? "text-lime font-bold" : "text-dim"}`}>
+    <td className={`text-right py-2 px-2 border-b border-line font-mono text-sm tabular-nums whitespace-nowrap ${strong ? "text-chalk font-bold" : "text-dim"}`}>
       {children}
     </td>
   );
