@@ -496,7 +496,7 @@ export const PLAYER_SHEET = {
   viceSwap: "{name} becomes captain",
   noMatch: "He has no match this gameweek",
   // {name} {gain}
-  comesOn: "Comes on for {name}, {gain} xP",
+  comesOn: "Comes on for {name}, {gain}\u00a0xP",
   swapOff: "Choose who comes on",
   swapOn: "Choose who goes off",
   swapNobody: "Nobody can legally swap with him",
