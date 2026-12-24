@@ -431,6 +431,10 @@ export const PLANNER = {
   spanSome: "Gameweeks {first} to {last}",
   // {first}
   spanOne: "Gameweek {first} alone",
+  // Under the bench: what the two figures on each card's photo are.
+  cardKey: "On each photo: ownership, then projected points.",
+  // {ranks}
+  cardKeyNear: "On each photo: ownership among managers ranked {ranks}, then projected points.",
   makeAll: "Make all",
   // {size} {gameweek}
   madeAll: "Made {size} transfers in Gameweek {gameweek}.",
