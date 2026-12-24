@@ -102,6 +102,53 @@ test("My team weighs two transfers together and adds both to the plan", async ({
   }
 });
 
+test("the planner suggests two moves together, makes them all, and can undo them", async ({ page }) => {
+  await page.goto("/planner");
+  await expect(page.getByText(`Loaded ${TEAM_NAME} as of Gameweek 10.`)).toBeVisible();
+  const makeAll = page.getByRole("button", { name: "Make all" });
+  const pressed = (label: string) =>
+    page.getByRole("group", { name: label, exact: true }).locator('[aria-pressed="true"]');
+
+  await page.getByRole("button", { name: /^Suggestions/ }).click();
+  await expect(pressed("Moves")).toHaveText("1 move");
+  await page.getByRole("button", { name: "2 moves" }).click();
+  await expect(makeAll.first().or(page.getByText(/^No set of 2 transfers beats rolling/))).toBeVisible();
+  // Nothing found still leaves a way back.
+  await expect(page.getByRole("button", { name: "1 move" })).toBeVisible();
+
+  // The mock squad has little to spend, so give it enough that a pair always fits.
+  await page.evaluate(() => {
+    const plan = JSON.parse(window.localStorage.getItem("hightz.plan.v3")!);
+    plan.bank = 20;
+    window.localStorage.setItem("hightz.plan.v3", JSON.stringify(plan));
+  });
+  await page.reload();
+  await page.getByRole("button", { name: /^Suggestions/ }).click();
+  await page.getByRole("button", { name: "2 moves" }).click();
+  await makeAll.first().click();
+
+  const made = page.getByRole("button", { name: "Undo this transfer" });
+  await expect(made).toHaveCount(2);
+  const undo = page.getByRole("button", { name: "Undo", exact: true });
+  await expect(undo).toBeInViewport();
+  await undo.click();
+  await expect(made).toHaveCount(0);
+});
+
+test("the planner's span always fits the gameweeks left", async ({ page }) => {
+  await page.goto("/planner");
+  await expect(page.getByText(`Loaded ${TEAM_NAME} as of Gameweek 10.`)).toBeVisible();
+  await page.getByRole("button", { name: /^Suggestions/ }).click();
+  const over = page.getByRole("group", { name: "Over", exact: true });
+  const pressed = over.locator('[aria-pressed="true"]');
+  await over.getByRole("button", { name: "5 GWs" }).click();
+  await expect(pressed).toHaveText("5 GWs");
+
+  await page.getByRole("button", { name: /^GW\s*\d+/ }).last().click();
+  await expect(over.getByRole("button")).toHaveCount(1);
+  await expect(pressed).toHaveText("Next GW");
+});
+
 test("the Differentials EO slider lets higher-owned players in", async ({ page }) => {
   await page.goto("/ownership/differentials");
   const slider = page.getByRole("slider");

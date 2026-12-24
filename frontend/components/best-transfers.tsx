@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { MoveSetCard } from "@/components/move-set";
 import { PlayerLink } from "@/components/player-link";
+import { SIZE_OPTIONS, spanOptions, Toggle } from "@/components/toggle";
 import { BookingNote, RollNote } from "@/components/transfer-notes";
 import { DIFFERENTIALS, fill, TRANSFERS } from "@/content/copy";
 import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
@@ -18,7 +20,6 @@ import {
   EMPTY_WEEK,
   emptyPlan,
   HIT_COST,
-  type MoveSet,
   normalisePlan,
   resolve,
   suggestMoves,
@@ -183,27 +184,13 @@ export function BestTransfers({
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Toggle
           label={TRANSFERS.moves}
-          options={[1, 2, 3].map((n) => ({
-            key: n,
-            text: n === 1 ? "1 move" : `${n} moves`,
-          }))}
+          options={SIZE_OPTIONS}
           value={size}
           onChange={(n) => setSize(n as 1 | 2 | 3)}
         />
         <Toggle
           label={TRANSFERS.over}
-          options={[
-            ...[1, 3, 5].filter((n) => n < horizon.length),
-            horizon.length,
-          ].map((n) => ({
-            key: n,
-            text:
-              n === 1
-                ? "Next GW"
-                : n === horizon.length && n > 5
-                  ? `All ${n}`
-                  : `${n} GWs`,
-          }))}
+          options={spanOptions(horizon.length)}
           value={weeks}
           onChange={setOver}
         />
@@ -219,11 +206,12 @@ export function BestTransfers({
           />
         )}
       </div>
-      {differential && benchmark && (
-        <p className="mt-2 text-xs text-faint">
-          {DIFFERENTIALS.weighted.replace("{band}", bandName(benchmark.label))}
-        </p>
-      )}
+      <p className="mt-2 text-xs text-faint">
+        {TRANSFERS.elevenOnly}
+        {differential && benchmark && (
+          <> {DIFFERENTIALS.weighted.replace("{band}", bandName(benchmark.label))}</>
+        )}
+      </p>
 
       {verdict && <RollNote verdict={verdict} />}
 
@@ -243,11 +231,27 @@ export function BestTransfers({
                 set={set}
                 byId={byId}
                 outlook={outlook}
-                weeks={weeks}
+                span={weeks === 1 ? "next GW" : `${weeks} GWs`}
                 gainOn={gainOn}
-                added={set.moves.every((m) => added.has(`${m.out}-${m.in}`))}
-                onAdd={canAdd ? () => addToPlan(set.moves) : null}
-              />
+              >
+                {canAdd &&
+                  (set.moves.every((m) => added.has(`${m.out}-${m.in}`)) ? (
+                    <Link
+                      href="/planner"
+                      className="link-rule font-mono text-xs text-lime"
+                    >
+                      In your plan
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => addToPlan(set.moves)}
+                      className="shrink-0 border border-line-bright px-2 py-1 font-mono text-xs text-dim hover:text-chalk"
+                    >
+                      Add all to plan
+                    </button>
+                  ))}
+              </MoveSetCard>
             ))}
           </ol>
         )
@@ -368,144 +372,5 @@ export function BestTransfers({
         )}
       </p>
     </section>
-  );
-}
-
-function Toggle({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: Array<{ key: number; text: string }>;
-  value: number;
-  onChange: (key: number) => void;
-}) {
-  return (
-    <div
-      role="group"
-      aria-label={label}
-      className="flex flex-wrap items-center gap-1.5"
-    >
-      <span className="kicker mr-1">{label}</span>
-      {options.map((option) => (
-        <button
-          key={option.key}
-          type="button"
-          aria-pressed={value === option.key}
-          onClick={() => onChange(option.key)}
-          className={`px-2.5 py-1 font-mono text-xs border transition-colors ${
-            value === option.key
-              ? "border-lime text-lime"
-              : "border-line-bright text-dim hover:text-chalk"
-          }`}
-        >
-          {option.text}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** Two or three transfers made together, with what they add up to. */
-function MoveSetCard({
-  set,
-  byId,
-  outlook,
-  weeks,
-  gainOn,
-  added,
-  onAdd,
-}: {
-  set: MoveSet;
-  byId: Map<number, Player>;
-  outlook: Outlook;
-  weeks: number;
-  gainOn: string;
-  added: boolean;
-  onAdd: (() => void) | null;
-}) {
-  const span = weeks === 1 ? "next GW" : `${weeks} GWs`;
-  return (
-    <li className="bg-ink px-4 py-3">
-      <ul className="space-y-1.5">
-        {set.moves.map((move) => {
-          const out = byId.get(move.out);
-          const incoming = byId.get(move.in);
-          if (!out || !incoming) return null;
-          return (
-            <li key={`${move.out}-${move.in}`} className="text-sm">
-              <span className="text-dim line-through decoration-flare/70">
-                {out.web_name}
-              </span>
-              <span className="mx-1.5 text-faint" aria-hidden>
-                →
-              </span>
-              <span className="sr-only">for</span>
-              <PlayerLink id={incoming.id} className="font-semibold">
-                {incoming.web_name}
-              </PlayerLink>
-              <span className="ml-2 font-mono text-2xs text-faint">
-                {incoming.team} · £{out.price.toFixed(1)}m → £
-                {incoming.price.toFixed(1)}m
-              </span>
-              <BookingNote player={incoming} outlook={outlook} />
-              <BookingNote player={out} outlook={outlook} />
-            </li>
-          );
-        })}
-      </ul>
-      <div className="mt-2 flex items-baseline justify-between gap-3">
-        <div>
-          {set.rankGain !== undefined ? (
-            <>
-              <span className="font-mono text-lg font-bold tabular-nums text-chalk">
-                {set.rankGain > 0 ? "+" : ""}
-                {set.rankGain.toFixed(1)}
-              </span>{" "}
-              <span className="text-xs text-faint">{gainOn}</span>
-              <div className="text-xs text-faint">
-                {set.gain >= 0 ? "+" : ""}
-                {set.gain.toFixed(1)} xP over {span}
-              </div>
-            </>
-          ) : (
-            <>
-              <span className="font-mono text-lg font-bold tabular-nums text-rise">
-                +{set.gain.toFixed(1)}
-              </span>{" "}
-              <span className="text-xs text-faint">xP over {span}</span>
-            </>
-          )}
-          {set.hits > 0 && (
-            <div className="text-xs text-flare">
-              −{set.hits} in hits: {set.net > 0 ? "+" : ""}
-              {set.net.toFixed(1)} after them
-            </div>
-          )}
-          <div className="font-mono text-2xs text-faint">
-            £{set.bank.toFixed(1)}m left in the bank
-          </div>
-        </div>
-        {onAdd &&
-          (added ? (
-            <Link
-              href="/planner"
-              className="link-rule font-mono text-xs text-lime"
-            >
-              In your plan
-            </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={onAdd}
-              className="shrink-0 border border-line-bright px-2 py-1 font-mono text-xs text-dim hover:text-chalk"
-            >
-              Add all to plan
-            </button>
-          ))}
-      </div>
-    </li>
   );
 }

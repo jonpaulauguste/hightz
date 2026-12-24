@@ -419,8 +419,27 @@ export const PLANNER = {
   saleValue:
     "Sale values assume today's prices: the game only shows what you paid to you. Free transfers are worked out from your season so far — adjust them if you have made moves since.",
   suggestionsEmpty: "Nothing on the market beats what you have over the weeks left. That is a good sign.",
-  suggestionsBlurb:
-    "The best single move for each player you own, judged over every gameweek left in the plan, not just this one.",
+  // {span}: spanAll, spanSome or spanOne
+  suggestionsEmptySpan: "Nothing on the market beats what you have over {span}.",
+  suggestionsBuilding: "Fill all fifteen places and suggestions appear here.",
+  // {span}
+  suggestionsBlurb: "The best single move for each player you own, judged over {span}. Gains count only players who would make your best eleven.",
+  // {size} {span}
+  setsBlurb: "The best {size} transfers to make together, judged over {span}. One sale can help pay for another. Gains count only players who would make your best eleven.",
+  spanAll: "every gameweek left in the plan, not just this one",
+  // {first} {last}
+  spanSome: "Gameweeks {first} to {last}",
+  // {first}
+  spanOne: "Gameweek {first} alone",
+  // Under the bench: what the figures on each card's photo are.
+  // {price} is cardKeyPrice, or nothing where the cards are too small for one.
+  cardKey: "On each photo: ownership{price} and projected points.",
+  // {ranks} {price}
+  cardKeyNear: "On each photo: ownership among managers ranked {ranks}{price} and projected points.",
+  cardKeyPrice: ", price",
+  makeAll: "Make all",
+  // {size} {gameweek}
+  madeAll: "Made {size} transfers in Gameweek {gameweek}.",
 };
 
 /** The ownership page, below its header. */
@@ -501,6 +520,16 @@ export const TRANSFERS = {
   booking: "{name} is on {yellows} yellows: one more is a ban",
   moves: "Moves",
   over: "Over",
+  oneMove: "1 move",
+  // {size}
+  manyMoves: "{size} moves",
+  // Under the toggles on My team
+  elevenOnly: "Gains count only players who would make your best eleven.",
+  nextGameweek: "Next GW",
+  // {weeks}
+  someGameweeks: "{weeks} GWs",
+  // {weeks}
+  allGameweeks: "All {weeks}",
   // {size} {span}
   noSets:
     "No set of {size} transfers beats rolling over the next {span}, once hits are counted. Try fewer moves or a longer run.",

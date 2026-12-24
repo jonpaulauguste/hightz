@@ -97,13 +97,13 @@ export function SquadCard({
  * The next few gameweeks as coloured chips: upper case at home, lower case
  * away, a grey dash for a blank. A double gameweek splits its slot in two.
  */
-function FixtureChips({ fixtures }: { fixtures: TickerCell[][] }) {
+export function FixtureChips({ fixtures }: { fixtures: TickerCell[][] }) {
   return (
     <div className="flex gap-px bg-[#dfe3e7]">
       {fixtures.map((gameweek, i) => (
         <div key={i} className="flex min-w-0 flex-1 gap-px">
           {gameweek.length === 0 ? (
-            <span className="flex-1 bg-fdr-3 py-0.5 text-center font-mono text-2xs text-chalk/60">—</span>
+            <span className="flex-1 bg-fdr-3 py-0.5 text-center font-mono text-2xs leading-tight text-chalk/60">—</span>
           ) : (
             gameweek.map((f, j) => (
               <span

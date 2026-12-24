@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { PLANNER } from "@/content/copy";
+import { fill, PLANNER } from "@/content/copy";
 import { loadEntry } from "@/lib/entry-cache";
 import { confirmedGameweek, type EntryResponse, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { createLocalStore } from "@/lib/local-store";
@@ -13,9 +13,11 @@ import {
   EMPTY_WEEK,
   emptyPlan,
   MAX_FREE_TRANSFERS,
+  type MoveSet,
   normalisePlan,
   type Plan,
   resolve,
+  suggestMoves,
   suggestTransfers,
   transferRejection,
   type WeekPlan,
@@ -95,9 +97,13 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const [active, setActive] = useState(0);
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  // The week as it was before Optimise, for one-click undo.
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+  // The week as it was before Optimise or Make all, for one-click undo.
   const [undo, setUndo] = useState<{ gameweek: number; week: WeekPlan } | null>(null);
   const [differential, setDifferential] = useState(false);
+  const [size, setSize] = useState<1 | 2 | 3>(1);
+  // Null is every gameweek left, however many that is from the one viewed.
+  const [over, setOver] = useState<number | null>(null);
   const teamId = useTeamId();
 
   // A team ID saved anywhere on the site opens the planner on that team.
@@ -153,7 +159,11 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const key = String(gameweeks[active]);
   const week: WeekPlan = plan.weeks[key] ?? EMPTY_WEEK;
 
-  const save = (next: Plan) => planStore.set(next);
+  // Any later change makes the saved undo stale: restoring it would drop that change too.
+  const save = (next: Plan) => {
+    planStore.set(next);
+    setUndo(null);
+  };
   const saveWeek = (next: WeekPlan) => save({ ...plan, weeks: { ...plan.weeks, [key]: next } });
 
   const deadlines = deadlinesInRun(horizon.slice(active).map((gw) => gw.deadline));
@@ -162,12 +172,23 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   // Differential suggestions weigh each player by how few of the band
   // above your rank own him.
   const benchmark = benchmarkBand(plan.rank, eoBands);
-  const suggestions = useMemo(() => {
-    if (building || !state) return [];
+  const options = useMemo(() => {
     const weight =
       differential && benchmark ? (p: Player) => 1 - (benchmark.eo[p.id] ?? 0) / 100 : undefined;
-    return suggestTransfers(state, players, byId, gameweeks.length, 15, { weight, outlook, nailedOnly });
-  }, [building, state, players, byId, gameweeks.length, differential, benchmark, outlook, nailedOnly]);
+    return { weight, outlook, nailedOnly };
+  }, [differential, benchmark, outlook, nailedOnly]);
+  // Counted from the gameweek viewed, so a run too long for what is left becomes all of it.
+  const remaining = gameweeks.length - active;
+  const weeks = Math.min(over ?? remaining, remaining);
+  const end = active + weeks;
+  const suggestions = useMemo(
+    () => (building || !state ? [] : suggestTransfers(state, players, byId, end, 15, options)),
+    [building, state, players, byId, end, options],
+  );
+  const sets = useMemo(
+    () => (building || !state || size === 1 ? [] : suggestMoves(state, players, byId, end, size, options)),
+    [building, state, players, byId, end, size, options],
+  );
   const verdict = state && !building ? rollVerdict(state, suggestions, deadlines) : null;
 
   if (!state) return null;
@@ -204,6 +225,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   // --- Actions. ---------------------------------------------------------------
   function choose(player: Player) {
+    setUndo(null);
     const reason = context.reject(player);
     if (reason) {
       setNotice(reason);
@@ -225,6 +247,15 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     }
     saveWeek(withTransfer(week, selectedPlayer.id, player.id));
     setSelection(null);
+  }
+
+  function makeAll(set: MoveSet) {
+    saveWeek(set.moves.reduce((w, m) => withTransfer(w, m.out, m.in), week));
+    setSelection(null);
+    setUndo({ gameweek: state.gameweek, week });
+    setNotice(fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek }));
+    // On a phone the suggestions sit far below the notice, and Undo with it.
+    requestAnimationFrame(() => noticeRef.current?.scrollIntoView({ block: "nearest" }));
   }
 
   function clickPlayer(id: number) {
@@ -288,7 +319,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const chips = chipOptions(chipRules, plan.usedChips, plan.weeks, state.gameweek);
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_26rem] min-[106.25rem]:grid-cols-[minmax(0,1fr)_32rem]">
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           <TeamIdField
@@ -322,7 +353,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         </div>
 
         {notice && (
-          <p className="border-l-2 border-lime pl-3 text-sm text-dim">
+          <p ref={noticeRef} className="scroll-mt-20 border-l-2 border-lime pl-3 text-sm text-dim">
             {notice}
             {undo && undo.gameweek === state.gameweek && (
               <button
@@ -441,6 +472,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         {selectedPlayer && (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-ink-raised px-3 py-2 text-sm">
             <span className="font-semibold">{selectedPlayer.web_name}</span>
+            <span className="font-mono text-xs text-dim">£{selectedPlayer.price.toFixed(1)}m</span>
             <span className="text-faint text-xs">
               {building ? "pick a player to swap with, or" : "choose a replacement from the list, tap a teammate to swap, or"}
             </span>
@@ -533,6 +565,12 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           fixturesByTeam={fixturesByTeam}
           context={context}
           suggestions={suggestions.slice(0, 5)}
+          sets={sets}
+          size={size}
+          onSize={setSize}
+          span={{ weeks, remaining, first: state.gameweek, last: gameweeks[end - 1] }}
+          onSpan={(n) => setOver(n === remaining ? null : n)}
+          building={building}
           verdict={verdict}
           outlook={outlook}
           differential={differential}
@@ -541,6 +579,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           byId={byId}
           onChoose={choose}
           onApply={(s) => saveWeek(withTransfer(week, s.out, s.in))}
+          onApplySet={makeAll}
           onCancel={() => setSelection(null)}
         />
       </div>
