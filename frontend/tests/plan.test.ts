@@ -322,6 +322,37 @@ describe("suggestMoves", () => {
     const outs = sets.map((set) => set.moves.map((m) => m.out).sort().join());
     expect(new Set(outs).size).toBe(outs.length);
   });
+
+  it("from a later gameweek, judges only the weeks inside the span", () => {
+    // One is good before the span, one inside it, one after it.
+    const early = player(40, "FWD", 5.0, [99, 0, 0, 0], "WOL");
+    const inside = player(41, "MID", 5.0, [0, 40, 40, 0], "NEW");
+    const late = player(42, "DEF", 5.0, [0, 0, 0, 99], "TOT");
+    const alsoInside = player(43, "FWD", 5.0, [0, 30, 30, 0], "MUN");
+    const { plan, byId, players } = setup([early, inside, late, alsoInside]);
+    const week = resolve({ ...plan, freeTransfers: 2 }, [6, 7, 8, 9], byId)[1];
+    expect(week.index).toBe(1);
+
+    const [best] = suggestMoves(week, players, byId, 3, 2);
+    expect(best.moves).toHaveLength(2);
+    expect(best.moves).toEqual(expect.arrayContaining([{ out: 8, in: 41 }, { out: 13, in: 43 }]));
+    expect(best.gain).toBe(80 - 2 * 8 + (60 - 2 * 13));
+  });
+
+  it("counts a transfer already made that week against the free ones", () => {
+    const extras = [premium, enabler, player(43, "MID", 5.0, [20, 20, 20], "WOL")];
+    const { plan, byId, players } = setup(extras);
+    const two = { ...plan, freeTransfers: 2 };
+    const before = resolve(two, [6, 7, 8], byId)[0];
+    expect(suggestMoves(before, players, byId, 3, 2)[0].hits).toBe(0);
+
+    const made = { ...two, weeks: { "6": withTransfer(EMPTY_WEEK, 8, 43) } };
+    const after = resolve(made, [6, 7, 8], byId)[0];
+    const [best] = suggestMoves(after, players, byId, 3, 2);
+    expect(best.moves).toEqual(expect.arrayContaining([{ out: 13, in: 40 }, { out: 3, in: 41 }]));
+    expect(best.hits).toBe(4);
+    expect(best.net).toBe(best.gain - 4);
+  });
 });
 
 describe("freeTransfersFromHistory", () => {

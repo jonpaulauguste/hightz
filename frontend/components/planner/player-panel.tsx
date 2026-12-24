@@ -4,8 +4,10 @@ import { BookingNote, RollNote } from "@/components/transfer-notes";
 import { useMemo, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
-import { DIFFERENTIALS, PLANNER } from "@/content/copy";
-import type { Suggestion } from "@/lib/plan";
+import { MoveSetCard } from "@/components/move-set";
+import { SIZE_OPTIONS, spanOptions, Toggle } from "@/components/toggle";
+import { DIFFERENTIALS, fill, PLANNER, TRANSFERS } from "@/content/copy";
+import type { MoveSet, Suggestion } from "@/lib/plan";
 import type { Outlook, RollVerdict } from "@/lib/transfer-outlook";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
@@ -26,6 +28,13 @@ const DIFFICULTY_LINE: Record<number, string> = {
   4: "border-fdr-4",
   5: "border-fdr-5",
 };
+
+/**
+ * Sized by the panel, not the screen: beside the pitch it is narrower than it
+ * is on a tablet. Tighter columns there keep the next three fixtures in view.
+ */
+const ROW_COLUMNS =
+  "gap-x-2 px-4 grid-cols-[1fr_3rem_3rem_3.25rem] @sm:gap-x-1.5 @sm:px-3 @sm:grid-cols-[1fr_2.25rem_2.5rem_2.25rem_5.25rem] @md:gap-x-2 @md:px-4 @md:grid-cols-[1fr_3rem_3rem_3.25rem_6.5rem]";
 
 type SortKey = "xp" | "xp5" | "price" | "owned";
 const SORTS: Record<SortKey, string> = {
@@ -52,6 +61,15 @@ interface PanelProps {
   fixturesByTeam: Record<string, TickerCell[][]>;
   context: PanelContext;
   suggestions: Suggestion[];
+  /** The best sets of `size` transfers; empty when `size` is 1. */
+  sets: MoveSet[];
+  size: 1 | 2 | 3;
+  onSize: (size: 1 | 2 | 3) => void;
+  /** The run suggestions are judged over, out of the gameweeks left from the one viewed. */
+  span: { weeks: number; remaining: number; first: number; last: number };
+  onSpan: (weeks: number) => void;
+  /** The squad is not complete yet, so there is nothing to transfer. */
+  building: boolean;
   verdict: RollVerdict | null;
   outlook: Outlook;
   /** Whether suggestions are weighted by ownership in the band above. */
@@ -62,6 +80,7 @@ interface PanelProps {
   byId: Map<number, Player>;
   onChoose: (player: Player) => void;
   onApply: (suggestion: Suggestion) => void;
+  onApplySet: (set: MoveSet) => void;
   onCancel: () => void;
 }
 
@@ -80,6 +99,7 @@ export function PlayerPanel(props: PanelProps) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("xp");
 
+  const suggested = props.size === 1 ? props.suggestions.length : props.sets.length;
   const locked = props.context.position;
   const activePosition = locked ?? position;
 
@@ -113,7 +133,7 @@ export function PlayerPanel(props: PanelProps) {
   }, [props.players, props.index, props.horizonLength, activePosition, team, maxPrice, query, sort]);
 
   return (
-    <section className="overflow-hidden rounded-lg border border-line bg-ink-raised">
+    <section className="@container overflow-hidden rounded-lg border border-line bg-ink-raised">
       <div className="flex border-b border-line">
         {(["players", "suggestions"] as const).map((key) => (
           <button
@@ -125,7 +145,7 @@ export function PlayerPanel(props: PanelProps) {
               tab === key ? "text-lime border-b-2 border-lime -mb-px" : "text-dim hover:text-chalk"
             }`}
           >
-            {key === "players" ? "Players" : `Suggestions${props.suggestions.length ? ` (${props.suggestions.length})` : ""}`}
+            {key === "players" ? "Players" : `Suggestions${suggested ? ` (${suggested})` : ""}`}
           </button>
         ))}
       </div>
@@ -162,14 +182,14 @@ export function PlayerPanel(props: PanelProps) {
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 @md:grid-cols-4">
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search"
                 aria-label="Search players"
-                className="col-span-2 sm:col-span-1 border border-line-bright bg-ink px-2.5 py-1.5 text-sm placeholder:text-faint focus:border-lime focus:outline-none"
+                className="col-span-2 @sm:col-span-1 border border-line-bright bg-ink px-2.5 py-1.5 text-sm placeholder:text-faint focus:border-lime focus:outline-none"
               />
               <Select label="Club" value={team} onChange={setTeam}>
                 <option value="ALL">All clubs</option>
@@ -196,14 +216,14 @@ export function PlayerPanel(props: PanelProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-[1fr_3rem_3rem_3.25rem] sm:grid-cols-[1fr_3rem_3rem_3.25rem_6.5rem] gap-x-2 border-b border-line px-4 py-2">
+          <div className={`grid ${ROW_COLUMNS} border-b border-line py-2`}>
             <span className="kicker">Player</span>
             <span className="kicker text-right">xP</span>
             <span className="kicker text-right" title="Expected points from this gameweek to the end of the plan">
               xP+
             </span>
             <span className="kicker text-right">£</span>
-            <span className="kicker hidden sm:block text-center">Next 3</span>
+            <span className="kicker hidden @sm:block text-center">Next 3</span>
           </div>
 
           <ul className="max-h-[70vh] overflow-y-auto">
@@ -216,7 +236,7 @@ export function PlayerPanel(props: PanelProps) {
                     onClick={() => props.onChoose(player)}
                     aria-disabled={reason !== null}
                     title={reason ?? undefined}
-                    className={`grid w-full grid-cols-[1fr_3rem_3rem_3.25rem] sm:grid-cols-[1fr_3rem_3rem_3.25rem_6.5rem] items-center gap-x-2 border-b border-line px-4 py-2 text-left transition-colors ${
+                    className={`grid w-full ${ROW_COLUMNS} items-center border-b border-line py-2 text-left transition-colors ${
                       reason ? "opacity-40 cursor-not-allowed" : "hover:bg-ink"
                     }`}
                   >
@@ -246,7 +266,7 @@ export function PlayerPanel(props: PanelProps) {
                     </span>
                     <span className="text-right font-mono text-xs tabular-nums text-dim">{xp5.toFixed(1)}</span>
                     <span className="text-right font-mono text-xs tabular-nums">{player.price.toFixed(1)}</span>
-                    <span className="hidden sm:flex gap-0.5">
+                    <span className="hidden @sm:flex gap-0.5">
                       {[0, 1, 2].map((offset) => {
                         const cells = props.fixturesByTeam[player.team]?.[props.index + offset];
                         if (cells === undefined) return <span key={offset} className="flex-1" />;
@@ -298,96 +318,140 @@ export function PlayerPanel(props: PanelProps) {
   );
 }
 
-function Suggestions({ suggestions, verdict, outlook, byId, onApply, differential, onDifferential, benchmarkLabel }: PanelProps) {
-  const toggle = benchmarkLabel && (
-    <div role="group" aria-label={DIFFERENTIALS.kind} className="mb-3 flex flex-wrap items-center gap-1.5">
-      {[
-        { on: false, text: DIFFERENTIALS.safe },
-        { on: true, text: DIFFERENTIALS.differential },
-      ].map((option) => (
-        <button
-          key={option.text}
-          type="button"
-          aria-pressed={differential === option.on}
-          onClick={() => onDifferential(option.on)}
-          className={`px-2.5 py-1 font-mono text-xs border transition-colors ${
-            differential === option.on ? "border-lime text-lime" : "border-line-bright text-dim hover:text-chalk"
-          }`}
-        >
-          {option.text}
-        </button>
-      ))}
-    </div>
-  );
-  if (suggestions.length === 0) {
-    return (
-      <div className="p-4">
-        {toggle}
-        {verdict && <RollNote verdict={verdict} />}
-        <p className="mt-3 text-sm text-dim">{PLANNER.suggestionsEmpty}</p>
-      </div>
-    );
-  }
+function Suggestions(props: PanelProps) {
+  const { suggestions, sets, size, span, verdict, outlook, byId, differential, benchmarkLabel } = props;
+  const { weeks, remaining, first, last } = span;
+  const judged =
+    weeks === 1
+      ? fill(PLANNER.spanOne, { first })
+      : weeks === remaining
+        ? PLANNER.spanAll
+        : fill(PLANNER.spanSome, { first, last });
+
+  const empty = props.building
+    ? PLANNER.suggestionsBuilding
+    : size > 1
+      ? sets.length === 0 &&
+        fill(TRANSFERS.noSets, { size, span: weeks === 1 ? "gameweek" : `${weeks} gameweeks` })
+      : suggestions.length === 0 &&
+        (weeks === remaining && weeks > 1
+          ? PLANNER.suggestionsEmpty
+          : fill(PLANNER.suggestionsEmptySpan, { span: judged }));
+
   return (
     <div className="p-4">
-      {toggle}
+      <div className="space-y-2">
+        <Toggle
+          label={TRANSFERS.moves}
+          options={SIZE_OPTIONS}
+          value={size}
+          onChange={(n) => props.onSize(n as 1 | 2 | 3)}
+        />
+        <Toggle label={TRANSFERS.over} options={spanOptions(remaining)} value={weeks} onChange={props.onSpan} />
+        {benchmarkLabel && (
+          <Toggle
+            label={DIFFERENTIALS.kind}
+            options={[
+              { key: 0, text: DIFFERENTIALS.safe },
+              { key: 1, text: DIFFERENTIALS.differential },
+            ]}
+            value={differential ? 1 : 0}
+            onChange={(n) => props.onDifferential(n === 1)}
+          />
+        )}
+      </div>
       {verdict && <RollNote verdict={verdict} />}
-      <p className="mt-3 text-xs text-faint leading-relaxed">
-        {differential && benchmarkLabel
-          ? DIFFERENTIALS.weighted.replace("{band}", benchmarkLabel)
-          : PLANNER.suggestionsBlurb}
-      </p>
-      <ul className="mt-3 space-y-2">
-        {suggestions.map((s) => {
-          const out = byId.get(s.out);
-          const incoming = byId.get(s.in);
-          if (!out || !incoming) return null;
-          const hit = s.net !== s.gain;
-          return (
-            <li key={`${s.out}-${s.in}`} className="flex items-center gap-3 rounded-md border border-line bg-ink px-3 py-2.5">
-              <div className="min-w-0 flex-1 text-sm">
-                <span className="text-dim line-through decoration-flare/70">{out.web_name}</span>
-                <span className="mx-1.5 text-faint" aria-hidden>
-                  →
-                </span>
-                <span className="font-semibold text-chalk">{incoming.web_name}</span>
-                <div className="mt-0.5 font-mono text-2xs text-faint">
-                  £{out.price.toFixed(1)}m → £{incoming.price.toFixed(1)}m · {incoming.team}
-                </div>
-                <BookingNote player={incoming} outlook={outlook} />
-                <BookingNote player={out} outlook={outlook} />
-              </div>
-              <div className="text-right font-mono tabular-nums">
-                {s.rankGain !== undefined ? (
-                  <>
-                    <div className="text-sm font-bold text-chalk" title={`Points gained ${DIFFERENTIALS.gainOn.replace("{band}", benchmarkLabel ?? "")}`}>
-                      {s.rankGain > 0 ? "+" : ""}
-                      {s.rankGain.toFixed(1)}
-                    </div>
-                    <div className="text-2xs text-faint">
-                      {s.gain >= 0 ? "+" : ""}
-                      {s.gain.toFixed(1)} xP{hit ? " · −4" : ""}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="text-sm font-bold text-rise">+{s.gain.toFixed(1)}</div>
-                    {hit && <div className="text-2xs text-flare">{s.net.toFixed(1)} after −4</div>}
-                  </>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => onApply(s)}
-                className="font-mono text-xs px-2.5 py-1.5 border border-line-bright text-dim hover:text-ink hover:bg-lime hover:border-lime transition-colors"
-              >
-                Make
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {empty ? (
+        <p className="mt-3 text-sm text-dim">{empty}</p>
+      ) : (
+        <>
+          <p className="mt-3 text-xs text-faint leading-relaxed">
+            {fill(size > 1 ? PLANNER.setsBlurb : PLANNER.suggestionsBlurb, { size, span: judged })}
+            {differential && benchmarkLabel && ` ${fill(DIFFERENTIALS.weighted, { band: benchmarkLabel })}`}
+          </p>
+          {size > 1 ? (
+            <ol className="mt-3 grid gap-px overflow-hidden rounded-lg border border-line bg-line">
+              {sets.map((set) => (
+                <MoveSetCard
+                  narrow
+                  key={set.moves.map((m) => `${m.out}-${m.in}`).join()}
+                  set={set}
+                  byId={byId}
+                  outlook={outlook}
+                  span={weeks === 1 ? `GW${first}` : `${weeks} GWs`}
+                  gainOn={fill(DIFFERENTIALS.gainOn, { band: benchmarkLabel ?? "" })}
+                >
+                  <button
+                    type="button"
+                    onClick={() => props.onApplySet(set)}
+                    className="shrink-0 font-mono text-xs px-2.5 py-1.5 border border-line-bright text-dim hover:text-ink hover:bg-lime hover:border-lime transition-colors"
+                  >
+                    {PLANNER.makeAll}
+                  </button>
+                </MoveSetCard>
+              ))}
+            </ol>
+          ) : (
+            <SingleMoves {...props} />
+          )}
+        </>
+      )}
     </div>
+  );
+}
+
+function SingleMoves({ suggestions, outlook, byId, onApply, benchmarkLabel }: PanelProps) {
+  return (
+    <ul className="mt-3 space-y-2">
+      {suggestions.map((s) => {
+        const out = byId.get(s.out);
+        const incoming = byId.get(s.in);
+        if (!out || !incoming) return null;
+        const hit = s.net !== s.gain;
+        return (
+          <li key={`${s.out}-${s.in}`} className="flex items-center gap-3 rounded-md border border-line bg-ink px-3 py-2.5">
+            <div className="min-w-0 flex-1 text-sm">
+              <span className="text-dim line-through decoration-flare/70">{out.web_name}</span>
+              <span className="mx-1.5 text-faint" aria-hidden>
+                →
+              </span>
+              <span className="font-semibold text-chalk">{incoming.web_name}</span>
+              <div className="mt-0.5 font-mono text-2xs text-faint">
+                £{out.price.toFixed(1)}m → £{incoming.price.toFixed(1)}m · {incoming.team}
+              </div>
+              <BookingNote player={incoming} outlook={outlook} />
+              <BookingNote player={out} outlook={outlook} />
+            </div>
+            <div className="text-right font-mono tabular-nums">
+              {s.rankGain !== undefined ? (
+                <>
+                  <div className="text-sm font-bold text-chalk" title={`Points gained ${DIFFERENTIALS.gainOn.replace("{band}", benchmarkLabel ?? "")}`}>
+                    {s.rankGain > 0 ? "+" : ""}
+                    {s.rankGain.toFixed(1)}
+                  </div>
+                  <div className="text-2xs text-faint">
+                    {s.gain >= 0 ? "+" : ""}
+                    {s.gain.toFixed(1)} xP{hit ? " · −4" : ""}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="text-sm font-bold text-rise">+{s.gain.toFixed(1)}</div>
+                  {hit && <div className="text-2xs text-flare">{s.net.toFixed(1)} after −4</div>}
+                </>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => onApply(s)}
+              className="font-mono text-xs px-2.5 py-1.5 border border-line-bright text-dim hover:text-ink hover:bg-lime hover:border-lime transition-colors"
+            >
+              Make
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
