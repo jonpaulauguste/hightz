@@ -1,12 +1,15 @@
 "use client";
 
+import { ArrowUpDown, X } from "lucide-react";
 import { useRef } from "react";
 
 import { PITCH_CARD_SIZE, PitchCard, WIDE_CARDS_ONLY } from "@/components/planner/pitch-card";
 import { fill, PLANNER } from "@/content/copy";
+import { swapPartners } from "@/lib/plan";
 import { setPieces } from "@/lib/set-pieces";
 import { layout, POSITIONS, type Squad, type Tile } from "@/lib/squad";
 import type { Player, Position, TickerCell } from "@/lib/types";
+import { useCardDrag } from "@/lib/use-card-drag";
 import { useFlip } from "@/lib/use-flip";
 
 export type Selection =
@@ -30,6 +33,12 @@ interface PitchProps {
   /** Ownership among managers near your rank, when a team has been loaded. */
   near: { label: string; owned: Record<number, number> } | null;
   onPlayer: (id: number) => void;
+  /** The arrows on his card: start a swap, complete it or call it off. */
+  onSwap: (id: number) => void;
+  /** His card was picked up. */
+  onLift: (id: number) => void;
+  /** And let go over another card, or over nothing. */
+  onDrop: (id: number, over: number | null) => void;
   onSlot: (position: Position, index: number) => void;
 }
 
@@ -54,6 +63,14 @@ export function Pitch(props: PitchProps) {
     .map((tile) => tile.playerId ?? "-")
     .join(",");
   useFlip(container, order);
+  useCardDrag(container, {
+    onLift: (id) => {
+      if (swapPartners(props.squad, id, props.byId).size === 0) return false;
+      props.onLift(id);
+      return true;
+    },
+    onDrop: props.onDrop,
+  });
 
   const cardKey = props.near ? fill(PLANNER.cardKeyNear, { ranks: props.near.label }) : PLANNER.cardKey;
   const [keyStart, keyEnd] = cardKey.split("{price}");
@@ -61,7 +78,7 @@ export function Pitch(props: PitchProps) {
   return (
     // On phones the pitch runs to the screen's edges (undoing the page's px-4),
     // since every pixel of width goes into the cards.
-    <div ref={container} className="@container -mx-4 sm:mx-0">
+    <div ref={container} className="@container relative -mx-4 sm:mx-0">
       <div className="pitch isolate px-1 py-3 sm:rounded-t-lg">
         <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
         <span aria-hidden className="pitch-box top-0 h-[6%] w-[20%]" />
@@ -136,6 +153,8 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
   const selected = props.selection !== null && props.selection.kind !== "slot" && props.selection.id === player.id;
   const swapping = props.swappable !== null;
   const partner = props.swappable?.has(player.id) ?? false;
+  // A squad still being built can hold a player nobody can swap with yet.
+  const canSwap = swapping ? selected || partner : swapPartners(props.squad, player.id, props.byId).size > 0;
   const captain = props.squad.captain === player.id;
   const xp = player.proj?.[props.index] ?? 0;
   const flagged = player.status !== "a";
@@ -147,37 +166,67 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
   const upcoming = props.fixturesByTeam[player.team] ?? [];
 
   return (
-    <button
-      type="button"
-      onClick={() => props.onPlayer(player.id)}
-      aria-haspopup={swapping ? undefined : "dialog"}
-      aria-pressed={swapping ? selected : undefined}
-      aria-disabled={(swapping && !selected && !partner) || undefined}
+    <div
       data-flip={player.id}
-      title={[flagged && player.news ? player.news : "", ownership].filter(Boolean).join(" · ")}
-      className={`${PITCH_CARD_SIZE} scroll-mt-32 scroll-mb-24 rounded-md transition-[box-shadow,opacity] ${
-        selected
-          ? "ring-2 ring-lime"
-          : swapping && !partner
-            ? "opacity-35"
-            : partner
-              ? "ring-2 ring-white/60 hover:ring-lime"
-              : "hover:ring-2 hover:ring-white/60"
-      }`}
+      className={`${PITCH_CARD_SIZE} group/card relative select-none rounded-md [-webkit-touch-callout:none]`}
     >
-      <PitchCard
-        name={player.web_name}
-        photoCode={player.code}
-        team={player.team}
-        marker={captain ? (props.tripleCaptain ? "3" : "C") : props.squad.vice === player.id ? "V" : undefined}
-        incoming={props.incoming.has(player.id)}
-        flag={flagged ? ((player.chance_of_playing_next_round ?? 0) >= 50 ? "doubt" : "out") : undefined}
-        fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
-        setPieces={setPieces(player)}
-        left={`${props.near ? (near === undefined ? "<1" : near.toFixed(0)) : player.selected_by_percent.toFixed(0)}%`}
-        price={`£${player.price.toFixed(1)}`}
-        right={xp.toFixed(1)}
-      />
-    </button>
+      <button
+        type="button"
+        onClick={() => props.onPlayer(player.id)}
+        aria-haspopup={swapping ? undefined : "dialog"}
+        aria-pressed={swapping ? selected : undefined}
+        aria-disabled={(swapping && !selected && !partner) || undefined}
+        data-player={player.id}
+        title={[flagged && player.news ? player.news : "", ownership].filter(Boolean).join(" · ")}
+        className={`block w-full scroll-mt-32 scroll-mb-24 rounded-md transition-[box-shadow,opacity] ${
+          selected
+            ? "ring-2 ring-lime"
+            : swapping && !partner
+              ? "opacity-35"
+              : partner
+                ? "ring-2 ring-white/60 hover:ring-lime group-data-over/card:ring-4 group-data-over/card:ring-lime"
+                : "hover:ring-2 hover:ring-white/60"
+        }`}
+      >
+        <PitchCard
+          name={player.web_name}
+          photoCode={player.code}
+          team={player.team}
+          marker={captain ? (props.tripleCaptain ? "3" : "C") : props.squad.vice === player.id ? "V" : undefined}
+          incoming={props.incoming.has(player.id)}
+          flag={flagged ? ((player.chance_of_playing_next_round ?? 0) >= 50 ? "doubt" : "out") : undefined}
+          fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
+          setPieces={setPieces(player)}
+          left={`${props.near ? (near === undefined ? "<1" : near.toFixed(0)) : player.selected_by_percent.toFixed(0)}%`}
+          price={`£${player.price.toFixed(1)}`}
+          right={xp.toFixed(1)}
+        />
+      </button>
+      {canSwap && (
+        // A finger-sized corner around a smaller mark.
+        <button
+          type="button"
+          data-swap
+          onClick={() => props.onSwap(player.id)}
+          aria-label={fill(
+            swapping && selected ? PLANNER.swapCancel : partner ? PLANNER.swapWith : PLANNER.swapStart,
+            { name: player.web_name },
+          )}
+          className="group/swap absolute -left-1 -top-1 size-11 p-1.5"
+        >
+          <span
+            className={`pointer-events-none grid size-6 place-items-center rounded-full bg-ink/85 transition-colors group-hover/swap:bg-lime group-hover/swap:text-ink ${
+              swapping ? "text-lime" : "text-chalk"
+            }`}
+          >
+            {swapping && selected ? (
+              <X size={14} strokeWidth={2.5} aria-hidden />
+            ) : (
+              <ArrowUpDown size={14} strokeWidth={2.25} aria-hidden />
+            )}
+          </span>
+        </button>
+      )}
+    </div>
   );
 }

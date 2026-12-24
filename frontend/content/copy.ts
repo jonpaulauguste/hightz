@@ -442,9 +442,13 @@ export const PLANNER = {
   madeAll: "Made {size} transfers in Gameweek {gameweek}.",
 
   // The line above the pitch: a hint, then what just happened or is expected.
-  tapHint: "Tap a player to captain him, sub him or sell him.",
+  tapHint: "Tap a player for his options. To swap two, use the arrows or drag one onto the other.",
   // {name}
-  swapPrompt: "Tap who swaps with {name}.",
+  swapPrompt: "Choose who swaps with {name}.",
+  // The arrows on each card, for screen readers. {name}
+  swapStart: "Swap {name}",
+  swapWith: "Swap with {name}",
+  swapCancel: "Stop swapping {name}",
   // {name} {other}
   swapRefused: "{name} and {other} can't swap: it would leave an illegal formation.",
   // {name}

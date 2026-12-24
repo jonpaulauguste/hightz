@@ -22,8 +22,8 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByText(`Loaded ${TEAM_NAME} as of Gameweek 10.`)).toBeVisible();
 });
 
-const cards = (page: Page) => page.locator("[data-flip]");
-const card = (page: Page, id: string) => page.locator(`[data-flip="${id}"]`);
+const cards = (page: Page) => page.locator("[data-player]");
+const card = (page: Page, id: string) => page.locator(`[data-player="${id}"]`);
 const sheet = (page: Page) => page.getByRole("dialog");
 const status = (page: Page) => page.getByRole("status");
 const weekTab = (page: Page, n: number) => page.getByRole("button", { name: /^GW\s*\d+/ }).nth(n);
@@ -34,7 +34,7 @@ const lastWeek = (page: Page): Promise<SavedWeek> =>
     return weeks[Object.keys(weeks).at(-1)!];
   });
 /** The ids on the pitch in order: eleven starters, then keeper and three substitutes. */
-const ids = (page: Page) => cards(page).evaluateAll((all) => all.map((el) => (el as HTMLElement).dataset.flip!));
+const ids = (page: Page) => cards(page).evaluateAll((all) => all.map((el) => (el as HTMLElement).dataset.player!));
 
 /** A starter with neither armband. */
 async function plainStarter(page: Page): Promise<string> {
@@ -98,18 +98,146 @@ test("substitutes by choosing from those who can legally swap", async ({ page })
   const reserve = (await ids(page))[11];
   await card(page, keeper).click();
   await sheet(page).getByRole("button", { name: /^Substitute/ }).click();
-  await expect(status(page)).toContainText("Tap who swaps with");
+  await expect(status(page)).toContainText("Choose who swaps with");
   // Only the other keeper can take his place.
-  await expect(page.locator('[data-flip][aria-disabled="true"]')).toHaveCount(13);
+  await expect(page.locator('[data-player][aria-disabled="true"]')).toHaveCount(13);
 
   await page.keyboard.press("Escape");
-  await expect(page.locator('[data-flip][aria-disabled="true"]')).toHaveCount(0);
+  await expect(page.locator('[data-player][aria-disabled="true"]')).toHaveCount(0);
 
   await card(page, keeper).click();
   await sheet(page).getByRole("button", { name: /^Substitute/ }).click();
   await card(page, reserve).click();
   await expect(status(page)).toContainText("is on for");
   expect((await ids(page))[0]).toBe(reserve);
+});
+
+test("the arrows on a card swap two players without opening a sheet", async ({ page }) => {
+  const all = await ids(page);
+  const [keeper, reserve] = [all[0], all[11]];
+  const arrows = (id: string) => page.locator(`[data-flip="${id}"] [data-swap]`);
+  await expect(page.locator("[data-swap]")).toHaveCount(15);
+
+  await arrows(keeper).click();
+  await expect(sheet(page)).toHaveCount(0);
+  await expect(status(page)).toContainText("Choose who swaps with");
+  // His own, to call it off, and the other keeper's.
+  await expect(page.locator("[data-swap]")).toHaveCount(2);
+  await arrows(keeper).click();
+  await expect(page.locator("[data-swap]")).toHaveCount(15);
+
+  await arrows(keeper).click();
+  await arrows(reserve).click();
+  await expect(status(page)).toContainText("is on for");
+  expect((await ids(page))[0]).toBe(reserve);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  expect((await ids(page))[0]).toBe(keeper);
+});
+
+/** The middle of a card's lower half, clear of its arrows. */
+async function middle(page: Page, id: string) {
+  const box = (await card(page, id).boundingBox())!;
+  return { x: box.x + box.width / 2, y: box.y + box.height * 0.6 };
+}
+
+test("dragging a card with a mouse swaps two players, legally or not at all", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "a phone has no mouse");
+  const before = await ids(page);
+  const [forward, reserveKeeper, substitute] = [before[10], before[11], before[12]];
+  // The bench in the middle, so the forwards are in view with it.
+  await card(page, substitute).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const lift = async (id: string) => {
+    const from = await middle(page, id);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 10, from.y + 10);
+    await expect(page.locator(".card-ghost")).toHaveCount(1);
+  };
+  const over = async (id: string) => {
+    const to = await middle(page, id);
+    await page.mouse.move(to.x, to.y, { steps: 5 });
+    await expect(page.locator(`[data-flip="${id}"]`)).toHaveAttribute("data-over", "");
+  };
+
+  // Onto someone he can't swap with: refused, and nothing changes.
+  await lift(forward);
+  await expect(card(page, reserveKeeper)).toHaveAttribute("aria-disabled", "true");
+  await over(reserveKeeper);
+  await page.mouse.up();
+  await expect(status(page)).toContainText("can't swap");
+  await expect(page.locator(".card-ghost")).toHaveCount(0);
+  await expect(page.locator('[data-player][aria-disabled="true"]')).toHaveCount(0);
+  expect(await ids(page)).toEqual(before);
+
+  // Escape puts him back.
+  await lift(substitute);
+  await over(forward);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".card-ghost")).toHaveCount(0);
+  await page.mouse.up();
+  expect(await ids(page)).toEqual(before);
+  await expect(sheet(page)).toHaveCount(0);
+
+  // Onto the last starter he can replace.
+  await lift(substitute);
+  const legal = await page
+    .locator('[data-player]:not([aria-disabled="true"])')
+    .evaluateAll((all) => all.map((el) => (el as HTMLElement).dataset.player!));
+  const off = before.slice(0, 11).findLast((id) => legal.includes(id))!;
+  await over(off);
+  await page.mouse.up();
+  await expect(status(page)).toContainText("is on for");
+  const after = await ids(page);
+  expect(after.slice(0, 11)).toContain(substitute);
+  expect(after.slice(11)).toContain(off);
+  await expect(sheet(page)).toHaveCount(0);
+
+  // A plain click still opens his sheet.
+  await card(page, substitute).click();
+  await expect(sheet(page)).toBeVisible();
+});
+
+test("holding a card with a finger drags it, and a swipe still scrolls", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "needs a touch screen");
+  const before = await ids(page);
+  const [first, second] = [before[12], before[13]];
+  await card(page, first).scrollIntoViewIfNeeded();
+  const client = await page.context().newCDPSession(page);
+  const touch = (type: "touchStart" | "touchMove" | "touchEnd", at?: { x: number; y: number }) =>
+    client.send("Input.dispatchTouchEvent", { type, touchPoints: at ? [at] : [] });
+
+  const swipe = await middle(page, first);
+  const scrolled = await page.evaluate(() => window.scrollY);
+  await touch("touchStart", swipe);
+  for (let step = 1; step <= 5; step++) await touch("touchMove", { x: swipe.x, y: swipe.y + step * 30 });
+  await expect(page.locator(".card-ghost")).toHaveCount(0);
+  await touch("touchEnd");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(scrolled);
+
+  // Pressed while the page still glides, a card stays where it is.
+  await touch("touchStart", swipe);
+  await page.waitForTimeout(400);
+  await expect(page.locator(".card-ghost")).toHaveCount(0);
+  await touch("touchEnd");
+  await page.keyboard.press("Escape");
+  await expect(sheet(page)).toHaveCount(0);
+
+  await card(page, first).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+
+  // Two substitutes change places on the bench.
+  const [a, b] = [await middle(page, first), await middle(page, second)];
+  await touch("touchStart", a);
+  await expect(page.locator(".card-ghost")).toHaveCount(1);
+  // Lifting it moves nothing else.
+  expect(Math.abs((await middle(page, first)).y - a.y)).toBeLessThan(4);
+  for (let step = 1; step <= 5; step++) {
+    await touch("touchMove", { x: a.x + ((b.x - a.x) * step) / 5, y: a.y });
+  }
+  await expect(page.locator(`[data-flip="${second}"]`)).toHaveAttribute("data-over", "");
+  await touch("touchEnd");
+  await expect(status(page)).toContainText("swapped places on the bench");
+  expect((await ids(page)).slice(12, 14)).toEqual([second, first]);
+  await expect(sheet(page)).toHaveCount(0);
 });
 
 test("transfers a player out, and undoes it from the new player's sheet", async ({ page }) => {

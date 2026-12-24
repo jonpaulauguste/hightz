@@ -209,6 +209,10 @@ Components are plain and typographic.
 ### Ranked shelf
 - The Scout's pattern for a ranked list: the top pick is a card with its full case made, and the rest are hairline rows with one reason each. A 44px chevron opens a row's full reasoning. Use it before reaching for a grid of equal cards.
 
+### Pitch card
+- A player on the planner's pitch. The photo is the card. Tapping it opens his sheet; a 24px arrow mark in its top left corner, with a 44px target, starts a swap. The armband and other markers sit top right.
+- **Swapping:** the chosen card has a lime ring and a cross, legal partners a white ring, and everyone else fades to 35%. Dragging a card (after a short hold on a touch screen) does the same: a copy follows the pointer, and the partner beneath it gets a thick lime ring. The arrows are the keyboard's way to do it.
+
 ### Sheet
 - What opens when you tap a player on the planner's pitch: a native modal dialog, up from the bottom on a phone, and on anything wider a panel of up to 64rem with the actions on the left and his fixtures and details on the right. Raised Ink with a 1px Bright Hairline edge, over a dimmed page. Actions come first, each with a line saying what it would do; one is filled lime and the rest are outlined. An action that cannot apply stays in place with its reason.
 
