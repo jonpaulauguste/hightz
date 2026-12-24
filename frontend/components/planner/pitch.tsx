@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-import { PITCH_CARD_SIZE, PitchCard } from "@/components/planner/pitch-card";
+import { PITCH_CARD_SIZE, PitchCard, WIDE_CARDS_ONLY } from "@/components/planner/pitch-card";
 import { fill, PLANNER } from "@/content/copy";
 import { setPieces } from "@/lib/set-pieces";
 import { layout, POSITIONS, type Squad, type Tile } from "@/lib/squad";
@@ -52,6 +52,9 @@ export function Pitch(props: PitchProps) {
     .join(",");
   useFlip(container, order);
 
+  const cardKey = props.near ? fill(PLANNER.cardKeyNear, { ranks: props.near.label }) : PLANNER.cardKey;
+  const [keyStart, keyEnd] = cardKey.split("{price}");
+
   return (
     // On phones the pitch runs to the screen's edges (undoing the page's px-4),
     // since every pixel of width goes into the cards.
@@ -83,7 +86,9 @@ export function Pitch(props: PitchProps) {
           ))}
         </div>
         <p className="mt-2 px-2 text-center text-2xs text-faint">
-          {props.near ? fill(PLANNER.cardKeyNear, { ranks: props.near.label }) : PLANNER.cardKey}
+          {keyStart}
+          <span className={WIDE_CARDS_ONLY}>{PLANNER.cardKeyPrice}</span>
+          {keyEnd}
         </p>
       </div>
     </div>
@@ -111,7 +116,7 @@ function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
         {/* An unseen card holds the slot at exactly a filled card's height.
             -m-px: the dashed border must not add to it. */}
         <span aria-hidden className="invisible col-start-1 row-start-1 -m-px block min-w-0">
-          <PitchCard name="-" photoCode={0} team="" fixtures={[[], [], []]} left="-" right="-" />
+          <PitchCard name="-" photoCode={0} team="" fixtures={[[], [], []]} left="-" price="-" right="-" />
         </span>
         <span className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-1">
           <span aria-hidden className="text-xl leading-none">+</span>
@@ -157,6 +162,7 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
         fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
         setPieces={setPieces(player)}
         left={`${props.near ? (near === undefined ? "<1" : near.toFixed(0)) : player.selected_by_percent.toFixed(0)}%`}
+        price={`£${player.price.toFixed(1)}`}
         right={xp.toFixed(1)}
       />
     </button>

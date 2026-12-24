@@ -472,6 +472,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         {selectedPlayer && (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-ink-raised px-3 py-2 text-sm">
             <span className="font-semibold">{selectedPlayer.web_name}</span>
+            <span className="font-mono text-xs text-dim">£{selectedPlayer.price.toFixed(1)}m</span>
             <span className="text-faint text-xs">
               {building ? "pick a player to swap with, or" : "choose a replacement from the list, tap a teammate to swap, or"}
             </span>
