@@ -21,10 +21,17 @@ export const PITCH_CARD_SIZE =
   "min-w-0 w-[min(calc((100cqw-1.75rem)/5),clamp(5rem,calc((100svh-22rem)/5),8.5rem))]";
 
 /**
+ * Shows something only where cards are at least 5.5rem wide, enough for three
+ * figures: PITCH_CARD_SIZE reaches that in a window 49.5rem tall, on a pitch
+ * past the @lg width.
+ */
+export const WIDE_CARDS_ONLY = "hidden @lg:[@media(min-height:49.5rem)]:inline";
+
+/**
  * One player on the planner's pitch. The photo is the card: figures sit on its
  * lower edge, and only the name and next fixtures take room beneath it.
  *
- * Inputs: the player's details, markers and the two figures. Presentational
+ * Inputs: the player's details, markers and figures. Presentational
  * only; the caller wraps it in a button.
  */
 export function PitchCard({
@@ -37,6 +44,7 @@ export function PitchCard({
   fixtures,
   setPieces = [],
   left,
+  price,
   right,
 }: {
   name: string;
@@ -52,6 +60,8 @@ export function PitchCard({
   setPieces?: readonly SetPiece[];
   /** Figures on the photo's lower edge. */
   left: ReactNode;
+  /** Between the other two, where there is room. */
+  price: ReactNode;
   right: ReactNode;
 }) {
   const { primary } = clubColours(team);
@@ -88,8 +98,9 @@ export function PitchCard({
         </span>
         <div className="absolute inset-x-0 bottom-0">
           <SetPieceTags roles={setPieces} className="flex-wrap px-0.5 pb-0.5 @lg:px-1" />
-          <div className="flex items-baseline justify-between bg-ink/75 px-1 font-mono text-2xs leading-[1.6] tabular-nums @lg:px-1.5">
+          <div className="flex items-baseline justify-between bg-ink/75 px-1 font-mono text-2xs leading-[1.6] tabular-nums">
             <span>{left}</span>
+            <span className={WIDE_CARDS_ONLY}>{price}</span>
             <span className="font-bold @lg:text-xs">{right}</span>
           </div>
         </div>
