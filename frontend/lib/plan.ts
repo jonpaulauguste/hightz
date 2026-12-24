@@ -27,8 +27,10 @@ import {
   normalise,
   positionOf,
   POSITIONS,
+  canSubstitute,
   type Squad,
   STARTING_XI,
+  substitute,
   summarise,
 } from "./squad";
 import type { ChipRule, Player, Position } from "./types";
@@ -222,6 +224,107 @@ export function optimiseWeek(
   };
 }
 
+/** Captain a player. If he was the vice-captain, the two trade armbands. */
+export function withCaptain(week: WeekPlan, squad: Squad, id: number): WeekPlan {
+  return { ...week, captain: id, ...(squad.vice === id && { vice: squad.captain }) };
+}
+
+/** Make a player vice-captain. If he was the captain, the two trade armbands. */
+export function withVice(week: WeekPlan, squad: Squad, id: number): WeekPlan {
+  return { ...week, vice: id, ...(squad.captain === id && { captain: squad.vice }) };
+}
+
+/** The two outfield substitutes' places in the order, or null if either is not one. */
+function benchPlaces(squad: Squad, a: number, b: number): [number, number] | null {
+  const places: [number, number] = [(squad.bench ?? []).indexOf(a), (squad.bench ?? []).indexOf(b)];
+  return places.includes(-1) ? null : places;
+}
+
+/**
+ * Swap two players: a starter with a substitute, or two substitutes' places
+ * in the order they come on. Null if the eleven would be illegal.
+ *
+ * The captain is left out of the saved week, so one chosen in an earlier week
+ * still carries through. If he is the one benched, `resolve` picks another.
+ */
+export function withSwap(
+  week: WeekPlan,
+  squad: Squad,
+  a: number,
+  b: number,
+  byId: Map<number, Player>,
+): WeekPlan | null {
+  const places = benchPlaces(squad, a, b);
+  if (places) {
+    const bench = [...squad.bench!];
+    [bench[places[0]], bench[places[1]]] = [b, a];
+    return { ...week, bench };
+  }
+  const swapped = substitute(squad, a, b, byId) ?? substitute(squad, b, a, byId);
+  return swapped && { ...week, starters: swapped.starters };
+}
+
+/** Everyone in the squad this player can swap with. */
+export function swapPartners(squad: Squad, id: number, byId: Map<number, Player>): Set<number> {
+  return new Set(
+    allIds(squad).filter(
+      (other) => other !== id && (benchPlaces(squad, id, other) !== null || canSubstitute(squad, id, other, byId)),
+    ),
+  );
+}
+
+/**
+ * Who goes off if a substitute is brought on: the lowest-projected starter he
+ * can legally replace, the captain only if there is nobody else. Null if he
+ * already starts.
+ */
+export function starterToReplace(
+  squad: Squad,
+  id: number,
+  byId: Map<number, Player>,
+  index: number,
+): number | null {
+  const worth = (other: number) => proj(byId.get(other), index) + (other === squad.captain ? 1000 : 0);
+  return (
+    squad.starters
+      .filter((other) => substitute(squad, other, id, byId) !== null)
+      .sort((a, b) => worth(a) - worth(b))[0] ?? null
+  );
+}
+
+/**
+ * Projected points this week from the armband alone if a player wore it
+ * instead of the captain. Bringing him on from the bench is a separate gain:
+ * folding it in would make a weak captain look like a good one.
+ *
+ * @param played The chip that would then be played, if it is changing too.
+ */
+export function captainGain(
+  squad: Squad,
+  id: number,
+  byId: Map<number, Player>,
+  index: number,
+  chip: ChipName | null,
+  played = chip,
+): number {
+  const extra = (name: ChipName | null) => (name === "3xc" ? 2 : 1);
+  const captain = squad.captain === null ? undefined : byId.get(squad.captain);
+  return round1(extra(played) * proj(byId.get(id), index) - extra(chip) * proj(captain, index));
+}
+
+/** The last week, as an index into `states`, that a player keeps an armband from week `from` without a break. */
+export function armbandUntil(states: WeekState[], from: number, id: number, role: "captain" | "vice"): number {
+  let last = from;
+  while (states[last + 1]?.squad[role] === id) last++;
+  return last;
+}
+
+/** Points that selling this player would cost. Changing a signing made this week adds nothing. */
+export function transferCost(state: WeekState, out: number): number {
+  if (state.transfers.some((t) => t.in === out)) return 0;
+  return hitPoints(state.freeTransfers, state.made + 1, state.chip) - hitPoints(state.freeTransfers, state.made, state.chip);
+}
+
 /** The best legal eleven and captain for one gameweek, ignoring any manual choices. */
 export function bestLineup(squad: Squad, byId: Map<number, Player>, index: number): Squad {
   const lineup = ensureLegalXI({ ...squad, starters: [], captain: null }, byId, index);
@@ -243,6 +346,16 @@ export function swapIn(squad: Squad, out: number, incoming: number): Squad | nul
   };
 }
 
+/** Give one player's place in a saved eleven and bench order to another. */
+function handOver(week: WeekPlan, from: number, to: number): WeekPlan {
+  const pass = (ids: number[]) => [...new Set(ids.map((id) => (id === from ? to : id)))];
+  return {
+    ...week,
+    ...(week.starters && { starters: pass(week.starters) }),
+    ...(week.bench && { bench: pass(week.bench) }),
+  };
+}
+
 /**
  * Add a transfer to a week, kept *net*.
  *
@@ -251,7 +364,8 @@ export function swapIn(squad: Squad, out: number, incoming: number): Squad | nul
  * cancels it: FPL counts net changes at the deadline, so A→B then B→C is one
  * transfer (A→C), and A→B→A is none.
  */
-export function withTransfer(week: WeekPlan, out: number, incoming: number): WeekPlan {
+export function withTransfer(saved: WeekPlan, out: number, incoming: number): WeekPlan {
+  const week = handOver(saved, out, incoming);
   const transfers = [...week.transfers];
   const boughtThisWeek = transfers.findIndex((t) => t.in === out);
 
@@ -281,7 +395,9 @@ export function withTransfer(week: WeekPlan, out: number, incoming: number): Wee
 }
 
 export function withoutTransfer(week: WeekPlan, index: number): WeekPlan {
-  return { ...week, transfers: week.transfers.filter((_, i) => i !== index) };
+  const undone = week.transfers[index];
+  const kept = { ...week, transfers: week.transfers.filter((_, i) => i !== index) };
+  return undone ? handOver(kept, undone.in, undone.out) : kept;
 }
 
 /**
@@ -296,9 +412,12 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
   let squad = plan.base;
   let bank = plan.bank;
   let available = plan.freeTransfers;
+  // The last vice-captain the reader chose. Automatic picks are not carried:
+  // each week without a choice gets its own best.
+  let chosenVice: number | null = null;
 
   horizon.forEach((gameweek, index) => {
-    const week = plan.weeks[String(gameweek)] ?? EMPTY_WEEK;
+    let week = plan.weeks[String(gameweek)] ?? EMPTY_WEEK;
     const problems: string[] = [];
     const applied: Transfer[] = [];
     let current = squad;
@@ -323,6 +442,8 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
       money = round1(money + outgoing!.price - incoming!.price);
       applied.push(transfer);
     }
+    // An eleven saved before a transfer names the player sold; his place is the signing's.
+    for (const { out, in: signing } of applied) week = handOver(week, out, signing);
 
     if (week.starters) current = { ...current, starters: week.starters };
     current = ensureLegalXI(current, byId, index);
@@ -335,7 +456,7 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
           ? wanted
           : bestCaptain(current, byId, index),
     };
-    const wantedVice = week.vice;
+    const wantedVice = week.vice === undefined ? chosenVice : week.vice;
     current = {
       ...current,
       vice:
@@ -377,6 +498,7 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
     });
 
     if (week.chip !== "freehit") {
+      chosenVice = wantedVice;
       squad = current;
       bank = money;
     }
@@ -1007,13 +1129,17 @@ export function plannedPicks(
 
   for (const key of Object.keys(weeks).map(Number).filter((gw) => isId(gw) && gw <= gameweek).sort((a, b) => a - b)) {
     const week = weeks[String(key)] as Partial<WeekPlan> | undefined;
+    let eleven = Array.isArray(week?.starters) ? week.starters : [];
     for (const transfer of Array.isArray(week?.transfers) ? week.transfers : []) {
       if (!valid(transfer?.out) || !valid(transfer?.in) || allIds(squad).includes(transfer.in)) continue;
-      squad = swapIn(squad, transfer.out, transfer.in) ?? squad;
+      const next = swapIn(squad, transfer.out, transfer.in);
+      if (!next) continue;
+      squad = next;
+      eleven = eleven.map((id) => (id === transfer.out ? transfer.in : id));
     }
     if (key === gameweek) {
-      if (Array.isArray(week?.starters) && week.starters.length === 11) {
-        squad = { ...squad, starters: week.starters.filter(valid) };
+      if (eleven.length === STARTING_XI) {
+        squad = { ...squad, starters: eleven.filter(valid) };
       }
       if (week && valid(week.captain)) squad = { ...squad, captain: week.captain };
       chip = (CHIP_NAMES as unknown[]).includes(week?.chip) ? (week?.chip as ChipName) : null;

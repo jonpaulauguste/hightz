@@ -406,7 +406,7 @@
    is one of four jobs, and a new animation should be able to say which:
 
    1. Arrival   — a new page fading in (components/page-transition.tsx), and
-                  a row unfolding into its detail.
+                  a row unfolding into its detail, or a player's sheet opening.
    2. Tick      — the deadline clock, the one authored moment in the product.
    3. Reorder   — a player card moving to its new slot on the planner pitch
                   (lib/use-flip.ts).
@@ -440,6 +440,27 @@
   to {
     opacity: 1;
     clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The player sheet: up from the bottom on a phone, a short rise elsewhere. */
+.hz-sheet {
+  animation: 180ms var(--ease-out) both hz-sheet;
+}
+.hz-sheet::backdrop {
+  animation: 180ms linear both hz-fade;
+}
+@keyframes hz-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+/* The page behind a sheet stays put. Phones only: on a laptop, losing the
+   scrollbar would resize the pitch behind it. */
+@media (max-width: 639px) {
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 }
 

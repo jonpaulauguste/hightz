@@ -10,7 +10,8 @@ import type { Player, Position, TickerCell } from "@/lib/types";
 import { useFlip } from "@/lib/use-flip";
 
 export type Selection =
-  | { kind: "player"; id: number }
+  /** His sheet is open, he is waiting for someone to swap with, or he is being sold. */
+  | { kind: "sheet" | "swap" | "transfer"; id: number }
   | { kind: "slot"; position: Position; index: number }
   | null;
 
@@ -21,6 +22,8 @@ interface PitchProps {
   index: number;
   fixturesByTeam: Record<string, TickerCell[][]>;
   selection: Selection;
+  /** While a swap is under way, who can complete it. */
+  swappable: Set<number> | null;
   /** Ids bought this gameweek, marked on their shirts. */
   incoming: Set<number>;
   tripleCaptain: boolean;
@@ -31,7 +34,7 @@ interface PitchProps {
 }
 
 /** Spread across the pitch, so each line reads as a formation. */
-const ROW = "flex justify-around gap-1";
+const ROW = "flex justify-around gap-1 scroll-mt-32 scroll-mb-24";
 
 /**
  * The squad for one gameweek: the eleven in formation, the bench beneath.
@@ -78,7 +81,7 @@ export function Pitch(props: PitchProps) {
         <div className="kicker mb-1 text-center">Bench</div>
         <div className={ROW}>
           {bench.map((tile, at) => (
-            <div key={`${tile.position}-${tile.index}`} className="flex flex-col items-center gap-1">
+            <div key={`${tile.position}-${tile.index}`} className="flex flex-col items-center gap-1 scroll-mt-32 scroll-mb-24">
               {/* Keeper, then subs 1-3 in the order they come on. */}
               <span className="font-mono text-2xs text-faint">{at === 0 ? "GK" : at}</span>
               <TileCard tile={tile} {...props} />
@@ -130,7 +133,9 @@ function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
 }
 
 function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
-  const selected = props.selection?.kind === "player" && props.selection.id === player.id;
+  const selected = props.selection !== null && props.selection.kind !== "slot" && props.selection.id === player.id;
+  const swapping = props.swappable !== null;
+  const partner = props.swappable?.has(player.id) ?? false;
   const captain = props.squad.captain === player.id;
   const xp = player.proj?.[props.index] ?? 0;
   const flagged = player.status !== "a";
@@ -145,11 +150,19 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
     <button
       type="button"
       onClick={() => props.onPlayer(player.id)}
-      aria-pressed={selected}
+      aria-haspopup={swapping ? undefined : "dialog"}
+      aria-pressed={swapping ? selected : undefined}
+      aria-disabled={(swapping && !selected && !partner) || undefined}
       data-flip={player.id}
       title={[flagged && player.news ? player.news : "", ownership].filter(Boolean).join(" · ")}
-      className={`${PITCH_CARD_SIZE} rounded-md transition-shadow ${
-        selected ? "ring-2 ring-lime" : "hover:ring-2 hover:ring-white/60"
+      className={`${PITCH_CARD_SIZE} scroll-mt-32 scroll-mb-24 rounded-md transition-[box-shadow,opacity] ${
+        selected
+          ? "ring-2 ring-lime"
+          : swapping && !partner
+            ? "opacity-35"
+            : partner
+              ? "ring-2 ring-white/60 hover:ring-lime"
+              : "hover:ring-2 hover:ring-white/60"
       }`}
     >
       <PitchCard
