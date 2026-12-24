@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:35:22.291648+00:00",
+ "generated_at": "2026-12-24T04:35:31.798455+00:00",
  "gameweek": 17,
  "evidence": {
   "odds": {
@@ -272,15 +272,6 @@
       "news": ""
      },
      {
-      "id": 331,
-      "name": "Gudmundsson",
-      "code": 243526,
-      "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 330,
       "name": "Bogle",
       "code": 226182,
@@ -288,6 +279,15 @@
       "p": 0.95,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 0.48,
+      "flag": true,
+      "news": "Groin injury - 50% chance of playing"
      },
      {
       "id": 339,
@@ -321,9 +321,9 @@
       "name": "Okafor",
       "code": 435997,
       "position": "MID",
-      "p": 0.0,
+      "p": 0.08,
       "flag": true,
-      "news": "Thigh injury - Expected back 1 Jan"
+      "news": "Thigh injury - 50% chance of playing"
      },
      {
       "id": 346,
@@ -352,22 +352,31 @@
        "name": "Okafor",
        "code": 435997,
        "position": "MID",
-       "p": 0.0,
+       "p": 0.08,
        "flag": true,
-       "news": "Thigh injury - Expected back 1 Jan"
+       "news": "Thigh injury - 50% chance of playing"
       },
       "why": "next in line in his position"
      }
     ],
     "risks": [
      {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 0.48,
+      "flag": true,
+      "news": "Groin injury - 50% chance of playing"
+     },
+     {
       "id": 336,
       "name": "Okafor",
       "code": 435997,
       "position": "MID",
-      "p": 0.0,
+      "p": 0.08,
       "flag": true,
-      "news": "Thigh injury - Expected back 1 Jan"
+      "news": "Thigh injury - 50% chance of playing"
      }
     ],
     "pushing": [],
@@ -1655,6 +1664,15 @@
     ],
     "pushing": [
      {
+      "id": 601,
+      "name": "Williams-Barnett",
+      "code": 611917,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 516,
       "name": "Bentancur",
       "code": 202993,
@@ -1740,20 +1758,20 @@
       "news": ""
      },
      {
-      "id": 73,
-      "name": "Adams",
-      "code": 200785,
+      "id": 69,
+      "name": "Scott",
+      "code": 503139,
       "position": "MID",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 68,
-      "name": "Tavernier",
-      "code": 201658,
+      "id": 73,
+      "name": "Adams",
+      "code": 200785,
       "position": "MID",
-      "p": 0.95,
+      "p": 1.0,
       "flag": false,
       "news": ""
      },
@@ -1767,13 +1785,13 @@
       "news": ""
      },
      {
-      "id": 69,
-      "name": "Scott",
-      "code": 503139,
+      "id": 68,
+      "name": "Tavernier",
+      "code": 201658,
       "position": "MID",
-      "p": 0.75,
-      "flag": true,
-      "news": "Head injury - 75% chance of playing"
+      "p": 0.95,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 77,
@@ -1915,15 +1933,6 @@
       "news": ""
      },
      {
-      "id": 280,
-      "name": "Coyle",
-      "code": 193278,
-      "position": "DEF",
-      "p": 0.9,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 638,
       "name": "Norton-Cuffy",
       "code": 496181,
@@ -1931,6 +1940,15 @@
       "p": 0.7,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 282,
+      "name": "Giles",
+      "code": 232351,
+      "position": "DEF",
+      "p": 0.18,
+      "flag": true,
+      "news": "Calf injury - 50% chance of playing"
      },
      {
       "id": 290,
@@ -1978,8 +1996,40 @@
       "news": ""
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 280,
+       "name": "Coyle",
+       "code": 193278,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Concussion - Expected back 29 Dec"
+      },
+      "reason": "Concussion - Expected back 29 Dec",
+      "in": {
+       "id": 282,
+       "name": "Giles",
+       "code": 232351,
+       "position": "DEF",
+       "p": 0.18,
+       "flag": true,
+       "news": "Calf injury - 50% chance of playing"
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
+     {
+      "id": 282,
+      "name": "Giles",
+      "code": 232351,
+      "position": "DEF",
+      "p": 0.18,
+      "flag": true,
+      "news": "Calf injury - 50% chance of playing"
+     },
      {
       "id": 286,
       "name": "Belloumi",
@@ -2260,9 +2310,9 @@
       "name": "Burn",
       "code": 78916,
       "position": "DEF",
-      "p": 0.75,
+      "p": 0.5,
       "flag": true,
-      "news": "Ankle injury - 75% chance of playing"
+      "news": "Ankle injury - 50% chance of playing"
      },
      {
       "id": 453,
@@ -2329,7 +2379,17 @@
      }
     ],
     "changes": [],
-    "risks": [],
+    "risks": [
+     {
+      "id": 448,
+      "name": "Burn",
+      "code": 78916,
+      "position": "DEF",
+      "p": 0.5,
+      "flag": true,
+      "news": "Ankle injury - 50% chance of playing"
+     }
+    ],
     "pushing": [],
     "picks": [
      {
@@ -2600,15 +2660,6 @@
       "news": ""
      },
      {
-      "id": 183,
-      "name": "Rudoni",
-      "code": 480457,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 188,
       "name": "Torp",
       "code": 226965,
@@ -2625,6 +2676,15 @@
       "p": 0.85,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 183,
+      "name": "Rudoni",
+      "code": 480457,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Shoulder injury - 75% chance of playing"
      },
      {
       "id": 575,
@@ -3360,13 +3420,13 @@
       "news": ""
      },
      {
-      "id": 643,
-      "name": "Chilwell",
-      "code": 172850,
+      "id": 203,
+      "name": "Canvot",
+      "code": 651426,
       "position": "DEF",
-      "p": 0.71,
-      "flag": true,
-      "news": "Leg injury - 75% chance of playing"
+      "p": 0.4,
+      "flag": false,
+      "news": ""
      },
      {
       "id": 210,
@@ -3414,17 +3474,71 @@
       "news": ""
      },
      {
-      "id": 223,
-      "name": "Mateta",
-      "code": 231747,
+      "id": 222,
+      "name": "Strand Larsen",
+      "code": 247412,
       "position": "FWD",
-      "p": 0.75,
+      "p": 0.0,
       "flag": true,
-      "news": "Thigh injury - 75% chance of playing"
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 223,
+       "name": "Mateta",
+       "code": 231747,
+       "position": "FWD",
+       "p": 0.0,
+       "flag": true,
+       "news": "Hamstring injury - Unknown return date"
+      },
+      "reason": "Hamstring injury - Unknown return date",
+      "in": {
+       "id": 222,
+       "name": "Strand Larsen",
+       "code": 247412,
+       "position": "FWD",
+       "p": 0.0,
+       "flag": true,
+       "news": "Ankle injury - 75% chance of playing"
+      },
+      "why": "next in line in his position"
+     },
+     {
+      "out": {
+       "id": 643,
+       "name": "Chilwell",
+       "code": 172850,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Calf injury - Unknown return date"
+      },
+      "reason": "Calf injury - Unknown return date",
+      "in": {
+       "id": 203,
+       "name": "Canvot",
+       "code": 651426,
+       "position": "DEF",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
+     {
+      "id": 203,
+      "name": "Canvot",
+      "code": 651426,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 213,
       "name": "Lerma",
@@ -3433,6 +3547,15 @@
       "p": 0.65,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 222,
+      "name": "Strand Larsen",
+      "code": 247412,
+      "position": "FWD",
+      "p": 0.0,
+      "flag": true,
+      "news": "Ankle injury - 75% chance of playing"
      }
     ],
     "pushing": [],
