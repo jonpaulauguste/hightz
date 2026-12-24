@@ -255,6 +255,12 @@ export function withTransfer(week: WeekPlan, out: number, incoming: number): Wee
 
   if (boughtThisWeek >= 0) {
     const original = transfers[boughtThisWeek];
+    // Replaced by someone else sold this week: the two transfers become one.
+    const chained = transfers.findIndex((t) => t.out === incoming);
+    if (chained >= 0 && chained !== boughtThisWeek) {
+      const merged = { out: original.out, in: transfers[chained].in };
+      return { ...week, transfers: [...transfers.filter((_, i) => i !== boughtThisWeek && i !== chained), merged] };
+    }
     if (original.out === incoming) transfers.splice(boughtThisWeek, 1);
     else transfers[boughtThisWeek] = { out: original.out, in: incoming };
     return { ...week, transfers };
@@ -489,6 +495,23 @@ function projected(player: Player, from: number, to: number, outlook?: Outlook):
 }
 
 /**
+ * Points of hits a set of moves would add to a week.
+ *
+ * Counted net, as withTransfer keeps them: selling someone bought this week,
+ * or buying back someone sold, re-points a transfer already made.
+ */
+function addedHits(state: WeekState): (moves: Array<{ out: number; in: number }>) => number {
+  const bought = new Set(state.transfers.map((t) => t.in));
+  const sold = new Set(state.transfers.map((t) => t.out));
+  const now = hitPoints(state.freeTransfers, state.made, state.chip);
+  return (moves) => {
+    let made = state.made;
+    for (const move of moves) made += 1 - (bought.has(move.out) ? 1 : 0) - (sold.has(move.in) ? 1 : 0);
+    return Math.max(0, hitPoints(state.freeTransfers, made, state.chip) - now);
+  };
+}
+
+/**
  * The best single transfers for a week: for each player you own, the best
  * affordable, legal replacement, judged over every remaining gameweek in the
  * plan rather than just this one.
@@ -511,8 +534,7 @@ export function suggestTransfers(
 
   const remaining = (player: Player) => projected(player, state.index, horizonLength, outlook);
 
-  const free = state.chip === "wildcard" || state.chip === "freehit" || state.made < state.freeTransfers;
-  const hit = free ? 0 : HIT_COST;
+  const hitsFor = addedHits(state);
   const score = (player: Player) => remaining(player) * (weight ? weight(player) : 1);
   const suggestions: Suggestion[] = [];
 
@@ -534,6 +556,7 @@ export function suggestTransfers(
 
       const value = score(candidate) - baseScore;
       if (value > bestScore) {
+        const hit = hitsFor([{ out: id, in: candidate.id }]);
         bestScore = value;
         const gain = round1(remaining(candidate) - baseline);
         best = {
@@ -636,12 +659,7 @@ export function suggestMoves(
   moves.sort((a, b) => b.value - a.value);
   const pool = [...new Set(moves)].slice(0, POOL[size]);
 
-  const freeLeft =
-    state.chip === "wildcard" || state.chip === "freehit"
-      ? Infinity
-      : Math.max(0, state.freeTransfers - state.made);
-  const hits = Math.max(0, size - freeLeft) * HIT_COST;
-
+  const hitsFor = addedHits(state);
   const affordable = (set: Move[]) => set.reduce((sum, m) => sum + m.cost, 0) <= state.bank + 1e-9;
   const legal = (set: Move[]) => {
     const outs = new Set(set.map((m) => m.out.id));
@@ -659,12 +677,13 @@ export function suggestMoves(
     return set.every((m) => m.value > 0 || !affordable(set.filter((other) => other !== m)));
   };
 
-  const found: Array<{ set: Move[]; value: number }> = [];
+  const found: Array<{ set: Move[]; value: number; hits: number }> = [];
   const consider = (set: Move[]) => {
     if (!legal(set)) return;
     const value = set.reduce((sum, m) => sum + m.value, 0);
+    const hits = hitsFor(set.map((m) => ({ out: m.out.id, in: m.in.id })));
     if (value - hits <= 0) return;
-    found.push({ set, value });
+    found.push({ set, value, hits });
   };
   for (let i = 0; i < pool.length; i++) {
     for (let j = i + 1; j < pool.length; j++) {
@@ -680,10 +699,10 @@ export function suggestMoves(
     }
   }
 
-  found.sort((a, b) => b.value - a.value);
+  found.sort((a, b) => b.value - b.hits - (a.value - a.hits));
   const seen = new Set<string>();
   const result: MoveSet[] = [];
-  for (const { set, value } of found) {
+  for (const { set, value, hits } of found) {
     const outs = set
       .map((m) => m.out.id)
       .sort((a, b) => a - b)

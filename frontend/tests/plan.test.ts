@@ -353,6 +353,37 @@ describe("suggestMoves", () => {
     expect(best.hits).toBe(4);
     expect(best.net).toBe(best.gain - 4);
   });
+
+  it("charges what the planner will: replacing this week's signing is not another transfer", () => {
+    // 43 was bought for 8 with the only free transfer; a better midfielder and
+    // forward follow. Selling 43 re-points that transfer, so one hit, not two.
+    const extras = [
+      player(43, "MID", 5.0, [9, 9, 9], "WOL"),
+      player(44, "MID", 5.0, [40, 40, 40], "NEW"),
+      player(45, "FWD", 5.0, [40, 40, 40], "TOT"),
+    ];
+    const { plan, byId, players } = setup(extras);
+    const made = withTransfer(EMPTY_WEEK, 8, 43);
+    const at = (week: typeof made) => resolve({ ...plan, weeks: { "6": week } }, [6, 7, 8], byId)[0];
+
+    for (const set of suggestMoves(at(made), players, byId, 3, 2)) {
+      const after = at(set.moves.reduce((w, m) => withTransfer(w, m.out, m.in), made));
+      expect(after.problems).toEqual([]);
+      expect(set.hits).toBe(after.hitPoints);
+    }
+    const resold = suggestTransfers(at(made), players, byId, 3, 15).find((s) => s.out === 43)!;
+    expect(resold.net).toBe(resold.gain);
+  });
+});
+
+describe("withTransfer across two of the week's moves", () => {
+  it("collapses a signing sold for someone else sold that week", () => {
+    const { plan, byId } = setup([player(40, "MID", 5.0, [1], "WOL"), player(41, "MID", 5.0, [1], "NEW")]);
+    // 8 for 40, 9 for 41, then 40 for 9: the net change is 8 for 41.
+    const week = [[8, 40], [9, 41], [40, 9]].reduce((w, [out, into]) => withTransfer(w, out, into), EMPTY_WEEK);
+    expect(week.transfers).toEqual([{ out: 8, in: 41 }]);
+    expect(resolve({ ...plan, weeks: { "6": week } }, [6], byId)[0].problems).toEqual([]);
+  });
 });
 
 describe("freeTransfersFromHistory", () => {
