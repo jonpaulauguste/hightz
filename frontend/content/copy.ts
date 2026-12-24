@@ -423,18 +423,20 @@ export const PLANNER = {
   suggestionsEmptySpan: "Nothing on the market beats what you have over {span}.",
   suggestionsBuilding: "Fill all fifteen places and suggestions appear here.",
   // {span}
-  suggestionsBlurb: "The best single move for each player you own, judged over {span}.",
+  suggestionsBlurb: "The best single move for each player you own, judged over {span}. Gains count only players who would make your best eleven.",
   // {size} {span}
-  setsBlurb: "The best {size} transfers to make together, judged over {span}. One sale can help pay for another.",
+  setsBlurb: "The best {size} transfers to make together, judged over {span}. One sale can help pay for another. Gains count only players who would make your best eleven.",
   spanAll: "every gameweek left in the plan, not just this one",
   // {first} {last}
   spanSome: "Gameweeks {first} to {last}",
   // {first}
   spanOne: "Gameweek {first} alone",
-  // Under the bench: what the two figures on each card's photo are.
-  cardKey: "On each photo: ownership, then projected points.",
-  // {ranks}
-  cardKeyNear: "On each photo: ownership among managers ranked {ranks}, then projected points.",
+  // Under the bench: what the figures on each card's photo are.
+  // {price} is cardKeyPrice, or nothing where the cards are too small for one.
+  cardKey: "On each photo: ownership{price} and projected points.",
+  // {ranks} {price}
+  cardKeyNear: "On each photo: ownership among managers ranked {ranks}{price} and projected points.",
+  cardKeyPrice: ", price",
   makeAll: "Make all",
   // {size} {gameweek}
   madeAll: "Made {size} transfers in Gameweek {gameweek}.",
@@ -521,6 +523,8 @@ export const TRANSFERS = {
   oneMove: "1 move",
   // {size}
   manyMoves: "{size} moves",
+  // Under the toggles on My team
+  elevenOnly: "Gains count only players who would make your best eleven.",
   nextGameweek: "Next GW",
   // {weeks}
   someGameweeks: "{weeks} GWs",
