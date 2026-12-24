@@ -19,7 +19,7 @@ Two things run:
 
 - **A static site.** Pages are built from JSON committed by a scheduled
   pipeline. No server executes anything per visitor.
-- **Six read-only proxy routes** under `/api`. They exist because the FPL API
+- **Seven read-only proxy routes** under `/api`. They exist because the FPL API
   sends no CORS headers, so a browser cannot call it directly. They take a
   numeric id, fetch a public FPL endpoint, and return trimmed JSON. They accept
   no request body, write nothing, and store nothing.
