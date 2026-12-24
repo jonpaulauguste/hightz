@@ -6,6 +6,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  armbandUntil,
+  captainGain,
   plannedPicks,
   bestLineup,
   chipOptions,
@@ -17,11 +19,18 @@ import {
   optimiseWeek,
   type Plan,
   resolve,
+  starterToReplace,
   suggestMoves,
   suggestTransfers,
+  swapPartners,
+  transferCost,
   transferRejection,
   weekPoints,
+  withCaptain,
+  withoutTransfer,
+  withSwap,
   withTransfer,
+  withVice,
 } from "@/lib/plan";
 import { emptySquad, formationOf, isLegalFormation, layout, type Squad } from "@/lib/squad";
 import type { ChipRule, Player, Position } from "@/lib/types";
@@ -659,5 +668,113 @@ describe("suggestions count only the best eleven", () => {
       found.forEach((set, i) => expect(set.net).toBeCloseTo(expected[i], 1));
       for (const set of found) expect(set.gain).toBeCloseTo(gainOf(set.moves), 1);
     }
+  });
+});
+
+describe("acting on one player", () => {
+  // The pool's best eleven: 2, 5-7, 8-12, 14-15 and so on; 15 projects highest.
+  const start = () => {
+    const { byId, plan, players } = setup([player(20, "FWD", 5.0, [1, 1, 1], "MCI"), player(21, "FWD", 5.0, [1, 1, 1], "MUN")]);
+    const saved = (weeks: Plan["weeks"]) => resolve({ ...plan, weeks }, [1, 2, 3], byId);
+    return { byId, plan, players, saved };
+  };
+
+  it("captains a player in a later week without touching the weeks before", () => {
+    const { saved } = start();
+    const [first, second] = saved({});
+    const states = saved({ "2": withCaptain(EMPTY_WEEK, second.squad, 12) });
+    expect(states.map((s) => s.squad.captain)).toEqual([first.squad.captain, 12, 12]);
+    expect(armbandUntil(states, 1, 12, "captain")).toBe(2);
+  });
+
+  it("swaps the armbands when the vice-captain is promoted, or the captain demoted", () => {
+    const { saved } = start();
+    const { captain, vice } = saved({})[0].squad;
+    const promoted = saved({ "1": withCaptain(EMPTY_WEEK, saved({})[0].squad, vice!) })[0].squad;
+    expect([promoted.captain, promoted.vice]).toEqual([vice, captain]);
+    const demoted = saved({ "1": withVice(EMPTY_WEEK, saved({})[0].squad, captain!) })[0].squad;
+    expect([demoted.captain, demoted.vice]).toEqual([vice, captain]);
+  });
+
+  it("carries a chosen vice-captain forward, but not out of a Free Hit", () => {
+    const { saved } = start();
+    const vice = 11;
+    expect(saved({ "1": withVice(EMPTY_WEEK, saved({})[0].squad, vice) }).map((s) => s.squad.vice)).toEqual([11, 11, 11]);
+    const freeHit = saved({ "1": { ...EMPTY_WEEK, chip: "freehit", vice } });
+    expect(freeHit[0].squad.vice).toBe(11);
+    expect(freeHit[1].squad.vice).not.toBe(11);
+  });
+
+  it("does not pin the captain when a substitution is made", () => {
+    const { byId, saved } = start();
+    const states = saved({});
+    const bench = states[1].squad.bench![0];
+    const off = starterToReplace(states[1].squad, bench, byId, 1)!;
+    const week2 = withSwap(EMPTY_WEEK, states[1].squad, off, bench, byId)!;
+    const after = saved({ "1": withCaptain(EMPTY_WEEK, states[0].squad, 12), "2": week2 });
+    expect(after[1].squad.starters).toContain(bench);
+    expect(after[1].squad.captain).toBe(12);
+  });
+
+  it("reorders two substitutes, and refuses an illegal swap", () => {
+    const { byId, saved } = start();
+    const { squad } = saved({})[0];
+    const [a, b, c] = squad.bench!;
+    expect(withSwap(EMPTY_WEEK, squad, a, c, byId)!.bench).toEqual([c, b, a]);
+    const keeper = squad.starters.find((id) => byId.get(id)!.position === "GKP")!;
+    expect(withSwap(EMPTY_WEEK, squad, keeper, a, byId)).toBeNull();
+    expect(swapPartners(squad, keeper, byId)).toEqual(new Set([1]));
+    expect(swapPartners(squad, a, byId).has(b)).toBe(true);
+  });
+
+  it("brings a substitute on for the weakest starter he can legally replace", () => {
+    const { byId, saved } = start();
+    const { squad } = saved({})[0];
+    expect(starterToReplace(squad, 1, byId, 0)).toBe(2); // keeper for keeper
+    expect(starterToReplace(squad, squad.starters[0], byId, 0)).toBeNull();
+    const off = starterToReplace(squad, squad.bench![0], byId, 0)!;
+    expect(off).not.toBe(squad.captain);
+  });
+
+  it("prices the armband against the current captain", () => {
+    const { byId, saved } = start();
+    const { squad } = saved({})[0];
+    expect(squad.captain).toBe(15);
+    expect(captainGain(squad, 12, byId, 0, null)).toBe(-3);
+    expect(captainGain(squad, 12, byId, 0, "3xc")).toBe(-6);
+    expect(captainGain(squad, 15, byId, 0, null, "3xc")).toBe(15);
+    // From the bench: the armband alone, not what bringing him on adds.
+    expect(squad.starters).not.toContain(1);
+    expect(captainGain(squad, 1, byId, 0, null)).toBe(-14);
+  });
+
+  it("prices a transfer, free if he was bought this week", () => {
+    const { saved } = start();
+    const [none] = saved({});
+    expect(transferCost(none, 13)).toBe(0);
+    const [one] = saved({ "1": withTransfer(EMPTY_WEEK, 13, 20) });
+    expect(transferCost(one, 14)).toBe(4);
+    expect(transferCost(one, 20)).toBe(0);
+  });
+
+  it("gives a signing the place of the player sold, even with a saved eleven", () => {
+    const { byId, plan, saved } = start();
+    const [state] = saved({});
+    const week = optimiseWeek(EMPTY_WEEK, state.squad, byId, 0);
+    expect(week.starters).toContain(14);
+
+    // A plan saved before this was fixed still names the player who was sold.
+    const old = { ...week, transfers: [{ out: 14, in: 20 }] };
+    const bought = withTransfer(week, 14, 20);
+    for (const w of [old, bought]) {
+      expect(saved({ "1": w })[0].squad.starters).toContain(20);
+      const picks = plannedPicks({ ...plan, weeks: { "1": w } }, 1, new Set(byId.keys()))!;
+      expect(picks.filter((p) => p.multiplier > 0)).toHaveLength(11);
+      expect(picks.find((p) => p.element === 20)!.multiplier).toBeGreaterThan(0);
+    }
+
+    // Changing the signing, or undoing it, keeps the place too.
+    expect(saved({ "1": withTransfer(bought, 20, 21) })[0].squad.starters).toContain(21);
+    expect(saved({ "1": withoutTransfer(bought, 0) })[0].squad.starters).toContain(14);
   });
 });

@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { fill, PLANNER } from "@/content/copy";
+import { fill, PLANNER, PLAYER_SHEET } from "@/content/copy";
 import { loadEntry } from "@/lib/entry-cache";
 import { confirmedGameweek, type EntryResponse, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { createLocalStore } from "@/lib/local-store";
 import {
+  armbandUntil,
   optimiseWeek,
   CHIP_LABELS,
   chipOptions,
@@ -17,12 +18,17 @@ import {
   normalisePlan,
   type Plan,
   resolve,
+  starterToReplace,
   suggestMoves,
   suggestTransfers,
+  swapPartners,
   transferRejection,
   type WeekPlan,
+  withCaptain,
   withoutTransfer,
+  withSwap,
   withTransfer,
+  withVice,
 } from "@/lib/plan";
 import {
   allIds,
@@ -31,6 +37,7 @@ import {
   normalise,
   rejectionReason,
   substitute,
+  type Squad,
   summarise,
   withoutPlayer,
   withPlayer,
@@ -43,7 +50,8 @@ import { useTeamId } from "@/lib/use-team-id";
 import { TeamIdField } from "../team-id-field";
 
 import { Pitch, type Selection } from "./pitch";
-import { type PanelContext, PlayerPanel } from "./player-panel";
+import { type PanelContext, type PanelTab, PlayerPanel } from "./player-panel";
+import { PlayerSheet } from "./player-sheet";
 import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import { Timeline } from "./timeline";
 import { type Packed, unpack } from "@/lib/packed";
@@ -97,9 +105,15 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const [active, setActive] = useState(0);
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // What a tap on the pitch just did, said beside the pitch.
+  const [done, setDone] = useState<string | null>(null);
+  const [tab, setTab] = useState<PanelTab>("players");
+  const marketRef = useRef<HTMLDivElement>(null);
+  const pitchRef = useRef<HTMLDivElement>(null);
   const noticeRef = useRef<HTMLParagraphElement>(null);
-  // The week as it was before Optimise or Make all, for one-click undo.
-  const [undo, setUndo] = useState<{ gameweek: number; week: WeekPlan } | null>(null);
+  // The plan as it was before the last change made for you or from a player's
+  // sheet, for one-click undo.
+  const [undo, setUndo] = useState<{ gameweek: number; plan: Plan } | null>(null);
   const [differential, setDifferential] = useState(false);
   const [size, setSize] = useState<1 | 2 | 3>(1);
   // Null is every gameweek left, however many that is from the one viewed.
@@ -148,6 +162,18 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       });
   }, [teamId, byId, gameweeks]);
 
+  // Escape backs out of choosing who to swap with or bring in. The sheet
+  // handles its own.
+  const choosing = selection?.kind === "swap" || selection?.kind === "transfer";
+  useEffect(() => {
+    if (!choosing) return;
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelection(null);
+    };
+    window.addEventListener("keydown", cancel);
+    return () => window.removeEventListener("keydown", cancel);
+  }, [choosing]);
+
   const state = states[active];
   // The band around the rank the team was loaded at, if there is one.
   const near = plan.rank
@@ -163,8 +189,18 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const save = (next: Plan) => {
     planStore.set(next);
     setUndo(null);
+    setDone(null);
   };
-  const saveWeek = (next: WeekPlan) => save({ ...plan, weeks: { ...plan.weeks, [key]: next } });
+  const planWith = (next: WeekPlan): Plan => ({ ...plan, weeks: { ...plan.weeks, [key]: next } });
+  const saveWeek = (next: WeekPlan) => save(planWith(next));
+  // The plan with its squad changed while that is still being built. Weekly
+  // elevens go: they name players for a squad that was not finished.
+  const planFrom = (base: Squad): Plan => ({
+    ...plan,
+    base,
+    bank: round1(BUDGET - summarise(base, byId).cost),
+    weeks: Object.fromEntries(Object.entries(plan.weeks).map(([gw, w]) => [gw, { ...w, starters: undefined }])),
+  });
 
   const deadlines = deadlinesInRun(horizon.slice(active).map((gw) => gw.deadline));
   const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
@@ -193,12 +229,31 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   if (!state) return null;
 
-  const selectedPlayer = selection?.kind === "player" ? byId.get(selection.id) : undefined;
+  const selectedPlayer =
+    selection && selection.kind !== "slot" && allIds(state.squad).includes(selection.id)
+      ? byId.get(selection.id)
+      : undefined;
+  const mode = selectedPlayer ? selection!.kind : null;
+  const selling = mode === "transfer" ? selectedPlayer : undefined;
+  const swappable =
+    mode === "swap" && selectedPlayer ? swapPartners(state.squad, selectedPlayer.id, byId) : null;
   const incoming = new Set(state.transfers.map((t) => t.in));
 
   // --- What the market is choosing for, and who it will refuse. -------------
   const context: PanelContext = (() => {
     if (building) {
+      if (selling) {
+        const at = plan.base.picks[selling.position].indexOf(selling.id);
+        const others = summarise(withoutPlayer(plan.base, selling.position, at), byId).cost;
+        return {
+          position: selling.position,
+          headline: `Replacing ${selling.web_name} · £${round1(BUDGET - others).toFixed(1)}m left`,
+          reject: (player) =>
+            player.id === selling.id
+              ? "Already in your squad"
+              : rejectionReason(player, selling.position, at, plan.base, byId, cheapest),
+        };
+      }
       const slot = selection?.kind === "slot" ? selection : null;
       return {
         position: slot?.position ?? null,
@@ -213,11 +268,11 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         },
       };
     }
-    if (selectedPlayer) {
+    if (selling) {
       return {
-        position: selectedPlayer.position,
-        headline: `Replacing ${selectedPlayer.web_name} · £${round1(state.bank + selectedPlayer.price).toFixed(1)}m to spend`,
-        reject: (player) => transferRejection(state, selectedPlayer.id, player, byId),
+        position: selling.position,
+        headline: `Replacing ${selling.web_name} · £${round1(state.bank + selling.price).toFixed(1)}m to spend`,
+        reject: (player) => transferRejection(state, selling.id, player, byId),
       };
     }
     return { position: null, headline: null, reject: () => null };
@@ -233,26 +288,124 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     }
     setNotice(null);
 
-    if (building) {
+    if (building && !selling) {
       const slot = (selection?.kind === "slot" ? selection : null) ?? firstEmptySlot(plan, player.position);
       if (!slot) return;
       const base = withPlayer(plan.base, slot.position, slot.index, player, byId, true);
-      save({ ...plan, base, bank: round1(BUDGET - summarise(base, byId).cost) });
+      save(planFrom(base));
       setSelection(null);
       return;
     }
-    if (!selectedPlayer) {
+    if (!selling) {
       setNotice(PLANNER.selectToReplace);
       return;
     }
-    saveWeek(withTransfer(week, selectedPlayer.id, player.id));
+    transfer(selling, player);
+  }
+
+  /** Save a change made from the pitch, say what it did, offer Undo and go back to the player's card. */
+  function commit(next: Plan, message: string, focus: number) {
+    save(next);
     setSelection(null);
+    setNotice(null);
+    setUndo({ gameweek: state.gameweek, plan });
+    setDone(message);
+    focusCard(focus);
+  }
+
+  function focusCard(id: number) {
+    requestAnimationFrame(() => {
+      const card = pitchRef.current?.querySelector<HTMLElement>(`[data-flip="${id}"]`);
+      card?.focus({ preventScroll: true });
+      // His row, not his card: a card on the move still measures where it left.
+      card?.parentElement?.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  /** The plan with two players swapped, or null if they cannot be. */
+  function swapped(a: number, b: number): Plan | null {
+    // A squad still being built has one eleven, not one a week: change that.
+    const lineup = building && (substitute(state.squad, a, b, byId) ?? substitute(state.squad, b, a, byId));
+    if (lineup) return planFrom({ ...plan.base, starters: lineup.starters });
+    const next = withSwap(week, state.squad, a, b, byId);
+    return next && planWith(next);
+  }
+
+  function transfer(out: Player, incoming: Player) {
+    const at = plan.base.picks[out.position].indexOf(out.id);
+    const starts = state.squad.starters.includes(out.id);
+    commit(
+      building
+        ? planFrom(withPlayer(plan.base, out.position, at, incoming, byId, starts))
+        : planWith(withTransfer(week, out.id, incoming.id)),
+      fill(PLANNER.bought, { on: incoming.web_name, off: out.web_name }),
+      incoming.id,
+    );
+  }
+
+  /** Give a player an armband, bringing him on first if he is on the bench. */
+  function giveArmband(player: Player, role: "captain" | "vice", triple = false) {
+    const off = starterToReplace(state.squad, player.id, byId, state.index);
+    const lineup = (off === null ? null : swapped(off, player.id)) ?? plan;
+    const before = lineup.weeks[key] ?? EMPTY_WEEK;
+    const banded =
+      role === "captain" ? withCaptain(before, state.squad, player.id) : withVice(before, state.squad, player.id);
+    const next: Plan = {
+      ...lineup,
+      weeks: { ...lineup.weeks, [key]: triple ? { ...banded, chip: "3xc" } : banded },
+    };
+
+    const after = resolve(next, gameweeks, byId);
+    const last = armbandUntil(after, active, player.id, role);
+    const wording =
+      last === active ? PLANNER.armbandOne : last === after.length - 1 ? PLANNER.armbandOn : PLANNER.armbandRun;
+    const armband = triple
+      ? fill(PLANNER.tripled, { name: player.web_name, gameweek: state.gameweek })
+      : fill(wording, {
+          name: player.web_name,
+          role: PLANNER[role],
+          gameweek: state.gameweek,
+          last: gameweeks[last],
+        });
+    const change =
+      off === null ? "" : `${fill(PLANNER.swapped, { on: player.web_name, off: byId.get(off)?.web_name ?? "" })} `;
+    commit(next, change + armband, player.id);
+  }
+
+  function startTransfer(id: number) {
+    setNotice(null);
+    setDone(null);
+    setUndo(null);
+    setTab("players");
+    setSelection({ kind: "transfer", id });
+    // Where the list is below the pitch rather than beside it, go to it. To
+    // the top of the screen: "nearest" would stop it behind the phone's tab bar.
+    requestAnimationFrame(() => {
+      const headline = marketRef.current?.querySelector<HTMLElement>("[data-headline]");
+      headline?.focus({ preventScroll: true });
+      const beside = window.matchMedia("(min-width: 80rem)").matches;
+      headline?.scrollIntoView({ block: beside ? "nearest" : "start" });
+    });
+  }
+
+  function startSwap(id: number) {
+    setDone(null);
+    setUndo(null);
+    setSelection({ kind: "swap", id });
+    focusCard(id);
+  }
+
+  function undoLast() {
+    if (!undo) return;
+    save(undo.plan);
+    setUndo(null);
+    setNotice(null);
   }
 
   function makeAll(set: MoveSet) {
     saveWeek(set.moves.reduce((w, m) => withTransfer(w, m.out, m.in), week));
     setSelection(null);
-    setUndo({ gameweek: state.gameweek, week });
+    setUndo({ gameweek: state.gameweek, plan });
     setNotice(fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek }));
     // On a phone the suggestions sit far below the notice, and Undo with it.
     requestAnimationFrame(() => noticeRef.current?.scrollIntoView({ block: "nearest" }));
@@ -260,29 +413,32 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   function clickPlayer(id: number) {
     setNotice(null);
-    setUndo(null);
-    if (selection?.kind === "player" && selection.id !== id) {
-      // Two substitutes: swap their places in the order they come on.
-      const bench = state.squad.bench ?? [];
-      const a = bench.indexOf(selection.id);
-      const b = bench.indexOf(id);
-      if (a !== -1 && b !== -1) {
-        const order = [...bench];
-        [order[a], order[b]] = [order[b], order[a]];
-        saveWeek({ ...week, bench: order });
-        setSelection(null);
-        return;
-      }
-      // A second player picked: try a substitution in this week's eleven.
-      const swapped =
-        substitute(state.squad, selection.id, id, byId) ?? substitute(state.squad, id, selection.id, byId);
-      if (swapped) {
-        saveWeek({ ...week, starters: swapped.starters, captain: swapped.captain ?? state.squad.captain });
-        setSelection(null);
-        return;
-      }
+    if (mode !== "swap" || !selectedPlayer) {
+      setSelection({ kind: "sheet", id });
+      return;
     }
-    setSelection(selection?.kind === "player" && selection.id === id ? null : { kind: "player", id });
+    if (id === selectedPlayer.id) {
+      setSelection(null);
+      return;
+    }
+
+    const names = { name: selectedPlayer.web_name, other: byId.get(id)?.web_name ?? "" };
+    if (!swappable?.has(id)) {
+      setDone(fill(PLANNER.swapRefused, names));
+      return;
+    }
+    const next = swapped(selectedPlayer.id, id);
+    if (!next) return;
+    const starts = (player: number) => state.squad.starters.includes(player);
+    commit(
+      next,
+      starts(selectedPlayer.id)
+        ? fill(PLANNER.swapped, { on: names.other, off: names.name })
+        : starts(id)
+          ? fill(PLANNER.swapped, { on: names.name, off: names.other })
+          : fill(PLANNER.reordered, names),
+      starts(selectedPlayer.id) ? id : selectedPlayer.id,
+    );
   }
 
   function clickSlot(position: Position, index: number) {
@@ -295,7 +451,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     if (!position) return;
     const index = plan.base.picks[position].indexOf(id);
     const base = withoutPlayer(plan.base, position, index);
-    save({ ...plan, base, bank: round1(BUDGET - summarise(base, byId).cost) });
+    save(planFrom(base));
     setSelection(null);
   }
 
@@ -355,14 +511,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         {notice && (
           <p ref={noticeRef} className="scroll-mt-20 border-l-2 border-lime pl-3 text-sm text-dim">
             {notice}
-            {undo && undo.gameweek === state.gameweek && (
+            {!done && undo && undo.gameweek === state.gameweek && (
               <button
                 type="button"
-                onClick={() => {
-                  saveWeek(undo.week);
-                  setUndo(null);
-                  setNotice(null);
-                }}
+                onClick={undoLast}
                 className="ml-3 font-mono text-xs text-lime hover:underline"
               >
                 Undo
@@ -378,6 +530,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           active={active}
           onSelect={(index) => {
             setActive(index);
+            setDone(null);
             setSelection(null);
           }}
         />
@@ -439,7 +592,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
                 const before = state.xp;
                 saveWeek(next);
                 setSelection(null);
-                setUndo({ gameweek: state.gameweek, week });
+                setUndo({ gameweek: state.gameweek, plan });
                 const after = resolve({ ...plan, weeks: { ...plan.weeks, [key]: next } }, gameweeks, byId)[active]?.xp ?? before;
                 const gain = Math.round((after - before) * 10) / 10;
                 setNotice(
@@ -456,64 +609,52 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           )}
         </div>
 
-        <Pitch
-          squad={state.squad}
-          byId={byId}
-          index={state.index}
-          fixturesByTeam={fixturesByTeam}
-          selection={selection}
-          incoming={incoming}
-          tripleCaptain={state.chip === "3xc"}
-          near={near}
-          onPlayer={clickPlayer}
-          onSlot={clickSlot}
-        />
-
-        {selectedPlayer && (
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-ink-raised px-3 py-2 text-sm">
-            <span className="font-semibold">{selectedPlayer.web_name}</span>
-            <span className="font-mono text-xs text-dim">£{selectedPlayer.price.toFixed(1)}m</span>
-            <span className="text-faint text-xs">
-              {building ? "pick a player to swap with, or" : "choose a replacement from the list, tap a teammate to swap, or"}
-            </span>
-            {!building && state.squad.starters.includes(selectedPlayer.id) && (
-              <button
-                type="button"
-                onClick={() => {
-                  saveWeek({ ...week, captain: selectedPlayer.id });
-                  setSelection(null);
-                }}
-                className="font-mono text-xs border border-line-bright px-2 py-1 text-dim hover:text-chalk"
-              >
-                Make captain
+        <div ref={pitchRef} className="space-y-2">
+          {/* Always here, so the pitch never jumps when a message replaces the
+              hint. While it has something to say it follows the scroll. */}
+          <div
+            className={`flex min-h-11 items-center gap-3 rounded-md border px-3 text-sm ${
+              choosing || done
+                ? "sticky top-16 z-20 border-line-bright bg-ink-raised md:top-2"
+                : "border-transparent text-dim"
+            }`}
+          >
+            <p role="status" className="min-w-0 flex-1">
+              {done ??
+                (selectedPlayer && mode === "swap"
+                  ? fill(PLANNER.swapPrompt, { name: selectedPlayer.web_name })
+                  : selling
+                    ? fill(PLANNER.transferPrompt, { name: selling.web_name })
+                    : PLANNER.tapHint)}
+            </p>
+            {choosing ? (
+              <button type="button" onClick={() => setSelection(null)} className="shrink-0 font-semibold text-lime hover:underline">
+                Cancel
               </button>
-            )}
-            {!building &&
-              state.squad.starters.includes(selectedPlayer.id) &&
-              state.squad.captain !== selectedPlayer.id &&
-              state.squad.vice !== selectedPlayer.id && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    saveWeek({ ...week, vice: selectedPlayer.id });
-                    setSelection(null);
-                  }}
-                  className="font-mono text-xs border border-line-bright px-2 py-1 text-dim hover:text-chalk"
-                >
-                  Make vice-captain
+            ) : (
+              done &&
+              undo && (
+                <button type="button" onClick={undoLast} className="shrink-0 font-semibold text-lime hover:underline">
+                  Undo
                 </button>
-              )}
-            {building && (
-              <button
-                type="button"
-                onClick={() => removeFromSquad(selectedPlayer.id)}
-                className="font-mono text-xs border border-line-bright px-2 py-1 text-dim hover:text-flare"
-              >
-                Remove
-              </button>
+              )
             )}
           </div>
-        )}
+
+          <Pitch
+            squad={state.squad}
+            byId={byId}
+            index={state.index}
+            fixturesByTeam={fixturesByTeam}
+            selection={selection}
+            incoming={incoming}
+            tripleCaptain={state.chip === "3xc"}
+            near={near}
+            swappable={swappable}
+            onPlayer={clickPlayer}
+            onSlot={clickSlot}
+          />
+        </div>
 
         {state.transfers.length > 0 && (
           <div>
@@ -556,8 +697,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         <p className="text-xs text-faint max-w-2xl leading-relaxed">{PLANNER.saleValue}</p>
       </div>
 
-      <div className="min-w-0 xl:sticky xl:top-4 xl:self-start">
+      <div ref={marketRef} className="min-w-0 xl:sticky xl:top-4 xl:self-start">
         <PlayerPanel
+          tab={tab}
+          onTab={setTab}
           players={players}
           teams={teams}
           index={state.index}
@@ -583,6 +726,49 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           onCancel={() => setSelection(null)}
         />
       </div>
+
+      {selectedPlayer && mode === "sheet" && (
+        <PlayerSheet
+          key={selectedPlayer.id}
+          player={selectedPlayer}
+          players={players}
+          byId={byId}
+          state={state}
+          gameweeks={gameweeks}
+          fixtures={fixturesByTeam[selectedPlayer.team] ?? []}
+          owned={
+            near
+              ? {
+                  label: PLAYER_SHEET.ownedNear,
+                  value: near.owned[selectedPlayer.id] === undefined ? "under 1%" : `${near.owned[selectedPlayer.id].toFixed(0)}%`,
+                }
+              : { label: PLAYER_SHEET.owned, value: `${selectedPlayer.selected_by_percent.toFixed(1)}%` }
+          }
+          building={building}
+          tripleAvailable={state.chip === null && chips.some((chip) => chip.name === "3xc" && chip.available)}
+          suggestion={suggestions.find((s) => s.out === selectedPlayer.id && s.net > 0)}
+          span={weeks === 1 ? `in GW${state.gameweek}` : `over ${weeks} gameweeks`}
+          onCaptain={(triple) => giveArmband(selectedPlayer, "captain", triple)}
+          onVice={() => giveArmband(selectedPlayer, "vice")}
+          onSwap={() => startSwap(selectedPlayer.id)}
+          onTransfer={() => startTransfer(selectedPlayer.id)}
+          onReplace={(s) => {
+            const incoming = byId.get(s.in);
+            if (incoming) transfer(selectedPlayer, incoming);
+          }}
+          onUndoTransfer={() => {
+            const made = state.transfers.find((t) => t.in === selectedPlayer.id);
+            if (!made) return;
+            commit(
+              planWith(withoutTransfer(week, week.transfers.indexOf(made))),
+              fill(PLANNER.returned, { off: byId.get(made.out)?.web_name ?? "", on: selectedPlayer.web_name }),
+              made.out,
+            );
+          }}
+          onRemove={() => removeFromSquad(selectedPlayer.id)}
+          onDismiss={() => setSelection(null)}
+        />
+      )}
     </div>
   );
 }

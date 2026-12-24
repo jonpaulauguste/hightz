@@ -440,6 +440,86 @@ export const PLANNER = {
   makeAll: "Make all",
   // {size} {gameweek}
   madeAll: "Made {size} transfers in Gameweek {gameweek}.",
+
+  // The line above the pitch: a hint, then what just happened or is expected.
+  tapHint: "Tap a player to captain him, sub him or sell him.",
+  // {name}
+  swapPrompt: "Tap who swaps with {name}.",
+  // {name} {other}
+  swapRefused: "{name} and {other} can't swap: it would leave an illegal formation.",
+  // {name}
+  transferPrompt: "Choose who comes in for {name} from the player list.",
+  // {on} {off}
+  swapped: "{on} is on for {off}.",
+  // {name} {other}
+  reordered: "{name} and {other} swapped places on the bench.",
+  // {name} {role} {gameweek} {last}
+  armbandOne: "{name} is {role} for Gameweek {gameweek}.",
+  armbandRun: "{name} is {role} from Gameweek {gameweek} to {last}.",
+  armbandOn: "{name} is {role} from Gameweek {gameweek} until you change it.",
+  captain: "captain",
+  vice: "vice-captain",
+  // {name} {gameweek}
+  tripled: "{name} is your Triple Captain in Gameweek {gameweek}.",
+  // {on} {off}
+  bought: "{on} is in for {off}.",
+  // {off} {on}
+  returned: "{off} is back, and {on} is out.",
+};
+
+/** What opens when you tap a player on the planner's pitch. */
+export const PLAYER_SHEET = {
+  close: "Close",
+  // Read out after the player's name. {gameweek}
+  inGameweek: ", Gameweek {gameweek}",
+  makeCaptain: "Make captain",
+  makeTriple: "Make Triple Captain",
+  makeVice: "Make vice-captain",
+  substitute: "Substitute",
+  transferOut: "Transfer out",
+  playTriple: "Play Triple Captain on him",
+  playTripleCaptain: "Play Triple Captain",
+  undoTransfer: "Undo his transfer",
+  remove: "Remove",
+  removeDetail: "Leaves his place empty",
+  // {gain} {name}
+  captainGain: "{gain} xP against {name}",
+  // {name}
+  captainLevel: "Level with {name} on xP",
+  // {gain}
+  tripleGain: "{gain} xP this gameweek, and uses the chip",
+  alreadyCaptain: "Already your captain",
+  alreadyVice: "Already your vice-captain",
+  // {name}
+  viceFor: "Instead of {name}",
+  // {name}
+  viceSwap: "{name} becomes captain",
+  noMatch: "He has no match this gameweek",
+  // {name} {gain}
+  comesOn: "Comes on for {name}, {gain}\u00a0xP",
+  swapOff: "Choose who comes on",
+  swapOn: "Choose who goes off",
+  swapNobody: "Nobody can legally swap with him",
+  transferBuilding: "Free until your squad is full",
+  nobodyYet: "Nobody has the armband yet",
+  transferFree: "Uses a free transfer",
+  transferChip: "Free with your chip",
+  // {points}
+  transferHit: "Costs {points} points",
+  transferChange: "No extra cost: he's new this week",
+  // {name}
+  undoBrings: "Brings {name} back",
+  bestReplacement: "Best replacement",
+  afterHit: "after the 4-point hit",
+  replace: "Swap in",
+  // {name}
+  replaceWith: "Swap in {name}",
+  fixturesKey: "Capitals are home games. Projected points beneath.",
+  // {value}
+  owned: "owned by {value} of managers",
+  // {value}
+  ownedNear: "owned by {value} of managers near your rank",
+  profile: "Full player page",
 };
 
 /** The ownership page, below its header. */

@@ -53,7 +53,11 @@ export interface PanelContext {
   reject: (player: Player) => string | null;
 }
 
+export type PanelTab = "players" | "suggestions";
+
 interface PanelProps {
+  tab: PanelTab;
+  onTab: (tab: PanelTab) => void;
   players: Player[];
   teams: string[];
   index: number;
@@ -92,7 +96,7 @@ interface PanelProps {
  * greys out anyone unaffordable or illegal, with the reason on the row.
  */
 export function PlayerPanel(props: PanelProps) {
-  const [tab, setTab] = useState<"players" | "suggestions">("players");
+  const { tab, onTab: setTab } = props;
   const [position, setPosition] = useState<Position | "ALL">("ALL");
   const [team, setTeam] = useState("ALL");
   const [maxPrice, setMaxPrice] = useState(Infinity);
@@ -152,7 +156,9 @@ export function PlayerPanel(props: PanelProps) {
 
       {props.context.headline && (
         <div className="flex items-center justify-between gap-3 border-b border-line bg-ink px-4 py-2.5 text-sm">
-          <span className="text-chalk">{props.context.headline}</span>
+          <span data-headline tabIndex={-1} className="scroll-mt-32 text-chalk focus:outline-none">
+            {props.context.headline}
+          </span>
           <button type="button" onClick={props.onCancel} className="font-mono text-xs text-faint hover:text-chalk">
             Cancel
           </button>

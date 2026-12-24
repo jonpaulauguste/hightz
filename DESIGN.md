@@ -209,6 +209,9 @@ Components are plain and typographic.
 ### Ranked shelf
 - The Scout's pattern for a ranked list: the top pick is a card with its full case made, and the rest are hairline rows with one reason each. A 44px chevron opens a row's full reasoning. Use it before reaching for a grid of equal cards.
 
+### Sheet
+- What opens when you tap a player on the planner's pitch: a native modal dialog, up from the bottom on a phone and a 27rem panel on anything wider. Raised Ink with a 1px Bright Hairline edge, over a dimmed page. Actions come first, each with a line saying what it would do; one is filled lime and the rest are outlined. An action that cannot apply stays in place with its reason.
+
 ### Text link
 - Editorial link with a 1px Bright Hairline underline that turns lime on hover.
 
@@ -219,7 +222,7 @@ Components are plain and typographic.
 - **Do** keep lime for things the reader can act on.
 - **Do** let numbers carry the visual weight, in mono with tabular numerals.
 - **Do** keep motion short and functional. Motion confirms state or reveals data. It never decorates. One movement at a time. Every animation is one of three jobs, defined under "Motion" in `frontend/app/globals.css`:
-  - **Arrival:** after an in-app navigation the old page is replaced at once and the new one (with its footer) fades up from 30% opacity and 4px below, over 180ms (`components/page-transition.tsx`). The first page load, search-param changes and moves between siblings (player to player) do not animate. Expanded rows unfold with a clip-path.
+  - **Arrival:** after an in-app navigation the old page is replaced at once and the new one (with its footer) fades up from 30% opacity and 4px below, over 180ms (`components/page-transition.tsx`). The first page load, search-param changes and moves between siblings (player to player) do not animate. Expanded rows unfold with a clip-path, and a sheet rises 8px over 180ms.
   - **Tick:** each countdown digit drops in from a blur when its value changes. This is the one authored moment.
   - **Reorder:** a player card on the planner pitch travels to its new slot (`lib/use-flip.ts`).
 - **Do** use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)). Colour feedback stays around 120ms. Controls answer on the click: the sidebar highlights the page you chose straight away, and a toggle selects at once.
