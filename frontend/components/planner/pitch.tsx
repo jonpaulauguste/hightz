@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-import { CARD_SIZE, SquadCard } from "@/components/squad-card";
+import { LARGE_CARD_INSET, LARGE_CARD_ROW, LARGE_CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { setPieces } from "@/lib/set-pieces";
 import { layout, POSITIONS, type Squad, type Tile } from "@/lib/squad";
 import type { Player, Position, TickerCell } from "@/lib/types";
@@ -49,13 +49,16 @@ export function Pitch(props: PitchProps) {
   useFlip(container, order);
 
   return (
-    <div ref={container}>
-      <div className="pitch rounded-lg px-2 py-5 sm:py-7">
+    // On phones the pitch runs to the screen's edges (undoing the page's px-4),
+    // since every pixel of width goes into the cards.
+    <div ref={container} className="@container -mx-4 sm:mx-0">
+      <div className={`pitch isolate py-4 sm:rounded-lg @lg:py-6 ${LARGE_CARD_INSET}`}>
         <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
         <span aria-hidden className="pitch-box top-0 h-[6%] w-[20%]" />
-        <div className="relative flex flex-col gap-3 sm:gap-5">
+        {/* Above the centre circle and halfway line, which would cross faces. */}
+        <div className="relative z-10 flex flex-col gap-3 @lg:gap-5">
           {rows.map((position) => (
-            <div key={position} className="flex justify-center gap-1.5 sm:gap-3">
+            <div key={position} className={LARGE_CARD_ROW}>
               {pitch[position].map((tile) => (
                 <TileCard key={`${tile.position}-${tile.index}`} tile={tile} {...props} />
               ))}
@@ -64,9 +67,9 @@ export function Pitch(props: PitchProps) {
         </div>
       </div>
 
-      <div className="border border-t-0 border-line bg-ink-raised px-2 pt-2 pb-3">
+      <div className={`border border-t-0 border-line bg-ink-raised pt-2 pb-3 max-sm:border-x-0 ${LARGE_CARD_INSET}`}>
         <div className="kicker mb-2 text-center">Bench</div>
-        <div className="flex justify-center gap-1.5 sm:gap-3">
+        <div className={LARGE_CARD_ROW}>
           {bench.map((tile, at) => (
             <div key={`${tile.position}-${tile.index}`} className="flex flex-col items-center gap-1">
               {/* Keeper, then subs 1-3 in the order they come on. */}
@@ -94,12 +97,26 @@ function TileCard({ tile, ...props }: PitchProps & { tile: Tile }) {
         onClick={() => props.onSlot(tile.position, tile.index)}
         aria-pressed={selected}
         aria-label={`Empty ${tile.position} slot`}
-        className={`flex h-[8.25rem] ${CARD_SIZE} sm:h-[8.75rem] flex-col items-center justify-center gap-1 rounded-md border border-dashed transition-colors ${
+        className={`grid ${LARGE_CARD_SIZE} rounded-md border border-dashed transition-colors ${
           selected ? "border-lime text-lime bg-ink/60" : "border-white/20 text-white/50 hover:border-lime hover:text-lime"
         }`}
       >
-        <span aria-hidden className="text-xl leading-none">+</span>
-        <span className="font-mono text-2xs">{tile.position}</span>
+        {/* An unseen card holds the slot at exactly a filled card's height.
+            -m-px: the dashed border must not add to it. */}
+        <span aria-hidden className="invisible col-start-1 row-start-1 -m-px block min-w-0">
+          <SquadCard
+            large
+            name="-"
+            photoCode={0}
+            team=""
+            fixtures={[[], [], []]}
+            footer={<CardFooter owned="-" xp="-" near={props.near ? "-" : undefined} />}
+          />
+        </span>
+        <span className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-1">
+          <span aria-hidden className="text-xl leading-none">+</span>
+          <span className="font-mono text-2xs">{tile.position}</span>
+        </span>
       </button>
     );
   }
@@ -126,11 +143,12 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
       aria-pressed={selected}
       data-flip={player.id}
       title={[flagged && player.news ? player.news : "", ownership].filter(Boolean).join(" · ")}
-      className={`${CARD_SIZE} rounded-md transition-shadow ${
+      className={`${LARGE_CARD_SIZE} rounded-md transition-shadow ${
         selected ? "ring-2 ring-lime" : "hover:ring-2 hover:ring-white/60"
       }`}
     >
       <SquadCard
+        large
         name={player.web_name}
         photoCode={player.code}
         team={player.team}
@@ -140,19 +158,30 @@ function PlayerCard({ player, ...props }: PitchProps & { player: Player }) {
         fixtures={[0, 1, 2].map((k) => upcoming[props.index + k] ?? [])}
         setPieces={setPieces(player)}
         footer={
-          <>
-            <span className="flex items-center justify-between gap-1">
-              <span className="text-ink/70">{player.selected_by_percent.toFixed(0)}%</span>
-              <span className="font-bold">{xp.toFixed(1)}</span>
-            </span>
-            {props.near && (
-              <span className="block truncate text-2xs text-ink/70">
-                {near === undefined ? "<1" : near.toFixed(0)}% near<span className="hidden sm:inline"> you</span>
-              </span>
-            )}
-          </>
+          <CardFooter
+            owned={player.selected_by_percent.toFixed(0)}
+            xp={xp.toFixed(1)}
+            near={props.near ? (near === undefined ? "<1" : near.toFixed(0)) : undefined}
+          />
         }
       />
     </button>
+  );
+}
+
+/** Ownership and projection, with ownership near your rank beneath once a team is loaded. */
+function CardFooter({ owned, xp, near }: { owned: string; xp: string; near?: string }) {
+  return (
+    <>
+      <span className="flex items-baseline justify-between gap-1">
+        <span className="text-ink/70">{owned}%</span>
+        <span className="font-bold @lg:text-xs @2xl:text-sm">{xp}</span>
+      </span>
+      {near !== undefined && (
+        <span className="block truncate text-2xs text-ink/70">
+          {near}% near<span className="hidden @lg:inline"> you</span>
+        </span>
+      )}
+    </>
   );
 }
