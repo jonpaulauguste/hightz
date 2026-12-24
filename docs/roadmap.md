@@ -76,8 +76,8 @@ for nothing a reader would notice.
 - [x] Schedule the data refresh with GitHub Actions (free)
 - [x] Deploy frontend to Vercel Hobby (free) — https://hightz-rgde-xi.vercel.app
 - [x] ~~Only if a live API is needed: FastAPI on Render free tier + Supabase Postgres~~ — not needed: live data goes through Next.js proxy routes
-- [ ] Write comprehensive README
-- [ ] Write project write-up for portfolio
+- [x] Write comprehensive README
+- [x] Write project write-up for portfolio (docs/write-up.md)
 - [ ] Final testing and bug fixes
 
 ## Phase 8 — Refinement tracks (2026-27 season)
@@ -86,4 +86,4 @@ After the frontend refresh (PR #2: lighter pages, calmer transitions, compact co
 - [x] **Safety net** — browser smoke tests of every page and redirect, WCAG 2.1 AA checks with axe, a page-size budget, all in CI; plain `npm ci`. Fixes from the first run: home `h1`, difficulty-cell and label contrast, keyboard access to table rows and scrolling tables, one method section per page. Also: page transitions fade out then in, and charts fade last season out by mid-season and drop players who have left.
 - [x] **Act on your own team** — your best transfers on My team (with "Add to plan"), Planner opens with your team loaded and keeps it current as gameweeks are confirmed, mini-leagues finished (head-to-head, past 50 managers, provisional auto-subs, past gameweeks).
 - [x] **Sharper model** — the minutes model in the Scout (Experiment 9: Brier for P(60+) down 23-27%, shortlist up 0.25 points a pick in both back-tested seasons), a validated price-change forecast (Experiment 10: a nightly top 10 names 88% of rises).
-- [ ] **Show the work** — each gameweek's picks frozen before the deadline and scored (done: data/predictions/ and track_record.json; the public page was dropped), PWA basics (done), README and portfolio write-up (to do).
+- [x] **Show the work** — each gameweek's picks frozen before the deadline and scored (done: data/predictions/ and track_record.json; the public page was dropped), PWA basics (done), README and portfolio write-up (done).
