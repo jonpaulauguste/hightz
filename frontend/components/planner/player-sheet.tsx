@@ -147,11 +147,11 @@ export function PlayerSheet({
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="hz-sheet m-0 mx-auto mt-auto max-h-[88dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border border-line-bright bg-ink-raised p-0 text-chalk backdrop:bg-ink/75 max-sm:border-x-0 max-sm:border-b-0 sm:m-auto sm:w-[27rem] sm:rounded-lg"
+      className="hz-sheet m-0 mx-auto mt-auto max-h-[94dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border border-line-bright bg-ink-raised p-0 text-chalk backdrop:bg-ink/75 max-sm:border-x-0 max-sm:border-b-0 sm:m-auto sm:w-[min(92vw,64rem)] sm:rounded-lg"
     >
       <div className="pb-[env(safe-area-inset-bottom)]">
-        <div className="flex items-center gap-3 border-b border-line py-3 pl-4 pr-2">
-          <span className="size-14 shrink-0 overflow-hidden rounded-md bg-ink">
+        <div className="flex items-center gap-4 border-b border-line py-4 pl-4 pr-2 md:gap-5 md:pl-6 md:pr-4">
+          <span className="size-20 shrink-0 overflow-hidden rounded-md bg-ink">
             <PlayerPhoto playerCode={player.code} name={player.web_name} fill className="!bg-transparent" />
           </span>
           <div className="min-w-0 flex-1">
@@ -159,13 +159,13 @@ export function PlayerSheet({
               id={headingId}
               ref={heading}
               tabIndex={-1}
-              className="truncate text-xl font-bold leading-tight tracking-tight focus:outline-none"
+              className="truncate text-2xl font-bold md:text-4xl leading-tight tracking-tight focus:outline-none"
             >
               {player.web_name}
               <span className="sr-only">{fill(COPY.inGameweek, { gameweek: state.gameweek })}</span>
             </h2>
-            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-dim">
-              <Badge teamCode={player.team_code} team={player.team} size={14} />
+            <p className="mt-0.5 flex items-center gap-2 text-sm text-dim md:text-base">
+              <Badge teamCode={player.team_code} team={player.team} size={18} />
               {player.team} {player.position}, Gameweek {state.gameweek}
             </p>
           </div>
@@ -175,118 +175,124 @@ export function PlayerSheet({
             aria-label={COPY.close}
             className="grid size-11 shrink-0 place-items-center text-dim transition-colors hover:text-chalk"
           >
-            <X size={20} strokeWidth={1.75} aria-hidden />
+            <X size={24} strokeWidth={1.75} aria-hidden />
           </button>
         </div>
 
         {news && (
-          <p className="flex items-baseline gap-2 border-b border-line px-4 py-2.5 text-sm">
+          <p className="flex items-baseline gap-2 border-b border-line px-4 py-3 text-sm md:px-6 md:text-base">
             <span aria-hidden className={`size-2 shrink-0 rounded-full ${out ? "bg-flare" : "bg-caution"}`} />
             {news}
           </p>
         )}
 
-        <div className="grid grid-cols-2 gap-2 p-4">
-          <Action
-            primary
-            disabled={isCaptain || stuck}
-            onClick={() => onCaptain(triple)}
-            label={triple ? COPY.makeTriple : COPY.makeCaptain}
-            detail={armband()}
-            extra={bench}
-          />
-          <Action
-            disabled={isVice || stuck}
-            onClick={onVice}
-            label={COPY.makeVice}
-            detail={vice()}
-          />
-          <Action
-            disabled={!canSwap}
-            onClick={onSwap}
-            label={COPY.substitute}
-            detail={canSwap ? (starting ? COPY.swapOff : COPY.swapOn) : COPY.swapNobody}
-          />
-          <Action
-            onClick={onTransfer}
-            label={COPY.transferOut}
-            detail={sale}
-            tone={!building && cost > 0 && boughtFor === undefined ? "bad" : undefined}
-          />
-          {tripleAvailable && !stuck && (
-            <Action
-              wide
-              onClick={() => onCaptain(true)}
-              label={isCaptain ? COPY.playTripleCaptain : COPY.playTriple}
-              detail={
-                blank
-                  ? COPY.noMatch
-                  : fill(COPY.tripleGain, { gain: signed(captainGain(squad, player.id, byId, index, chip, "3xc")) })
-              }
-              extra={bench}
-            />
-          )}
-          {boughtFor !== undefined && (
-            <Action
-              wide
-              onClick={onUndoTransfer}
-              label={COPY.undoTransfer}
-              detail={fill(COPY.undoBrings, { name: name(boughtFor) })}
-            />
-          )}
-          {building && <Action wide onClick={onRemove} label={COPY.remove} detail={COPY.removeDetail} />}
-        </div>
-
-        {suggestion && incoming && (
-          <div className="flex items-center gap-3 border-t border-line px-4 py-3">
-            <PlayerPhoto playerCode={incoming.code} name={incoming.web_name} size={32} />
-            <div className="min-w-0 flex-1">
-              <p className="text-xs text-dim">{COPY.bestReplacement}</p>
-              <p className="truncate text-sm font-semibold">
-                {incoming.web_name}{" "}
-                <span className="font-normal text-dim">
-                  {incoming.team}, £{incoming.price.toFixed(1)}m
-                </span>
-              </p>
-              <p className="text-xs text-dim">
-                <span className="font-mono font-bold text-rise">{signed(suggestion.net)} xP</span> {span}
-                {suggestion.net !== suggestion.gain && `, ${COPY.afterHit}`}
-              </p>
+        <div className="md:grid md:grid-cols-2">
+          <div>
+            <div className="grid grid-cols-2 gap-2 p-4 md:gap-3 md:p-6">
+              <Action
+                primary
+                disabled={isCaptain || stuck}
+                onClick={() => onCaptain(triple)}
+                label={triple ? COPY.makeTriple : COPY.makeCaptain}
+                detail={armband()}
+                extra={bench}
+              />
+              <Action
+                disabled={isVice || stuck}
+                onClick={onVice}
+                label={COPY.makeVice}
+                detail={vice()}
+              />
+              <Action
+                disabled={!canSwap}
+                onClick={onSwap}
+                label={COPY.substitute}
+                detail={canSwap ? (starting ? COPY.swapOff : COPY.swapOn) : COPY.swapNobody}
+              />
+              <Action
+                onClick={onTransfer}
+                label={COPY.transferOut}
+                detail={sale}
+                tone={!building && cost > 0 && boughtFor === undefined ? "bad" : undefined}
+              />
+              {tripleAvailable && !stuck && (
+                <Action
+                  wide
+                  onClick={() => onCaptain(true)}
+                  label={isCaptain ? COPY.playTripleCaptain : COPY.playTriple}
+                  detail={
+                    blank
+                      ? COPY.noMatch
+                      : fill(COPY.tripleGain, { gain: signed(captainGain(squad, player.id, byId, index, chip, "3xc")) })
+                  }
+                  extra={bench}
+                />
+              )}
+              {boughtFor !== undefined && (
+                <Action
+                  wide
+                  onClick={onUndoTransfer}
+                  label={COPY.undoTransfer}
+                  detail={fill(COPY.undoBrings, { name: name(boughtFor) })}
+                />
+              )}
+              {building && <Action wide onClick={onRemove} label={COPY.remove} detail={COPY.removeDetail} />}
             </div>
-            <button
-              type="button"
-              onClick={() => onReplace(suggestion)}
-              aria-label={fill(COPY.replaceWith, { name: incoming.web_name })}
-              className="hz-press min-h-11 shrink-0 border border-line-bright px-3 text-sm font-medium transition-colors hover:border-lime hover:text-lime"
-            >
-              {COPY.replace}
-            </button>
-          </div>
-        )}
 
-        <div className="border-t border-line px-4 py-3">
-          <div className="grid grid-cols-6 gap-1">
-            {gameweeks.slice(index, index + AHEAD).map((gameweek, offset) => (
-              <div key={gameweek} className="min-w-0 text-center">
-                <p className="mb-1 font-mono text-2xs text-faint">GW{gameweek}</p>
-                <FixtureChips fixtures={[fixtures[index + offset] ?? []]} />
-                <p className="mt-1 font-mono text-xs font-bold tabular-nums">
-                  {(player.proj?.[index + offset] ?? 0).toFixed(1)}
-                </p>
+            {suggestion && incoming && (
+              <div className="flex items-center gap-3 border-t border-line px-4 py-4 md:px-6">
+                <PlayerPhoto playerCode={incoming.code} name={incoming.web_name} size={48} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-dim">{COPY.bestReplacement}</p>
+                  <p className="truncate text-base font-semibold">
+                    {incoming.web_name}{" "}
+                    <span className="font-normal text-dim">
+                      {incoming.team}, £{incoming.price.toFixed(1)}m
+                    </span>
+                  </p>
+                  <p className="text-sm text-dim">
+                    <span className="font-mono font-bold text-rise">{signed(suggestion.net)} xP</span> {span}
+                    {suggestion.net !== suggestion.gain && `, ${COPY.afterHit}`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onReplace(suggestion)}
+                  aria-label={fill(COPY.replaceWith, { name: incoming.web_name })}
+                  className="hz-press min-h-11 shrink-0 border border-line-bright px-3 text-sm font-medium transition-colors hover:border-lime hover:text-lime"
+                >
+                  {COPY.replace}
+                </button>
               </div>
-            ))}
-          </div>
-          <p className="mt-1.5 text-2xs text-faint">{COPY.fixturesKey}</p>
-        </div>
+            )}
 
-        <div className="border-t border-line px-4 py-3 text-sm text-dim">
-          <p>
-            £{player.price.toFixed(1)}m, {fill(owned.label, { value: owned.value })}
-            {line && `. ${line}`}.
-          </p>
-          <PlayerLink id={player.id} plain className="link-rule mt-3 text-chalk">
-            {COPY.profile}
-          </PlayerLink>
+          </div>
+          <div className="md:border-l md:border-line">
+            <div className="border-t border-line px-4 py-4 md:border-t-0 md:p-6">
+              <div className="grid grid-cols-6 gap-1 lg:gap-1.5 lg:[&_span]:py-2 lg:[&_span]:text-sm">
+                {gameweeks.slice(index, index + AHEAD).map((gameweek, offset) => (
+                  <div key={gameweek} className="min-w-0 text-center">
+                    <p className="mb-1 font-mono text-2xs text-faint lg:text-xs">GW{gameweek}</p>
+                    <FixtureChips fixtures={[fixtures[index + offset] ?? []]} />
+                    <p className="mt-1.5 font-mono text-sm font-bold lg:text-lg tabular-nums">
+                      {(player.proj?.[index + offset] ?? 0).toFixed(1)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-faint">{COPY.fixturesKey}</p>
+            </div>
+
+            <div className="border-t border-line px-4 py-4 text-sm text-dim md:p-6 md:text-base md:leading-relaxed">
+              <p>
+                £{player.price.toFixed(1)}m, {fill(owned.label, { value: owned.value })}
+                {line && `. ${line}`}.
+              </p>
+              <PlayerLink id={player.id} plain className="link-rule mt-3 text-chalk">
+                {COPY.profile}
+              </PlayerLink>
+            </div>
+          </div>
         </div>
       </div>
     </dialog>
@@ -329,11 +335,11 @@ function Action({
       type="button"
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
-      className={`flex min-h-16 flex-col justify-center border px-3 py-2 text-left ${wide ? "col-span-2" : ""} ${look}`}
+      className={`flex min-h-20 flex-col justify-center border px-3 py-3 md:min-h-24 md:px-4 text-left ${wide ? "col-span-2" : ""} ${look}`}
     >
-      <span className="text-sm font-bold leading-tight">{label}</span>
-      <span className={`mt-1 text-xs leading-snug ${quiet}`}>{detail}</span>
-      {extra && !disabled && <span className={`text-xs leading-snug ${quiet}`}>{extra}</span>}
+      <span className="text-base font-bold leading-tight md:text-lg">{label}</span>
+      <span className={`mt-1 text-xs leading-snug md:text-sm ${quiet}`}>{detail}</span>
+      {extra && !disabled && <span className={`text-xs leading-snug md:text-sm ${quiet}`}>{extra}</span>}
     </button>
   );
 }

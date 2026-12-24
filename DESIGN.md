@@ -210,7 +210,7 @@ Components are plain and typographic.
 - The Scout's pattern for a ranked list: the top pick is a card with its full case made, and the rest are hairline rows with one reason each. A 44px chevron opens a row's full reasoning. Use it before reaching for a grid of equal cards.
 
 ### Sheet
-- What opens when you tap a player on the planner's pitch: a native modal dialog, up from the bottom on a phone and a 27rem panel on anything wider. Raised Ink with a 1px Bright Hairline edge, over a dimmed page. Actions come first, each with a line saying what it would do; one is filled lime and the rest are outlined. An action that cannot apply stays in place with its reason.
+- What opens when you tap a player on the planner's pitch: a native modal dialog, up from the bottom on a phone, and on anything wider a panel of up to 64rem with the actions on the left and his fixtures and details on the right. Raised Ink with a 1px Bright Hairline edge, over a dimmed page. Actions come first, each with a line saying what it would do; one is filled lime and the rest are outlined. An action that cannot apply stays in place with its reason.
 
 ### Text link
 - Editorial link with a 1px Bright Hairline underline that turns lime on hover.
