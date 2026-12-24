@@ -500,6 +500,8 @@ export const PLAYER_SHEET = {
   swapOff: "Choose who comes on",
   swapOn: "Choose who goes off",
   swapNobody: "Nobody can legally swap with him",
+  transferBuilding: "Free until your squad is full",
+  nobodyYet: "Nobody has the armband yet",
   transferFree: "Uses a free transfer",
   transferChip: "Free with your chip",
   // {points}

@@ -141,6 +141,45 @@ test("transfers a player out, and undoes it from the new player's sheet", async 
   expect((await lastWeek(page)).transfers).toHaveLength(0);
 });
 
+test("a squad with places still to fill has every action, and Remove", async ({ page }) => {
+  // Empty one bench place, as a squad half built by hand would have.
+  const [gone, benched] = (await ids(page)).slice(13);
+  await page.evaluate((id) => {
+    const plan = JSON.parse(window.localStorage.getItem("hightz.plan.v3")!);
+    for (const slots of Object.values(plan.base.picks) as Array<Array<number | null>>) {
+      const at = slots.indexOf(Number(id));
+      if (at !== -1) slots[at] = null;
+    }
+    window.localStorage.setItem("hightz.plan.v3", JSON.stringify(plan));
+  }, gone);
+  await page.reload();
+  await expect(cards(page)).toHaveCount(14);
+
+  const id = await plainStarter(page);
+  await card(page, id).click();
+  await expect(sheet(page).getByRole("button", { name: /^Remove/ })).toBeVisible();
+  await sheet(page).getByRole("button", { name: /^Make captain/ }).click();
+  await expect(armband(page, id)).toBeVisible();
+
+  // From the bench: on, and vice-captain, with the captain kept.
+  await card(page, benched).click();
+  await sheet(page).getByRole("button", { name: /^Make vice-captain/ }).click();
+  await expect(card(page, benched).getByLabel("Vice captain", { exact: true })).toBeVisible();
+  await expect(armband(page, id)).toBeVisible();
+  await expect(cards(page)).toHaveCount(14);
+
+  // A replacement takes his place, and Undo brings him back as captain.
+  await card(page, id).click();
+  await sheet(page).getByRole("button", { name: /^Transfer out/ }).click();
+  await expect(page.locator("[data-headline]")).toContainText("Replacing");
+  await page.locator('li > button[aria-disabled="false"]').first().click();
+  await expect(status(page)).toContainText("is in for");
+  await expect(cards(page)).toHaveCount(14);
+  await expect(card(page, id)).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(armband(page, id)).toBeVisible();
+});
+
 test("the sheet closes on Escape, its button and the backdrop, and gives focus back", async ({ page }) => {
   const id = (await ids(page))[1];
   const ways = [

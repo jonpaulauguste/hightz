@@ -59,7 +59,7 @@ export function PlayerSheet({
   /** His club's fixtures, one list per gameweek in the plan. */
   fixtures: TickerCell[][];
   owned: { label: string; value: string };
-  /** The squad is not complete, so there are no captains or transfers yet. */
+  /** The squad is not complete: transfers are free, and he can be removed. */
   building: boolean;
   /** Triple Captain could be played this gameweek and no other chip is. */
   tripleAvailable: boolean;
@@ -99,6 +99,8 @@ export function PlayerSheet({
     !starting && off !== null
       ? fill(COPY.comesOn, { name: name(off), gain: signed(Math.round((points(player.id) - points(off)) * 10) / 10) })
       : null;
+  // On the bench with nobody he can come on for, which only a part-built squad allows.
+  const stuck = !starting && off === null;
   const blank = (fixtures[index] ?? []).length === 0;
   const boughtFor = state.transfers.find((t) => t.in === player.id)?.out;
   const canSwap = swapPartners(squad, player.id, byId).size > 0;
@@ -109,14 +111,25 @@ export function PlayerSheet({
   const out = (player.chance_of_playing_next_round ?? 0) < 50;
 
   const gain = captainGain(squad, player.id, byId, index, chip);
-  const armband = isCaptain
-    ? COPY.alreadyCaptain
-    : blank
-      ? COPY.noMatch
-      : fill(gain === 0 ? COPY.captainLevel : COPY.captainGain, { gain: signed(gain), name: name(squad.captain) });
+  const armband = () => {
+    if (stuck) return COPY.swapNobody;
+    if (isCaptain) return COPY.alreadyCaptain;
+    if (blank) return COPY.noMatch;
+    if (squad.captain === null) return COPY.nobodyYet;
+    return fill(gain === 0 ? COPY.captainLevel : COPY.captainGain, { gain: signed(gain), name: name(squad.captain) });
+  };
+  const viceName = name(squad.vice);
+  const vice = () => {
+    if (stuck) return COPY.swapNobody;
+    if (isVice) return COPY.alreadyVice;
+    if (bench) return bench;
+    if (!viceName) return COPY.nobodyYet;
+    return fill(isCaptain ? COPY.viceSwap : COPY.viceFor, { name: viceName });
+  };
 
-  const sale =
-    boughtFor !== undefined
+  const sale = building
+    ? COPY.transferBuilding
+    : boughtFor !== undefined
       ? COPY.transferChange
       : cost > 0
         ? fill(COPY.transferHit, { points: cost })
@@ -173,74 +186,56 @@ export function PlayerSheet({
           </p>
         )}
 
-        {!building && (
-          <div className="grid grid-cols-2 gap-2 p-4">
+        <div className="grid grid-cols-2 gap-2 p-4">
+          <Action
+            primary
+            disabled={isCaptain || stuck}
+            onClick={() => onCaptain(triple)}
+            label={triple ? COPY.makeTriple : COPY.makeCaptain}
+            detail={armband()}
+            extra={bench}
+          />
+          <Action
+            disabled={isVice || stuck}
+            onClick={onVice}
+            label={COPY.makeVice}
+            detail={vice()}
+          />
+          <Action
+            disabled={!canSwap}
+            onClick={onSwap}
+            label={COPY.substitute}
+            detail={canSwap ? (starting ? COPY.swapOff : COPY.swapOn) : COPY.swapNobody}
+          />
+          <Action
+            onClick={onTransfer}
+            label={COPY.transferOut}
+            detail={sale}
+            tone={!building && cost > 0 && boughtFor === undefined ? "bad" : undefined}
+          />
+          {tripleAvailable && !stuck && (
             <Action
-              primary
-              disabled={isCaptain}
-              onClick={() => onCaptain(triple)}
-              label={triple ? COPY.makeTriple : COPY.makeCaptain}
-              detail={armband}
+              wide
+              onClick={() => onCaptain(true)}
+              label={isCaptain ? COPY.playTripleCaptain : COPY.playTriple}
+              detail={
+                blank
+                  ? COPY.noMatch
+                  : fill(COPY.tripleGain, { gain: signed(captainGain(squad, player.id, byId, index, chip, "3xc")) })
+              }
               extra={bench}
             />
+          )}
+          {boughtFor !== undefined && (
             <Action
-              disabled={isVice}
-              onClick={onVice}
-              label={COPY.makeVice}
-              detail={
-                isVice
-                  ? COPY.alreadyVice
-                  : isCaptain
-                    ? fill(COPY.viceSwap, { name: name(squad.vice) })
-                    : (bench ?? fill(COPY.viceFor, { name: name(squad.vice) }))
-              }
+              wide
+              onClick={onUndoTransfer}
+              label={COPY.undoTransfer}
+              detail={fill(COPY.undoBrings, { name: name(boughtFor) })}
             />
-            <Action
-              disabled={!canSwap}
-              onClick={onSwap}
-              label={COPY.substitute}
-              detail={canSwap ? (starting ? COPY.swapOff : COPY.swapOn) : COPY.swapNobody}
-            />
-            <Action
-              onClick={onTransfer}
-              label={COPY.transferOut}
-              detail={sale}
-              tone={cost > 0 && boughtFor === undefined ? "bad" : undefined}
-            />
-            {tripleAvailable && (
-              <Action
-                wide
-                onClick={() => onCaptain(true)}
-                label={isCaptain ? COPY.playTripleCaptain : COPY.playTriple}
-                detail={
-                  blank
-                    ? COPY.noMatch
-                    : fill(COPY.tripleGain, { gain: signed(captainGain(squad, player.id, byId, index, chip, "3xc")) })
-                }
-                extra={bench}
-              />
-            )}
-            {boughtFor !== undefined && (
-              <Action
-                wide
-                onClick={onUndoTransfer}
-                label={COPY.undoTransfer}
-                detail={fill(COPY.undoBrings, { name: name(boughtFor) })}
-              />
-            )}
-          </div>
-        )}
-        {building && (
-          <div className="grid grid-cols-2 gap-2 p-4">
-            <Action
-              disabled={!canSwap}
-              onClick={onSwap}
-              label={COPY.substitute}
-              detail={canSwap ? (starting ? COPY.swapOff : COPY.swapOn) : COPY.swapNobody}
-            />
-            <Action onClick={onRemove} label={COPY.remove} detail={COPY.removeDetail} />
-          </div>
-        )}
+          )}
+          {building && <Action wide onClick={onRemove} label={COPY.remove} detail={COPY.removeDetail} />}
+        </div>
 
         {suggestion && incoming && (
           <div className="flex items-center gap-3 border-t border-line px-4 py-3">

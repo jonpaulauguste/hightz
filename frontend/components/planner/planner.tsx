@@ -37,6 +37,7 @@ import {
   normalise,
   rejectionReason,
   substitute,
+  type Squad,
   summarise,
   withoutPlayer,
   withPlayer,
@@ -110,9 +111,9 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const marketRef = useRef<HTMLDivElement>(null);
   const pitchRef = useRef<HTMLDivElement>(null);
   const noticeRef = useRef<HTMLParagraphElement>(null);
-  // The week as it was before the last change made for you or from a player's
+  // The plan as it was before the last change made for you or from a player's
   // sheet, for one-click undo.
-  const [undo, setUndo] = useState<{ gameweek: number; week: WeekPlan } | null>(null);
+  const [undo, setUndo] = useState<{ gameweek: number; plan: Plan } | null>(null);
   const [differential, setDifferential] = useState(false);
   const [size, setSize] = useState<1 | 2 | 3>(1);
   // Null is every gameweek left, however many that is from the one viewed.
@@ -190,7 +191,16 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     setUndo(null);
     setDone(null);
   };
-  const saveWeek = (next: WeekPlan) => save({ ...plan, weeks: { ...plan.weeks, [key]: next } });
+  const planWith = (next: WeekPlan): Plan => ({ ...plan, weeks: { ...plan.weeks, [key]: next } });
+  const saveWeek = (next: WeekPlan) => save(planWith(next));
+  // The plan with its squad changed while that is still being built. Weekly
+  // elevens go: they name players for a squad that was not finished.
+  const planFrom = (base: Squad): Plan => ({
+    ...plan,
+    base,
+    bank: round1(BUDGET - summarise(base, byId).cost),
+    weeks: Object.fromEntries(Object.entries(plan.weeks).map(([gw, w]) => [gw, { ...w, starters: undefined }])),
+  });
 
   const deadlines = deadlinesInRun(horizon.slice(active).map((gw) => gw.deadline));
   const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
@@ -232,6 +242,18 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   // --- What the market is choosing for, and who it will refuse. -------------
   const context: PanelContext = (() => {
     if (building) {
+      if (selling) {
+        const at = plan.base.picks[selling.position].indexOf(selling.id);
+        const others = summarise(withoutPlayer(plan.base, selling.position, at), byId).cost;
+        return {
+          position: selling.position,
+          headline: `Replacing ${selling.web_name} · £${round1(BUDGET - others).toFixed(1)}m left`,
+          reject: (player) =>
+            player.id === selling.id
+              ? "Already in your squad"
+              : rejectionReason(player, selling.position, at, plan.base, byId, cheapest),
+        };
+      }
       const slot = selection?.kind === "slot" ? selection : null;
       return {
         position: slot?.position ?? null,
@@ -266,11 +288,11 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     }
     setNotice(null);
 
-    if (building) {
+    if (building && !selling) {
       const slot = (selection?.kind === "slot" ? selection : null) ?? firstEmptySlot(plan, player.position);
       if (!slot) return;
       const base = withPlayer(plan.base, slot.position, slot.index, player, byId, true);
-      save({ ...plan, base, bank: round1(BUDGET - summarise(base, byId).cost) });
+      save(planFrom(base));
       setSelection(null);
       return;
     }
@@ -282,11 +304,11 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   }
 
   /** Save a change made from the pitch, say what it did, offer Undo and go back to the player's card. */
-  function commit(next: WeekPlan, message: string, focus: number) {
-    saveWeek(next);
+  function commit(next: Plan, message: string, focus: number) {
+    save(next);
     setSelection(null);
     setNotice(null);
-    setUndo({ gameweek: state.gameweek, week });
+    setUndo({ gameweek: state.gameweek, plan });
     setDone(message);
     focusCard(focus);
   }
@@ -300,9 +322,22 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     });
   }
 
+  /** The plan with two players swapped, or null if they cannot be. */
+  function swapped(a: number, b: number): Plan | null {
+    // A squad still being built has one eleven, not one a week: change that.
+    const lineup = building && (substitute(state.squad, a, b, byId) ?? substitute(state.squad, b, a, byId));
+    if (lineup) return planFrom({ ...plan.base, starters: lineup.starters });
+    const next = withSwap(week, state.squad, a, b, byId);
+    return next && planWith(next);
+  }
+
   function transfer(out: Player, incoming: Player) {
+    const at = plan.base.picks[out.position].indexOf(out.id);
+    const starts = state.squad.starters.includes(out.id);
     commit(
-      withTransfer(week, out.id, incoming.id),
+      building
+        ? planFrom(withPlayer(plan.base, out.position, at, incoming, byId, starts))
+        : planWith(withTransfer(week, out.id, incoming.id)),
       fill(PLANNER.bought, { on: incoming.web_name, off: out.web_name }),
       incoming.id,
     );
@@ -311,12 +346,16 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   /** Give a player an armband, bringing him on first if he is on the bench. */
   function giveArmband(player: Player, role: "captain" | "vice", triple = false) {
     const off = starterToReplace(state.squad, player.id, byId, state.index);
-    const lineup = off === null ? week : (withSwap(week, state.squad, off, player.id, byId) ?? week);
+    const lineup = (off === null ? null : swapped(off, player.id)) ?? plan;
+    const before = lineup.weeks[key] ?? EMPTY_WEEK;
     const banded =
-      role === "captain" ? withCaptain(lineup, state.squad, player.id) : withVice(lineup, state.squad, player.id);
-    const next: WeekPlan = triple ? { ...banded, chip: "3xc" } : banded;
+      role === "captain" ? withCaptain(before, state.squad, player.id) : withVice(before, state.squad, player.id);
+    const next: Plan = {
+      ...lineup,
+      weeks: { ...lineup.weeks, [key]: triple ? { ...banded, chip: "3xc" } : banded },
+    };
 
-    const after = resolve({ ...plan, weeks: { ...plan.weeks, [key]: next } }, gameweeks, byId);
+    const after = resolve(next, gameweeks, byId);
     const last = armbandUntil(after, active, player.id, role);
     const wording =
       last === active ? PLANNER.armbandOne : last === after.length - 1 ? PLANNER.armbandOn : PLANNER.armbandRun;
@@ -358,7 +397,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   function undoLast() {
     if (!undo) return;
-    saveWeek(undo.week);
+    save(undo.plan);
     setUndo(null);
     setNotice(null);
   }
@@ -366,7 +405,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   function makeAll(set: MoveSet) {
     saveWeek(set.moves.reduce((w, m) => withTransfer(w, m.out, m.in), week));
     setSelection(null);
-    setUndo({ gameweek: state.gameweek, week });
+    setUndo({ gameweek: state.gameweek, plan });
     setNotice(fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek }));
     // On a phone the suggestions sit far below the notice, and Undo with it.
     requestAnimationFrame(() => noticeRef.current?.scrollIntoView({ block: "nearest" }));
@@ -388,14 +427,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       setDone(fill(PLANNER.swapRefused, names));
       return;
     }
-    // A squad still being built has no weeks to plan: the swap is to the squad itself.
-    if (building) {
-      const base = substitute(plan.base, selectedPlayer.id, id, byId) ?? substitute(plan.base, id, selectedPlayer.id, byId);
-      if (base) save({ ...plan, base });
-      setSelection(null);
-      return;
-    }
-    const next = withSwap(week, state.squad, selectedPlayer.id, id, byId);
+    const next = swapped(selectedPlayer.id, id);
     if (!next) return;
     const starts = (player: number) => state.squad.starters.includes(player);
     commit(
@@ -419,7 +451,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     if (!position) return;
     const index = plan.base.picks[position].indexOf(id);
     const base = withoutPlayer(plan.base, position, index);
-    save({ ...plan, base, bank: round1(BUDGET - summarise(base, byId).cost) });
+    save(planFrom(base));
     setSelection(null);
   }
 
@@ -560,7 +592,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
                 const before = state.xp;
                 saveWeek(next);
                 setSelection(null);
-                setUndo({ gameweek: state.gameweek, week });
+                setUndo({ gameweek: state.gameweek, plan });
                 const after = resolve({ ...plan, weeks: { ...plan.weeks, [key]: next } }, gameweeks, byId)[active]?.xp ?? before;
                 const gain = Math.round((after - before) * 10) / 10;
                 setNotice(
@@ -728,7 +760,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
             const made = state.transfers.find((t) => t.in === selectedPlayer.id);
             if (!made) return;
             commit(
-              withoutTransfer(week, week.transfers.indexOf(made)),
+              planWith(withoutTransfer(week, week.transfers.indexOf(made))),
               fill(PLANNER.returned, { off: byId.get(made.out)?.web_name ?? "", on: selectedPlayer.web_name }),
               made.out,
             );
