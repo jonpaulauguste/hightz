@@ -315,10 +315,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   function focusCard(id: number) {
     requestAnimationFrame(() => {
-      const card = pitchRef.current?.querySelector<HTMLElement>(`[data-flip="${id}"]`);
+      const card = pitchRef.current?.querySelector<HTMLElement>(`[data-player="${id}"]`);
       card?.focus({ preventScroll: true });
       // His row, not his card: a card on the move still measures where it left.
-      card?.parentElement?.scrollIntoView({ block: "nearest" });
+      card?.closest("[data-flip]")?.parentElement?.scrollIntoView({ block: "nearest" });
     });
   }
 
@@ -388,11 +388,21 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     });
   }
 
-  function startSwap(id: number) {
+  // Leaves any notice up: closing it would move the pitch under the pointer.
+  function liftCard(id: number) {
     setDone(null);
     setUndo(null);
     setSelection({ kind: "swap", id });
+  }
+
+  function startSwap(id: number) {
+    liftCard(id);
     focusCard(id);
+  }
+
+  function dropCard(id: number, over: number | null) {
+    setSelection(null);
+    if (over !== null) swapPlayers(id, over);
   }
 
   function undoLast() {
@@ -422,22 +432,26 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       return;
     }
 
-    const names = { name: selectedPlayer.web_name, other: byId.get(id)?.web_name ?? "" };
-    if (!swappable?.has(id)) {
+    swapPlayers(selectedPlayer.id, id);
+  }
+
+  /** Swaps two players and says so, or says why they cannot be. */
+  function swapPlayers(id: number, other: number) {
+    const names = { name: byId.get(id)?.web_name ?? "", other: byId.get(other)?.web_name ?? "" };
+    const next = swapped(id, other);
+    if (!next) {
       setDone(fill(PLANNER.swapRefused, names));
       return;
     }
-    const next = swapped(selectedPlayer.id, id);
-    if (!next) return;
     const starts = (player: number) => state.squad.starters.includes(player);
     commit(
       next,
-      starts(selectedPlayer.id)
+      starts(id)
         ? fill(PLANNER.swapped, { on: names.other, off: names.name })
-        : starts(id)
+        : starts(other)
           ? fill(PLANNER.swapped, { on: names.name, off: names.other })
           : fill(PLANNER.reordered, names),
-      starts(selectedPlayer.id) ? id : selectedPlayer.id,
+      starts(id) ? other : id,
     );
   }
 
@@ -652,6 +666,9 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
             near={near}
             swappable={swappable}
             onPlayer={clickPlayer}
+            onSwap={(id) => (mode === "swap" ? clickPlayer(id) : startSwap(id))}
+            onLift={liftCard}
+            onDrop={dropCard}
             onSlot={clickSlot}
           />
         </div>

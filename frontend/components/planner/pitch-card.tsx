@@ -77,16 +77,16 @@ export function PitchCard({
         {/* Taller than its box, so the crop falls below the chest. Small cards
             keep a little more height, or the tags would reach the chin. */}
         <PlayerPhoto playerCode={photoCode} name={name} fill className="!bg-transparent" />
-        {marker && (
-          <span
-            role="img"
-            aria-label={marker === "C" ? "Captain" : marker === "V" ? "Vice captain" : "Triple captain"}
-            className="absolute left-0.5 top-0.5 flex size-5 items-center justify-center rounded-full bg-ink font-mono text-2xs font-bold text-lime @lg:left-1 @lg:top-1"
-          >
-            {marker}
-          </span>
-        )}
         <span className="absolute right-0.5 top-0.5 flex flex-col items-end gap-1 @lg:right-1 @lg:top-1">
+          {marker && (
+            <span
+              role="img"
+              aria-label={marker === "C" ? "Captain" : marker === "V" ? "Vice captain" : "Triple captain"}
+              className="flex size-5 items-center justify-center rounded-full bg-ink font-mono text-2xs font-bold text-lime"
+            >
+              {marker}
+            </span>
+          )}
           {incoming && <span className="rounded-sm bg-ink px-1 font-mono text-2xs font-bold text-lime">IN</span>}
           {flag && (
             <span

@@ -482,6 +482,16 @@
 }
 
 /* Primary actions sink a pixel when pressed. */
+/* The copy of a card that follows the pointer (lib/use-card-drag.ts). */
+.card-ghost {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  rotate: 2deg;
+  scale: 1.06;
+  filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.5));
+}
+
 .hz-press {
   transition:
     background-color var(--dur-tick),
