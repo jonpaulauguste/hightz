@@ -64,11 +64,14 @@ export function PlayerPhoto({
   playerCode,
   name,
   size = 40,
+  fill = false,
   className = "",
 }: {
   playerCode: number | null | undefined;
   name: string;
   size?: number;
+  /** Take the parent's full width at the file's own 110:140 shape, ignoring `size`. */
+  fill?: boolean;
   className?: string;
 }) {
   const initials = name
@@ -77,15 +80,16 @@ export function PlayerPhoto({
     .slice(0, 2)
     .map((part) => part[0])
     .join("");
+  const box = fill ? { width: "100%", aspectRatio: "110 / 140" } : { width: size, height: size * 1.27 };
 
   return (
     <span
       className={`relative inline-grid place-items-center shrink-0 overflow-hidden bg-ink-raised ${className}`}
-      style={{ width: size, height: size * 1.27 }}
+      style={box}
     >
       {/* Initials sit underneath as the fallback, so a missing photo degrades
           to something readable rather than an empty box. */}
-      <span className="absolute font-mono text-2xs text-faint">{initials}</span>
+      <span className={`absolute font-mono ${fill ? "text-lg text-chalk/70" : "text-2xs text-faint"}`}>{initials}</span>
       {playerCode ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -95,7 +99,7 @@ export function PlayerPhoto({
           loading="lazy"
           decoding="async"
           className="relative object-cover"
-          style={{ width: size, height: size * 1.27 }}
+          style={box}
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
