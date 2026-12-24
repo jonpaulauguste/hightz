@@ -22,14 +22,16 @@ import {
   BUDGET,
   emptySquad,
   ensureLegalXI,
+  FORMATION_LIMITS,
   MAX_PER_CLUB,
   normalise,
   positionOf,
   POSITIONS,
   type Squad,
+  STARTING_XI,
   summarise,
 } from "./squad";
-import type { ChipRule, Player } from "./types";
+import type { ChipRule, Player, Position } from "./types";
 
 export type ChipName = "wildcard" | "freehit" | "bboost" | "3xc";
 
@@ -460,7 +462,7 @@ export function transferRejection(
 export interface Suggestion {
   out: number;
   in: number;
-  /** Projected points gained over the rest of the plan. */
+  /** Projected points your best eleven gains over the rest of the plan. */
   gain: number;
   /** After a hit, if this would be one. */
   net: number;
@@ -486,12 +488,98 @@ export interface SuggestOptions {
   nailedOnly?: number;
 }
 
-/** Projected points over a run of gameweeks, less what a ban is likely to cost. */
-function projected(player: Player, from: number, to: number, outlook?: Outlook): number {
+/** A player's worth to a suggestion: points in each gameweek judged, and how much they count. */
+interface Rated {
+  player: Player;
+  /** Position, as an index into POSITIONS: 0 is the keeper. */
+  line: number;
+  /** Projected points per gameweek, less what a ban is likely to cost. */
+  points: number[];
+  weight: number;
+}
+
+function rate(player: Player, from: number, to: number, { outlook, weight }: SuggestOptions): Rated {
   const ban = outlook?.bans[player.id]?.chance;
-  let total = 0;
-  for (let i = from; i < to; i++) total += proj(player, i) * (1 - (ban?.[i] ?? 0));
-  return total;
+  const points: number[] = [];
+  for (let i = from; i < to; i++) points.push(proj(player, i) * (1 - (ban?.[i] ?? 0)));
+  return { player, line: POSITIONS.indexOf(player.position), points, weight: weight ? weight(player) : 1 };
+}
+
+/** A move to value: the place in the fifteen it fills, and who fills it. */
+interface Fill {
+  slot: number;
+  in: Rated;
+}
+
+const MINIMUM = POSITIONS.map((position) => FORMATION_LIMITS[position].min);
+const FLEX = STARTING_XI - MINIMUM.reduce((sum, min) => sum + min, 0);
+
+/**
+ * What a squad is worth with some of its players replaced: the points of the
+ * best legal eleven in each gameweek, so a player who would sit on the bench
+ * adds nothing. A Bench Boost week counts all fifteen.
+ *
+ * The eleven is picked on projected points, as you would field it; weights
+ * then apply to whoever starts. Going down the fifteen by points, a player
+ * starts if their position is short of its minimum or one of the free places
+ * is left. No maximum needs checking: only the keeper's can bind, and keepers
+ * take no free place.
+ *
+ * The search calls this a hundred thousand times, so each gameweek's order is
+ * sorted once and the replacements are merged into it.
+ *
+ * @returns A function from replacements (up to three) to `points`, and
+ *   `value`, the same with weights.
+ */
+function squadValuer(squad: Rated[], weeks: number, chip: ChipName | null) {
+  const orders = Array.from({ length: weeks }, (_, w) =>
+    squad.map((_, slot) => slot).sort((a, b) => squad[b].points[w] - squad[a].points[w]),
+  );
+  // How many of the eleven must still come from each position.
+  const short = [0, 0, 0, 0];
+
+  return (fills: Fill[], from = 0, to = weeks): { points: number; value: number } => {
+    let points = 0;
+    let value = 0;
+    let replaced = 0; // bit n: slot n has a new player
+    for (const fill of fills) replaced |= 1 << fill.slot;
+
+    for (let w = from; w < to; w++) {
+      const everyone = chip === "bboost" && w === 0;
+      const order = orders[w];
+      let left = everyone ? order.length : STARTING_XI;
+      let flex = FLEX;
+      for (let i = 0; i < 4; i++) short[i] = MINIMUM[i];
+      let unplaced = (1 << fills.length) - 1;
+      let at = 0;
+      while (left > 0) {
+        while (at < order.length && replaced & (1 << order[at])) at++;
+        let next = at < order.length ? squad[order[at]] : null;
+        let chosen = -1;
+        if (unplaced) {
+          for (let i = 0; i < fills.length; i++) {
+            if (unplaced & (1 << i) && (!next || fills[i].in.points[w] > next.points[w])) {
+              next = fills[i].in;
+              chosen = i;
+            }
+          }
+        }
+        if (!next) break;
+        if (chosen >= 0) unplaced &= ~(1 << chosen);
+        else at++;
+
+        if (!everyone) {
+          if (short[next.line] > 0) short[next.line]--;
+          else if (flex > 0 && next.line > 0) flex--;
+          else continue;
+        }
+        left--;
+        points += next.points[w];
+        value += next.points[w] * next.weight;
+      }
+    }
+    return { points, value };
+  };
 }
 
 /**
@@ -513,8 +601,8 @@ function addedHits(state: WeekState): (moves: Array<{ out: number; in: number }>
 
 /**
  * The best single transfers for a week: for each player you own, the best
- * affordable, legal replacement, judged over every remaining gameweek in the
- * plan rather than just this one.
+ * affordable, legal replacement, judged by what your best eleven gains over
+ * every remaining gameweek in the plan rather than just this one.
  */
 export function suggestTransfers(
   state: WeekState,
@@ -522,68 +610,91 @@ export function suggestTransfers(
   byId: Map<number, Player>,
   horizonLength: number,
   limit = 5,
-  { weight, outlook, nailedOnly }: SuggestOptions = {},
+  options: SuggestOptions = {},
 ): Suggestion[] {
-  const owned = allIds(state.squad);
-  const ownedSet = new Set(owned);
-  const clubs = new Map<string, number>();
-  for (const id of owned) {
-    const team = byId.get(id)?.team;
-    if (team) clubs.set(team, (clubs.get(team) ?? 0) + 1);
-  }
-
-  const remaining = (player: Player) => projected(player, state.index, horizonLength, outlook);
-
+  const { weight } = options;
+  const market = openMarket(state, players, byId, horizonLength, options);
   const hitsFor = addedHits(state);
-  const score = (player: Player) => remaining(player) * (weight ? weight(player) : 1);
   const suggestions: Suggestion[] = [];
 
-  for (const id of owned) {
-    const outgoing = byId.get(id);
-    if (!outgoing) continue;
-    const budget = state.bank + outgoing.price;
-    const baseline = remaining(outgoing);
-    const baseScore = score(outgoing);
-
-    let best: Suggestion | null = null;
-    let bestScore = -Infinity;
-    for (const candidate of players) {
-      if (candidate.position !== outgoing.position || ownedSet.has(candidate.id)) continue;
-      if (nailedOnly !== undefined && (outlook?.hours[candidate.id] ?? 0) < nailedOnly) continue;
-      if (candidate.price > budget + 1e-9) continue;
-      const sameClub = candidate.team === outgoing.team ? 1 : 0;
-      if ((clubs.get(candidate.team) ?? 0) - sameClub >= MAX_PER_CLUB) continue;
-
-      const value = score(candidate) - baseScore;
-      if (value > bestScore) {
-        const hit = hitsFor([{ out: id, in: candidate.id }]);
-        bestScore = value;
-        const gain = round1(remaining(candidate) - baseline);
-        best = {
-          out: id,
-          in: candidate.id,
-          gain,
-          net: round1(gain - hit),
-          now: round1(
-            projected(candidate, state.index, state.index + 1, outlook) -
-              projected(outgoing, state.index, state.index + 1, outlook),
-          ),
-          ...(weight ? { rankGain: round1(value - hit) } : {}),
-        };
+  for (const [slot, outgoing] of market.squad.entries()) {
+    const out = outgoing.player;
+    let best: Rated | null = null;
+    let bestValue = 0;
+    for (const candidate of market.candidates[out.position]) {
+      if (candidate.player.price > state.bank + out.price + 1e-9) continue;
+      const sameClub = candidate.player.team === out.team ? 1 : 0;
+      if ((market.clubs.get(candidate.player.team) ?? 0) - sameClub >= MAX_PER_CLUB) continue;
+      const { value } = market.gain([{ slot, in: candidate }]);
+      if (value > bestValue + 1e-9) {
+        bestValue = value;
+        best = candidate;
       }
     }
+    if (!best) continue;
+
+    const fills = [{ slot, in: best }];
+    const hit = hitsFor([{ out: out.id, in: best.player.id }]);
+    const gain = round1(market.gain(fills).points);
     // Default mode keeps its rule: a gain that rounds to zero is no gain.
-    if (best && (weight ? bestScore > 0 : best.gain > 0)) suggestions.push(best);
+    if (!weight && gain <= 0) continue;
+    suggestions.push({
+      out: out.id,
+      in: best.player.id,
+      gain,
+      net: round1(gain - hit),
+      now: round1(market.gain(fills, 0, 1).points),
+      ...(weight ? { rankGain: round1(bestValue - hit) } : {}),
+    });
   }
 
   const rank = (s: Suggestion) => (weight ? (s.rankGain ?? 0) : s.net);
   return suggestions.sort((a, b) => rank(b) - rank(a)).slice(0, limit);
 }
 
+/** Your fifteen and everyone you could buy, rated over the gameweeks being judged. */
+function openMarket(
+  state: WeekState,
+  players: Player[],
+  byId: Map<number, Player>,
+  end: number,
+  options: SuggestOptions,
+) {
+  const rated = (player: Player) => rate(player, state.index, end, options);
+  const owned = new Set(allIds(state.squad));
+  const squad: Rated[] = [];
+  const clubs = new Map<string, number>();
+  for (const id of owned) {
+    const player = byId.get(id);
+    if (!player) continue;
+    squad.push(rated(player));
+    clubs.set(player.team, (clubs.get(player.team) ?? 0) + 1);
+  }
+
+  const candidates: Record<Position, Rated[]> = { GKP: [], DEF: [], MID: [], FWD: [] };
+  for (const player of players) {
+    if (owned.has(player.id)) continue;
+    if (options.nailedOnly !== undefined && (options.outlook?.hours[player.id] ?? 0) < options.nailedOnly) continue;
+    candidates[player.position].push(rated(player));
+  }
+
+  const weeks = Math.max(0, end - state.index);
+  const valuer = squadValuer(squad, weeks, state.chip);
+  const all = valuer([]);
+  const first = valuer([], 0, Math.min(1, weeks));
+  /** What the best eleven gains from some replacements, over all the gameweeks or just the first. */
+  const gain = (fills: Fill[], from = 0, to = weeks) => {
+    const base = to === weeks ? all : first;
+    const after = valuer(fills, from, Math.min(to, weeks));
+    return { points: after.points - base.points, value: after.value - base.value };
+  };
+  return { squad, clubs, candidates, gain };
+}
+
 /** Two or three transfers made together, judged as one. */
 export interface MoveSet {
   moves: Array<{ out: number; in: number }>;
-  /** Projected points gained over the horizon, all moves together. */
+  /** Projected points your best eleven gains over the horizon, all moves together. */
   gain: number;
   /** Points spent on hits: −4 for each move beyond the free transfers. */
   hits: number;
@@ -596,23 +707,28 @@ export interface MoveSet {
 }
 
 // How many replacements per outgoing player the combined search considers:
-// the best by projected gain, plus a few cheaper "enablers" that free money
-// for another move.
+// the best by what they add on their own, plus a few cheaper "enablers" that
+// free money for another move.
 const PER_OUT = 10;
 const ENABLERS = 3;
 const ENABLER_SAVING = 1;
 // Never consider a replacement this much dearer than the player leaving,
 // however much another move could free.
 const MAX_STRETCH = 8;
-const POOL = { 2: 200, 3: 90 } as const;
+// Moves considered, besides the enablers, which are always kept.
+const POOL = { 2: 200, 3: 60 } as const;
+// Differential mode has to check every set of three, so it considers fewer.
+const POOL_EVERY = 30;
+const ENABLERS_EVERY = 1;
 
 /**
  * The best sets of `size` transfers made in the same week.
  *
  * Unlike suggestTransfers, the budget is pooled: one sale can pay for another
- * purchase, so a downgrade that funds a big upgrade is found. A set counts
+ * purchase, so a downgrade that funds a big upgrade is found. A set is valued
+ * whole, so two signings for one place are not both counted. It is charged
  * hits for every move beyond the free transfers left, keeps to three per
- * club, and only includes a move that loses points if the set cannot be
+ * club, and only includes a move that adds nothing if the set cannot be
  * afforded without it. Two sets never share the same outgoing players.
  */
 export function suggestMoves(
@@ -621,106 +737,123 @@ export function suggestMoves(
   byId: Map<number, Player>,
   horizonLength: number,
   size: 2 | 3,
-  { weight, outlook, nailedOnly, limit = 3 }: SuggestOptions & { limit?: number } = {},
+  { limit = 3, ...options }: SuggestOptions & { limit?: number } = {},
 ): MoveSet[] {
-  const owned = allIds(state.squad);
-  const ownedSet = new Set(owned);
-  const clubs = new Map<string, number>();
-  for (const id of owned) {
-    const team = byId.get(id)?.team;
-    if (team) clubs.set(team, (clubs.get(team) ?? 0) + 1);
-  }
-  const remaining = (player: Player) => projected(player, state.index, horizonLength, outlook);
-  const score = (player: Player) => remaining(player) * (weight ? weight(player) : 1);
+  const { weight } = options;
+  const market = openMarket(state, players, byId, horizonLength, options);
+  const every = weight !== undefined && size === 3;
 
-  type Move = { out: Player; in: Player; value: number; gain: number; cost: number };
-  const moves: Move[] = [];
-  for (const id of owned) {
-    const outgoing = byId.get(id);
-    if (!outgoing) continue;
-    const candidates: Move[] = [];
-    for (const candidate of players) {
-      if (candidate.position !== outgoing.position || ownedSet.has(candidate.id)) continue;
-      if (nailedOnly !== undefined && (outlook?.hours[candidate.id] ?? 0) < nailedOnly) continue;
-      const cost = round1(candidate.price - outgoing.price);
-      if (cost > state.bank + MAX_STRETCH) continue;
-      candidates.push({
-        out: outgoing,
-        in: candidate,
-        value: score(candidate) - score(outgoing),
-        gain: remaining(candidate) - remaining(outgoing),
-        cost,
-      });
-    }
-    candidates.sort((a, b) => b.value - a.value);
-    moves.push(...candidates.slice(0, PER_OUT));
-    moves.push(...candidates.filter((m) => m.cost <= -ENABLER_SAVING).slice(0, ENABLERS));
+  interface Move extends Fill {
+    out: Player;
+    /** What it adds on its own. */
+    value: number;
+    /** The most it can add to any set; see the search below. */
+    ceiling: number;
+    cost: number;
   }
-  moves.sort((a, b) => b.value - a.value);
-  const pool = [...new Set(moves)].slice(0, POOL[size]);
+  const best: Move[] = [];
+  const enablers: Move[] = [];
+  for (const [slot, outgoing] of market.squad.entries()) {
+    const out = outgoing.player;
+    const moves: Array<Move & { raw: number }> = [];
+    for (const candidate of market.candidates[out.position]) {
+      const cost = round1(candidate.player.price - out.price);
+      if (cost > state.bank + MAX_STRETCH) continue;
+      let raw = 0;
+      let ceiling = 0;
+      for (const [w, points] of candidate.points.entries()) {
+        const change = points - outgoing.points[w];
+        raw += change;
+        ceiling += Math.max(0, change);
+      }
+      const fill = { slot, in: candidate };
+      moves.push({ ...fill, out, cost, raw, ceiling: weight ? Infinity : ceiling, value: market.gain([fill]).value });
+    }
+    // Many bench swaps add nothing, so equals go to the better player.
+    moves.sort((a, b) => b.value - a.value || b.raw - a.raw);
+    best.push(...moves.slice(0, PER_OUT));
+    enablers.push(...moves.filter((m) => m.cost <= -ENABLER_SAVING).slice(0, every ? ENABLERS_EVERY : ENABLERS));
+  }
+  best.sort((a, b) => b.value - a.value);
+  const pool = [...new Set([...best.slice(0, every ? POOL_EVERY : POOL[size]), ...enablers])].sort((a, b) => b.ceiling - a.ceiling);
 
   const hitsFor = addedHits(state);
   const affordable = (set: Move[]) => set.reduce((sum, m) => sum + m.cost, 0) <= state.bank + 1e-9;
   const legal = (set: Move[]) => {
-    const outs = new Set(set.map((m) => m.out.id));
-    const ins = new Set(set.map((m) => m.in.id));
-    if (outs.size !== set.length || ins.size !== set.length) return false;
-    if (!affordable(set)) return false;
-    const count = new Map(clubs);
-    for (const m of set) count.set(m.out.team, (count.get(m.out.team) ?? 0) - 1);
-    for (const m of set) {
-      const n = (count.get(m.in.team) ?? 0) + 1;
-      if (n > MAX_PER_CLUB) return false;
-      count.set(m.in.team, n);
+    for (let i = 0; i < set.length; i++) {
+      for (let j = i + 1; j < set.length; j++) {
+        if (set[i].slot === set[j].slot || set[i].in === set[j].in) return false;
+      }
     }
-    // A move that loses points has to be paying for another one.
-    return set.every((m) => m.value > 0 || !affordable(set.filter((other) => other !== m)));
+    if (!affordable(set)) return false;
+    return set.every(({ in: { player } }) => {
+      let count = market.clubs.get(player.team) ?? 0;
+      for (const m of set) count += (m.in.player.team === player.team ? 1 : 0) - (m.out.team === player.team ? 1 : 0);
+      return count <= MAX_PER_CLUB;
+    });
   };
 
-  const found: Array<{ set: Move[]; value: number; hits: number }> = [];
+  // The best sets so far, one per group of outgoing players, best first.
+  const found: Array<{ set: Move[]; key: string; net: number; hits: number }> = [];
+  const bar = () => (found.length === limit ? found[limit - 1].net : 0) + 1e-9;
   const consider = (set: Move[]) => {
     if (!legal(set)) return;
-    const value = set.reduce((sum, m) => sum + m.value, 0);
-    const hits = hitsFor(set.map((m) => ({ out: m.out.id, in: m.in.id })));
-    if (value - hits <= 0) return;
-    found.push({ set, value, hits });
+    const { value } = market.gain(set);
+    if (value <= bar()) return;
+    const hits = hitsFor(set.map((m) => ({ out: m.out.id, in: m.in.player.id })));
+    const net = value - hits;
+    if (net <= bar()) return;
+    const key = set
+      .map((m) => m.slot)
+      .sort((a, b) => a - b)
+      .join();
+    const same = found.findIndex((other) => other.key === key);
+    if (same >= 0 && found[same].net >= net) return;
+    // A move that adds nothing has to be paying for another one.
+    for (const move of set) {
+      const rest = set.filter((other) => other !== move);
+      if (affordable(rest) && value - market.gain(rest).value <= 1e-9) return;
+    }
+    if (same >= 0) found.splice(same, 1);
+    found.push({ set, key, net, hits });
+    found.sort((a, b) => b.net - a.net);
+    found.length = Math.min(found.length, limit);
   };
+
+  // Swapping one player for another never lifts the eleven by more than the
+  // gap between them, so a set cannot beat what some of its moves are worth
+  // plus the ceilings of the rest. The pool runs from the highest ceiling
+  // down: once that sum falls short of the sets already found, so does
+  // everything after it. Weights break that rule, so differential mode, with
+  // infinite ceilings, checks every set.
   for (let i = 0; i < pool.length; i++) {
+    if (pool[i].ceiling * size <= bar()) break;
     for (let j = i + 1; j < pool.length; j++) {
-      if (pool[i].out === pool[j].out) continue;
+      if (pool[i].value + pool[j].ceiling * (size - 1) <= bar()) break;
+      if (pool[i].slot === pool[j].slot) continue;
       if (size === 2) {
         consider([pool[i], pool[j]]);
         continue;
       }
+      const pair = weight ? Infinity : market.gain([pool[i], pool[j]]).value;
       for (let k = j + 1; k < pool.length; k++) {
-        if (pool[k].out === pool[i].out || pool[k].out === pool[j].out) continue;
+        if (pair + pool[k].ceiling <= bar()) break;
         consider([pool[i], pool[j], pool[k]]);
       }
     }
   }
 
-  found.sort((a, b) => b.value - b.hits - (a.value - a.hits));
-  const seen = new Set<string>();
-  const result: MoveSet[] = [];
-  for (const { set, value, hits } of found) {
-    const outs = set
-      .map((m) => m.out.id)
-      .sort((a, b) => a - b)
-      .join(",");
-    if (seen.has(outs)) continue;
-    seen.add(outs);
-    const gain = round1(set.reduce((sum, m) => sum + m.gain, 0));
-    result.push({
-      moves: set.map((m) => ({ out: m.out.id, in: m.in.id })),
+  return found.map(({ set, net, hits }) => {
+    const gain = round1(market.gain(set).points);
+    return {
+      moves: set.map((m) => ({ out: m.out.id, in: m.in.player.id })),
       gain,
       hits,
       net: round1(gain - hits),
-      ...(weight ? { rankGain: round1(value - hits) } : {}),
+      ...(weight ? { rankGain: round1(net) } : {}),
       bank: round1(state.bank - set.reduce((sum, m) => sum + m.cost, 0)),
-    });
-    if (result.length === limit) break;
-  }
-  return result;
+    };
+  });
 }
 
 /** A row of `/entry/{id}/history/`'s `current` array. */

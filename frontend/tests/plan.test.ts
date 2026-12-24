@@ -336,7 +336,8 @@ describe("suggestMoves", () => {
     const [best] = suggestMoves(week, players, byId, 3, 2);
     expect(best.moves).toHaveLength(2);
     expect(best.moves).toEqual(expect.arrayContaining([{ out: 8, in: 41 }, { out: 13, in: 43 }]));
-    expect(best.gain).toBe(80 - 2 * 8 + (60 - 2 * 13));
+    // 8 was on the bench, so his replacement pushes out 9.
+    expect(best.gain).toBe(80 - 2 * 9 + (60 - 2 * 13));
   });
 
   it("counts a transfer already made that week against the free ones", () => {
@@ -571,5 +572,92 @@ describe("optimiseWeek", () => {
     const week = normalisePlan(raw, byId).weeks["10"];
     expect(week.vice).toBe(14);
     expect(week.bench).toEqual([8, 4]);
+  });
+});
+
+describe("suggestions count only the best eleven", () => {
+  const span = [6, 7, 8];
+  const elevens = (squad: Squad, byId: Map<number, Player>, weeks = 3) => {
+    let total = 0;
+    for (let i = 0; i < weeks; i++) {
+      for (const id of bestLineup(squad, byId, i).starters) total += byId.get(id)?.proj?.[i] ?? 0;
+    }
+    return total;
+  };
+
+  it("ignores an upgrade who would stay on the bench", () => {
+    // Keepers 1 and 2: replacing the backup with one who still projects under 2 adds nothing.
+    const { plan, byId, players } = setup([player(40, "GKP", 5.0, [1.9, 1.9, 1.9], "WOL")]);
+    const [week] = resolve(plan, span, byId);
+    expect(suggestTransfers(week, players, byId, 3, 15)).toEqual([]);
+  });
+
+  it("credits a new starter with the gap to the player they push out", () => {
+    // Defender 3 is on the bench; the newcomer displaces whoever starts last.
+    const { plan, byId, players } = setup([player(40, "DEF", 5.0, [20, 20, 20], "WOL")]);
+    const [week] = resolve(plan, span, byId);
+    const before = elevens(week.squad, byId);
+    for (const s of suggestTransfers(week, players, byId, 3, 15)) {
+      const after = elevens(resolve({ ...plan, weeks: { "6": withTransfer(EMPTY_WEEK, s.out, s.in) } }, span, byId)[0].squad, byId);
+      expect(s.gain).toBeCloseTo(after - before, 1);
+    }
+  });
+
+  it("counts all fifteen in a Bench Boost week, and only that week", () => {
+    const { plan, byId, players } = setup([player(40, "GKP", 5.0, [1.9, 1.9, 1.9], "WOL")]);
+    const [week] = resolve({ ...plan, weeks: { "6": { transfers: [], chip: "bboost" } } }, span, byId);
+    const [best] = suggestTransfers(week, players, byId, 3);
+    expect(best).toMatchObject({ out: 1, in: 40, gain: 0.9, now: 0.9 });
+  });
+
+  it("does not count two signings for one place", () => {
+    // Only one keeper can play.
+    const keepers = [player(40, "GKP", 5.0, [20, 20, 20], "WOL"), player(41, "GKP", 5.0, [19, 19, 19], "NEW")];
+    const { plan, byId, players } = setup(keepers);
+    const [week] = resolve({ ...plan, freeTransfers: 2 }, span, byId);
+    expect(suggestMoves(week, players, byId, 3, 2)).toEqual([]);
+  });
+
+  it("finds the same best sets as checking every one", () => {
+    let seed = 7;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const points = () => [0, 1, 2].map(() => Math.round(random() * 80) / 10);
+    for (let round = 0; round < 12; round++) {
+      const positions: Position[] = ["GKP", "DEF", "MID", "FWD"];
+      const market = Array.from({ length: 8 }, (_, i) =>
+        player(40 + i, positions[i % 4], 4 + Math.round(random() * 30) / 10, points(), `T${i}`),
+      );
+      const { plan, byId, players } = setup(market);
+      for (const p of players) if (p.id < 40) p.proj = points();
+      const [week] = resolve({ ...plan, freeTransfers: 1 + (round % 2) }, span, byId);
+
+      const before = elevens(week.squad, byId);
+      const gainOf = (moves: Array<{ out: number; in: number }>) => {
+        const made = moves.reduce((w, m) => withTransfer(w, m.out, m.in), EMPTY_WEEK);
+        return elevens(resolve({ ...plan, weeks: { "6": made } }, span, byId)[0].squad, byId) - before;
+      };
+      const singles = players
+        .filter((p) => p.id < 40)
+        .flatMap((out) => market.filter((m) => m.position === out.position).map((m) => ({ out: out.id, in: m.id })));
+      const cost = (m: { out: number; in: number }) => byId.get(m.in)!.price - byId.get(m.out)!.price;
+      const best = new Map<string, number>();
+      for (let i = 0; i < singles.length; i++) {
+        for (let j = i + 1; j < singles.length; j++) {
+          const [a, b] = [singles[i], singles[j]];
+          if (a.out === b.out || a.in === b.in || cost(a) + cost(b) > week.bank + 1e-9) continue;
+          const gain = gainOf([a, b]);
+          const pays = (kept: typeof a) => cost(kept) > week.bank + 1e-9;
+          if ((gain - gainOf([b]) < 1e-6 && !pays(b)) || (gain - gainOf([a]) < 1e-6 && !pays(a))) continue;
+          const net = gain - (round % 2 ? 0 : 4);
+          const key = [a.out, b.out].sort((x, y) => x - y).join();
+          if (net > 1e-6) best.set(key, Math.max(net, best.get(key) ?? 0));
+        }
+      }
+      const expected = [...best.values()].sort((x, y) => y - x).slice(0, 3);
+      const found = suggestMoves(week, players, byId, 3, 2);
+      expect(found).toHaveLength(expected.length);
+      found.forEach((set, i) => expect(set.net).toBeCloseTo(expected[i], 1));
+      for (const set of found) expect(set.gain).toBeCloseTo(gainOf(set.moves), 1);
+    }
   });
 });

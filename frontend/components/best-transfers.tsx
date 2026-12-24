@@ -206,11 +206,12 @@ export function BestTransfers({
           />
         )}
       </div>
-      {differential && benchmark && (
-        <p className="mt-2 text-xs text-faint">
-          {DIFFERENTIALS.weighted.replace("{band}", bandName(benchmark.label))}
-        </p>
-      )}
+      <p className="mt-2 text-xs text-faint">
+        {TRANSFERS.elevenOnly}
+        {differential && benchmark && (
+          <> {DIFFERENTIALS.weighted.replace("{band}", bandName(benchmark.label))}</>
+        )}
+      </p>
 
       {verdict && <RollNote verdict={verdict} />}
 
