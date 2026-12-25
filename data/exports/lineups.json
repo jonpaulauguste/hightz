@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T04:35:31.798455+00:00",
+ "generated_at": "2026-12-25T04:36:18.857294+00:00",
  "gameweek": 17,
  "evidence": {
   "odds": {
@@ -1206,6 +1206,15 @@
       "news": ""
      },
      {
+      "id": 305,
+      "name": "Davis",
+      "code": 455084,
+      "position": "DEF",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 592,
       "name": "Ouattara",
       "code": 572584,
@@ -1222,15 +1231,6 @@
       "p": 0.95,
       "flag": false,
       "news": ""
-     },
-     {
-      "id": 305,
-      "name": "Davis",
-      "code": 455084,
-      "position": "DEF",
-      "p": 0.75,
-      "flag": true,
-      "news": "Illness - 75% chance of playing"
      },
      {
       "id": 591,
