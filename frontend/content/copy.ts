@@ -415,7 +415,7 @@ export const CAPTAIN = {
 export const PLANNER = {
   building:
     "Build a squad from scratch, or load your own. Once all fifteen are in, every change is a transfer — counted, costed and carried into the weeks after.",
-  selectToReplace: "Pick a player on the pitch to replace, or ask for suggestions.",
+  selectToReplace: "First highlight who he replaces, with the arrows on a card on the pitch.",
   saleValue:
     "Sale values assume today's prices: the game only shows what you paid to you. Free transfers are worked out from your season so far — adjust them if you have made moves since.",
   suggestionsEmpty: "Nothing on the market beats what you have over the weeks left. That is a good sign.",
@@ -442,17 +442,17 @@ export const PLANNER = {
   madeAll: "Made {size} transfers in Gameweek {gameweek}.",
 
   // The line above the pitch: a hint, then what just happened or is expected.
-  tapHint: "Tap a player for his options. To swap two, use the arrows or drag one onto the other.",
-  // {name}
+  tapHint: "Tap a player for his options. Or highlight him with the arrows, then tap a teammate to swap or anyone in the player list to transfer.",
+  // While a card is dragged. {name}
   swapPrompt: "Choose who swaps with {name}.",
+  // While a player is highlighted. {name}
+  highlightPrompt: "{name} is highlighted. Tap a teammate to swap, or a player in the list to transfer.",
   // The arrows on each card, for screen readers. {name}
   swapStart: "Swap {name}",
   swapWith: "Swap with {name}",
   swapCancel: "Stop swapping {name}",
   // {name} {other}
   swapRefused: "{name} and {other} can't swap: it would leave an illegal formation.",
-  // {name}
-  transferPrompt: "Choose who comes in for {name} from the player list.",
   // {on} {off}
   swapped: "{on} is on for {off}.",
   // {name} {other}

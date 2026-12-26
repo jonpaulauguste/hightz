@@ -92,7 +92,7 @@ interface PanelProps {
  * The market: every player, filterable, with this week's projection and the
  * next three fixtures, plus a second tab of suggested transfers.
  *
- * When a player on the pitch is selected the list locks to his position and
+ * When a player on the pitch is highlighted the list locks to his position and
  * greys out anyone unaffordable or illegal, with the reason on the row.
  */
 export function PlayerPanel(props: PanelProps) {

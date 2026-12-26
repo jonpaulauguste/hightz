@@ -13,8 +13,11 @@ import { useCardDrag } from "@/lib/use-card-drag";
 import { useFlip } from "@/lib/use-flip";
 
 export type Selection =
-  /** His sheet is open, he is waiting for someone to swap with, or he is being sold. */
-  | { kind: "sheet" | "swap" | "transfer"; id: number }
+  /**
+   * His sheet is open; or he is highlighted, waiting for a teammate to swap
+   * with or a player from the market to replace him; or his card is being dragged.
+   */
+  | { kind: "sheet" | "swap" | "drag"; id: number }
   | { kind: "slot"; position: Position; index: number }
   | null;
 
@@ -25,7 +28,7 @@ interface PitchProps {
   index: number;
   fixturesByTeam: Record<string, TickerCell[][]>;
   selection: Selection;
-  /** While a swap is under way, who can complete it. */
+  /** While a player is highlighted or dragged, who he can swap with. */
   swappable: Set<number> | null;
   /** Ids bought this gameweek, marked on their shirts. */
   incoming: Set<number>;

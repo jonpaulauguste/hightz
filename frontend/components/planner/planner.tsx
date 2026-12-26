@@ -162,9 +162,9 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       });
   }, [teamId, byId, gameweeks]);
 
-  // Escape backs out of choosing who to swap with or bring in. The sheet
+  // Escape backs out of choosing who swaps with or replaces a player. The sheet
   // handles its own.
-  const choosing = selection?.kind === "swap" || selection?.kind === "transfer";
+  const choosing = selection?.kind === "swap" || selection?.kind === "drag";
   useEffect(() => {
     if (!choosing) return;
     const cancel = (event: KeyboardEvent) => {
@@ -234,9 +234,12 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       ? byId.get(selection.id)
       : undefined;
   const mode = selectedPlayer ? selection!.kind : null;
-  const selling = mode === "transfer" ? selectedPlayer : undefined;
+  // A highlighted player can be swapped on the pitch or replaced from the
+  // market, whichever is tapped. Not while dragging, which never reaches the
+  // market: locking the list then would only make it flicker.
+  const selling = mode === "swap" ? selectedPlayer : undefined;
   const swappable =
-    mode === "swap" && selectedPlayer ? swapPartners(state.squad, selectedPlayer.id, byId) : null;
+    choosing && selectedPlayer ? swapPartners(state.squad, selectedPlayer.id, byId) : null;
   const incoming = new Set(state.transfers.map((t) => t.in));
 
   // --- What the market is choosing for, and who it will refuse. -------------
@@ -377,7 +380,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     setDone(null);
     setUndo(null);
     setTab("players");
-    setSelection({ kind: "transfer", id });
+    setSelection({ kind: "swap", id });
     // Where the list is below the pitch rather than beside it, go to it. To
     // the top of the screen: "nearest" would stop it behind the phone's tab bar.
     requestAnimationFrame(() => {
@@ -389,14 +392,14 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   }
 
   // Leaves any notice up: closing it would move the pitch under the pointer.
-  function liftCard(id: number) {
+  function pickUp(id: number, kind: "swap" | "drag") {
     setDone(null);
     setUndo(null);
-    setSelection({ kind: "swap", id });
+    setSelection({ kind, id });
   }
 
   function startSwap(id: number) {
-    liftCard(id);
+    pickUp(id, "swap");
     focusCard(id);
   }
 
@@ -635,11 +638,9 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           >
             <p role="status" className="min-w-0 flex-1">
               {done ??
-                (selectedPlayer && mode === "swap"
-                  ? fill(PLANNER.swapPrompt, { name: selectedPlayer.web_name })
-                  : selling
-                    ? fill(PLANNER.transferPrompt, { name: selling.web_name })
-                    : PLANNER.tapHint)}
+                (choosing && selectedPlayer
+                  ? fill(selling ? PLANNER.highlightPrompt : PLANNER.swapPrompt, { name: selectedPlayer.web_name })
+                  : PLANNER.tapHint)}
             </p>
             {choosing ? (
               <button type="button" onClick={() => setSelection(null)} className="shrink-0 font-semibold text-lime hover:underline">
@@ -667,7 +668,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
             swappable={swappable}
             onPlayer={clickPlayer}
             onSwap={(id) => (mode === "swap" ? clickPlayer(id) : startSwap(id))}
-            onLift={liftCard}
+            onLift={(id) => pickUp(id, "drag")}
             onDrop={dropCard}
             onSlot={clickSlot}
           />

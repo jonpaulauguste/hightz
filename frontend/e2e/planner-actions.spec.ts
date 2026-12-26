@@ -98,7 +98,7 @@ test("substitutes by choosing from those who can legally swap", async ({ page })
   const reserve = (await ids(page))[11];
   await card(page, keeper).click();
   await sheet(page).getByRole("button", { name: /^Substitute/ }).click();
-  await expect(status(page)).toContainText("Choose who swaps with");
+  await expect(status(page)).toContainText("is highlighted");
   // Only the other keeper can take his place.
   await expect(page.locator('[data-player][aria-disabled="true"]')).toHaveCount(13);
 
@@ -120,7 +120,7 @@ test("the arrows on a card swap two players without opening a sheet", async ({ p
 
   await arrows(keeper).click();
   await expect(sheet(page)).toHaveCount(0);
-  await expect(status(page)).toContainText("Choose who swaps with");
+  await expect(status(page)).toContainText("is highlighted");
   // His own, to call it off, and the other keeper's.
   await expect(page.locator("[data-swap]")).toHaveCount(2);
   await arrows(keeper).click();
@@ -132,6 +132,41 @@ test("the arrows on a card swap two players without opening a sheet", async ({ p
   expect((await ids(page))[0]).toBe(reserve);
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   expect((await ids(page))[0]).toBe(keeper);
+});
+
+test("a highlighted player is transferred for whoever is picked in the list, or swapped with a teammate", async ({ page }) => {
+  const id = await plainStarter(page);
+  const highlight = (who: string) => page.locator(`[data-flip="${who}"] [data-swap]`).click();
+  const market = page.locator('li > button[aria-disabled="false"]');
+
+  // Nobody highlighted: picking from the list changes nothing.
+  await market.first().click();
+  await expect(card(page, id)).toBeVisible();
+  await expect(page.locator("[data-headline]")).toHaveCount(0);
+
+  await highlight(id);
+  await expect(page.locator("[data-headline]")).toContainText("Replacing");
+  // Someone he can't be sold for says why and changes nothing.
+  await page.locator('li > button[aria-disabled="true"]').first().click({ force: true });
+  await expect(card(page, id)).toBeVisible();
+  await expect(page.locator("[data-headline]")).toContainText("Replacing");
+
+  await market.first().click();
+  await expect(sheet(page)).toHaveCount(0);
+  await expect(status(page)).toContainText("is in for");
+  await expect(card(page, id)).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(card(page, id)).toBeVisible();
+
+  // The same highlight, and a legal substitute tapped instead.
+  await highlight(id);
+  const legal = await page
+    .locator('[data-player]:not([aria-disabled="true"])')
+    .evaluateAll((all) => all.map((el) => (el as HTMLElement).dataset.player!));
+  const on = (await ids(page)).slice(11).find((other) => legal.includes(other))!;
+  await card(page, on).click();
+  await expect(status(page)).toContainText("is on for");
+  expect((await ids(page)).slice(0, 11)).toContain(on);
 });
 
 /** The middle of a card's lower half, clear of its arrows. */
