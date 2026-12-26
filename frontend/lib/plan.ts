@@ -12,8 +12,9 @@
  * Two assumptions, both forced by what FPL makes public:
  * - **Sale value is the current price.** FPL pays half of any rise since
  *   purchase, but purchase prices are only visible to the logged-in owner.
- * - **Free transfers roll over one per week, up to five, and survive a
- *   Wildcard or Free Hit** (the rules since 2024/25).
+ * - **Free transfers roll over one per week, up to five.** A Wildcard or Free
+ *   Hit week keeps the ones saved but adds none, so four before it are four
+ *   after it (the rules since 2024/25).
  */
 
 import type { Outlook } from "@/lib/transfer-outlook";
@@ -118,14 +119,14 @@ const round1 = (value: number) => Math.round(value * 10) / 10;
 
 const proj = (player: Player | undefined, index: number) => player?.proj?.[index] ?? 0;
 
-/** Free transfers for next week, given this week's. */
+/** Free transfers for next week, given this week's. A Wildcard or Free Hit uses up the one that week would have added. */
 export function freeTransfersAfter(
   available: number,
   made: number,
   chip: ChipName | null,
   max = MAX_FREE_TRANSFERS,
 ): number {
-  if (chip === "wildcard" || chip === "freehit") return Math.min(max, available + 1);
+  if (chip === "wildcard" || chip === "freehit") return Math.min(max, Math.max(1, available));
   return Math.min(max, Math.max(0, available - made) + 1);
 }
 
@@ -989,7 +990,7 @@ export interface HistoryWeek {
  *
  * Replays the season: none are needed before a manager's first deadline, one
  * arrives for each week after, unused ones roll over up to five, and a
- * Wildcard or Free Hit spends none. It cannot see the transfers someone has
+ * Wildcard or Free Hit week leaves the count as it was. It cannot see the transfers someone has
  * made but not yet confirmed, so the planner lets you correct it.
  */
 export function freeTransfersFromHistory(

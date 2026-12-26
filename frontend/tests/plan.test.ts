@@ -93,8 +93,12 @@ describe("free transfers and hits", () => {
   });
 
   it("survive a Wildcard or Free Hit", () => {
-    expect(freeTransfersAfter(3, 9, "wildcard")).toBe(4);
-    expect(freeTransfersAfter(3, 9, "freehit")).toBe(4);
+    // Kept, but the week does not add one.
+    expect(freeTransfersAfter(3, 9, "wildcard")).toBe(3);
+    expect(freeTransfersAfter(3, 9, "freehit")).toBe(3);
+    expect(freeTransfersAfter(5, 0, "freehit")).toBe(5);
+    // Never none: a week always starts with at least one.
+    expect(freeTransfersAfter(0, 2, "wildcard")).toBe(1);
   });
 
   it("cost four points per extra transfer, except under a Wildcard or Free Hit", () => {
@@ -407,9 +411,9 @@ describe("freeTransfersFromHistory", () => {
       { event: 1, event_transfers: 0 },
       { event: 2, event_transfers: 0 }, // 1 -> 2
       { event: 3, event_transfers: 2 }, // 2 - 2 + 1 = 1
-      { event: 4, event_transfers: 11 }, // wildcard: 1 + 1 = 2
+      { event: 4, event_transfers: 11 }, // wildcard: stays at 1
     ];
-    expect(freeTransfersFromHistory(history, [{ name: "wildcard", event: 4 }])).toBe(2);
+    expect(freeTransfersFromHistory(history, [{ name: "wildcard", event: 4 }])).toBe(1);
   });
 });
 
