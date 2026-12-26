@@ -300,6 +300,10 @@ test("Undo shows only beside the message it belongs to", async ({ page }) => {
 
 /** The middle of a card's lower half, clear of its arrows. */
 async function middle(page: Page, id: string) {
+  // A card on the move measures where it is passing, not where it will be.
+  await card(page, id).evaluate((el) =>
+    Promise.allSettled(el.closest("[data-flip]")!.getAnimations().map((a) => a.finished)),
+  );
   const box = (await card(page, id).boundingBox())!;
   return { x: box.x + box.width / 2, y: box.y + box.height * 0.6 };
 }
