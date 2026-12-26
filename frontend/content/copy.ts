@@ -471,6 +471,52 @@ export const PLANNER = {
   returned: "{off} is back, and {on} is out.",
 };
 
+/** Two versions of a plan, and the view that sets them side by side. */
+export const COMPARE_PLANS = {
+  split: "Try a second version",
+  splitDetail: "Copy this plan, change the copy, and compare the two",
+  versions: "Version of your plan",
+  // {version}
+  version: "Plan {version}",
+  compare: "Compare",
+  // {version}
+  keep: "Keep only plan {version}",
+  // {version} {other}
+  keepConfirm: "Keep plan {version} and delete plan {other}?",
+  // {version}
+  clearConfirm: "Clear plan {version}? The other version is kept.",
+  // {version} {other}
+  created: "This is plan {version}, a copy of plan {other}. Change it, then press Compare. The rest of the site uses whichever plan is on the pitch.",
+  title: "Your two plans compared",
+  from: "From",
+  fromName: "First gameweek compared",
+  to: "to",
+  toName: "Last gameweek compared",
+  // {version} {points} {span}
+  verdict: "Plan {version} is {points} points ahead {span}",
+  // {span}
+  verdictLevel: "Nothing between them {span}",
+  // {first}
+  spanOne: "in Gameweek {first}",
+  // {first} {last}
+  spanSome: "over Gameweeks {first} to {last}",
+  ahead: "Ahead",
+  points: "xP",
+  hits: "Hits",
+  bank: "Bank",
+  freeTransfers: "FT left",
+  // {last}
+  key: "xP is projected points after hits. Bank and free transfers are what you'd have after Gameweek {last}.",
+  same: "Same",
+  level: "Level",
+  // {points}
+  hit: "−{points} hit",
+  captain: "C",
+  bench: "bench",
+  // {version} {gameweek} {problem}
+  problem: "Plan {version}, Gameweek {gameweek}: {problem}",
+};
+
 /** What opens when you tap a player on the planner's pitch. */
 export const PLAYER_SHEET = {
   close: "Close",

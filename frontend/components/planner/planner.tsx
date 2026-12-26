@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { fill, PLANNER, PLAYER_SHEET } from "@/content/copy";
+import { COMPARE_PLANS, fill, PLANNER, PLAYER_SHEET } from "@/content/copy";
 import { loadEntry } from "@/lib/entry-cache";
 import { confirmedGameweek, type EntryResponse, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { createLocalStore } from "@/lib/local-store";
@@ -43,12 +43,14 @@ import {
   withPlayer,
 } from "@/lib/squad";
 import type { ChipRule, Player, Position, TickerCell } from "@/lib/types";
-import { planStore } from "@/lib/plan-store";
+import type { Version } from "@/lib/compare-plans";
+import { otherPlanStore, planStore } from "@/lib/plan-store";
 import { CONGESTED_DEADLINES, deadlinesInRun, NAILED, type Outlook, rollVerdict } from "@/lib/transfer-outlook";
 import { useTeamId } from "@/lib/use-team-id";
 
 import { TeamIdField } from "../team-id-field";
 
+import { ComparePlans, VersionBar } from "./compare";
 import { Pitch, type Selection } from "./pitch";
 import { type PanelContext, type PanelTab, PlayerPanel } from "./player-panel";
 import { PlayerSheet } from "./player-sheet";
@@ -61,6 +63,18 @@ import { type Packed, unpack } from "@/lib/packed";
 const legacyStore = createLocalStore<unknown>("hightz.squad.v2", null);
 
 const ASK_FOR_ID = "Enter your FPL team ID — the number in your team's URL on the FPL site.";
+
+/**
+ * Bring the version not on the pitch up to date with a team just loaded, so
+ * the two always start from the same squad. Its planned weeks are kept.
+ */
+function refreshOther(imported: Plan, byId: Map<number, Player>, firstOpen: number) {
+  const other = otherPlanStore.read();
+  if (!other) return;
+  const plan = normalisePlan(other.plan, byId);
+  if (plan.source?.teamId !== imported.source?.teamId) return;
+  otherPlanStore.set({ ...other, plan: refreshPlan(plan, imported, firstOpen) });
+}
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
 
@@ -102,6 +116,15 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   }, [stored, legacy, byId]);
 
   const states = useMemo(() => resolve(plan, gameweeks, byId), [plan, gameweeks, byId]);
+  // The version not on the pitch, when the reader is weighing up two.
+  const storedOther = otherPlanStore.use();
+  const other = useMemo(
+    () => storedOther && { version: storedOther.version, plan: normalisePlan(storedOther.plan, byId) },
+    [storedOther, byId],
+  );
+  const otherStates = useMemo(() => other && resolve(other.plan, gameweeks, byId), [other, gameweeks, byId]);
+  const version: Version = other?.version === "A" ? "B" : "A";
+  const [comparing, setComparing] = useState(false);
   const [active, setActive] = useState(0);
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -145,6 +168,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         return importTeam(teamId, byId).then((imported) => {
           // The reader may have started editing while this was in flight.
           if (planStore.read() !== storedNow) return;
+          refreshOther(imported.plan, byId, gameweeks[0] ?? 0);
           if (status === "empty") {
             planStore.set(imported.plan);
             setNotice(`Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`);
@@ -477,6 +501,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     try {
       const imported = await importTeam(id, byId);
       save(imported.plan);
+      refreshOther(imported.plan, byId, gameweeks[0] ?? 0);
       setActive(0);
       setSelection(null);
       setNotice(
@@ -487,6 +512,65 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not load that team.");
     }
+  }
+
+  /** Put the other version on the pitch, or just leave the comparison. */
+  function switchTo(next: Version) {
+    setComparing(false);
+    if (!other || next === version) return;
+    const leaving = plan;
+    save(other.plan);
+    otherPlanStore.set({ version, plan: leaving });
+    setSelection(null);
+    setNotice(null);
+  }
+
+  function split() {
+    otherPlanStore.set({ version: "A", plan });
+    save(plan);
+    setSelection(null);
+    setNotice(fill(COMPARE_PLANS.created, { version: "B", other: "A" }));
+  }
+
+  function keepOnly() {
+    if (!other) return;
+    if (!window.confirm(fill(COMPARE_PLANS.keepConfirm, { version, other: other.version }))) return;
+    otherPlanStore.clear();
+    setComparing(false);
+    setNotice(null);
+  }
+
+  const versions = otherStates && {
+    A: version === "A" ? states : otherStates,
+    B: version === "B" ? states : otherStates,
+  };
+  const versionBar = (versions || !building) && (
+    <VersionBar
+      active={version}
+      versions={versions}
+      comparing={comparing}
+      onSplit={split}
+      onSwitch={switchTo}
+      onCompare={() => {
+        setSelection(null);
+        setComparing(true);
+      }}
+      onKeep={keepOnly}
+    />
+  );
+
+  if (comparing && other && versions) {
+    return (
+      <div className="space-y-4">
+        {versionBar}
+        <ComparePlans
+          a={versions.A}
+          b={versions.B}
+          banks={{ [version]: plan.bank, [other.version]: other.plan.bank } as Record<Version, number>}
+          byId={byId}
+        />
+      </div>
+    );
   }
 
   const chips = chipOptions(chipRules, plan.usedChips, plan.weeks, state.gameweek);
@@ -514,7 +598,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           <button
             type="button"
             onClick={() => {
-              if (window.confirm("Start again? This clears the whole plan.")) {
+              const question = other
+                ? fill(COMPARE_PLANS.clearConfirm, { version })
+                : "Start again? This clears the whole plan.";
+              if (window.confirm(question)) {
                 save(emptyPlan());
                 setSelection(null);
               }
@@ -541,6 +628,8 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         )}
         {building && <p className="text-sm text-dim max-w-2xl">{PLANNER.building}</p>}
 
+        {versionBar}
+
         <Timeline
           states={states}
           deadlines={horizon.map((h) => h.deadline)}
@@ -560,7 +649,12 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
               <select
                 aria-label="Free transfers this gameweek"
                 value={plan.freeTransfers}
-                onChange={(e) => save({ ...plan, freeTransfers: Number(e.target.value) })}
+                onChange={(e) => {
+                  const freeTransfers = Number(e.target.value);
+                  save({ ...plan, freeTransfers });
+                  // A fact about the team, not a choice in the plan: both versions start from it.
+                  if (other) otherPlanStore.set({ ...other, plan: { ...other.plan, freeTransfers } });
+                }}
                 className="select-flat mt-0.5 bg-transparent font-mono text-lg font-bold tabular-nums focus:outline-none"
               >
                 {Array.from({ length: MAX_FREE_TRANSFERS + 1 }, (_, n) => (
