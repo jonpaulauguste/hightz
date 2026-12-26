@@ -77,6 +77,8 @@ describe("keeping a plan in step with your team", () => {
   it("knows a plan is current or behind the team's confirmed gameweek", () => {
     expect(planStatus(loaded(10), "42", 10)).toBe("current");
     expect(planStatus(loaded(9), "42", 10)).toBe("behind");
+    // Rolled on without FPL: still waiting for the real thing.
+    expect(planStatus({ ...loaded(9), rolledTo: 10 }, "42", 10)).toBe("behind");
   });
 
   it("leaves a hand-built plan, or another team's, alone", () => {
@@ -95,7 +97,8 @@ describe("keeping a plan in step with your team", () => {
       },
     };
     const imported = { ...loaded(10), bank: 2.3, freeTransfers: 2 };
-    const refreshed = refreshPlan(stored, imported, 11);
+    const refreshed = refreshPlan({ ...stored, rolledTo: 10 }, imported, 11);
+    expect(refreshed.rolledTo).toBeUndefined();
     expect(refreshed.bank).toBe(2.3);
     expect(refreshed.freeTransfers).toBe(2);
     expect(refreshed.source).toEqual({ teamId: "42", gameweek: 10 });

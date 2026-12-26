@@ -15,7 +15,7 @@ import {
   planStatus,
   refreshPlan,
 } from "@/lib/import-team";
-import { type Packed, unpack } from "@/lib/packed";
+import type { Packed } from "@/lib/packed";
 import {
   EMPTY_WEEK,
   emptyPlan,
@@ -29,6 +29,7 @@ import {
 import { planStore } from "@/lib/plan-store";
 import type { Player } from "@/lib/types";
 import { type Outlook, rollVerdict, deadlinesInRun, CONGESTED_DEADLINES, NAILED } from "@/lib/transfer-outlook";
+import { useOpenWeeks } from "@/lib/use-open-weeks";
 import { useTeamId } from "@/lib/use-team-id";
 
 /** What a suggestion needs of a player: who, where, the price and the projection. */
@@ -52,22 +53,25 @@ const SHOWN = 3;
  * projection covers. One click puts a suggestion into your plan.
  */
 export function BestTransfers({
-  players: packed,
-  horizon: weeksAhead,
   bands,
-  outlook,
+  ...built
 }: {
   players: Packed<TransferPlayer>;
-  /** Gameweeks the projections cover, next first. */
+  /** Gameweeks the projections cover, next first, as of the last export. */
   horizon: Array<{ id: number; deadline: string }>;
   /** Effective ownership by rank band, for differential suggestions. */
   bands: EoBandSummary[];
   outlook: Outlook;
 }) {
+  const {
+    players,
+    horizon: weeksAhead,
+    outlook,
+    roll,
+  } = useOpenWeeks(built.players as Packed<Player>, built.horizon, built.outlook);
   const horizon = useMemo(() => weeksAhead.map((gw) => gw.id), [weeksAhead]);
   const deadlines = deadlinesInRun(weeksAhead.map((gw) => gw.deadline));
   const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
-  const players = useMemo(() => unpack(packed) as Player[], [packed]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const teamId = useTeamId();
   const [load, setLoad] = useState<Load | null>(null);
@@ -102,11 +106,20 @@ export function BestTransfers({
   const team =
     load?.status === "ok" && load.teamId === teamId ? load.team : null;
 
-  const state = useMemo(
-    () =>
-      team && first !== undefined ? resolve(team.plan, [first], byId)[0] : null,
-    [team, first, byId],
+  // The planner can take a suggestion only if it holds this team, or nothing.
+  const planned = useMemo(
+    () => (stored === null ? emptyPlan() : roll(normalisePlan(stored, byId))),
+    [stored, byId, roll],
   );
+  const status = team && teamId ? planStatus(planned, teamId, team.gameweek) : "empty";
+
+  const state = useMemo(() => {
+    if (!team || first === undefined) return null;
+    // Until FPL confirms the week just gone, what was planned for it is the
+    // best account of the squad there is, and the one a suggestion joins.
+    const unconfirmed = status === "current" && team.gameweek < first - 1;
+    return resolve({ ...(unconfirmed ? planned : roll(team.plan)), weeks: {} }, [first], byId)[0];
+  }, [team, first, byId, status, planned, roll]);
   // Differential mode measures against the band above your rank.
   const benchmark = benchmarkBand(team?.plan.rank, bands);
   // How far ahead to judge: the next gameweek alone, or a run of fixtures.
@@ -140,9 +153,6 @@ export function BestTransfers({
   }
   if (!state || !team) return null;
 
-  // The planner can take a suggestion only if it holds this team, or nothing.
-  const planned = stored === null ? emptyPlan() : normalisePlan(stored, byId);
-  const status = planStatus(planned, teamId, team.gameweek);
   const canAdd = status !== "other";
 
   function addToPlan(moves: Array<{ out: number; in: number }>) {

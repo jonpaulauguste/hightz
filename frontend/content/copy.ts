@@ -438,6 +438,28 @@ export const PLANNER = {
   cardKeyNear: "On each photo: ownership among managers ranked {ranks}{price} and projected points.",
   cardKeyPrice: ", price",
   makeAll: "Make all",
+
+  // The player list.
+  inSquad: "In squad",
+  listPlayer: "Player",
+  sortLabel: "Sort",
+  // The Sort menu. Those with a column can be sorted by its heading too.
+  sorts: { xp: "xP this week", xp5: "xP to the end", price: "Price", next3: "Next 3 fixtures", owned: "Ownership" },
+  // The headings, and what each says when pointed at.
+  columns: { xp: "xP", xp5: "xP+", price: "£", next3: "Next 3" },
+  columnHints: {
+    xp: "Expected points this gameweek",
+    xp5: "Expected points from this gameweek to the end of the plan",
+    price: "Price",
+    next3: "How easy the next three gameweeks are. A double counts twice and a blank adds nothing",
+  },
+  // The headings, for screen readers. {column} {sort} {direction}
+  sortBy: "{column}: sort by {sort}",
+  sortedBy: "{column}: sorted by {sort}, {direction}",
+  highestFirst: "highest first",
+  lowestFirst: "lowest first",
+  easiestFirst: "easiest first",
+  hardestFirst: "hardest first",
   // {size} {gameweek}
   madeAll: "Made {size} transfers in Gameweek {gameweek}.",
 

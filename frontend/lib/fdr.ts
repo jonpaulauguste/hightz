@@ -1,4 +1,17 @@
-/** Fixture difficulty rating presentation. */
+/** Fixture difficulty: how it looks, and how a run of matches is scored. */
+
+import type { TickerCell } from "@/lib/types";
+
+/**
+ * How kind the three gameweeks from `index` are, higher being easier. Every
+ * match adds, so a double counts twice and a blank gameweek adds nothing.
+ */
+export function nextThreeScore(fixtures: TickerCell[][] | undefined, index: number): number {
+  return (fixtures ?? [])
+    .slice(index, index + 3)
+    .flat()
+    .reduce((sum, match) => sum + (6 - match.difficulty), 0);
+}
 
 /**
  * Flat colour per difficulty step, plus the text colour that sits on it.

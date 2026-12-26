@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
 import { TEAM_ID, TEAM_NAME } from "./mocks";
+import { PLANNER } from "../content/copy";
 
 /**
  * Tapping a player on the planner's pitch: his sheet, and what each action
@@ -169,8 +170,140 @@ test("a highlighted player is transferred for whoever is picked in the list, or 
   expect((await ids(page)).slice(0, 11)).toContain(on);
 });
 
+const rows = (page: Page) => page.locator("li > button[aria-disabled]");
+const tagged = (page: Page) => rows(page).filter({ hasText: "In squad" });
+
+test("the player list tags everyone in the squad for the gameweek viewed", async ({ page }) => {
+  // A page of the list at a time: show everyone.
+  const more = page.getByRole("button", { name: /^Show \d+ more$/ });
+  const showAll = async () => {
+    while (await more.count()) await more.click();
+  };
+  await showAll();
+  await expect(tagged(page)).toHaveCount(15);
+
+  const id = await plainStarter(page);
+  await weekTab(page, 1).click();
+  await page.locator(`[data-flip="${id}"] [data-swap]`).click();
+  await showAll();
+  // The tag stands in for the refusal, which is still there to point at.
+  await expect(tagged(page).first()).toHaveAttribute("aria-disabled", "true");
+  await expect(tagged(page).first()).toHaveAttribute("title", "Already in your squad");
+  await expect(rows(page).getByText("Already in your squad")).toHaveCount(0);
+  // Nor does it fade with the rest of the row.
+  const opacity = await tagged(page).first().getByText("In squad").evaluate((el) => {
+    let seen = 1;
+    for (let at: Element | null = el; at; at = at.parentElement) seen *= Number(getComputedStyle(at).opacity);
+    return seen;
+  });
+  expect(opacity).toBe(1);
+
+  const bought = page.locator('li > button[aria-disabled="false"]').first();
+  const name = (await bought.locator(".truncate").first().textContent())!;
+  await bought.click();
+  await expect(status(page)).toContainText("is in for");
+  await page.getByLabel("Search players").fill(name);
+  await expect(tagged(page).filter({ hasText: name }).first()).toBeVisible();
+  // He is not in the squad the week before.
+  const tags = await tagged(page).count();
+  await weekTab(page, 0).click();
+  await expect(tagged(page)).toHaveCount(tags - 1);
+});
+
+test("the player list sorts by its headings, in step with the Sort menu", async ({ page }) => {
+  const menu = page.getByLabel("Sort", { exact: true });
+  const heading = (name: string) => page.getByRole("button", { name });
+  const prices = () => rows(page).evaluateAll((all) => all.map((el) => Number(el.children[3].textContent)));
+  const sorted = (list: number[], sign: number) => [...list].sort((a, b) => sign * (a - b));
+
+  await expect(heading("xP: sorted by xP this week, highest first")).toContainText("▼");
+  await page.getByRole("button", { name: /^Show \d+ more$/ }).click();
+  await expect(rows(page)).toHaveCount(100);
+  // Turned round and back again is a new list each time, from the top.
+  await heading("xP: sorted by xP this week, highest first").click();
+  await heading("xP: sorted by xP this week, lowest first").click();
+  await expect(heading("xP: sorted by xP this week, highest first")).toBeVisible();
+  await expect(rows(page)).toHaveCount(50);
+  await page.getByRole("button", { name: /^Show \d+ more$/ }).click();
+  await expect(rows(page)).toHaveCount(100);
+
+  await heading("£: sort by Price").click();
+  await expect(menu).toHaveValue("price");
+  await expect(rows(page)).toHaveCount(50);
+  const dearest = await prices();
+  expect(dearest).toEqual(sorted(dearest, -1));
+
+  await heading("£: sorted by Price, highest first").click();
+  await expect(heading("£: sorted by Price, lowest first")).toContainText("▲");
+  const cheapest = await prices();
+  expect(cheapest).toEqual(sorted(cheapest, 1));
+  expect(cheapest[0]).toBeLessThan(dearest[0]);
+
+  // The menu starts each sort the useful way round again.
+  await menu.selectOption({ label: "xP to the end" });
+  await expect(heading("xP+: sorted by xP to the end, highest first")).toBeVisible();
+  await menu.selectOption({ label: "Price" });
+  await expect(heading("£: sorted by Price, highest first")).toBeVisible();
+
+  await menu.selectOption({ label: "Next 3 fixtures" });
+  await expect(page.locator('[aria-label="Next 3: sorted by Next 3 fixtures, easiest first"]')).toHaveCount(1);
+  const xp = await rows(page).evaluateAll((all) =>
+    all.map((el) => ({
+      ease: [...el.querySelectorAll('[title^="Difficulty"]')].reduce(
+        (sum, match) => sum + 6 - Number(match.getAttribute("title")!.match(/\d/)![0]),
+        0,
+      ),
+      xp: Number(el.children[1].textContent),
+    })),
+  );
+  expect(xp).toEqual([...xp].sort((a, b) => b.ease - a.ease || b.xp - a.xp));
+});
+
+test("tapping the list with nobody highlighted keeps the last Undo", async ({ page }) => {
+  const id = await plainStarter(page);
+  await page.locator(`[data-flip="${id}"] [data-swap]`).click();
+  await page.locator('li > button[aria-disabled="false"]').first().click();
+  await expect(status(page)).toContainText("is in for");
+  await expect(card(page, id)).toHaveCount(0);
+
+  await rows(page).first().click();
+  await expect(status(page)).toContainText("is in for");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(card(page, id)).toBeVisible();
+
+  // Undo beside a message at the top of the page is kept with its message.
+  await page.getByRole("button", { name: "Optimise", exact: true }).click();
+  await rows(page).first().click();
+  await expect(page.getByText(/^Optimised GW/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
+});
+
+test("Undo shows only beside the message it belongs to", async ({ page }) => {
+  const undo = page.getByRole("button", { name: "Undo", exact: true });
+  const optimised = page.getByText(/^Optimised GW/);
+  await page.getByRole("button", { name: "Optimise", exact: true }).click();
+  await expect(undo).toBeVisible();
+  // In another gameweek it is not on offer, and a tap in the list still answers.
+  await weekTab(page, 1).click();
+  await expect(undo).toHaveCount(0);
+  await rows(page).first().click();
+  await expect(optimised).toHaveCount(0);
+  await expect(page.getByText(PLANNER.selectToReplace)).toBeVisible();
+
+  await page.getByRole("button", { name: "Optimise", exact: true }).click();
+  await expect(undo).toBeVisible();
+  await page.route("**/api/picks/**", (route) => route.fulfill({ status: 503, json: { error: "FPL is down." } }));
+  await page.getByRole("button", { name: "Load my team" }).click();
+  await expect(page.getByText("FPL is down.")).toBeVisible();
+  await expect(undo).toHaveCount(0);
+});
+
 /** The middle of a card's lower half, clear of its arrows. */
 async function middle(page: Page, id: string) {
+  // A card on the move measures where it is passing, not where it will be.
+  await card(page, id).evaluate((el) =>
+    Promise.allSettled(el.closest("[data-flip]")!.getAnimations().map((a) => a.finished)),
+  );
   const box = (await card(page, id).boundingBox())!;
   return { x: box.x + box.width / 2, y: box.y + box.height * 0.6 };
 }

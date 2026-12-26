@@ -12,6 +12,7 @@ import {
   bestLineup,
   chipOptions,
   EMPTY_WEEK,
+  emptyPlan,
   freeTransfersAfter,
   freeTransfersFromHistory,
   hitPoints,
@@ -19,6 +20,7 @@ import {
   optimiseWeek,
   type Plan,
   resolve,
+  rollPlan,
   starterToReplace,
   suggestMoves,
   suggestTransfers,
@@ -476,6 +478,116 @@ describe("transferRejection", () => {
     const { plan, byId } = setup([third]);
     const [week] = resolve(plan, [6], byId);
     expect(transferRejection(week, 15, third, byId)).toBeNull();
+  });
+});
+
+describe("rollPlan", () => {
+  // Built from Gameweek 17; the clock says 18 is the first still open.
+  const horizon = [17, 18, 19, 20];
+  const signing = player(20, "MID", 5.4, [0, 0, 0]);
+  const { byId, plan: hand } = setup([signing]);
+  const base = { ...hand.base, starters: [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14], captain: 13 };
+  const loaded = (gameweek: number, more: Partial<Plan> = {}): Plan => ({
+    ...hand,
+    base,
+    source: { teamId: "42", gameweek },
+    ...more,
+  });
+  const buy = { transfers: [{ out: 8, in: 20 }], chip: null };
+  const roll = (plan: Plan, passed = 1) => rollPlan(plan, horizon, passed, byId);
+  /** Saved to storage and read again. */
+  const reread = (plan: Plan) => normalisePlan(JSON.parse(JSON.stringify(plan)), byId);
+
+  it("drops a week FPL has confirmed, and leaves the squad and free transfers it gave", () => {
+    const rolled = roll(loaded(17, { freeTransfers: 2, weeks: { "17": { ...buy, chip: "bboost" } } }));
+    expect(rolled).toMatchObject({ base, bank: 1, freeTransfers: 2, usedChips: [], weeks: {} });
+
+    const weeks = { "19": { transfers: [], chip: "freehit" as const } };
+    const states = resolve(roll(loaded(17, { freeTransfers: 2, weeks })), [18, 19, 20], byId);
+    expect(states.map((s) => s.freeTransfers)).toEqual([2, 3, 3]);
+  });
+
+  it("carries a week FPL has not confirmed into the squad, bank, free transfers and chips", () => {
+    const later = { transfers: [{ out: 9, in: 8 }], chip: null };
+    const rolled = roll(loaded(16, { freeTransfers: 3, weeks: { "17": { ...buy, chip: "bboost" }, "18": later } }));
+    expect(rolled.base.picks.MID).toContain(20);
+    expect(rolled.base.picks.MID).not.toContain(8);
+    expect(rolled.base.starters).toContain(20);
+    expect(rolled.bank).toBe(0.6);
+    expect(rolled.freeTransfers).toBe(3);
+    expect(rolled.usedChips).toEqual([{ name: "bboost", event: 17 }]);
+    expect(rolled.weeks).toEqual({ "18": later });
+    // FPL's own account of the week must still replace this one.
+    expect(rolled.source).toEqual({ teamId: "42", gameweek: 16 });
+  });
+
+  it("gives the squad and bank back after a Free Hit", () => {
+    const rolled = roll(loaded(16, { freeTransfers: 3, weeks: { "17": { ...buy, chip: "freehit", captain: 9 } } }));
+    expect(rolled).toMatchObject({ base, bank: 1, freeTransfers: 3 });
+    expect(rolled.usedChips).toEqual([{ name: "freehit", event: 17 }]);
+  });
+
+  it("counts each week once, however often the plan is saved and read", () => {
+    const once = roll(loaded(16, { weeks: { "17": buy } }));
+    expect(once.freeTransfers).toBe(1);
+    expect(roll(reread(once))).toEqual(once);
+    // Two weeks gone by, one of them counted already.
+    expect(roll(reread(once), 2).freeTransfers).toBe(2);
+    // The next export starts at 18, and the next deadline passes.
+    expect(rollPlan(reread(once), [18, 19, 20], 0, byId)).toEqual(once);
+    expect(rollPlan(reread(once), [18, 19, 20], 1, byId).freeTransfers).toBe(2);
+  });
+
+  it("rolls a hand-built plan over every passed week, even one the export no longer covers", () => {
+    const made = { ...hand, base, weeks: { "17": { ...buy, chip: "wildcard" as const } } };
+    for (const rolled of [roll(made), rollPlan(made, [18, 19, 20], 0, byId)]) {
+      expect(rolled.base.picks.MID).toContain(20);
+      expect(rolled.usedChips).toEqual([{ name: "wildcard", event: 17 }]);
+      expect(rolled.weeks).toEqual({});
+    }
+    expect(roll(hand, 0).freeTransfers).toBe(1);
+  });
+
+  it("leaves a squad still being built alone, and does not reward finishing it later", () => {
+    const half = { ...hand, base: { ...base, picks: { ...base.picks, FWD: [13, 14] } }, weeks: { "17": buy } };
+    const rolled = roll(half);
+    expect(rolled).toMatchObject({ base: half.base, bank: 1, freeTransfers: 1, usedChips: [], weeks: {} });
+    expect(roll(reread({ ...rolled, base })).freeTransfers).toBe(1);
+    expect(roll({ ...emptyPlan() })).toMatchObject(emptyPlan());
+  });
+
+  it("carries armbands the reader chose, and no others", () => {
+    const week = { transfers: [], chip: null };
+    const chosen = roll(loaded(16, { weeks: { "17": { ...week, captain: 9, vice: 3 } } }));
+    const [state] = resolve(reread(chosen), [18], byId);
+    expect([state.squad.captain, state.squad.vice]).toEqual([9, 3]);
+
+    // Nobody chosen: each week gets its own best.
+    const free = roll(loaded(16, { base: { ...base, captain: null }, weeks: { "17": week } }));
+    expect(free.base.captain).toBeNull();
+    expect(free.base.vice).toBeUndefined();
+    // Sold: the armband does not pass to whoever was best that week.
+    const sold = roll(loaded(16, { base: { ...base, captain: 8 }, weeks: { "17": buy } }));
+    expect(sold.base.captain).toBeNull();
+  });
+
+  it("repairs an eleven on the passed week's own projections", () => {
+    // Forward 15 is worth most in Gameweek 17 and nothing after it.
+    const players = [...byId.values()].map((p) => ({ ...p, proj: p.id === 15 ? [99, 0, 0] : p.proj }));
+    const rolled = rollPlan(loaded(16, { base: { ...base, starters: [] } }), horizon, 1, new Map(players.map((p) => [p.id, p])));
+    expect(rolled.base.starters).toContain(15);
+  });
+
+  it("is read by the other pages whether rolled or not", () => {
+    const known = new Set(byId.keys());
+    const plan = loaded(16, { weeks: { "17": buy } });
+    const squad = (p: Plan, gw: number) => plannedPicks(p, gw, known)!.map((x) => x.element);
+    for (const gw of [17, 18]) expect(squad(roll(plan), gw)).toEqual(squad(plan, gw));
+  });
+
+  it("drops a tampered marker", () => {
+    expect(reread({ ...hand, rolledTo: 17 }).rolledTo).toBe(17);
+    expect(reread({ ...hand, rolledTo: -1 }).rolledTo).toBeUndefined();
   });
 });
 
