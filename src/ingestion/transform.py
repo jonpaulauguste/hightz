@@ -310,8 +310,8 @@ def event_live_frame(
         table_columns: Columns defined for `player_gameweeks` in schema.sql.
 
     Returns:
-        One row per player per fixture. Empty before the first kick-off, which
-        is normal — the endpoint publishes nothing until a match starts.
+        One row per player per match that is over. Empty until the first final
+        whistle of the gameweek, which is normal.
     """
     rows: list[dict[str, Any]] = []
 
@@ -319,22 +319,19 @@ def event_live_frame(
         stats = element.get("stats") or {}
         blocks = element.get("explain") or []
 
-        # Only fixtures that have actually kicked off. The endpoint lists a
-        # block for every scheduled match from the moment the gameweek opens,
-        # so without this filter all 600 players get a row of zeros before a
-        # ball is kicked — recording 569 blanks that never happened, which the
-        # rolling-form features would then treat as evidence of not playing.
-        fixture_ids = [
-            block["fixture"]
-            for block in blocks
-            if block.get("fixture") and fixtures.get(block["fixture"], {}).get("started")
-        ]
-        if not fixture_ids:
-            continue
-
+        # Only matches that are over. The endpoint lists a block for every
+        # scheduled match from the moment the gameweek opens, so without this
+        # filter all 600 players get a row of zeros before a ball is kicked —
+        # recording 569 blanks that never happened, which the rolling-form
+        # features would then treat as evidence of not playing. A match still
+        # going on is as bad: half of one looks like coming off at half-time.
         shares = _minute_shares(blocks, stats.get("minutes") or 0)
 
-        for fixture_id, share in zip(fixture_ids, shares, strict=True):
+        for block, share in zip(blocks, shares, strict=True):
+            fixture_id = block.get("fixture")
+            if not _is_over(fixtures.get(fixture_id, {})):
+                continue
+
             fixture = fixtures.get(fixture_id, {})
             was_home = fixture.get("team_h") is not None and _is_home(element, fixture, fixtures)
 
@@ -363,6 +360,18 @@ def event_live_frame(
         return pd.DataFrame(columns=table_columns)
 
     return _select_known_columns(pd.DataFrame(rows), table_columns, "player_gameweeks")
+
+
+FULL_TIME = 90
+
+
+def _is_over(fixture: dict[str, Any]) -> bool:
+    """Whether a match has been played out.
+
+    `finished` waits for bonus points to be confirmed, often the next day, so
+    ninety minutes on the clock counts too.
+    """
+    return bool(fixture.get("finished")) or (fixture.get("minutes") or 0) >= FULL_TIME
 
 
 def _minute_shares(blocks: list[dict[str, Any]], total_minutes: float) -> list[float]:

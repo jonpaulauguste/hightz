@@ -92,7 +92,9 @@ building every commit and failing every time.
 last successful deploy is snapshot data. Code, the daily export and the weekly
 refresh all build, and pick up the accumulated snapshots when they do. The
 21:00 UTC snapshot is let through so the price page is fresh before FPL's
-overnight price changes. About two deploys a day instead of nine.
+overnight price changes. About two deploys a day instead of nine, plus one after
+each deadline, when the exports are rebuilt so every page moves to the next
+gameweek.
 
 Trade-off accepted: the price page can be up to about seven hours behind the
 latest snapshot during the day. Skipped builds still appear as canceled

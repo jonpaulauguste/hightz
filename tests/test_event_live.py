@@ -19,6 +19,7 @@ def fixtures(started: bool = True) -> dict[int, dict]:
             "team_a": 2,
             "kickoff_time": "2026-08-21T19:00:00Z",
             "started": 1 if started else 0,
+            "minutes": 90 if started else 0,
         },
         11: {
             "id": 11,
@@ -26,6 +27,7 @@ def fixtures(started: bool = True) -> dict[int, dict]:
             "team_a": 1,
             "kickoff_time": "2026-08-23T14:00:00Z",
             "started": 1 if started else 0,
+            "minutes": 90 if started else 0,
         },
     }
 
@@ -52,6 +54,38 @@ def test_a_fixture_that_has_not_kicked_off_is_not_a_blank(db):
     frame = transform.event_live_frame(1, live, fixtures(started=False), columns(db))
 
     assert frame.empty
+
+
+def test_a_match_still_being_played_is_left_out(db):
+    """Half a match would read as a player taken off at half-time."""
+    playing = fixtures()
+    playing[10]["minutes"] = 45
+
+    frame = transform.event_live_frame(1, {"elements": [element([10], [45])]}, playing, columns(db))
+
+    assert frame.empty
+
+
+def test_a_finished_match_counts_whatever_its_clock_says(db):
+    done = fixtures()
+    done[10].update(finished=1, minutes=0)
+
+    frame = transform.event_live_frame(1, {"elements": [element([10], [90])]}, done, columns(db))
+
+    assert len(frame) == 1
+
+
+def test_a_double_with_one_match_to_come_keeps_the_one_played(db):
+    half_done = fixtures()
+    half_done[11].update(started=0, minutes=0)
+
+    frame = transform.event_live_frame(
+        1, {"elements": [element([10, 11], [90, 0])]}, half_done, columns(db)
+    )
+
+    assert frame["fixture_id"].tolist() == [10]
+    assert frame["minutes"].tolist() == [90]
+    assert frame["bps"].tolist() == [40]
 
 
 def test_one_row_per_player_per_fixture(db):

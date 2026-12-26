@@ -132,7 +132,7 @@ Five GitHub Actions workflows run this without intervention:
 |---|---|---|
 | `ci.yml` | every push/PR | lint, unit tests, dependency audits, build, page-size budget, browser tests |
 | `refresh-snapshot.yml` | every 3 hours | price/transfer sampling for Price Watch |
-| `refresh-exports.yml` | daily 04:30 UTC | rebuild the JSON the frontend is built from; freeze this week's picks in `data/predictions/` and score past ones |
+| `refresh-exports.yml` | daily 04:30 UTC, and once FPL moves on after a deadline | rebuild the JSON the frontend is built from; freeze this week's picks in `data/predictions/` and score past ones |
 | `refresh-full.yml` | Tuesdays 03:00 UTC | full per-player history refresh |
 | `refresh-eo.yml` | every 6 hours | sample managers' picks by rank band, once per gameweek after its deadline (about 70 minutes when there is a new one) |
 
