@@ -56,7 +56,8 @@ import { type PanelContext, type PanelTab, PlayerPanel } from "./player-panel";
 import { PlayerSheet } from "./player-sheet";
 import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import { Timeline } from "./timeline";
-import { type Packed, unpack } from "@/lib/packed";
+import type { Packed } from "@/lib/packed";
+import { useOpenWeeks } from "@/lib/use-open-weeks";
 
 // The previous planner kept one squad under this key. Adopted once as the
 // base of a new plan, so nobody loses the team they built.
@@ -98,8 +99,13 @@ export interface PlannerProps {
   teams: string[];
 }
 
-export function Planner({ players: packed, ownership, eoBands, outlook, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
-  const players = useMemo(() => unpack(packed), [packed]);
+export function Planner({ ownership, eoBands, chipRules, teams, ...built }: PlannerProps) {
+  const { players, horizon, outlook, fixturesByTeam, roll } = useOpenWeeks(
+    built.players,
+    built.horizon,
+    built.outlook,
+    built.fixturesByTeam,
+  );
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const cheapest = useMemo(() => cheapestByPosition(players), [players]);
   const gameweeks = useMemo(() => horizon.map((h) => h.id), [horizon]);
@@ -107,25 +113,28 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const stored = planStore.use();
   const legacy = legacyStore.use();
   const plan: Plan = useMemo(() => {
-    if (stored) return normalisePlan(stored, byId);
+    if (stored) return roll(normalisePlan(stored, byId));
     if (legacy) {
       const base = normalise(legacy, byId);
-      return { ...emptyPlan(), base, bank: round1(BUDGET - summarise(base, byId).cost) };
+      return roll({ ...emptyPlan(), base, bank: round1(BUDGET - summarise(base, byId).cost) });
     }
-    return emptyPlan();
-  }, [stored, legacy, byId]);
+    return roll(emptyPlan());
+  }, [stored, legacy, byId, roll]);
 
   const states = useMemo(() => resolve(plan, gameweeks, byId), [plan, gameweeks, byId]);
   // The version not on the pitch, when the reader is weighing up two.
   const storedOther = otherPlanStore.use();
   const other = useMemo(
-    () => storedOther && { version: storedOther.version, plan: normalisePlan(storedOther.plan, byId) },
-    [storedOther, byId],
+    () => storedOther && { version: storedOther.version, plan: roll(normalisePlan(storedOther.plan, byId)) },
+    [storedOther, byId, roll],
   );
   const otherStates = useMemo(() => other && resolve(other.plan, gameweeks, byId), [other, gameweeks, byId]);
   const version: Version = other?.version === "A" ? "B" : "A";
   const [comparing, setComparing] = useState(false);
-  const [active, setActive] = useState(0);
+  // Kept by gameweek: a place in the list moves when a deadline passes.
+  const [viewed, setViewed] = useState<number | null>(null);
+  const active = Math.max(0, gameweeks.findIndex((gw) => gw === viewed));
+  const setActive = (index: number) => setViewed(gameweeks[index] ?? null);
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
   // What a tap on the pitch just did, said beside the pitch.
@@ -135,8 +144,9 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const pitchRef = useRef<HTMLDivElement>(null);
   const noticeRef = useRef<HTMLParagraphElement>(null);
   // The plan as it was before the last change made for you or from a player's
-  // sheet, for one-click undo.
-  const [undo, setUndo] = useState<{ gameweek: number; plan: Plan } | null>(null);
+  // sheet, for one-click undo. `notice` is the message it belongs beside, if
+  // that is the one at the top of the page rather than the one by the pitch.
+  const [undo, setUndo] = useState<{ gameweek: number; plan: Plan; notice?: string } | null>(null);
   const [differential, setDifferential] = useState(false);
   const [size, setSize] = useState<1 | 2 | 3>(1);
   // Null is every gameweek left, however many that is from the one viewed.
@@ -149,6 +159,8 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   // still to come. A plan built by hand, or from another team, is left alone.
   // The stores are read directly because on the first render they still show
   // the server's empty fallback, and that must never be mistaken for "no plan".
+  // `gameweeks` needs no such care: the saved ID and the clock arrive together,
+  // so by the time there is a team the gameweeks gone by have been dropped.
   const autoLoaded = useRef(false);
   useEffect(() => {
     if (teamId === null || autoLoaded.current) return;
@@ -265,6 +277,8 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const swappable =
     choosing && selectedPlayer ? swapPartners(state.squad, selectedPlayer.id, byId) : null;
   const incoming = new Set(state.transfers.map((t) => t.in));
+  const owned = new Set(allIds(state.squad));
+  const undoInNotice = !done && !!undo?.notice && undo.notice === notice && undo.gameweek === state.gameweek;
 
   // --- What the market is choosing for, and who it will refuse. -------------
   const context: PanelContext = (() => {
@@ -307,10 +321,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   // --- Actions. ---------------------------------------------------------------
   function choose(player: Player) {
-    setUndo(null);
-    const reason = context.reject(player);
+    const reason = context.reject(player) ?? (building || selling ? null : PLANNER.selectToReplace);
     if (reason) {
-      setNotice(reason);
+      // Nothing changed, so Undo stays. Where it sits in the notice, that stays too.
+      if (!undoInNotice) setNotice(reason);
       return;
     }
     setNotice(null);
@@ -323,11 +337,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       setSelection(null);
       return;
     }
-    if (!selling) {
-      setNotice(PLANNER.selectToReplace);
-      return;
-    }
-    transfer(selling, player);
+    if (selling) transfer(selling, player);
   }
 
   /** Save a change made from the pitch, say what it did, offer Undo and go back to the player's card. */
@@ -442,8 +452,9 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   function makeAll(set: MoveSet) {
     saveWeek(set.moves.reduce((w, m) => withTransfer(w, m.out, m.in), week));
     setSelection(null);
-    setUndo({ gameweek: state.gameweek, plan });
-    setNotice(fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek }));
+    const text = fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek });
+    setUndo({ gameweek: state.gameweek, plan, notice: text });
+    setNotice(text);
     // On a phone the suggestions sit far below the notice, and Undo with it.
     requestAnimationFrame(() => noticeRef.current?.scrollIntoView({ block: "nearest" }));
   }
@@ -615,7 +626,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
         {notice && (
           <p ref={noticeRef} className="scroll-mt-20 border-l-2 border-lime pl-3 text-sm text-dim">
             {notice}
-            {!done && undo && undo.gameweek === state.gameweek && (
+            {undoInNotice && (
               <button
                 type="button"
                 onClick={undoLast}
@@ -636,6 +647,8 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           active={active}
           onSelect={(index) => {
             setActive(index);
+            // Its Undo goes with it, or the next notice would seem to offer it.
+            if (done) setUndo(null);
             setDone(null);
             setSelection(null);
           }}
@@ -703,14 +716,13 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
                 const before = state.xp;
                 saveWeek(next);
                 setSelection(null);
-                setUndo({ gameweek: state.gameweek, plan });
                 const after = resolve({ ...plan, weeks: { ...plan.weeks, [key]: next } }, gameweeks, byId)[active]?.xp ?? before;
                 const gain = Math.round((after - before) * 10) / 10;
-                setNotice(
-                  `Optimised GW${state.gameweek}: best eleven, captain, vice-captain and bench order${
-                    gain > 0 ? `, +${gain.toFixed(1)} xP` : ", already at its best"
-                  }.`,
-                );
+                const text = `Optimised GW${state.gameweek}: best eleven, captain, vice-captain and bench order${
+                  gain > 0 ? `, +${gain.toFixed(1)} xP` : ", already at its best"
+                }.`;
+                setUndo({ gameweek: state.gameweek, plan, notice: text });
+                setNotice(text);
               }}
               title="Pick the highest-projected legal eleven, captain and vice-captain, and order the bench"
               className="px-3 py-1.5 text-xs font-medium border border-lime text-lime hover:bg-lime hover:text-ink"
@@ -819,6 +831,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           horizonLength={gameweeks.length}
           fixturesByTeam={fixturesByTeam}
           context={context}
+          owned={owned}
           suggestions={suggestions.slice(0, 5)}
           sets={sets}
           size={size}
