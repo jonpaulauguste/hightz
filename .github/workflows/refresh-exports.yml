@@ -1,6 +1,13 @@
 name: Refresh exports
 
-# Rebuilds the JSON the frontend is built from, once a day.
+# Rebuilds the JSON the frontend is built from, once a day and after each
+# deadline.
+#
+# After a deadline: every page starts from the next gameweek FPL names in the
+# export, so until it is rebuilt the site shows one that has closed. The `due`
+# job looks every quarter of an hour through the part of the day deadlines fall
+# in, and `export` runs once FPL has moved on, usually within the hour. Before a
+# deadline `due` reads one committed file and stops.
 #
 # Why this exists separately from the weekly full refresh: season totals reset
 # in August and then change every time a match is played. A weekly export meant
@@ -19,19 +26,46 @@ name: Refresh exports
 on:
   schedule:
     - cron: "30 4 * * *"   # daily, 04:30 UTC — after the previous day's games
+    - cron: "7,22,37,52 10-22 * * *"   # only if a deadline has passed (see `due`)
   workflow_dispatch:
-
-# Shares a group with the other data jobs so two runs never race on the commit.
-concurrency:
-  group: refresh-data
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  export:
+  due:
     runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Has a deadline passed since the last export?
+        id: check
+        # The daily run and a run by hand always export.
+        run: |
+          if [ "${{ github.event.schedule }}" = "7,22,37,52 10-22 * * *" ]; then
+            pip install --quiet "$(grep '^requests' requirements.txt)"
+            due="$(python -m scripts.deadline_due)"
+          else
+            due=true
+          fi
+          echo "due=$due" | tee -a "$GITHUB_OUTPUT"
+
+  export:
+    needs: due
+    if: needs.due.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    # Shares a group with the other data jobs so two runs never race on the
+    # commit. On this job, not the workflow: a group holds one waiting run, and
+    # a check with nothing to do must not push a price snapshot out of the queue.
+    concurrency:
+      group: refresh-data
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
