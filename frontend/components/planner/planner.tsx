@@ -56,7 +56,8 @@ import { type PanelContext, type PanelTab, PlayerPanel } from "./player-panel";
 import { PlayerSheet } from "./player-sheet";
 import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import { Timeline } from "./timeline";
-import { type Packed, unpack } from "@/lib/packed";
+import type { Packed } from "@/lib/packed";
+import { useOpenWeeks } from "@/lib/use-open-weeks";
 
 // The previous planner kept one squad under this key. Adopted once as the
 // base of a new plan, so nobody loses the team they built.
@@ -98,8 +99,13 @@ export interface PlannerProps {
   teams: string[];
 }
 
-export function Planner({ players: packed, ownership, eoBands, outlook, horizon, fixturesByTeam, chipRules, teams }: PlannerProps) {
-  const players = useMemo(() => unpack(packed), [packed]);
+export function Planner({ ownership, eoBands, chipRules, teams, ...built }: PlannerProps) {
+  const { players, horizon, outlook, fixturesByTeam } = useOpenWeeks(
+    built.players,
+    built.horizon,
+    built.outlook,
+    built.fixturesByTeam,
+  );
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const cheapest = useMemo(() => cheapestByPosition(players), [players]);
   const gameweeks = useMemo(() => horizon.map((h) => h.id), [horizon]);
@@ -125,7 +131,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const otherStates = useMemo(() => other && resolve(other.plan, gameweeks, byId), [other, gameweeks, byId]);
   const version: Version = other?.version === "A" ? "B" : "A";
   const [comparing, setComparing] = useState(false);
-  const [active, setActive] = useState(0);
+  // Kept by gameweek: a place in the list moves when a deadline passes.
+  const [viewed, setViewed] = useState<number | null>(null);
+  const active = Math.max(0, gameweeks.findIndex((gw) => gw === viewed));
+  const setActive = (index: number) => setViewed(gameweeks[index] ?? null);
   const [selection, setSelection] = useState<Selection>(null);
   const [notice, setNotice] = useState<string | null>(null);
   // What a tap on the pitch just did, said beside the pitch.
@@ -149,6 +158,8 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   // still to come. A plan built by hand, or from another team, is left alone.
   // The stores are read directly because on the first render they still show
   // the server's empty fallback, and that must never be mistaken for "no plan".
+  // `gameweeks` needs no such care: the saved ID and the clock arrive together,
+  // so by the time there is a team the gameweeks gone by have been dropped.
   const autoLoaded = useRef(false);
   useEffect(() => {
     if (teamId === null || autoLoaded.current) return;

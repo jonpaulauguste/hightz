@@ -15,7 +15,7 @@ import {
   planStatus,
   refreshPlan,
 } from "@/lib/import-team";
-import { type Packed, unpack } from "@/lib/packed";
+import type { Packed } from "@/lib/packed";
 import {
   EMPTY_WEEK,
   emptyPlan,
@@ -29,6 +29,7 @@ import {
 import { planStore } from "@/lib/plan-store";
 import type { Player } from "@/lib/types";
 import { type Outlook, rollVerdict, deadlinesInRun, CONGESTED_DEADLINES, NAILED } from "@/lib/transfer-outlook";
+import { useOpenWeeks } from "@/lib/use-open-weeks";
 import { useTeamId } from "@/lib/use-team-id";
 
 /** What a suggestion needs of a player: who, where, the price and the projection. */
@@ -52,22 +53,25 @@ const SHOWN = 3;
  * projection covers. One click puts a suggestion into your plan.
  */
 export function BestTransfers({
-  players: packed,
-  horizon: weeksAhead,
   bands,
-  outlook,
+  ...built
 }: {
   players: Packed<TransferPlayer>;
-  /** Gameweeks the projections cover, next first. */
+  /** Gameweeks the projections cover, next first, as of the last export. */
   horizon: Array<{ id: number; deadline: string }>;
   /** Effective ownership by rank band, for differential suggestions. */
   bands: EoBandSummary[];
   outlook: Outlook;
 }) {
+  const {
+    players: open,
+    horizon: weeksAhead,
+    outlook,
+  } = useOpenWeeks(built.players, built.horizon, built.outlook);
   const horizon = useMemo(() => weeksAhead.map((gw) => gw.id), [weeksAhead]);
   const deadlines = deadlinesInRun(weeksAhead.map((gw) => gw.deadline));
   const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
-  const players = useMemo(() => unpack(packed) as Player[], [packed]);
+  const players = open as Player[];
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const teamId = useTeamId();
   const [load, setLoad] = useState<Load | null>(null);
