@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
 import { TEAM_ID, TEAM_NAME } from "./mocks";
+import { PLANNER } from "../content/copy";
 
 /**
  * Tapping a player on the planner's pitch: his sheet, and what each action
@@ -261,6 +262,26 @@ test("tapping the list with nobody highlighted keeps the last Undo", async ({ pa
   await rows(page).first().click();
   await expect(page.getByText(/^Optimised GW/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
+});
+
+test("Undo shows only beside the message it belongs to", async ({ page }) => {
+  const undo = page.getByRole("button", { name: "Undo", exact: true });
+  const optimised = page.getByText(/^Optimised GW/);
+  await page.getByRole("button", { name: "Optimise", exact: true }).click();
+  await expect(undo).toBeVisible();
+  // In another gameweek it is not on offer, and a tap in the list still answers.
+  await weekTab(page, 1).click();
+  await expect(undo).toHaveCount(0);
+  await rows(page).first().click();
+  await expect(optimised).toHaveCount(0);
+  await expect(page.getByText(PLANNER.selectToReplace)).toBeVisible();
+
+  await page.getByRole("button", { name: "Optimise", exact: true }).click();
+  await expect(undo).toBeVisible();
+  await page.route("**/api/picks/**", (route) => route.fulfill({ status: 503, json: { error: "FPL is down." } }));
+  await page.getByRole("button", { name: "Load my team" }).click();
+  await expect(page.getByText("FPL is down.")).toBeVisible();
+  await expect(undo).toHaveCount(0);
 });
 
 /** The middle of a card's lower half, clear of its arrows. */

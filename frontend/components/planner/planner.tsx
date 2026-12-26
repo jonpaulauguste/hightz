@@ -144,8 +144,9 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
   const pitchRef = useRef<HTMLDivElement>(null);
   const noticeRef = useRef<HTMLParagraphElement>(null);
   // The plan as it was before the last change made for you or from a player's
-  // sheet, for one-click undo.
-  const [undo, setUndo] = useState<{ gameweek: number; plan: Plan } | null>(null);
+  // sheet, for one-click undo. `notice` is the message it belongs beside, if
+  // that is the one at the top of the page rather than the one by the pitch.
+  const [undo, setUndo] = useState<{ gameweek: number; plan: Plan; notice?: string } | null>(null);
   const [differential, setDifferential] = useState(false);
   const [size, setSize] = useState<1 | 2 | 3>(1);
   // Null is every gameweek left, however many that is from the one viewed.
@@ -277,6 +278,7 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
     choosing && selectedPlayer ? swapPartners(state.squad, selectedPlayer.id, byId) : null;
   const incoming = new Set(state.transfers.map((t) => t.in));
   const owned = new Set(allIds(state.squad));
+  const undoInNotice = !done && !!undo?.notice && undo.notice === notice && undo.gameweek === state.gameweek;
 
   // --- What the market is choosing for, and who it will refuse. -------------
   const context: PanelContext = (() => {
@@ -322,7 +324,7 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
     const reason = context.reject(player) ?? (building || selling ? null : PLANNER.selectToReplace);
     if (reason) {
       // Nothing changed, so Undo stays. Where it sits in the notice, that stays too.
-      if (done || !undo) setNotice(reason);
+      if (!undoInNotice) setNotice(reason);
       return;
     }
     setNotice(null);
@@ -450,8 +452,9 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
   function makeAll(set: MoveSet) {
     saveWeek(set.moves.reduce((w, m) => withTransfer(w, m.out, m.in), week));
     setSelection(null);
-    setUndo({ gameweek: state.gameweek, plan });
-    setNotice(fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek }));
+    const text = fill(PLANNER.madeAll, { size: set.moves.length, gameweek: state.gameweek });
+    setUndo({ gameweek: state.gameweek, plan, notice: text });
+    setNotice(text);
     // On a phone the suggestions sit far below the notice, and Undo with it.
     requestAnimationFrame(() => noticeRef.current?.scrollIntoView({ block: "nearest" }));
   }
@@ -623,7 +626,7 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
         {notice && (
           <p ref={noticeRef} className="scroll-mt-20 border-l-2 border-lime pl-3 text-sm text-dim">
             {notice}
-            {!done && undo && undo.gameweek === state.gameweek && (
+            {undoInNotice && (
               <button
                 type="button"
                 onClick={undoLast}
@@ -713,14 +716,13 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
                 const before = state.xp;
                 saveWeek(next);
                 setSelection(null);
-                setUndo({ gameweek: state.gameweek, plan });
                 const after = resolve({ ...plan, weeks: { ...plan.weeks, [key]: next } }, gameweeks, byId)[active]?.xp ?? before;
                 const gain = Math.round((after - before) * 10) / 10;
-                setNotice(
-                  `Optimised GW${state.gameweek}: best eleven, captain, vice-captain and bench order${
-                    gain > 0 ? `, +${gain.toFixed(1)} xP` : ", already at its best"
-                  }.`,
-                );
+                const text = `Optimised GW${state.gameweek}: best eleven, captain, vice-captain and bench order${
+                  gain > 0 ? `, +${gain.toFixed(1)} xP` : ", already at its best"
+                }.`;
+                setUndo({ gameweek: state.gameweek, plan, notice: text });
+                setNotice(text);
               }}
               title="Pick the highest-projected legal eleven, captain and vice-captain, and order the bench"
               className="px-3 py-1.5 text-xs font-medium border border-lime text-lime hover:bg-lime hover:text-ink"
