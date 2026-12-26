@@ -190,6 +190,13 @@ test("the player list tags everyone in the squad for the gameweek viewed", async
   await expect(tagged(page).first()).toHaveAttribute("aria-disabled", "true");
   await expect(tagged(page).first()).toHaveAttribute("title", "Already in your squad");
   await expect(rows(page).getByText("Already in your squad")).toHaveCount(0);
+  // Nor does it fade with the rest of the row.
+  const opacity = await tagged(page).first().getByText("In squad").evaluate((el) => {
+    let seen = 1;
+    for (let at: Element | null = el; at; at = at.parentElement) seen *= Number(getComputedStyle(at).opacity);
+    return seen;
+  });
+  expect(opacity).toBe(1);
 
   const bought = page.locator('li > button[aria-disabled="false"]').first();
   const name = (await bought.locator(".truncate").first().textContent())!;
@@ -210,6 +217,13 @@ test("the player list sorts by its headings, in step with the Sort menu", async 
   const sorted = (list: number[], sign: number) => [...list].sort((a, b) => sign * (a - b));
 
   await expect(heading("xP: sorted by xP this week, highest first")).toContainText("▼");
+  await page.getByRole("button", { name: /^Show \d+ more$/ }).click();
+  await expect(rows(page)).toHaveCount(100);
+  // Turned round and back again is a new list each time, from the top.
+  await heading("xP: sorted by xP this week, highest first").click();
+  await heading("xP: sorted by xP this week, lowest first").click();
+  await expect(heading("xP: sorted by xP this week, highest first")).toBeVisible();
+  await expect(rows(page)).toHaveCount(50);
   await page.getByRole("button", { name: /^Show \d+ more$/ }).click();
   await expect(rows(page)).toHaveCount(100);
 

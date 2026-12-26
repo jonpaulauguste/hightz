@@ -101,10 +101,13 @@ export function PlayerPanel(props: PanelProps) {
   const [query, setQuery] = useState("");
   // Best first unless flipped: the highest figure, or the easiest fixtures.
   const [{ sort, flipped }, setOrder] = useState<{ sort: SortKey; flipped: boolean }>({ sort: "xp", flipped: false });
+  // How far down the list has been opened, and the list that was for.
+  const [paging, setPaging] = useState({ view: "", rows: PAGE });
   const listRef = useRef<HTMLUListElement>(null);
 
   function sortBy(next: SortKey, flip = false) {
     setOrder({ sort: next, flipped: flip });
+    setPaging({ view: "", rows: PAGE });
     listRef.current?.scrollTo({ top: 0 });
   }
 
@@ -113,7 +116,6 @@ export function PlayerPanel(props: PanelProps) {
   const activePosition = locked ?? position;
 
   const view = `${activePosition}|${team}|${maxPrice}|${query}|${sort}|${flipped}|${props.index}`;
-  const [paging, setPaging] = useState({ view, rows: PAGE });
   const limit = paging.view === view ? paging.rows : PAGE;
 
   const rows = useMemo(() => {
@@ -256,6 +258,8 @@ export function PlayerPanel(props: PanelProps) {
           <ul ref={listRef} className="max-h-[70vh] overflow-y-auto">
             {rows.slice(0, limit).map(({ player, xp5 }) => {
               const reason = props.context.reject(player);
+              // Part by part rather than the whole row, which would fade his "In squad" tag too.
+              const fade = reason ? "opacity-40" : "";
               return (
                 <li key={player.id}>
                   <button
@@ -264,13 +268,13 @@ export function PlayerPanel(props: PanelProps) {
                     aria-disabled={reason !== null}
                     title={reason ?? undefined}
                     className={`grid w-full ${ROW_COLUMNS} items-center border-b border-line py-2 text-left transition-colors ${
-                      reason ? "opacity-40 cursor-not-allowed" : "hover:bg-ink"
+                      reason ? "cursor-not-allowed" : "hover:bg-ink"
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
-                      <PlayerPhoto playerCode={player.code} name={player.web_name} size={28} />
+                      <PlayerPhoto playerCode={player.code} name={player.web_name} size={28} className={fade} />
                       <span className="min-w-0">
-                        <span className="flex items-center gap-1.5">
+                        <span className={`flex items-center gap-1.5 ${fade}`}>
                           <span className="truncate text-sm font-semibold tracking-tight">{player.web_name}</span>
                           {player.status !== "a" && (
                             <span role="img"
@@ -281,7 +285,7 @@ export function PlayerPanel(props: PanelProps) {
                             />
                           )}
                         </span>
-                        <span className="flex items-center gap-1 font-mono text-2xs text-faint">
+                        <span className={`flex items-center gap-1 font-mono text-2xs text-faint ${fade}`}>
                           <Badge teamCode={player.team_code} team={player.team} size={10} />
                           {player.team} · {player.position} · {player.selected_by_percent.toFixed(1)}%
                         </span>
@@ -291,16 +295,16 @@ export function PlayerPanel(props: PanelProps) {
                             {PLANNER.inSquad}
                           </span>
                         ) : (
-                          reason && <span className="block truncate font-mono text-2xs text-flare">{reason}</span>
+                          reason && <span className={`block truncate font-mono text-2xs text-flare ${fade}`}>{reason}</span>
                         )}
                       </span>
                     </span>
-                    <span className="text-right font-mono text-sm font-bold tabular-nums">
+                    <span className={`text-right font-mono text-sm font-bold tabular-nums ${fade}`}>
                       {(player.proj?.[props.index] ?? 0).toFixed(1)}
                     </span>
-                    <span className="text-right font-mono text-xs tabular-nums text-dim">{xp5.toFixed(1)}</span>
-                    <span className="text-right font-mono text-xs tabular-nums">{player.price.toFixed(1)}</span>
-                    <span className="hidden @sm:flex gap-0.5">
+                    <span className={`text-right font-mono text-xs tabular-nums text-dim ${fade}`}>{xp5.toFixed(1)}</span>
+                    <span className={`text-right font-mono text-xs tabular-nums ${fade}`}>{player.price.toFixed(1)}</span>
+                    <span className={`hidden @sm:flex gap-0.5 ${fade}`}>
                       {[0, 1, 2].map((offset) => {
                         const cells = props.fixturesByTeam[player.team]?.[props.index + offset];
                         if (cells === undefined) return <span key={offset} className="flex-1" />;
