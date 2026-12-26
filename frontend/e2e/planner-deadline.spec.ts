@@ -14,7 +14,7 @@ import { TEAM_ID, TEAM_NAME } from "./mocks";
 
 const read = <T,>(name: string): T => JSON.parse(readFileSync(join(process.cwd(), "data", `${name}.json`), "utf-8")) as T;
 const gameweeks = read<Array<{ id: number; deadline_time: string; is_next: number; finished: number }>>("gameweeks");
-const players = read<Array<{ id: number; team: string; proj?: number[] }>>("players");
+const players = read<Array<{ id: number; team: string; position: string; price: number; proj?: number[] }>>("players");
 const fixtures = read<Array<{ event: number | null; home: string; away: string }>>("fixtures");
 
 const nextId = gameweeks.find((gw) => gw.is_next === 1)?.id;
@@ -85,6 +85,71 @@ test("bringing a plan up to date drops the gameweek whose deadline has passed", 
   await expect(page.getByText(/^Updated .*your plans for the weeks ahead are kept/)).toBeVisible();
   const kept = await page.evaluate(() => Object.keys(JSON.parse(window.localStorage.getItem("hightz.plan.v3")!).weeks));
   expect(kept).toEqual([String(built[1].id)]);
+});
+
+/** Change the open plan, as if it had been made that way before the first deadline, and come back after it. */
+async function returnAfterDeadline(page: Page, change: Record<string, unknown>) {
+  await page.evaluate((change) => {
+    const plan = JSON.parse(window.localStorage.getItem("hightz.plan.v3")!);
+    delete plan.rolledTo;
+    window.localStorage.setItem("hightz.plan.v3", JSON.stringify({ ...plan, ...change }));
+  }, change);
+  await clockAt(page, 0, "after");
+  await page.reload();
+}
+
+test("a chip left in a gameweek FPL has confirmed can still be played", async ({ page }) => {
+  await clockAt(page, 0, "before");
+  await page.goto("/planner");
+  await loaded(page);
+  await returnAfterDeadline(page, {
+    source: { teamId: TEAM_ID, gameweek: built[0].id },
+    freeTransfers: 2,
+    weeks: { [built[0].id]: { transfers: [], chip: "freehit" } },
+  });
+  const freeHit = page.getByRole("button", { name: "Free Hit", exact: true });
+  const free = page.getByLabel("Free transfers this gameweek");
+  await expect(free).toHaveValue("2");
+  await weeks(page).nth(1).click();
+  await freeHit.click();
+  await expect(freeHit).toHaveAttribute("aria-pressed", "true");
+  await expect(weeks(page).nth(2)).toContainText("/3 FT");
+});
+
+test("a gameweek FPL has yet to confirm carries on as planned, and is counted once", async ({ page }) => {
+  await clockAt(page, 0, "before");
+  await page.goto("/planner");
+  await loaded(page);
+  const squad = await page.locator("[data-player]").evaluateAll((all) => all.map((el) => Number((el as HTMLElement).dataset.player)));
+  const out = players.find((p) => p.id === squad[1])!;
+  const signing = players
+    .filter((p) => p.position === out.position && !squad.includes(p.id))
+    .sort((a, b) => a.price - b.price)[0];
+
+  await returnAfterDeadline(page, {
+    source: { teamId: TEAM_ID, gameweek: built[0].id - 1 },
+    freeTransfers: 1,
+    bank: 20,
+    weeks: { [built[0].id]: { transfers: [{ out: out.id, in: signing.id }], chip: null } },
+  });
+  const free = page.getByLabel("Free transfers this gameweek");
+  const check = async () => {
+    await expect(page.locator(`[data-player="${signing.id}"]`)).toBeVisible();
+    await expect(page.locator(`[data-player="${out.id}"]`)).toHaveCount(0);
+    await expect(free).toHaveValue("1");
+  };
+  await check();
+  // Any edit saves the plan as it now stands.
+  await page.getByRole("button", { name: "Optimise", exact: true }).click();
+  await expect(page.getByText(/^Optimised GW/)).toBeVisible();
+  await page.reload();
+  await check();
+
+  // My team's suggestions start from the same squad.
+  await page.goto("/team");
+  const section = page.locator("section", { has: page.getByRole("heading", { name: /^Best transfers/ }) });
+  await expect(section).toContainText("1 free transfer ·");
+  await expect(section).toContainText(`£${(20 + out.price - signing.price).toFixed(1)}m in the bank`);
 });
 
 test("a planner left open over a deadline stays on the gameweek being viewed", async ({ page }) => {

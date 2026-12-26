@@ -88,6 +88,12 @@ export interface Plan {
    * a team that no longer exists.
    */
   source?: PlanSource;
+  /**
+   * The last gameweek already counted into the squad, bank and free transfers
+   * without FPL having confirmed it (see rollPlan). Kept apart from `source`,
+   * so the plan still reads as behind until FPL has.
+   */
+  rolledTo?: number;
 }
 
 export interface PlanSource {
@@ -407,17 +413,20 @@ export function withoutTransfer(week: WeekPlan, index: number): WeekPlan {
  * Each week starts from the squad and bank the previous week ended with — or,
  * after a Free Hit, from the squad before it, because a Free Hit squad lasts
  * one week and then reverts.
+ *
+ * @param from Where `horizon` starts in each player's `proj`.
  */
-export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>): WeekState[] {
+export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>, from = 0): WeekState[] {
   const states: WeekState[] = [];
   let squad = plan.base;
   let bank = plan.bank;
   let available = plan.freeTransfers;
   // The last vice-captain the reader chose. Automatic picks are not carried:
   // each week without a choice gets its own best.
-  let chosenVice: number | null = null;
+  let chosenVice: number | null = plan.base.vice ?? null;
 
-  horizon.forEach((gameweek, index) => {
+  horizon.forEach((gameweek, at) => {
+    const index = from + at;
     let week = plan.weeks[String(gameweek)] ?? EMPTY_WEEK;
     const problems: string[] = [];
     const applied: Transfer[] = [];
@@ -507,6 +516,52 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
   });
 
   return states;
+}
+
+/**
+ * Move a plan on past the gameweeks whose deadlines have gone.
+ *
+ * One FPL has confirmed is already in the squad, bank and free transfers, so
+ * what was planned for it is dropped. One it has not is assumed to have gone
+ * as planned: squad, bank and free transfers become what the plan left after
+ * it, and its chip counts as played. `rolledTo` records that, so a plan saved
+ * and read again is not given another free transfer for the same week.
+ *
+ * Armbands carry on only if they were chosen: the automatic ones are that
+ * week's best, not next week's. A squad still being built had no gameweek to
+ * play, so nothing in it changes.
+ *
+ * @param horizon The gameweeks `proj` covers, as exported.
+ * @param passed How many of those, from the first, have passed.
+ */
+export function rollPlan(plan: Plan, horizon: number[], passed: number, byId: Map<number, Player>): Plan {
+  if (horizon.length === 0) return plan;
+  const last = passed > 0 ? horizon[passed - 1] : horizon[0] - 1;
+  const gone = [...Object.keys(plan.weeks).map(Number).filter((gw) => gw <= last), ...horizon.slice(0, passed)];
+  const counted = Math.max(plan.source?.gameweek ?? 0, plan.rolledTo ?? 0) || Math.min(last + 1, ...gone) - 1;
+
+  const rolled: Plan = {
+    ...plan,
+    usedChips: [...plan.usedChips],
+    weeks: Object.fromEntries(Object.entries(plan.weeks).filter(([gw]) => Number(gw) > last)),
+    rolledTo: Math.max(last, plan.rolledTo ?? 0),
+  };
+  if (allIds(plan.base).length < 15) return rolled;
+
+  // Every week in between, planned or not: each one brings a free transfer.
+  for (let gameweek = counted + 1; gameweek <= last; gameweek++) {
+    const { captain, vice, chip } = { captain: rolled.base.captain, vice: rolled.base.vice, ...plan.weeks[gameweek] };
+    // A week the export no longer covers has no projections, and reads as none.
+    const [state] = resolve({ ...rolled, weeks: plan.weeks }, [gameweek], byId, horizon.indexOf(gameweek));
+    rolled.freeTransfers = freeTransfersAfter(state.freeTransfers, state.made, state.chip);
+    if (chip) rolled.usedChips.push({ name: chip, event: gameweek });
+    if (chip === "freehit") continue;
+
+    const { picks, starters } = state.squad;
+    rolled.base = { picks, starters, captain: state.squad.captain === captain ? captain : null, ...(vice && { vice }) };
+    rolled.bank = state.bank;
+  }
+  return rolled;
 }
 
 export interface ChipOption {
@@ -1029,6 +1084,8 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
   const input = raw as Record<string, unknown>;
 
   const base = normalise(input.base, byId);
+  const vice = (input.base as { vice?: unknown } | undefined)?.vice;
+  if (isId(vice)) base.vice = vice;
   const bank =
     typeof input.bank === "number" && Number.isFinite(input.bank)
       ? round1(input.bank)
@@ -1083,6 +1140,7 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
     weeks,
     ...(rank ? { rank } : {}),
     ...(source ? { source } : {}),
+    ...(isId(input.rolledTo) ? { rolledTo: input.rolledTo } : {}),
   };
 }
 

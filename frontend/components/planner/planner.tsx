@@ -100,7 +100,7 @@ export interface PlannerProps {
 }
 
 export function Planner({ ownership, eoBands, chipRules, teams, ...built }: PlannerProps) {
-  const { players, horizon, outlook, fixturesByTeam } = useOpenWeeks(
+  const { players, horizon, outlook, fixturesByTeam, roll } = useOpenWeeks(
     built.players,
     built.horizon,
     built.outlook,
@@ -113,20 +113,20 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
   const stored = planStore.use();
   const legacy = legacyStore.use();
   const plan: Plan = useMemo(() => {
-    if (stored) return normalisePlan(stored, byId);
+    if (stored) return roll(normalisePlan(stored, byId));
     if (legacy) {
       const base = normalise(legacy, byId);
-      return { ...emptyPlan(), base, bank: round1(BUDGET - summarise(base, byId).cost) };
+      return roll({ ...emptyPlan(), base, bank: round1(BUDGET - summarise(base, byId).cost) });
     }
-    return emptyPlan();
-  }, [stored, legacy, byId]);
+    return roll(emptyPlan());
+  }, [stored, legacy, byId, roll]);
 
   const states = useMemo(() => resolve(plan, gameweeks, byId), [plan, gameweeks, byId]);
   // The version not on the pitch, when the reader is weighing up two.
   const storedOther = otherPlanStore.use();
   const other = useMemo(
-    () => storedOther && { version: storedOther.version, plan: normalisePlan(storedOther.plan, byId) },
-    [storedOther, byId],
+    () => storedOther && { version: storedOther.version, plan: roll(normalisePlan(storedOther.plan, byId)) },
+    [storedOther, byId, roll],
   );
   const otherStates = useMemo(() => other && resolve(other.plan, gameweeks, byId), [other, gameweeks, byId]);
   const version: Version = other?.version === "A" ? "B" : "A";
