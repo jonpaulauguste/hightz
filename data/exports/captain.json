@@ -1,34 +1,8 @@
 {
- "generated_at": "2026-12-26T04:35:39.583628+00:00",
- "gameweek": 17,
+ "generated_at": "2026-12-26T19:42:41.396710+00:00",
+ "gameweek": 18,
  "haulLine": 10,
  "options": [
-  {
-   "id": 426,
-   "code": 141746,
-   "name": "B.Fernandes",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 11.7,
-   "ownership": 21.2,
-   "xp": 6.02,
-   "pHaul": 0.189,
-   "pBlank": 0.327,
-   "p90": 13.0,
-   "fixtures": [
-    {
-     "opponent": "NFO",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 2.13,
-     "cleanSheet": 0.16
-    }
-   ],
-   "p60": 0.95,
-   "xg90": 0.39,
-   "xa90": 0.31
-  },
   {
    "id": 411,
    "code": 223094,
@@ -37,49 +11,153 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.9,
-   "ownership": 78.7,
-   "xp": 5.63,
-   "pHaul": 0.142,
-   "pBlank": 0.406,
+   "ownership": 78.9,
+   "xp": 6.1,
+   "pHaul": 0.18,
+   "pBlank": 0.374,
    "p90": 13.0,
    "fixtures": [
     {
-     "opponent": "NEW",
+     "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.63,
-     "cleanSheet": 0.24
+     "teamGoals": 1.84,
+     "cleanSheet": 0.25
     }
    ],
-   "p60": 0.92,
+   "p60": 0.94,
    "xg90": 0.79,
    "xa90": 0.07
   },
   {
-   "id": 480,
-   "code": 222531,
-   "name": "Gibbs-White",
-   "team": "NFO",
-   "teamCode": 17,
+   "id": 426,
+   "code": 141746,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "teamCode": 1,
    "position": "MID",
-   "price": 8.0,
-   "ownership": 14.4,
-   "xp": 4.71,
+   "price": 11.7,
+   "ownership": 20.9,
+   "xp": 5.82,
+   "pHaul": 0.181,
+   "pBlank": 0.32,
+   "p90": 12.0,
+   "fixtures": [
+    {
+     "opponent": "SUN",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.99,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.93,
+   "xg90": 0.39,
+   "xa90": 0.31
+  },
+  {
+   "id": 346,
+   "code": 177815,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "teamCode": 2,
+   "position": "FWD",
+   "price": 6.5,
+   "ownership": 30.6,
+   "xp": 4.75,
+   "pHaul": 0.116,
+   "pBlank": 0.498,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "HUL",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.29
+    }
+   ],
+   "p60": 0.91,
+   "xg90": 0.58,
+   "xa90": 0.04
+  },
+  {
+   "id": 453,
+   "code": 201666,
+   "name": "Barnes",
+   "team": "NEW",
+   "teamCode": 4,
+   "position": "MID",
+   "price": 6.6,
+   "ownership": 25.6,
+   "xp": 4.74,
    "pHaul": 0.094,
-   "pBlank": 0.47,
+   "pBlank": 0.437,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "MUN",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.84,
-     "cleanSheet": 0.12
+     "opponent": "NFO",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.76,
+     "cleanSheet": 0.23
     }
    ],
-   "p60": 0.92,
+   "p60": 0.91,
    "xg90": 0.33,
-   "xa90": 0.19
+   "xa90": 0.12
+  },
+  {
+   "id": 68,
+   "code": 201658,
+   "name": "Tavernier",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "MID",
+   "price": 6.8,
+   "ownership": 31.2,
+   "xp": 4.67,
+   "pHaul": 0.119,
+   "pBlank": 0.433,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 1.7,
+     "cleanSheet": 0.22
+    }
+   ],
+   "p60": 0.83,
+   "xg90": 0.32,
+   "xa90": 0.2
+  },
+  {
+   "id": 4,
+   "code": 226597,
+   "name": "Gabriel",
+   "team": "ARS",
+   "teamCode": 3,
+   "position": "DEF",
+   "price": 8.3,
+   "ownership": 31.2,
+   "xp": 4.6,
+   "pHaul": 0.114,
+   "pBlank": 0.392,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "FUL",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 2.12,
+     "cleanSheet": 0.26
+    }
+   ],
+   "p60": 0.93,
+   "xg90": 0.12,
+   "xa90": 0.03
   },
   {
    "id": 427,
@@ -89,179 +167,101 @@
    "teamCode": 1,
    "position": "MID",
    "price": 7.5,
-   "ownership": 11.0,
-   "xp": 4.59,
-   "pHaul": 0.112,
-   "pBlank": 0.513,
-   "p90": 11.0,
+   "ownership": 10.9,
+   "xp": 4.51,
+   "pHaul": 0.101,
+   "pBlank": 0.493,
+   "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "NFO",
+     "opponent": "SUN",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 2.13,
-     "cleanSheet": 0.16
+     "teamGoals": 1.99,
+     "cleanSheet": 0.24
     }
    ],
-   "p60": 0.78,
+   "p60": 0.79,
    "xg90": 0.46,
    "xa90": 0.18
   },
   {
-   "id": 124,
-   "code": 60307,
-   "name": "Gro\u00df",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "MID",
-   "price": 6.4,
-   "ownership": 49.9,
-   "xp": 4.59,
-   "pHaul": 0.102,
-   "pBlank": 0.39,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "FUL",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.93,
-     "cleanSheet": 0.27
-    }
-   ],
-   "p60": 0.92,
-   "xg90": 0.22,
-   "xa90": 0.25
-  },
-  {
-   "id": 115,
-   "code": 465730,
-   "name": "De Cuyper",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "DEF",
-   "price": 5.8,
-   "ownership": 55.7,
-   "xp": 4.57,
-   "pHaul": 0.143,
-   "pBlank": 0.507,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "FUL",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.93,
-     "cleanSheet": 0.27
-    }
-   ],
-   "p60": 0.83,
-   "xg90": 0.21,
-   "xa90": 0.23
-  },
-  {
-   "id": 533,
-   "code": 200834,
-   "name": "Mukiele",
-   "team": "SUN",
-   "teamCode": 56,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 1.6,
-   "xp": 4.52,
-   "pHaul": 0.081,
-   "pBlank": 0.318,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "EVE",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.35,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.93,
-   "xg90": 0.08,
-   "xa90": 0.08
-  },
-  {
-   "id": 249,
-   "code": 586309,
-   "name": "Barry",
-   "team": "EVE",
-   "teamCode": 11,
+   "id": 106,
+   "code": 502500,
+   "name": "Thiago",
+   "team": "BRE",
+   "teamCode": 94,
    "position": "FWD",
-   "price": 5.7,
-   "ownership": 11.7,
-   "xp": 4.5,
-   "pHaul": 0.125,
+   "price": 7.9,
+   "ownership": 12.2,
+   "xp": 4.51,
+   "pHaul": 0.127,
    "pBlank": 0.531,
    "p90": 11.0,
    "fixtures": [
     {
-     "opponent": "SUN",
-     "isHome": true,
+     "opponent": "COV",
+     "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.44,
-     "cleanSheet": 0.26
+     "teamGoals": 1.92,
+     "cleanSheet": 0.16
     }
    ],
-   "p60": 0.86,
-   "xg90": 0.54,
-   "xa90": 0.03
+   "p60": 0.82,
+   "xg90": 0.53,
+   "xa90": 0.09
   },
   {
-   "id": 515,
-   "code": 172780,
-   "name": "Maddison",
-   "team": "TOT",
-   "teamCode": 6,
-   "position": "MID",
-   "price": 6.2,
-   "ownership": 1.4,
-   "xp": 4.4,
-   "pHaul": 0.093,
-   "pBlank": 0.435,
+   "id": 166,
+   "code": 517052,
+   "name": "N.Jackson",
+   "team": "AVL",
+   "teamCode": 7,
+   "position": "FWD",
+   "price": 7.0,
+   "ownership": 29.3,
+   "xp": 4.48,
+   "pHaul": 0.095,
+   "pBlank": 0.515,
+   "p90": 8.0,
+   "fixtures": [
+    {
+     "opponent": "LIV",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.83,
+     "cleanSheet": 0.25
+    }
+   ],
+   "p60": 0.84,
+   "xg90": 0.51,
+   "xa90": 0.09
+  },
+  {
+   "id": 566,
+   "code": 483067,
+   "name": "Silva",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 7.8,
+   "xp": 4.47,
+   "pHaul": 0.088,
+   "pBlank": 0.348,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "BOU",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.65,
-     "cleanSheet": 0.29
-    }
-   ],
-   "p60": 0.85,
-   "xg90": 0.25,
-   "xa90": 0.16
-  },
-  {
-   "id": 236,
-   "code": 215413,
-   "name": "Dewsbury-Hall",
-   "team": "EVE",
-   "teamCode": 11,
-   "position": "MID",
-   "price": 6.7,
-   "ownership": 6.6,
-   "xp": 4.39,
-   "pHaul": 0.093,
-   "pBlank": 0.392,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": true,
+     "opponent": "CRY",
+     "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.44,
-     "cleanSheet": 0.26
+     "teamGoals": 1.7,
+     "cleanSheet": 0.22
     }
    ],
-   "p60": 0.91,
-   "xg90": 0.19,
-   "xa90": 0.14
+   "p60": 0.94,
+   "xg90": 0.14,
+   "xa90": 0.05
   }
  ],
  "record": [
