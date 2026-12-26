@@ -265,6 +265,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
   const swappable =
     choosing && selectedPlayer ? swapPartners(state.squad, selectedPlayer.id, byId) : null;
   const incoming = new Set(state.transfers.map((t) => t.in));
+  const owned = new Set(allIds(state.squad));
 
   // --- What the market is choosing for, and who it will refuse. -------------
   const context: PanelContext = (() => {
@@ -307,10 +308,10 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
 
   // --- Actions. ---------------------------------------------------------------
   function choose(player: Player) {
-    setUndo(null);
-    const reason = context.reject(player);
+    const reason = context.reject(player) ?? (building || selling ? null : PLANNER.selectToReplace);
     if (reason) {
-      setNotice(reason);
+      // Nothing changed, so Undo stays. Where it sits in the notice, that stays too.
+      if (done || !undo) setNotice(reason);
       return;
     }
     setNotice(null);
@@ -323,11 +324,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
       setSelection(null);
       return;
     }
-    if (!selling) {
-      setNotice(PLANNER.selectToReplace);
-      return;
-    }
-    transfer(selling, player);
+    if (selling) transfer(selling, player);
   }
 
   /** Save a change made from the pitch, say what it did, offer Undo and go back to the player's card. */
@@ -636,6 +633,8 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           active={active}
           onSelect={(index) => {
             setActive(index);
+            // Its Undo goes with it, or the next notice would seem to offer it.
+            if (done) setUndo(null);
             setDone(null);
             setSelection(null);
           }}
@@ -819,6 +818,7 @@ export function Planner({ players: packed, ownership, eoBands, outlook, horizon,
           horizonLength={gameweeks.length}
           fixturesByTeam={fixturesByTeam}
           context={context}
+          owned={owned}
           suggestions={suggestions.slice(0, 5)}
           sets={sets}
           size={size}

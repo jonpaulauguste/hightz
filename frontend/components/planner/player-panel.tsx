@@ -1,12 +1,13 @@
 "use client";
 
 import { BookingNote, RollNote } from "@/components/transfer-notes";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { Badge, PlayerPhoto } from "@/components/crest";
 import { MoveSetCard } from "@/components/move-set";
 import { SIZE_OPTIONS, spanOptions, Toggle } from "@/components/toggle";
 import { DIFFERENTIALS, fill, PLANNER, TRANSFERS } from "@/content/copy";
+import { nextThreeScore } from "@/lib/fdr";
 import type { MoveSet, Suggestion } from "@/lib/plan";
 import type { Outlook, RollVerdict } from "@/lib/transfer-outlook";
 import type { Player, Position, TickerCell } from "@/lib/types";
@@ -36,13 +37,8 @@ const DIFFICULTY_LINE: Record<number, string> = {
 const ROW_COLUMNS =
   "gap-x-2 px-4 grid-cols-[1fr_3rem_3rem_3.25rem] @sm:gap-x-1.5 @sm:px-3 @sm:grid-cols-[1fr_2.25rem_2.5rem_2.25rem_5.25rem] @md:gap-x-2 @md:px-4 @md:grid-cols-[1fr_3rem_3rem_3.25rem_6.5rem]";
 
-type SortKey = "xp" | "xp5" | "price" | "owned";
-const SORTS: Record<SortKey, string> = {
-  xp: "xP this week",
-  xp5: "xP to the end",
-  price: "Price",
-  owned: "Ownership",
-};
+type SortKey = keyof typeof PLANNER.sorts;
+const COLUMNS = Object.keys(PLANNER.columns) as Array<keyof typeof PLANNER.columns>;
 
 export interface PanelContext {
   /** A position the list is locked to, when replacing or filling a slot. */
@@ -64,6 +60,8 @@ interface PanelProps {
   horizonLength: number;
   fixturesByTeam: Record<string, TickerCell[][]>;
   context: PanelContext;
+  /** Everyone in the squad for the gameweek being viewed. */
+  owned: Set<number>;
   suggestions: Suggestion[];
   /** The best sets of `size` transfers; empty when `size` is 1. */
   sets: MoveSet[];
@@ -101,13 +99,20 @@ export function PlayerPanel(props: PanelProps) {
   const [team, setTeam] = useState("ALL");
   const [maxPrice, setMaxPrice] = useState(Infinity);
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortKey>("xp");
+  // Best first unless flipped: the highest figure, or the easiest fixtures.
+  const [{ sort, flipped }, setOrder] = useState<{ sort: SortKey; flipped: boolean }>({ sort: "xp", flipped: false });
+  const listRef = useRef<HTMLUListElement>(null);
+
+  function sortBy(next: SortKey, flip = false) {
+    setOrder({ sort: next, flipped: flip });
+    listRef.current?.scrollTo({ top: 0 });
+  }
 
   const suggested = props.size === 1 ? props.suggestions.length : props.sets.length;
   const locked = props.context.position;
   const activePosition = locked ?? position;
 
-  const view = `${activePosition}|${team}|${maxPrice}|${query}|${sort}|${props.index}`;
+  const view = `${activePosition}|${team}|${maxPrice}|${query}|${sort}|${flipped}|${props.index}`;
   const [paging, setPaging] = useState({ view, rows: PAGE });
   const limit = paging.view === view ? paging.rows : PAGE;
 
@@ -115,10 +120,12 @@ export function PlayerPanel(props: PanelProps) {
     const needle = query.trim().toLowerCase();
     const remaining = (p: Player) =>
       (p.proj ?? []).slice(props.index, props.horizonLength).reduce((a, b) => a + b, 0);
+    const xp = (p: Player) => p.proj?.[props.index] ?? 0;
     const value: Record<SortKey, (p: Player) => number> = {
-      xp: (p) => p.proj?.[props.index] ?? 0,
+      xp,
       xp5: remaining,
       price: (p) => p.price,
+      next3: (p) => nextThreeScore(props.fixturesByTeam[p.team], props.index),
       owned: (p) => p.selected_by_percent,
     };
 
@@ -133,8 +140,19 @@ export function PlayerPanel(props: PanelProps) {
           (p.full_name ?? "").toLowerCase().includes(needle),
       )
       .map((p) => ({ player: p, xp5: remaining(p), key: value[sort](p) }))
-      .sort((a, b) => b.key - a.key);
-  }, [props.players, props.index, props.horizonLength, activePosition, team, maxPrice, query, sort]);
+      .sort((a, b) => (flipped ? a.key - b.key : b.key - a.key) || xp(b.player) - xp(a.player));
+  }, [
+    props.players,
+    props.index,
+    props.horizonLength,
+    props.fixturesByTeam,
+    activePosition,
+    team,
+    maxPrice,
+    query,
+    sort,
+    flipped,
+  ]);
 
   return (
     <section className="@container overflow-hidden rounded-lg border border-line bg-ink-raised">
@@ -212,27 +230,30 @@ export function PlayerPanel(props: PanelProps) {
                   </option>
                 ))}
               </Select>
-              <Select label="Sort" value={sort} onChange={(v) => setSort(v as SortKey)}>
-                {(Object.keys(SORTS) as SortKey[]).map((key) => (
+              <Select label={PLANNER.sortLabel} value={sort} onChange={(v) => sortBy(v as SortKey)}>
+                {(Object.keys(PLANNER.sorts) as SortKey[]).map((key) => (
                   <option key={key} value={key}>
-                    {SORTS[key]}
+                    {PLANNER.sorts[key]}
                   </option>
                 ))}
               </Select>
             </div>
           </div>
 
-          <div className={`grid ${ROW_COLUMNS} border-b border-line py-2`}>
-            <span className="kicker">Player</span>
-            <span className="kicker text-right">xP</span>
-            <span className="kicker text-right" title="Expected points from this gameweek to the end of the plan">
-              xP+
-            </span>
-            <span className="kicker text-right">£</span>
-            <span className="kicker hidden @sm:block text-center">Next 3</span>
+          <div className={`grid ${ROW_COLUMNS} border-b border-line`}>
+            <span className="kicker self-center">{PLANNER.listPlayer}</span>
+            {COLUMNS.map((column) => (
+              <SortHeading
+                key={column}
+                column={column}
+                active={sort === column}
+                flipped={flipped}
+                onClick={() => sortBy(column, sort === column && !flipped)}
+              />
+            ))}
           </div>
 
-          <ul className="max-h-[70vh] overflow-y-auto">
+          <ul ref={listRef} className="max-h-[70vh] overflow-y-auto">
             {rows.slice(0, limit).map(({ player, xp5 }) => {
               const reason = props.context.reject(player);
               return (
@@ -264,7 +285,14 @@ export function PlayerPanel(props: PanelProps) {
                           <Badge teamCode={player.team_code} team={player.team} size={10} />
                           {player.team} · {player.position} · {player.selected_by_percent.toFixed(1)}%
                         </span>
-                        {reason && <span className="block truncate font-mono text-2xs text-flare">{reason}</span>}
+                        {/* On its own line, where a refusal goes: beside his name it would cut the name short. */}
+                        {props.owned.has(player.id) ? (
+                          <span className="mt-0.5 block w-fit border border-line-bright px-1 font-mono text-2xs uppercase tracking-wider text-lime">
+                            {PLANNER.inSquad}
+                          </span>
+                        ) : (
+                          reason && <span className="block truncate font-mono text-2xs text-flare">{reason}</span>
+                        )}
                       </span>
                     </span>
                     <span className="text-right font-mono text-sm font-bold tabular-nums">
@@ -321,6 +349,46 @@ export function PlayerPanel(props: PanelProps) {
         </>
       )}
     </section>
+  );
+}
+
+function SortHeading({
+  column,
+  active,
+  flipped,
+  onClick,
+}: {
+  column: (typeof COLUMNS)[number];
+  active: boolean;
+  flipped: boolean;
+  onClick: () => void;
+}) {
+  const [best, worst] =
+    column === "next3"
+      ? [PLANNER.easiestFirst, PLANNER.hardestFirst]
+      : [PLANNER.highestFirst, PLANNER.lowestFirst];
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={PLANNER.columnHints[column]}
+      aria-label={fill(active ? PLANNER.sortedBy : PLANNER.sortBy, {
+        column: PLANNER.columns[column],
+        sort: PLANNER.sorts[column],
+        direction: flipped ? worst : best,
+      })}
+      className={`kicker min-w-0 items-center gap-0.5 whitespace-nowrap py-2 transition-colors ${
+        column === "next3" ? "hidden justify-center @sm:flex" : "flex justify-end"
+      } ${active ? "text-lime" : "hover:text-chalk"}`}
+    >
+      {/* Before the label, so the label stays level with the figures under it. */}
+      {active && (
+        <span aria-hidden className="tracking-normal">
+          {flipped ? "▲" : "▼"}
+        </span>
+      )}
+      {PLANNER.columns[column]}
+    </button>
   );
 }
 
