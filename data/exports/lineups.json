@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T19:42:43.661218+00:00",
+ "generated_at": "2026-12-27T04:37:06.045314+00:00",
  "gameweek": 18,
  "evidence": {
   "odds": {
@@ -273,7 +273,7 @@
       "name": "Belloumi",
       "code": 540324,
       "position": "MID",
-      "xp": 3.6
+      "xp": 3.5
      },
      {
       "id": 572,
@@ -352,18 +352,18 @@
       "news": "Groin injury - 50% chance of playing"
      },
      {
-      "id": 345,
-      "name": "Tanaka",
-      "code": 248056,
+      "id": 339,
+      "name": "Longstaff",
+      "code": 180135,
       "position": "MID",
       "p": 1.0,
       "flag": false,
       "news": ""
      },
      {
-      "id": 339,
-      "name": "Longstaff",
-      "code": 180135,
+      "id": 345,
+      "name": "Tanaka",
+      "code": 248056,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -423,7 +423,7 @@
       "name": "Muharemovi\u0107",
       "code": 522047,
       "position": "DEF",
-      "xp": 4.1
+      "xp": 4.2
      },
      {
       "id": 598,
@@ -435,19 +435,19 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.25,
-    "awayGoals": 1.63,
-    "homeWin": 0.293,
-    "draw": 0.244,
-    "awayWin": 0.463,
-    "homeCleanSheet": 0.196,
-    "awayCleanSheet": 0.287,
-    "btts": 0.574,
+    "homeGoals": 1.27,
+    "awayGoals": 1.66,
+    "homeWin": 0.294,
+    "draw": 0.241,
+    "awayWin": 0.465,
+    "homeCleanSheet": 0.19,
+    "awayCleanSheet": 0.28,
+    "btts": 0.583,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.114
+      "p": 0.113
      },
      {
       "home": 1,
@@ -457,7 +457,7 @@
      {
       "home": 0,
       "away": 1,
-      "p": 0.092
+      "p": 0.088
      }
     ]
    }
@@ -618,21 +618,21 @@
       "name": "Van Hecke",
       "code": 469142,
       "position": "DEF",
-      "xp": 3.9
+      "xp": 4.0
      },
      {
       "id": 515,
       "name": "Maddison",
       "code": 172780,
       "position": "MID",
-      "xp": 3.7
+      "xp": 3.8
      },
      {
       "id": 499,
       "name": "Pedro Porro",
       "code": 441164,
       "position": "DEF",
-      "xp": 3.3
+      "xp": 3.4
      }
     ]
    },
@@ -747,6 +747,13 @@
     "pushing": [],
     "picks": [
      {
+      "id": 115,
+      "name": "De Cuyper",
+      "code": 465730,
+      "position": "DEF",
+      "xp": 4.0
+     },
+     {
       "id": 124,
       "name": "Gro\u00df",
       "code": 60307,
@@ -754,30 +761,23 @@
       "xp": 4.0
      },
      {
-      "id": 115,
-      "name": "De Cuyper",
-      "code": 465730,
-      "position": "DEF",
-      "xp": 3.9
-     },
-     {
       "id": 504,
       "name": "Vuskovic",
       "code": 610799,
       "position": "DEF",
-      "xp": 3.9
+      "xp": 4.0
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.21,
-    "awayGoals": 1.42,
-    "homeWin": 0.322,
-    "draw": 0.261,
-    "awayWin": 0.417,
-    "homeCleanSheet": 0.242,
-    "awayCleanSheet": 0.297,
-    "btts": 0.532,
+    "homeGoals": 1.23,
+    "awayGoals": 1.39,
+    "homeWin": 0.332,
+    "draw": 0.262,
+    "awayWin": 0.406,
+    "homeCleanSheet": 0.249,
+    "awayCleanSheet": 0.292,
+    "btts": 0.531,
     "scores": [
      {
       "home": 1,
@@ -787,12 +787,12 @@
      {
       "home": 0,
       "away": 1,
-      "p": 0.102
+      "p": 0.101
      },
      {
       "home": 1,
-      "away": 2,
-      "p": 0.088
+      "away": 0,
+      "p": 0.09
      }
     ]
    }
@@ -918,17 +918,7 @@
       "news": ""
      }
     ],
-    "pushing": [
-     {
-      "id": 238,
-      "name": "Grealish",
-      "code": 114283,
-      "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     }
-    ],
+    "pushing": [],
     "picks": [
      {
       "id": 249,
@@ -945,11 +935,11 @@
       "xp": 4.0
      },
      {
-      "id": 230,
-      "name": "Branthwaite",
-      "code": 480455,
+      "id": 229,
+      "name": "Tarkowski",
+      "code": 17761,
       "position": "DEF",
-      "xp": 3.4
+      "xp": 3.3
      }
     ]
    },
@@ -1091,35 +1081,35 @@
       "xp": 6.1
      },
      {
-      "id": 399,
-      "name": "Cherki",
-      "code": 466052,
-      "position": "MID",
-      "xp": 4.1
-     },
-     {
       "id": 481,
       "name": "Anderson",
       "code": 215379,
       "position": "MID",
       "xp": 4.0
+     },
+     {
+      "id": 400,
+      "name": "Doku",
+      "code": 248875,
+      "position": "MID",
+      "xp": 3.6
      }
     ]
    },
    "odds": {
     "homeGoals": 1.4,
-    "awayGoals": 1.85,
-    "homeWin": 0.291,
-    "draw": 0.226,
-    "awayWin": 0.482,
-    "homeCleanSheet": 0.157,
-    "awayCleanSheet": 0.248,
-    "btts": 0.634,
+    "awayGoals": 1.88,
+    "homeWin": 0.288,
+    "draw": 0.225,
+    "awayWin": 0.487,
+    "homeCleanSheet": 0.153,
+    "awayCleanSheet": 0.246,
+    "btts": 0.638,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.101
+      "p": 0.099
      },
      {
       "home": 1,
@@ -1129,7 +1119,7 @@
      {
       "home": 0,
       "away": 1,
-      "p": 0.072
+      "p": 0.071
      }
     ]
    }
@@ -1291,10 +1281,10 @@
       "xp": 4.2
      },
      {
-      "id": 173,
-      "name": "Thomas",
-      "code": 461102,
-      "position": "DEF",
+      "id": 188,
+      "name": "Torp",
+      "code": 226965,
+      "position": "MID",
       "xp": 3.6
      }
     ]
@@ -1433,13 +1423,13 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.84,
-    "awayGoals": 1.93,
-    "homeWin": 0.375,
+    "homeGoals": 1.83,
+    "awayGoals": 1.94,
+    "homeWin": 0.372,
     "draw": 0.214,
-    "awayWin": 0.412,
-    "homeCleanSheet": 0.145,
-    "awayCleanSheet": 0.159,
+    "awayWin": 0.414,
+    "homeCleanSheet": 0.144,
+    "awayCleanSheet": 0.16,
     "btts": 0.719,
     "scores": [
      {
@@ -1658,7 +1648,7 @@
       "name": "Yeremy",
       "code": 488024,
       "position": "MID",
-      "xp": 3.9
+      "xp": 4.0
      },
      {
       "id": 202,
@@ -1843,7 +1833,7 @@
       "name": "Silva",
       "code": 483067,
       "position": "DEF",
-      "xp": 4.5
+      "xp": 4.4
      },
      {
       "id": 60,
@@ -1855,13 +1845,13 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.52,
-    "awayGoals": 1.7,
-    "homeWin": 0.344,
-    "draw": 0.232,
-    "awayWin": 0.423,
-    "homeCleanSheet": 0.182,
-    "awayCleanSheet": 0.219,
+    "homeGoals": 1.54,
+    "awayGoals": 1.69,
+    "homeWin": 0.352,
+    "draw": 0.233,
+    "awayWin": 0.415,
+    "homeCleanSheet": 0.185,
+    "awayCleanSheet": 0.215,
     "btts": 0.639,
     "scores": [
      {
@@ -1872,12 +1862,12 @@
      {
       "home": 1,
       "away": 2,
-      "p": 0.088
+      "p": 0.087
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.078
+      "p": 0.079
      }
     ]
    }
@@ -2030,10 +2020,10 @@
       "xp": 3.1
      },
      {
-      "id": 650,
-      "name": "Affengruber",
-      "code": 442299,
-      "position": "DEF",
+      "id": 265,
+      "name": "Berge",
+      "code": 207189,
+      "position": "MID",
       "xp": 3.0
      }
     ]
@@ -2180,7 +2170,7 @@
       "name": "Rice",
       "code": 204480,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.1
      },
      {
       "id": 452,
@@ -2193,12 +2183,12 @@
    },
    "odds": {
     "homeGoals": 1.36,
-    "awayGoals": 2.13,
-    "homeWin": 0.241,
+    "awayGoals": 2.12,
+    "homeWin": 0.242,
     "draw": 0.208,
-    "awayWin": 0.552,
-    "homeCleanSheet": 0.119,
-    "awayCleanSheet": 0.258,
+    "awayWin": 0.549,
+    "homeCleanSheet": 0.12,
+    "awayCleanSheet": 0.257,
     "btts": 0.654,
     "scores": [
      {
@@ -2209,7 +2199,7 @@
      {
       "home": 1,
       "away": 1,
-      "p": 0.088
+      "p": 0.089
      },
      {
       "home": 0,
@@ -2385,9 +2375,9 @@
       "xp": 4.5
      },
      {
-      "id": 417,
-      "name": "Dalot",
-      "code": 216051,
+      "id": 418,
+      "name": "Maguire",
+      "code": 95658,
       "position": "DEF",
       "xp": 3.2
      }
@@ -2458,9 +2448,9 @@
       "name": "Meunier",
       "code": 93605,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.15,
+      "flag": true,
+      "news": "Muscular injury - 25% chance of playing"
      },
      {
       "id": 613,
@@ -2529,9 +2519,9 @@
       "name": "Meunier",
       "code": 93605,
       "position": "DEF",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
+      "p": 0.15,
+      "flag": true,
+      "news": "Muscular injury - 25% chance of playing"
      },
      {
       "id": 668,
@@ -2585,7 +2575,7 @@
       "name": "Mukiele",
       "code": 200834,
       "position": "DEF",
-      "xp": 3.8
+      "xp": 3.9
      },
      {
       "id": 534,
@@ -2597,13 +2587,13 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.99,
+    "homeGoals": 1.97,
     "awayGoals": 1.45,
-    "homeWin": 0.502,
-    "draw": 0.217,
-    "awayWin": 0.28,
-    "homeCleanSheet": 0.236,
-    "awayCleanSheet": 0.137,
+    "homeWin": 0.498,
+    "draw": 0.218,
+    "awayWin": 0.284,
+    "homeCleanSheet": 0.235,
+    "awayCleanSheet": 0.139,
     "btts": 0.659,
     "scores": [
      {
@@ -2619,7 +2609,7 @@
      {
       "home": 1,
       "away": 2,
-      "p": 0.067
+      "p": 0.068
      }
     ]
    }
@@ -2742,19 +2732,19 @@
       "name": "Barnes",
       "code": 201666,
       "position": "MID",
-      "xp": 4.7
+      "xp": 4.6
+     },
+     {
+      "id": 634,
+      "name": "Fernandez-Pardo",
+      "code": 613221,
+      "position": "FWD",
+      "xp": 4.1
      },
      {
       "id": 449,
       "name": "Hall",
       "code": 487838,
-      "position": "DEF",
-      "xp": 3.9
-     },
-     {
-      "id": 445,
-      "name": "Thiaw",
-      "code": 465642,
       "position": "DEF",
       "xp": 3.8
      }
@@ -2945,34 +2935,34 @@
       "name": "Ndoye",
       "code": 456512,
       "position": "MID",
-      "xp": 3.1
+      "xp": 3.2
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.76,
-    "awayGoals": 1.48,
-    "homeWin": 0.443,
-    "draw": 0.23,
-    "awayWin": 0.327,
-    "homeCleanSheet": 0.227,
-    "awayCleanSheet": 0.172,
-    "btts": 0.64,
+    "homeGoals": 1.69,
+    "awayGoals": 1.54,
+    "homeWin": 0.417,
+    "draw": 0.232,
+    "awayWin": 0.351,
+    "homeCleanSheet": 0.215,
+    "awayCleanSheet": 0.184,
+    "btts": 0.641,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.102
+      "p": 0.103
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.09
+      "p": 0.087
      },
      {
       "home": 1,
       "away": 2,
-      "p": 0.076
+      "p": 0.079
      }
     ]
    }
@@ -3144,7 +3134,7 @@
       "name": "Manzambi",
       "code": 614071,
       "position": "MID",
-      "xp": 4.1
+      "xp": 4.0
      },
      {
       "id": 45,
@@ -3350,29 +3340,29 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.83,
-    "awayGoals": 1.4,
-    "homeWin": 0.476,
-    "draw": 0.227,
-    "awayWin": 0.296,
-    "homeCleanSheet": 0.245,
-    "awayCleanSheet": 0.16,
-    "btts": 0.634,
+    "homeGoals": 1.85,
+    "awayGoals": 1.42,
+    "homeWin": 0.478,
+    "draw": 0.226,
+    "awayWin": 0.297,
+    "homeCleanSheet": 0.241,
+    "awayCleanSheet": 0.157,
+    "btts": 0.64,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.101
+      "p": 0.1
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.093
+      "p": 0.092
      },
      {
       "home": 1,
-      "away": 0,
-      "p": 0.072
+      "away": 2,
+      "p": 0.071
      }
     ]
    }
@@ -3518,10 +3508,10 @@
     ],
     "pushing": [
      {
-      "id": 316,
-      "name": "Emersonn",
-      "code": 543968,
-      "position": "FWD",
+      "id": 267,
+      "name": "Luki\u0107",
+      "code": 212314,
+      "position": "MID",
       "p": 0.4,
       "flag": false,
       "news": ""
@@ -3530,15 +3520,6 @@
       "id": 315,
       "name": "Fatawu",
       "code": 531442,
-      "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 267,
-      "name": "Luki\u0107",
-      "code": 212314,
       "position": "MID",
       "p": 0.4,
       "flag": false,
@@ -3745,7 +3726,7 @@
       "name": "Rogers",
       "code": 244850,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.1
      },
      {
       "id": 156,
@@ -3764,14 +3745,14 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.36,
+    "homeGoals": 1.35,
     "awayGoals": 1.57,
-    "homeWin": 0.331,
+    "homeWin": 0.327,
     "draw": 0.245,
-    "awayWin": 0.424,
-    "homeCleanSheet": 0.208,
-    "awayCleanSheet": 0.257,
-    "btts": 0.588,
+    "awayWin": 0.428,
+    "homeCleanSheet": 0.207,
+    "awayCleanSheet": 0.26,
+    "btts": 0.587,
     "scores": [
      {
       "home": 1,
@@ -3786,7 +3767,7 @@
      {
       "home": 0,
       "away": 1,
-      "p": 0.084
+      "p": 0.085
      }
     ]
    }

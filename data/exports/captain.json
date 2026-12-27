@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T19:42:41.396710+00:00",
+ "generated_at": "2026-12-27T04:37:01.686710+00:00",
  "gameweek": 18,
  "haulLine": 10,
  "options": [
@@ -12,22 +12,22 @@
    "position": "FWD",
    "price": 15.9,
    "ownership": 78.9,
-   "xp": 6.1,
-   "pHaul": 0.18,
-   "pBlank": 0.374,
+   "xp": 6.13,
+   "pHaul": 0.178,
+   "pBlank": 0.373,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "EVE",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.84,
+     "teamGoals": 1.87,
      "cleanSheet": 0.25
     }
    ],
    "p60": 0.94,
    "xg90": 0.79,
-   "xa90": 0.07
+   "xa90": 0.08
   },
   {
    "id": 426,
@@ -37,18 +37,18 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 20.9,
-   "xp": 5.82,
-   "pHaul": 0.181,
-   "pBlank": 0.32,
-   "p90": 12.0,
+   "ownership": 21.0,
+   "xp": 5.78,
+   "pHaul": 0.178,
+   "pBlank": 0.323,
+   "p90": 13.0,
    "fixtures": [
     {
      "opponent": "SUN",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 1.99,
-     "cleanSheet": 0.24
+     "teamGoals": 1.97,
+     "cleanSheet": 0.23
     }
    ],
    "p60": 0.93,
@@ -63,23 +63,49 @@
    "teamCode": 2,
    "position": "FWD",
    "price": 6.5,
-   "ownership": 30.6,
-   "xp": 4.75,
-   "pHaul": 0.116,
-   "pBlank": 0.498,
+   "ownership": 30.7,
+   "xp": 4.77,
+   "pHaul": 0.118,
+   "pBlank": 0.496,
    "p90": 11.0,
    "fixtures": [
     {
      "opponent": "HUL",
      "isHome": false,
      "difficulty": 3,
-     "teamGoals": 1.63,
-     "cleanSheet": 0.29
+     "teamGoals": 1.65,
+     "cleanSheet": 0.28
     }
    ],
-   "p60": 0.91,
+   "p60": 0.9,
    "xg90": 0.58,
    "xa90": 0.04
+  },
+  {
+   "id": 68,
+   "code": 201658,
+   "name": "Tavernier",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "MID",
+   "price": 6.7,
+   "ownership": 31.0,
+   "xp": 4.65,
+   "pHaul": 0.118,
+   "pBlank": 0.44,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 1.68,
+     "cleanSheet": 0.21
+    }
+   ],
+   "p60": 0.83,
+   "xg90": 0.32,
+   "xa90": 0.2
   },
   {
    "id": 453,
@@ -89,49 +115,23 @@
    "teamCode": 4,
    "position": "MID",
    "price": 6.6,
-   "ownership": 25.6,
-   "xp": 4.74,
-   "pHaul": 0.094,
-   "pBlank": 0.437,
+   "ownership": 25.9,
+   "xp": 4.62,
+   "pHaul": 0.093,
+   "pBlank": 0.461,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "NFO",
      "isHome": true,
      "difficulty": 2,
-     "teamGoals": 1.76,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.33,
-   "xa90": 0.12
-  },
-  {
-   "id": 68,
-   "code": 201658,
-   "name": "Tavernier",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "MID",
-   "price": 6.8,
-   "ownership": 31.2,
-   "xp": 4.67,
-   "pHaul": 0.119,
-   "pBlank": 0.433,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.7,
+     "teamGoals": 1.69,
      "cleanSheet": 0.22
     }
    ],
-   "p60": 0.83,
+   "p60": 0.87,
    "xg90": 0.32,
-   "xa90": 0.2
+   "xa90": 0.15
   },
   {
    "id": 4,
@@ -140,50 +140,24 @@
    "team": "ARS",
    "teamCode": 3,
    "position": "DEF",
-   "price": 8.3,
+   "price": 8.4,
    "ownership": 31.2,
    "xp": 4.6,
-   "pHaul": 0.114,
-   "pBlank": 0.392,
+   "pHaul": 0.112,
+   "pBlank": 0.388,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "FUL",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 2.12,
+     "teamGoals": 2.11,
      "cleanSheet": 0.26
     }
    ],
    "p60": 0.93,
    "xg90": 0.12,
    "xa90": 0.03
-  },
-  {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 7.5,
-   "ownership": 10.9,
-   "xp": 4.51,
-   "pHaul": 0.101,
-   "pBlank": 0.493,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.99,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.79,
-   "xg90": 0.46,
-   "xa90": 0.18
   },
   {
    "id": 106,
@@ -193,21 +167,21 @@
    "teamCode": 94,
    "position": "FWD",
    "price": 7.9,
-   "ownership": 12.2,
-   "xp": 4.51,
-   "pHaul": 0.127,
-   "pBlank": 0.531,
+   "ownership": 12.3,
+   "xp": 4.54,
+   "pHaul": 0.132,
+   "pBlank": 0.529,
    "p90": 11.0,
    "fixtures": [
     {
      "opponent": "COV",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.92,
+     "teamGoals": 1.93,
      "cleanSheet": 0.16
     }
    ],
-   "p60": 0.82,
+   "p60": 0.83,
    "xg90": 0.53,
    "xa90": 0.09
   },
@@ -219,23 +193,49 @@
    "teamCode": 7,
    "position": "FWD",
    "price": 7.0,
-   "ownership": 29.3,
-   "xp": 4.48,
-   "pHaul": 0.095,
-   "pBlank": 0.515,
+   "ownership": 29.6,
+   "xp": 4.53,
+   "pHaul": 0.099,
+   "pBlank": 0.508,
    "p90": 8.0,
    "fixtures": [
     {
      "opponent": "LIV",
      "isHome": true,
      "difficulty": 4,
-     "teamGoals": 1.83,
-     "cleanSheet": 0.25
+     "teamGoals": 1.85,
+     "cleanSheet": 0.24
     }
    ],
-   "p60": 0.84,
+   "p60": 0.85,
    "xg90": 0.51,
    "xa90": 0.09
+  },
+  {
+   "id": 427,
+   "code": 446008,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 7.5,
+   "ownership": 10.9,
+   "xp": 4.52,
+   "pHaul": 0.102,
+   "pBlank": 0.492,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "SUN",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.97,
+     "cleanSheet": 0.23
+    }
+   ],
+   "p60": 0.79,
+   "xg90": 0.46,
+   "xa90": 0.18
   },
   {
    "id": 566,
@@ -246,20 +246,20 @@
    "position": "DEF",
    "price": 5.3,
    "ownership": 7.8,
-   "xp": 4.47,
-   "pHaul": 0.088,
-   "pBlank": 0.348,
+   "xp": 4.42,
+   "pHaul": 0.086,
+   "pBlank": 0.354,
    "p90": 9.0,
    "fixtures": [
     {
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.7,
-     "cleanSheet": 0.22
+     "teamGoals": 1.68,
+     "cleanSheet": 0.21
     }
    ],
-   "p60": 0.94,
+   "p60": 0.93,
    "xg90": 0.14,
    "xa90": 0.05
   }
