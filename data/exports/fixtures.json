@@ -2010,8 +2010,8 @@
   "finished":0,
   "home":"COV",
   "away":"CHE",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":1.0,
+  "team_a_score":3.0,
   "team_h_difficulty":3,
   "team_a_difficulty":2
  },
@@ -2022,8 +2022,8 @@
   "finished":0,
   "home":"MUN",
   "away":"NFO",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":2.0,
+  "team_a_score":0.0,
   "team_h_difficulty":2,
   "team_a_difficulty":3
  },
@@ -2034,8 +2034,8 @@
   "finished":0,
   "home":"CRY",
   "away":"ARS",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":1.0,
+  "team_a_score":1.0,
   "team_h_difficulty":4,
   "team_a_difficulty":2
  },

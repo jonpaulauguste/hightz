@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T04:37:01.686710+00:00",
+ "generated_at": "2026-12-28T04:40:14.167068+00:00",
  "gameweek": 18,
  "haulLine": 10,
  "options": [
@@ -11,10 +11,10 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.9,
-   "ownership": 78.9,
-   "xp": 6.13,
+   "ownership": 79.1,
+   "xp": 6.14,
    "pHaul": 0.178,
-   "pBlank": 0.373,
+   "pBlank": 0.372,
    "p90": 13.0,
    "fixtures": [
     {
@@ -37,22 +37,22 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 21.0,
-   "xp": 5.78,
-   "pHaul": 0.178,
-   "pBlank": 0.323,
-   "p90": 13.0,
+   "ownership": 21.4,
+   "xp": 5.74,
+   "pHaul": 0.18,
+   "pBlank": 0.314,
+   "p90": 12.0,
    "fixtures": [
     {
      "opponent": "SUN",
      "isHome": true,
      "difficulty": 2,
      "teamGoals": 1.97,
-     "cleanSheet": 0.23
+     "cleanSheet": 0.29
     }
    ],
-   "p60": 0.93,
-   "xg90": 0.39,
+   "p60": 0.92,
+   "xg90": 0.38,
    "xa90": 0.31
   },
   {
@@ -63,10 +63,10 @@
    "teamCode": 2,
    "position": "FWD",
    "price": 6.5,
-   "ownership": 30.7,
-   "xp": 4.77,
-   "pHaul": 0.118,
-   "pBlank": 0.496,
+   "ownership": 30.3,
+   "xp": 4.81,
+   "pHaul": 0.119,
+   "pBlank": 0.492,
    "p90": 11.0,
    "fixtures": [
     {
@@ -77,7 +77,7 @@
      "cleanSheet": 0.28
     }
    ],
-   "p60": 0.9,
+   "p60": 0.91,
    "xg90": 0.58,
    "xa90": 0.04
   },
@@ -89,49 +89,49 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.7,
-   "ownership": 31.0,
-   "xp": 4.65,
-   "pHaul": 0.118,
-   "pBlank": 0.44,
+   "ownership": 30.2,
+   "xp": 4.72,
+   "pHaul": 0.119,
+   "pBlank": 0.419,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "CRY",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.68,
-     "cleanSheet": 0.21
+     "teamGoals": 1.63,
+     "cleanSheet": 0.24
     }
    ],
-   "p60": 0.83,
+   "p60": 0.85,
    "xg90": 0.32,
    "xa90": 0.2
   },
   {
-   "id": 453,
-   "code": 201666,
-   "name": "Barnes",
-   "team": "NEW",
-   "teamCode": 4,
-   "position": "MID",
-   "price": 6.6,
-   "ownership": 25.9,
-   "xp": 4.62,
-   "pHaul": 0.093,
-   "pBlank": 0.461,
-   "p90": 9.0,
+   "id": 106,
+   "code": 502500,
+   "name": "Thiago",
+   "team": "BRE",
+   "teamCode": 94,
+   "position": "FWD",
+   "price": 7.9,
+   "ownership": 12.2,
+   "xp": 4.64,
+   "pHaul": 0.137,
+   "pBlank": 0.516,
+   "p90": 11.0,
    "fixtures": [
     {
-     "opponent": "NFO",
-     "isHome": true,
+     "opponent": "COV",
+     "isHome": false,
      "difficulty": 2,
-     "teamGoals": 1.69,
-     "cleanSheet": 0.22
+     "teamGoals": 1.95,
+     "cleanSheet": 0.18
     }
    ],
-   "p60": 0.87,
-   "xg90": 0.32,
-   "xa90": 0.15
+   "p60": 0.84,
+   "xg90": 0.53,
+   "xa90": 0.09
   },
   {
    "id": 4,
@@ -142,48 +142,74 @@
    "position": "DEF",
    "price": 8.4,
    "ownership": 31.2,
-   "xp": 4.6,
-   "pHaul": 0.112,
-   "pBlank": 0.388,
+   "xp": 4.59,
+   "pHaul": 0.106,
+   "pBlank": 0.389,
    "p90": 10.0,
    "fixtures": [
     {
      "opponent": "FUL",
      "isHome": false,
      "difficulty": 2,
-     "teamGoals": 2.11,
-     "cleanSheet": 0.26
+     "teamGoals": 2.1,
+     "cleanSheet": 0.28
     }
    ],
-   "p60": 0.93,
-   "xg90": 0.12,
+   "p60": 0.92,
+   "xg90": 0.11,
    "xa90": 0.03
   },
   {
-   "id": 106,
-   "code": 502500,
-   "name": "Thiago",
-   "team": "BRE",
-   "teamCode": 94,
-   "position": "FWD",
+   "id": 480,
+   "code": 222531,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "teamCode": 17,
+   "position": "MID",
    "price": 7.9,
-   "ownership": 12.3,
-   "xp": 4.54,
-   "pHaul": 0.132,
-   "pBlank": 0.529,
-   "p90": 11.0,
+   "ownership": 13.6,
+   "xp": 4.58,
+   "pHaul": 0.088,
+   "pBlank": 0.448,
+   "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "COV",
+     "opponent": "NEW",
      "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.93,
-     "cleanSheet": 0.16
+     "difficulty": 3,
+     "teamGoals": 1.47,
+     "cleanSheet": 0.22
     }
    ],
-   "p60": 0.83,
-   "xg90": 0.53,
-   "xa90": 0.09
+   "p60": 0.93,
+   "xg90": 0.35,
+   "xa90": 0.19
+  },
+  {
+   "id": 566,
+   "code": 483067,
+   "name": "Silva",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 7.8,
+   "xp": 4.55,
+   "pHaul": 0.089,
+   "pBlank": 0.341,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.94,
+   "xg90": 0.14,
+   "xa90": 0.05
   },
   {
    "id": 166,
@@ -193,11 +219,11 @@
    "teamCode": 7,
    "position": "FWD",
    "price": 7.0,
-   "ownership": 29.6,
-   "xp": 4.53,
-   "pHaul": 0.099,
-   "pBlank": 0.508,
-   "p90": 8.0,
+   "ownership": 29.7,
+   "xp": 4.54,
+   "pHaul": 0.101,
+   "pBlank": 0.51,
+   "p90": 10.0,
    "fixtures": [
     {
      "opponent": "LIV",
@@ -212,56 +238,30 @@
    "xa90": 0.09
   },
   {
-   "id": 427,
-   "code": 446008,
-   "name": "Mbeumo",
-   "team": "MUN",
-   "teamCode": 1,
+   "id": 453,
+   "code": 201666,
+   "name": "Barnes",
+   "team": "NEW",
+   "teamCode": 4,
    "position": "MID",
-   "price": 7.5,
-   "ownership": 10.9,
-   "xp": 4.52,
-   "pHaul": 0.102,
-   "pBlank": 0.492,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "SUN",
-     "isHome": true,
-     "difficulty": 2,
-     "teamGoals": 1.97,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.79,
-   "xg90": 0.46,
-   "xa90": 0.18
-  },
-  {
-   "id": 566,
-   "code": 483067,
-   "name": "Silva",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 7.8,
-   "xp": 4.42,
-   "pHaul": 0.086,
-   "pBlank": 0.354,
+   "price": 6.7,
+   "ownership": 26.8,
+   "xp": 4.49,
+   "pHaul": 0.085,
+   "pBlank": 0.459,
    "p90": 9.0,
    "fixtures": [
     {
-     "opponent": "CRY",
-     "isHome": false,
+     "opponent": "NFO",
+     "isHome": true,
      "difficulty": 2,
-     "teamGoals": 1.68,
-     "cleanSheet": 0.21
+     "teamGoals": 1.52,
+     "cleanSheet": 0.23
     }
    ],
-   "p60": 0.93,
-   "xg90": 0.14,
-   "xa90": 0.05
+   "p60": 0.88,
+   "xg90": 0.32,
+   "xa90": 0.15
   }
  ],
  "record": [
