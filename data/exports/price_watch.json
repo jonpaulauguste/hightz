@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T04:37:21+00:00",
+ "generated_at": "2026-12-28T06:14:10+00:00",
  "window_hours": 24,
  "snapshots": 9,
  "has_transfer_data": true,
@@ -12,8 +12,8 @@
    "price": 7.7,
    "ownership": 33.2,
    "ownership_delta": 4.3,
-   "net_transfer_delta": 470045,
-   "transfers_per_hour": 20922.9,
+   "net_transfer_delta": 472546,
+   "transfers_per_hour": 22370.2,
    "cost_change_event": 2
   },
   {
@@ -22,10 +22,10 @@
    "team": "BOU",
    "position": "FWD",
    "price": 6.6,
-   "ownership": 23.3,
+   "ownership": 23.2,
    "ownership_delta": -1.9,
-   "net_transfer_delta": -208481,
-   "transfers_per_hour": -9280.0,
+   "net_transfer_delta": -207187,
+   "transfers_per_hour": -9808.2,
    "cost_change_event": -1
   },
   {
@@ -35,9 +35,9 @@
    "position": "FWD",
    "price": 9.1,
    "ownership": 19.5,
-   "ownership_delta": -1.3,
-   "net_transfer_delta": -133746,
-   "transfers_per_hour": -5953.4,
+   "ownership_delta": -1.2,
+   "net_transfer_delta": -131780,
+   "transfers_per_hour": -6238.4,
    "cost_change_event": -1
   },
   {
@@ -48,8 +48,8 @@
    "price": 6.7,
    "ownership": 26.8,
    "ownership_delta": 0.9,
-   "net_transfer_delta": 86359,
-   "transfers_per_hour": 3844.1,
+   "net_transfer_delta": 85249,
+   "transfers_per_hour": 4035.7,
    "cost_change_event": 1
   },
   {
@@ -60,9 +60,21 @@
    "price": 8.1,
    "ownership": 36.4,
    "ownership_delta": -0.8,
-   "net_transfer_delta": -58284,
-   "transfers_per_hour": -2594.4,
+   "net_transfer_delta": -57926,
+   "transfers_per_hour": -2742.2,
    "cost_change_event": 0
+  },
+  {
+   "id": 68,
+   "web_name": "Tavernier",
+   "team": "BOU",
+   "position": "MID",
+   "price": 6.7,
+   "ownership": 30.1,
+   "ownership_delta": -0.8,
+   "net_transfer_delta": -72334,
+   "transfers_per_hour": -3424.3,
+   "cost_change_event": -1
   },
   {
    "id": 53,
@@ -71,34 +83,10 @@
    "position": "MID",
    "price": 6.3,
    "ownership": 10.5,
-   "ownership_delta": 0.8,
-   "net_transfer_delta": 84059,
-   "transfers_per_hour": 3741.7,
+   "ownership_delta": 0.7,
+   "net_transfer_delta": 81556,
+   "transfers_per_hour": 3860.8,
    "cost_change_event": 1
-  },
-  {
-   "id": 68,
-   "web_name": "Tavernier",
-   "team": "BOU",
-   "position": "MID",
-   "price": 6.7,
-   "ownership": 30.2,
-   "ownership_delta": -0.7,
-   "net_transfer_delta": -73565,
-   "transfers_per_hour": -3274.6,
-   "cost_change_event": -1
-  },
-  {
-   "id": 8,
-   "web_name": "Calafiori",
-   "team": "ARS",
-   "position": "DEF",
-   "price": 5.5,
-   "ownership": 36.2,
-   "ownership_delta": -0.7,
-   "net_transfer_delta": -62809,
-   "transfers_per_hour": -2795.8,
-   "cost_change_event": 0
   },
   {
    "id": 249,
@@ -108,8 +96,20 @@
    "price": 5.7,
    "ownership": 10.7,
    "ownership_delta": -0.6,
-   "net_transfer_delta": -64494,
-   "transfers_per_hour": -2870.8,
+   "net_transfer_delta": -63982,
+   "transfers_per_hour": -3028.9,
+   "cost_change_event": 0
+  },
+  {
+   "id": 8,
+   "web_name": "Calafiori",
+   "team": "ARS",
+   "position": "DEF",
+   "price": 5.5,
+   "ownership": 36.2,
+   "ownership_delta": -0.6,
+   "net_transfer_delta": -64439,
+   "transfers_per_hour": -3050.5,
    "cost_change_event": 0
   },
   {
@@ -120,8 +120,8 @@
    "price": 7.9,
    "ownership": 13.6,
    "ownership_delta": -0.5,
-   "net_transfer_delta": -48798,
-   "transfers_per_hour": -2172.1,
+   "net_transfer_delta": -49517,
+   "transfers_per_hour": -2344.1,
    "cost_change_event": -1
   },
   {
@@ -132,8 +132,8 @@
    "price": 6.5,
    "ownership": 30.3,
    "ownership_delta": -0.4,
-   "net_transfer_delta": -39067,
-   "transfers_per_hour": -1739.0,
+   "net_transfer_delta": -40769,
+   "transfers_per_hour": -1930.0,
    "cost_change_event": 0
   },
   {
@@ -144,8 +144,8 @@
    "price": 11.7,
    "ownership": 21.4,
    "ownership_delta": 0.4,
-   "net_transfer_delta": 19287,
-   "transfers_per_hour": 858.5,
+   "net_transfer_delta": 19629,
+   "transfers_per_hour": 929.2,
    "cost_change_event": 0
   },
   {
@@ -156,20 +156,8 @@
    "price": 7.4,
    "ownership": 17.2,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -33123,
-   "transfers_per_hour": -1474.4,
-   "cost_change_event": 0
-  },
-  {
-   "id": 31,
-   "web_name": "Konsa",
-   "team": "ARS",
-   "position": "DEF",
-   "price": 4.5,
-   "ownership": 15.7,
-   "ownership_delta": -0.3,
-   "net_transfer_delta": -30365,
-   "transfers_per_hour": -1351.6,
+   "net_transfer_delta": -32141,
+   "transfers_per_hour": -1521.5,
    "cost_change_event": 0
   },
   {
@@ -180,9 +168,21 @@
    "price": 6.6,
    "ownership": 6.1,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -28171,
-   "transfers_per_hour": -1254.0,
+   "net_transfer_delta": -27537,
+   "transfers_per_hour": -1303.6,
    "cost_change_event": -1
+  },
+  {
+   "id": 31,
+   "web_name": "Konsa",
+   "team": "ARS",
+   "position": "DEF",
+   "price": 4.5,
+   "ownership": 15.7,
+   "ownership_delta": -0.3,
+   "net_transfer_delta": -31218,
+   "transfers_per_hour": -1477.9,
+   "cost_change_event": 0
   },
   {
    "id": 87,
@@ -192,20 +192,8 @@
    "price": 4.8,
    "ownership": 7.7,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 22917,
-   "transfers_per_hour": 1020.1,
-   "cost_change_event": 1
-  },
-  {
-   "id": 40,
-   "web_name": "Rogers",
-   "team": "CHE",
-   "position": "MID",
-   "price": 8.1,
-   "ownership": 43.0,
-   "ownership_delta": 0.2,
-   "net_transfer_delta": 13687,
-   "transfers_per_hour": 609.2,
+   "net_transfer_delta": 23076,
+   "transfers_per_hour": 1092.4,
    "cost_change_event": 1
   },
   {
@@ -216,8 +204,8 @@
    "price": 5.8,
    "ownership": 56.1,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 30908,
-   "transfers_per_hour": 1375.8,
+   "net_transfer_delta": 30141,
+   "transfers_per_hour": 1426.9,
    "cost_change_event": 0
   },
   {
@@ -228,8 +216,8 @@
    "price": 6.4,
    "ownership": 49.9,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -3382,
-   "transfers_per_hour": -150.5,
+   "net_transfer_delta": -3510,
+   "transfers_per_hour": -166.2,
    "cost_change_event": 0
   },
   {
@@ -240,8 +228,8 @@
    "price": 6.1,
    "ownership": 10.7,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -17475,
-   "transfers_per_hour": -777.9,
+   "net_transfer_delta": -17041,
+   "transfers_per_hour": -806.7,
    "cost_change_event": 0
   },
   {
@@ -252,8 +240,8 @@
    "price": 6.4,
    "ownership": 11.1,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -20417,
-   "transfers_per_hour": -908.8,
+   "net_transfer_delta": -20044,
+   "transfers_per_hour": -948.9,
    "cost_change_event": 0
   },
   {
@@ -264,68 +252,8 @@
    "price": 7.5,
    "ownership": 7.7,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 13401,
-   "transfers_per_hour": 596.5,
-   "cost_change_event": 0
-  },
-  {
-   "id": 61,
-   "web_name": "Truffert",
-   "team": "BOU",
-   "position": "DEF",
-   "price": 5.4,
-   "ownership": 3.0,
-   "ownership_delta": -0.2,
-   "net_transfer_delta": -15984,
-   "transfers_per_hour": -711.5,
-   "cost_change_event": 0
-  },
-  {
-   "id": 428,
-   "web_name": "Cunha",
-   "team": "MUN",
-   "position": "MID",
-   "price": 7.7,
-   "ownership": 5.0,
-   "ownership_delta": -0.2,
-   "net_transfer_delta": -16438,
-   "transfers_per_hour": -731.7,
-   "cost_change_event": 0
-  },
-  {
-   "id": 367,
-   "web_name": "Gakpo",
-   "team": "LIV",
-   "position": "MID",
-   "price": 7.0,
-   "ownership": 5.6,
-   "ownership_delta": -0.2,
-   "net_transfer_delta": -12559,
-   "transfers_per_hour": -559.0,
-   "cost_change_event": 0
-  },
-  {
-   "id": 6,
-   "web_name": "Saliba",
-   "team": "ARS",
-   "position": "DEF",
-   "price": 5.9,
-   "ownership": 1.6,
-   "ownership_delta": 0.2,
-   "net_transfer_delta": 10922,
-   "transfers_per_hour": 486.2,
-   "cost_change_event": 0
-  },
-  {
-   "id": 127,
-   "web_name": "Gomez",
-   "team": "BHA",
-   "position": "MID",
-   "price": 5.1,
-   "ownership": 7.0,
-   "ownership_delta": 0.2,
-   "net_transfer_delta": 20903,
-   "transfers_per_hour": 930.4,
+   "net_transfer_delta": 13784,
+   "transfers_per_hour": 652.5,
    "cost_change_event": 0
   },
   {
@@ -336,20 +264,68 @@
    "price": 6.3,
    "ownership": 2.0,
    "ownership_delta": -0.2,
-   "net_transfer_delta": -21202,
-   "transfers_per_hour": -943.8,
+   "net_transfer_delta": -20952,
+   "transfers_per_hour": -991.9,
    "cost_change_event": -1
   },
   {
-   "id": 429,
-   "web_name": "Rashford",
+   "id": 367,
+   "web_name": "Gakpo",
+   "team": "LIV",
+   "position": "MID",
+   "price": 7.0,
+   "ownership": 5.6,
+   "ownership_delta": -0.2,
+   "net_transfer_delta": -12246,
+   "transfers_per_hour": -579.7,
+   "cost_change_event": 0
+  },
+  {
+   "id": 127,
+   "web_name": "Gomez",
+   "team": "BHA",
+   "position": "MID",
+   "price": 5.1,
+   "ownership": 7.0,
+   "ownership_delta": 0.2,
+   "net_transfer_delta": 20526,
+   "transfers_per_hour": 971.7,
+   "cost_change_event": 0
+  },
+  {
+   "id": 61,
+   "web_name": "Truffert",
+   "team": "BOU",
+   "position": "DEF",
+   "price": 5.4,
+   "ownership": 3.0,
+   "ownership_delta": -0.2,
+   "net_transfer_delta": -15576,
+   "transfers_per_hour": -737.4,
+   "cost_change_event": 0
+  },
+  {
+   "id": 428,
+   "web_name": "Cunha",
    "team": "MUN",
    "position": "MID",
-   "price": 6.8,
-   "ownership": 1.2,
+   "price": 7.7,
+   "ownership": 5.0,
+   "ownership_delta": -0.2,
+   "net_transfer_delta": -17121,
+   "transfers_per_hour": -810.5,
+   "cost_change_event": 0
+  },
+  {
+   "id": 6,
+   "web_name": "Saliba",
+   "team": "ARS",
+   "position": "DEF",
+   "price": 5.9,
+   "ownership": 1.6,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 20061,
-   "transfers_per_hour": 893.0,
+   "net_transfer_delta": 11419,
+   "transfers_per_hour": 540.6,
    "cost_change_event": 0
   },
   {
@@ -360,20 +336,20 @@
    "price": 6.3,
    "ownership": 1.8,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 21650,
-   "transfers_per_hour": 963.7,
+   "net_transfer_delta": 20824,
+   "transfers_per_hour": 985.8,
    "cost_change_event": 1
   },
   {
-   "id": 449,
-   "web_name": "Hall",
-   "team": "NEW",
-   "position": "DEF",
-   "price": 5.2,
-   "ownership": 18.2,
+   "id": 429,
+   "web_name": "Rashford",
+   "team": "MUN",
+   "position": "MID",
+   "price": 6.8,
+   "ownership": 1.2,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 15883,
-   "transfers_per_hour": 707.0,
+   "net_transfer_delta": 21151,
+   "transfers_per_hour": 1001.3,
    "cost_change_event": 0
   },
   {
@@ -384,8 +360,8 @@
    "price": 9.5,
    "ownership": 16.8,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 5277,
-   "transfers_per_hour": 234.9,
+   "net_transfer_delta": 5743,
+   "transfers_per_hour": 271.9,
    "cost_change_event": 0
   },
   {
@@ -396,8 +372,20 @@
    "price": 6.8,
    "ownership": 20.8,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 27804,
-   "transfers_per_hour": 1237.6,
+   "net_transfer_delta": 27899,
+   "transfers_per_hour": 1320.7,
+   "cost_change_event": 0
+  },
+  {
+   "id": 449,
+   "web_name": "Hall",
+   "team": "NEW",
+   "position": "DEF",
+   "price": 5.2,
+   "ownership": 18.2,
+   "ownership_delta": 0.2,
+   "net_transfer_delta": 16165,
+   "transfers_per_hour": 765.2,
    "cost_change_event": 0
   },
   {
@@ -408,32 +396,8 @@
    "price": 15.9,
    "ownership": 79.1,
    "ownership_delta": 0.2,
-   "net_transfer_delta": 15084,
-   "transfers_per_hour": 671.4,
-   "cost_change_event": 0
-  },
-  {
-   "id": 279,
-   "web_name": "Ajayi",
-   "team": "HUL",
-   "position": "DEF",
-   "price": 4.2,
-   "ownership": 12.3,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 13107,
-   "transfers_per_hour": 583.4,
-   "cost_change_event": 0
-  },
-  {
-   "id": 391,
-   "web_name": "Gvardiol",
-   "team": "MCI",
-   "position": "DEF",
-   "price": 5.5,
-   "ownership": 17.6,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 15681,
-   "transfers_per_hour": 698.0,
+   "net_transfer_delta": 14380,
+   "transfers_per_hour": 680.7,
    "cost_change_event": 0
   },
   {
@@ -444,32 +408,56 @@
    "price": 7.9,
    "ownership": 12.2,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -13955,
-   "transfers_per_hour": -621.2,
+   "net_transfer_delta": -13802,
+   "transfers_per_hour": -653.4,
    "cost_change_event": 0
   },
   {
-   "id": 156,
-   "web_name": "Neto",
+   "id": 391,
+   "web_name": "Gvardiol",
+   "team": "MCI",
+   "position": "DEF",
+   "price": 5.5,
+   "ownership": 17.6,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": 15580,
+   "transfers_per_hour": 737.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 279,
+   "web_name": "Ajayi",
+   "team": "HUL",
+   "position": "DEF",
+   "price": 4.2,
+   "ownership": 12.3,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": 13174,
+   "transfers_per_hour": 623.7,
+   "cost_change_event": 0
+  },
+  {
+   "id": 40,
+   "web_name": "Rogers",
    "team": "CHE",
    "position": "MID",
-   "price": 6.6,
-   "ownership": 5.9,
+   "price": 8.1,
+   "ownership": 43.0,
    "ownership_delta": 0.1,
-   "net_transfer_delta": -432,
-   "transfers_per_hour": -19.2,
-   "cost_change_event": 0
+   "net_transfer_delta": 14201,
+   "transfers_per_hour": 672.3,
+   "cost_change_event": 1
   },
   {
-   "id": 82,
-   "web_name": "Kelleher",
+   "id": 95,
+   "web_name": "O.Dango",
    "team": "BRE",
-   "position": "GKP",
-   "price": 5.0,
-   "ownership": 5.7,
+   "position": "MID",
+   "price": 6.4,
+   "ownership": 6.4,
    "ownership_delta": 0.1,
-   "net_transfer_delta": 2886,
-   "transfers_per_hour": 128.5,
+   "net_transfer_delta": 9267,
+   "transfers_per_hour": 438.7,
    "cost_change_event": 0
   },
   {
@@ -480,8 +468,32 @@
    "price": 5.7,
    "ownership": 4.7,
    "ownership_delta": 0.1,
-   "net_transfer_delta": 9634,
-   "transfers_per_hour": 428.8,
+   "net_transfer_delta": 9616,
+   "transfers_per_hour": 455.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 82,
+   "web_name": "Kelleher",
+   "team": "BRE",
+   "position": "GKP",
+   "price": 5.0,
+   "ownership": 5.7,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": 2887,
+   "transfers_per_hour": 136.7,
+   "cost_change_event": 0
+  },
+  {
+   "id": 156,
+   "web_name": "Neto",
+   "team": "CHE",
+   "position": "MID",
+   "price": 6.6,
+   "ownership": 5.9,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": -741,
+   "transfers_per_hour": -35.1,
    "cost_change_event": 0
   },
   {
@@ -492,8 +504,8 @@
    "price": 5.5,
    "ownership": 4.8,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -3293,
-   "transfers_per_hour": -146.6,
+   "net_transfer_delta": -3176,
+   "transfers_per_hour": -150.4,
    "cost_change_event": 0
   },
   {
@@ -504,8 +516,8 @@
    "price": 5.6,
    "ownership": 4.1,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -4989,
-   "transfers_per_hour": -222.1,
+   "net_transfer_delta": -4806,
+   "transfers_per_hour": -227.5,
    "cost_change_event": 0
   },
   {
@@ -516,80 +528,8 @@
    "price": 4.1,
    "ownership": 4.3,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -4673,
-   "transfers_per_hour": -208.0,
-   "cost_change_event": 0
-  },
-  {
-   "id": 95,
-   "web_name": "O.Dango",
-   "team": "BRE",
-   "position": "MID",
-   "price": 6.4,
-   "ownership": 6.4,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 9356,
-   "transfers_per_hour": 416.5,
-   "cost_change_event": 0
-  },
-  {
-   "id": 445,
-   "web_name": "Thiaw",
-   "team": "NEW",
-   "position": "DEF",
-   "price": 4.9,
-   "ownership": 2.0,
-   "ownership_delta": -0.1,
-   "net_transfer_delta": -7347,
-   "transfers_per_hour": -327.0,
-   "cost_change_event": 0
-  },
-  {
-   "id": 542,
-   "web_name": "E.Le F\u00e9e",
-   "team": "SUN",
-   "position": "MID",
-   "price": 5.6,
-   "ownership": 1.5,
-   "ownership_delta": -0.1,
-   "net_transfer_delta": -1662,
-   "transfers_per_hour": -74.0,
-   "cost_change_event": 0
-  },
-  {
-   "id": 539,
-   "web_name": "O'Nien",
-   "team": "SUN",
-   "position": "DEF",
-   "price": 3.9,
-   "ownership": 3.2,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 6017,
-   "transfers_per_hour": 267.8,
-   "cost_change_event": 0
-  },
-  {
-   "id": 400,
-   "web_name": "Doku",
-   "team": "MCI",
-   "position": "MID",
-   "price": 7.4,
-   "ownership": 3.0,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 9524,
-   "transfers_per_hour": 423.9,
-   "cost_change_event": 0
-  },
-  {
-   "id": 10,
-   "web_name": "White",
-   "team": "ARS",
-   "position": "DEF",
-   "price": 5.2,
-   "ownership": 4.0,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 4174,
-   "transfers_per_hour": 185.8,
+   "net_transfer_delta": -4582,
+   "transfers_per_hour": -216.9,
    "cost_change_event": 0
   },
   {
@@ -600,44 +540,44 @@
    "price": 4.2,
    "ownership": 2.4,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -2606,
-   "transfers_per_hour": -116.0,
+   "net_transfer_delta": -2402,
+   "transfers_per_hour": -113.7,
    "cost_change_event": 0
   },
   {
-   "id": 295,
-   "web_name": "McBurnie",
-   "team": "HUL",
-   "position": "FWD",
-   "price": 5.5,
-   "ownership": 2.0,
-   "ownership_delta": -0.1,
-   "net_transfer_delta": -11657,
-   "transfers_per_hour": -518.9,
-   "cost_change_event": 0
-  },
-  {
-   "id": 233,
-   "web_name": "Mykolenko",
-   "team": "EVE",
-   "position": "DEF",
-   "price": 4.4,
-   "ownership": 2.0,
-   "ownership_delta": -0.1,
-   "net_transfer_delta": -5564,
-   "transfers_per_hour": -247.7,
-   "cost_change_event": -1
-  },
-  {
-   "id": 452,
-   "web_name": "Bruno G.",
-   "team": "ARS",
+   "id": 400,
+   "web_name": "Doku",
+   "team": "MCI",
    "position": "MID",
-   "price": 6.7,
-   "ownership": 1.7,
+   "price": 7.4,
+   "ownership": 3.0,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": 9201,
+   "transfers_per_hour": 435.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 445,
+   "web_name": "Thiaw",
+   "team": "NEW",
+   "position": "DEF",
+   "price": 4.9,
+   "ownership": 2.0,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -1436,
-   "transfers_per_hour": -63.9,
+   "net_transfer_delta": -7469,
+   "transfers_per_hour": -353.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 542,
+   "web_name": "E.Le F\u00e9e",
+   "team": "SUN",
+   "position": "MID",
+   "price": 5.6,
+   "ownership": 1.5,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -1627,
+   "transfers_per_hour": -77.0,
    "cost_change_event": 0
   },
   {
@@ -648,44 +588,104 @@
    "price": 5.2,
    "ownership": 1.5,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -1160,
-   "transfers_per_hour": -51.6,
+   "net_transfer_delta": -1138,
+   "transfers_per_hour": -53.9,
    "cost_change_event": 0
   },
   {
-   "id": 642,
-   "web_name": "Thomas",
-   "team": "HUL",
-   "position": "MID",
-   "price": 5.5,
-   "ownership": 0.1,
+   "id": 233,
+   "web_name": "Mykolenko",
+   "team": "EVE",
+   "position": "DEF",
+   "price": 4.4,
+   "ownership": 2.0,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -5398,
+   "transfers_per_hour": -255.5,
+   "cost_change_event": -1
+  },
+  {
+   "id": 539,
+   "web_name": "O'Nien",
+   "team": "SUN",
+   "position": "DEF",
+   "price": 3.9,
+   "ownership": 3.2,
    "ownership_delta": 0.1,
-   "net_transfer_delta": 522,
-   "transfers_per_hour": 23.2,
+   "net_transfer_delta": 5996,
+   "transfers_per_hour": 283.8,
    "cost_change_event": 0
   },
   {
-   "id": 598,
-   "web_name": "Elvedi",
-   "team": "LEE",
+   "id": 295,
+   "web_name": "McBurnie",
+   "team": "HUL",
+   "position": "FWD",
+   "price": 5.5,
+   "ownership": 2.0,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -11503,
+   "transfers_per_hour": -544.5,
+   "cost_change_event": 0
+  },
+  {
+   "id": 10,
+   "web_name": "White",
+   "team": "ARS",
+   "position": "DEF",
+   "price": 5.2,
+   "ownership": 4.0,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": 3879,
+   "transfers_per_hour": 183.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 502,
+   "web_name": "Robertson",
+   "team": "TOT",
+   "position": "DEF",
+   "price": 4.3,
+   "ownership": 3.0,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -3814,
+   "transfers_per_hour": -180.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 452,
+   "web_name": "Bruno G.",
+   "team": "ARS",
+   "position": "MID",
+   "price": 6.7,
+   "ownership": 1.7,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -1485,
+   "transfers_per_hour": -70.3,
+   "cost_change_event": 0
+  },
+  {
+   "id": 78,
+   "web_name": "Kroupi.Jr",
+   "team": "BOU",
+   "position": "MID",
+   "price": 7.3,
+   "ownership": 0.6,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -832,
+   "transfers_per_hour": -39.4,
+   "cost_change_event": 0
+  },
+  {
+   "id": 257,
+   "web_name": "Bassey",
+   "team": "FUL",
    "position": "DEF",
    "price": 4.5,
    "ownership": 0.9,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 2361,
-   "transfers_per_hour": 105.1,
-   "cost_change_event": 0
-  },
-  {
-   "id": 592,
-   "web_name": "Ouattara",
-   "team": "IPS",
-   "position": "DEF",
-   "price": 4.0,
-   "ownership": 1.0,
-   "ownership_delta": 0.1,
-   "net_transfer_delta": 388,
-   "transfers_per_hour": 17.3,
+   "ownership_delta": -0.1,
+   "net_transfer_delta": -1047,
+   "transfers_per_hour": -49.6,
    "cost_change_event": 0
   },
   {
@@ -696,39 +696,39 @@
    "price": 4.3,
    "ownership": 0.8,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -733,
-   "transfers_per_hour": -32.6,
+   "net_transfer_delta": -714,
+   "transfers_per_hour": -33.8,
    "cost_change_event": 0
   },
   {
-   "id": 495,
-   "web_name": "Austin",
-   "team": "TOT",
-   "position": "GKP",
-   "price": 4.0,
-   "ownership": 0.8,
-   "ownership_delta": -0.1,
-   "net_transfer_delta": -297,
-   "transfers_per_hour": -13.2,
-   "cost_change_event": 0
-  },
-  {
-   "id": 524,
-   "web_name": "Olusesi",
-   "team": "TOT",
+   "id": 157,
+   "web_name": "Est\u00eav\u00e3o",
+   "team": "CHE",
    "position": "MID",
-   "price": 4.3,
-   "ownership": 0.6,
+   "price": 6.3,
+   "ownership": 0.9,
    "ownership_delta": -0.1,
-   "net_transfer_delta": -310,
-   "transfers_per_hour": -13.8,
+   "net_transfer_delta": -3215,
+   "transfers_per_hour": -152.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 51,
+   "web_name": "George Hemmings",
+   "team": "AVL",
+   "position": "MID",
+   "price": 4.2,
+   "ownership": 0.7,
+   "ownership_delta": 0.1,
+   "net_transfer_delta": 1478,
+   "transfers_per_hour": 70.0,
    "cost_change_event": 0
   }
  ],
- "window_from": "2026-12-27T06:09:25+00:00",
- "window_to": "2026-12-28T04:37:21+00:00",
+ "window_from": "2026-12-27T09:06:43+00:00",
+ "window_to": "2026-12-28T06:14:09+00:00",
  "forecast": {
-  "as_of": "2026-12-28T04:37:21+00:00",
+  "as_of": "2026-12-28T06:14:09+00:00",
   "nights_tested": 109,
   "top": 10,
   "rise": {
@@ -765,16 +765,7 @@
      "team": "LIV",
      "position": "MID",
      "price": 8.0,
-     "probability": 0.307,
-     "observed": 0.206
-    },
-    {
-     "id": 229,
-     "web_name": "Tarkowski",
-     "team": "EVE",
-     "position": "DEF",
-     "price": 6.1,
-     "probability": 0.244,
+     "probability": 0.34,
      "observed": 0.206
     },
     {
@@ -783,7 +774,16 @@
      "team": "ARS",
      "position": "DEF",
      "price": 5.5,
-     "probability": 0.231,
+     "probability": 0.338,
+     "observed": 0.206
+    },
+    {
+     "id": 229,
+     "web_name": "Tarkowski",
+     "team": "EVE",
+     "position": "DEF",
+     "price": 6.1,
+     "probability": 0.225,
      "observed": 0.206
     },
     {
@@ -796,12 +796,21 @@
      "observed": 0.206
     },
     {
+     "id": 366,
+     "web_name": "Wirtz",
+     "team": "LIV",
+     "position": "MID",
+     "price": 8.1,
+     "probability": 0.209,
+     "observed": 0.206
+    },
+    {
      "id": 313,
      "web_name": "Clarke",
      "team": "IPS",
      "position": "MID",
      "price": 5.2,
-     "probability": 0.163,
+     "probability": 0.185,
      "observed": 0.118
     },
     {
@@ -838,15 +847,6 @@
      "position": "MID",
      "price": 5.2,
      "probability": 0.105,
-     "observed": 0.118
-    },
-    {
-     "id": 254,
-     "web_name": "Robinson",
-     "team": "FUL",
-     "position": "DEF",
-     "price": 4.3,
-     "probability": 0.089,
      "observed": 0.118
     }
    ],
