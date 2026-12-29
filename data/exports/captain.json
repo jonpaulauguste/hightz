@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T03:19:05.461691+00:00",
+ "generated_at": "2026-12-29T04:46:01.764280+00:00",
  "gameweek": 18,
  "haulLine": 10,
  "options": [
@@ -12,9 +12,9 @@
    "position": "FWD",
    "price": 15.9,
    "ownership": 79.2,
-   "xp": 6.14,
-   "pHaul": 0.178,
-   "pBlank": 0.372,
+   "xp": 6.13,
+   "pHaul": 0.177,
+   "pBlank": 0.373,
    "p90": 13.0,
    "fixtures": [
     {
@@ -37,10 +37,10 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 22.2,
-   "xp": 5.77,
-   "pHaul": 0.181,
-   "pBlank": 0.31,
+   "ownership": 22.3,
+   "xp": 5.74,
+   "pHaul": 0.18,
+   "pBlank": 0.314,
    "p90": 12.0,
    "fixtures": [
     {
@@ -51,35 +51,9 @@
      "cleanSheet": 0.29
     }
    ],
-   "p60": 0.93,
+   "p60": 0.92,
    "xg90": 0.38,
    "xa90": 0.31
-  },
-  {
-   "id": 68,
-   "code": 201658,
-   "name": "Tavernier",
-   "team": "BOU",
-   "teamCode": 91,
-   "position": "MID",
-   "price": 6.7,
-   "ownership": 29.0,
-   "xp": 4.85,
-   "pHaul": 0.123,
-   "pBlank": 0.399,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "CRY",
-     "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.63,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.88,
-   "xg90": 0.32,
-   "xa90": 0.2
   },
   {
    "id": 346,
@@ -89,10 +63,10 @@
    "teamCode": 2,
    "position": "FWD",
    "price": 6.5,
-   "ownership": 30.5,
-   "xp": 4.78,
-   "pHaul": 0.118,
-   "pBlank": 0.495,
+   "ownership": 30.6,
+   "xp": 4.83,
+   "pHaul": 0.12,
+   "pBlank": 0.489,
    "p90": 11.0,
    "fixtures": [
     {
@@ -103,9 +77,35 @@
      "cleanSheet": 0.28
     }
    ],
-   "p60": 0.9,
+   "p60": 0.91,
    "xg90": 0.58,
    "xa90": 0.04
+  },
+  {
+   "id": 68,
+   "code": 201658,
+   "name": "Tavernier",
+   "team": "BOU",
+   "teamCode": 91,
+   "position": "MID",
+   "price": 6.7,
+   "ownership": 29.0,
+   "xp": 4.8,
+   "pHaul": 0.122,
+   "pBlank": 0.406,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "CRY",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.87,
+   "xg90": 0.32,
+   "xa90": 0.2
   },
   {
    "id": 166,
@@ -142,9 +142,9 @@
    "position": "DEF",
    "price": 8.4,
    "ownership": 31.2,
-   "xp": 4.61,
+   "xp": 4.62,
    "pHaul": 0.106,
-   "pBlank": 0.387,
+   "pBlank": 0.385,
    "p90": 10.0,
    "fixtures": [
     {
@@ -168,9 +168,9 @@
    "position": "FWD",
    "price": 7.9,
    "ownership": 12.7,
-   "xp": 4.59,
-   "pHaul": 0.135,
-   "pBlank": 0.524,
+   "xp": 4.62,
+   "pHaul": 0.136,
+   "pBlank": 0.52,
    "p90": 11.0,
    "fixtures": [
     {
@@ -181,7 +181,7 @@
      "cleanSheet": 0.18
     }
    ],
-   "p60": 0.83,
+   "p60": 0.84,
    "xg90": 0.53,
    "xa90": 0.09
   },
@@ -222,7 +222,7 @@
    "ownership": 7.8,
    "xp": 4.55,
    "pHaul": 0.089,
-   "pBlank": 0.343,
+   "pBlank": 0.341,
    "p90": 9.0,
    "fixtures": [
     {
@@ -246,9 +246,9 @@
    "position": "MID",
    "price": 6.7,
    "ownership": 28.0,
-   "xp": 4.51,
+   "xp": 4.49,
    "pHaul": 0.085,
-   "pBlank": 0.457,
+   "pBlank": 0.459,
    "p90": 9.0,
    "fixtures": [
     {
@@ -259,7 +259,7 @@
      "cleanSheet": 0.23
     }
    ],
-   "p60": 0.89,
+   "p60": 0.88,
    "xg90": 0.32,
    "xa90": 0.15
   }

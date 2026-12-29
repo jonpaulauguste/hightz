@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T03:19:08.230826+00:00",
+ "generated_at": "2026-12-29T04:46:04.044705+00:00",
  "gameweek": 18,
  "evidence": {
   "odds": {
@@ -411,7 +411,7 @@
       "name": "Muharemovi\u0107",
       "code": 522047,
       "position": "DEF",
-      "xp": 4.2
+      "xp": 4.1
      },
      {
       "id": 598,
@@ -584,13 +584,6 @@
     ],
     "picks": [
      {
-      "id": 515,
-      "name": "Maddison",
-      "code": 172780,
-      "position": "MID",
-      "xp": 4.0
-     },
-     {
       "id": 112,
       "name": "Van Hecke",
       "code": 469142,
@@ -598,11 +591,18 @@
       "xp": 4.0
      },
      {
+      "id": 515,
+      "name": "Maddison",
+      "code": 172780,
+      "position": "MID",
+      "xp": 3.9
+     },
+     {
       "id": 499,
       "name": "Pedro Porro",
       "code": 441164,
       "position": "DEF",
-      "xp": 3.3
+      "xp": 3.4
      }
     ]
    },
@@ -717,13 +717,6 @@
     "pushing": [],
     "picks": [
      {
-      "id": 124,
-      "name": "Gro\u00df",
-      "code": 60307,
-      "position": "MID",
-      "xp": 4.1
-     },
-     {
       "id": 504,
       "name": "Vuskovic",
       "code": 610799,
@@ -731,11 +724,18 @@
       "xp": 4.0
      },
      {
+      "id": 124,
+      "name": "Gro\u00df",
+      "code": 60307,
+      "position": "MID",
+      "xp": 4.0
+     },
+     {
       "id": 115,
       "name": "De Cuyper",
       "code": 465730,
       "position": "DEF",
-      "xp": 3.9
+      "xp": 4.0
      }
     ]
    },
@@ -923,17 +923,17 @@
     "pushing": [],
     "picks": [
      {
-      "id": 236,
-      "name": "Dewsbury-Hall",
-      "code": 215413,
-      "position": "MID",
-      "xp": 4.1
-     },
-     {
       "id": 249,
       "name": "Barry",
       "code": 586309,
       "position": "FWD",
+      "xp": 4.1
+     },
+     {
+      "id": 236,
+      "name": "Dewsbury-Hall",
+      "code": 215413,
+      "position": "MID",
       "xp": 4.1
      },
      {
@@ -1818,7 +1818,7 @@
       "name": "Silva",
       "code": 483067,
       "position": "DEF",
-      "xp": 4.5
+      "xp": 4.6
      },
      {
       "id": 60,
@@ -2029,7 +2029,7 @@
       "name": "Iwobi",
       "code": 153133,
       "position": "MID",
-      "xp": 3.1
+      "xp": 3.0
      },
      {
       "id": 650,
@@ -2200,7 +2200,7 @@
       "name": "\u00d8degaard",
       "code": 184029,
       "position": "MID",
-      "xp": 4.3
+      "xp": 4.2
      },
      {
       "id": 26,
@@ -2386,21 +2386,21 @@
       "name": "B.Fernandes",
       "code": 141746,
       "position": "MID",
-      "xp": 5.8
+      "xp": 5.7
      },
      {
       "id": 427,
       "name": "Mbeumo",
       "code": 446008,
       "position": "MID",
-      "xp": 4.3
+      "xp": 4.2
      },
      {
       "id": 418,
       "name": "Maguire",
       "code": 95658,
       "position": "DEF",
-      "xp": 3.4
+      "xp": 3.5
      }
     ]
    },
@@ -2557,17 +2557,17 @@
     "pushing": [],
     "picks": [
      {
-      "id": 613,
-      "name": "Ahoka",
-      "code": 696104,
-      "position": "MID",
-      "xp": 3.8
-     },
-     {
       "id": 533,
       "name": "Mukiele",
       "code": 200834,
       "position": "DEF",
+      "xp": 3.7
+     },
+     {
+      "id": 613,
+      "name": "Ahoka",
+      "code": 696104,
+      "position": "MID",
       "xp": 3.7
      },
      {
@@ -3438,9 +3438,9 @@
       "xp": 3.2
      },
      {
-      "id": 259,
-      "name": "Diop",
-      "code": 219924,
+      "id": 305,
+      "name": "Davis",
+      "code": 455084,
       "position": "DEF",
       "xp": 3.1
      }
@@ -3608,7 +3608,7 @@
       "name": "Palmer",
       "code": 244851,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.3
      },
      {
       "id": 40,
@@ -3622,7 +3622,7 @@
       "name": "Neto",
       "code": 247632,
       "position": "MID",
-      "xp": 3.8
+      "xp": 3.9
      }
     ]
    },
