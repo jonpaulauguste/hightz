@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T04:40:14.167068+00:00",
+ "generated_at": "2026-12-29T03:19:05.461691+00:00",
  "gameweek": 18,
  "haulLine": 10,
  "options": [
@@ -11,7 +11,7 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.9,
-   "ownership": 79.1,
+   "ownership": 79.2,
    "xp": 6.14,
    "pHaul": 0.178,
    "pBlank": 0.372,
@@ -37,10 +37,10 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.7,
-   "ownership": 21.4,
-   "xp": 5.74,
-   "pHaul": 0.18,
-   "pBlank": 0.314,
+   "ownership": 22.2,
+   "xp": 5.77,
+   "pHaul": 0.181,
+   "pBlank": 0.31,
    "p90": 12.0,
    "fixtures": [
     {
@@ -51,35 +51,9 @@
      "cleanSheet": 0.29
     }
    ],
-   "p60": 0.92,
+   "p60": 0.93,
    "xg90": 0.38,
    "xa90": 0.31
-  },
-  {
-   "id": 346,
-   "code": 177815,
-   "name": "Calvert-Lewin",
-   "team": "LEE",
-   "teamCode": 2,
-   "position": "FWD",
-   "price": 6.5,
-   "ownership": 30.3,
-   "xp": 4.81,
-   "pHaul": 0.119,
-   "pBlank": 0.492,
-   "p90": 11.0,
-   "fixtures": [
-    {
-     "opponent": "HUL",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.65,
-     "cleanSheet": 0.28
-    }
-   ],
-   "p60": 0.91,
-   "xg90": 0.58,
-   "xa90": 0.04
   },
   {
    "id": 68,
@@ -89,10 +63,10 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.7,
-   "ownership": 30.2,
-   "xp": 4.72,
-   "pHaul": 0.119,
-   "pBlank": 0.419,
+   "ownership": 29.0,
+   "xp": 4.85,
+   "pHaul": 0.123,
+   "pBlank": 0.399,
    "p90": 10.0,
    "fixtures": [
     {
@@ -103,34 +77,60 @@
      "cleanSheet": 0.24
     }
    ],
-   "p60": 0.85,
+   "p60": 0.88,
    "xg90": 0.32,
    "xa90": 0.2
   },
   {
-   "id": 106,
-   "code": 502500,
-   "name": "Thiago",
-   "team": "BRE",
-   "teamCode": 94,
+   "id": 346,
+   "code": 177815,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "teamCode": 2,
    "position": "FWD",
-   "price": 7.9,
-   "ownership": 12.2,
-   "xp": 4.64,
-   "pHaul": 0.137,
-   "pBlank": 0.516,
+   "price": 6.5,
+   "ownership": 30.5,
+   "xp": 4.78,
+   "pHaul": 0.118,
+   "pBlank": 0.495,
    "p90": 11.0,
    "fixtures": [
     {
-     "opponent": "COV",
+     "opponent": "HUL",
      "isHome": false,
-     "difficulty": 2,
-     "teamGoals": 1.95,
-     "cleanSheet": 0.18
+     "difficulty": 3,
+     "teamGoals": 1.65,
+     "cleanSheet": 0.28
     }
    ],
-   "p60": 0.84,
-   "xg90": 0.53,
+   "p60": 0.9,
+   "xg90": 0.58,
+   "xa90": 0.04
+  },
+  {
+   "id": 166,
+   "code": 517052,
+   "name": "N.Jackson",
+   "team": "AVL",
+   "teamCode": 7,
+   "position": "FWD",
+   "price": 7.0,
+   "ownership": 29.7,
+   "xp": 4.64,
+   "pHaul": 0.103,
+   "pBlank": 0.497,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "LIV",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.85,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.88,
+   "xg90": 0.51,
    "xa90": 0.09
   },
   {
@@ -142,9 +142,9 @@
    "position": "DEF",
    "price": 8.4,
    "ownership": 31.2,
-   "xp": 4.59,
+   "xp": 4.61,
    "pHaul": 0.106,
-   "pBlank": 0.389,
+   "pBlank": 0.387,
    "p90": 10.0,
    "fixtures": [
     {
@@ -160,6 +160,32 @@
    "xa90": 0.03
   },
   {
+   "id": 106,
+   "code": 502500,
+   "name": "Thiago",
+   "team": "BRE",
+   "teamCode": 94,
+   "position": "FWD",
+   "price": 7.9,
+   "ownership": 12.7,
+   "xp": 4.59,
+   "pHaul": 0.135,
+   "pBlank": 0.524,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "COV",
+     "isHome": false,
+     "difficulty": 2,
+     "teamGoals": 1.95,
+     "cleanSheet": 0.18
+    }
+   ],
+   "p60": 0.83,
+   "xg90": 0.53,
+   "xa90": 0.09
+  },
+  {
    "id": 480,
    "code": 222531,
    "name": "Gibbs-White",
@@ -167,10 +193,10 @@
    "teamCode": 17,
    "position": "MID",
    "price": 7.9,
-   "ownership": 13.6,
-   "xp": 4.58,
+   "ownership": 12.9,
+   "xp": 4.57,
    "pHaul": 0.088,
-   "pBlank": 0.448,
+   "pBlank": 0.449,
    "p90": 9.0,
    "fixtures": [
     {
@@ -181,7 +207,7 @@
      "cleanSheet": 0.22
     }
    ],
-   "p60": 0.93,
+   "p60": 0.92,
    "xg90": 0.35,
    "xa90": 0.19
   },
@@ -196,7 +222,7 @@
    "ownership": 7.8,
    "xp": 4.55,
    "pHaul": 0.089,
-   "pBlank": 0.341,
+   "pBlank": 0.343,
    "p90": 9.0,
    "fixtures": [
     {
@@ -212,32 +238,6 @@
    "xa90": 0.05
   },
   {
-   "id": 166,
-   "code": 517052,
-   "name": "N.Jackson",
-   "team": "AVL",
-   "teamCode": 7,
-   "position": "FWD",
-   "price": 7.0,
-   "ownership": 29.7,
-   "xp": 4.54,
-   "pHaul": 0.101,
-   "pBlank": 0.51,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "LIV",
-     "isHome": true,
-     "difficulty": 4,
-     "teamGoals": 1.85,
-     "cleanSheet": 0.24
-    }
-   ],
-   "p60": 0.85,
-   "xg90": 0.51,
-   "xa90": 0.09
-  },
-  {
    "id": 453,
    "code": 201666,
    "name": "Barnes",
@@ -245,10 +245,10 @@
    "teamCode": 4,
    "position": "MID",
    "price": 6.7,
-   "ownership": 26.8,
-   "xp": 4.49,
+   "ownership": 28.0,
+   "xp": 4.51,
    "pHaul": 0.085,
-   "pBlank": 0.459,
+   "pBlank": 0.457,
    "p90": 9.0,
    "fixtures": [
     {
@@ -259,7 +259,7 @@
      "cleanSheet": 0.23
     }
    ],
-   "p60": 0.88,
+   "p60": 0.89,
    "xg90": 0.32,
    "xa90": 0.15
   }
@@ -408,6 +408,15 @@
    "crowdPoints": 13,
    "best": "Barnes",
    "bestPoints": 18
+  },
+  {
+   "round": 17,
+   "pick": "B.Fernandes",
+   "pickPoints": 6,
+   "crowd": "Haaland",
+   "crowdPoints": 12,
+   "best": "Jo\u00e3o Pedro",
+   "bestPoints": 17
   }
  ],
  "evidence": {
