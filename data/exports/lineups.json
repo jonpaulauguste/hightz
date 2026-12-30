@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T18:43:31.602306+00:00",
+ "generated_at": "2026-12-30T04:37:31.939583+00:00",
  "gameweek": 19,
  "evidence": {
   "odds": {
@@ -183,6 +183,15 @@
     ],
     "pushing": [
      {
+      "id": 331,
+      "name": "Gudmundsson",
+      "code": 243526,
+      "position": "DEF",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 338,
       "name": "Ampadu",
       "code": 199598,
@@ -194,25 +203,25 @@
     ],
     "picks": [
      {
-      "id": 346,
-      "name": "Calvert-Lewin",
-      "code": 177815,
-      "position": "FWD",
-      "xp": 5.1
-     },
-     {
       "id": 334,
       "name": "Muharemovi\u0107",
       "code": 522047,
       "position": "DEF",
-      "xp": 4.3
+      "xp": 4.2
+     },
+     {
+      "id": 346,
+      "name": "Calvert-Lewin",
+      "code": 177815,
+      "position": "FWD",
+      "xp": 4.2
      },
      {
       "id": 330,
       "name": "Bogle",
       "code": 226182,
       "position": "DEF",
-      "xp": 4.0
+      "xp": 3.9
      }
     ]
    },
@@ -295,20 +304,20 @@
       "news": ""
      },
      {
+      "id": 238,
+      "name": "Grealish",
+      "code": 114283,
+      "position": "MID",
+      "p": 0.75,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 244,
       "name": "Armstrong",
       "code": 609873,
       "position": "MID",
       "p": 0.6,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 239,
-      "name": "Garner",
-      "code": 232928,
-      "position": "MID",
-      "p": 0.4,
       "flag": false,
       "news": ""
      },
@@ -322,30 +331,7 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 238,
-       "name": "Grealish",
-       "code": 114283,
-       "position": "MID",
-       "p": 0.0,
-       "flag": true,
-       "news": "Ineligible to face parent club - Expected back 1 Jan"
-      },
-      "reason": "Ineligible to face parent club - Expected back 1 Jan",
-      "in": {
-       "id": 239,
-       "name": "Garner",
-       "code": 232928,
-       "position": "MID",
-       "p": 0.4,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     }
-    ],
+    "changes": [],
     "risks": [
      {
       "id": 244,
@@ -355,7 +341,9 @@
       "p": 0.6,
       "flag": false,
       "news": ""
-     },
+     }
+    ],
+    "pushing": [
      {
       "id": 239,
       "name": "Garner",
@@ -366,55 +354,54 @@
       "news": ""
      }
     ],
-    "pushing": [],
     "picks": [
      {
       "id": 236,
       "name": "Dewsbury-Hall",
       "code": 215413,
       "position": "MID",
-      "xp": 3.9
+      "xp": 3.8
      },
      {
-      "id": 249,
-      "name": "Barry",
-      "code": 586309,
-      "position": "FWD",
-      "xp": 3.9
+      "id": 239,
+      "name": "Garner",
+      "code": 232928,
+      "position": "MID",
+      "xp": 3.5
      },
      {
-      "id": 229,
-      "name": "Tarkowski",
-      "code": 17761,
+      "id": 230,
+      "name": "Branthwaite",
+      "code": 480455,
       "position": "DEF",
-      "xp": 3.3
+      "xp": 3.4
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.83,
-    "awayGoals": 1.21,
-    "homeWin": 0.52,
-    "draw": 0.229,
-    "awayWin": 0.251,
-    "homeCleanSheet": 0.299,
-    "awayCleanSheet": 0.16,
-    "btts": 0.589,
+    "homeGoals": 1.71,
+    "awayGoals": 1.19,
+    "homeWin": 0.495,
+    "draw": 0.239,
+    "awayWin": 0.266,
+    "homeCleanSheet": 0.305,
+    "awayCleanSheet": 0.182,
+    "btts": 0.568,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.106
+      "p": 0.112
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.097
+      "p": 0.096
      },
      {
       "home": 1,
       "away": 0,
-      "p": 0.088
+      "p": 0.095
      }
     ]
    }
@@ -478,9 +465,9 @@
       "name": "Boscagli",
       "code": 204120,
       "position": "DEF",
-      "p": 0.95,
-      "flag": false,
-      "news": ""
+      "p": 0.71,
+      "flag": true,
+      "news": "Unspecified injury - 75% chance of playing"
      },
      {
       "id": 127,
@@ -537,21 +524,21 @@
       "name": "Gro\u00df",
       "code": 60307,
       "position": "MID",
-      "xp": 4.6
+      "xp": 4.5
      },
      {
-      "id": 115,
-      "name": "De Cuyper",
-      "code": 465730,
-      "position": "DEF",
-      "xp": 4.3
+      "id": 138,
+      "name": "Kostoulas",
+      "code": 647850,
+      "position": "FWD",
+      "xp": 4.1
      },
      {
-      "id": 123,
-      "name": "Hinshelwood",
-      "code": 532529,
+      "id": 127,
+      "name": "Gomez",
+      "code": 514254,
       "position": "MID",
-      "xp": 4.3
+      "xp": 4.0
      }
     ]
    },
@@ -699,14 +686,14 @@
       "name": "B.Fernandes",
       "code": 141746,
       "position": "MID",
-      "xp": 4.9
+      "xp": 5.1
      },
      {
       "id": 427,
       "name": "Mbeumo",
       "code": 446008,
       "position": "MID",
-      "xp": 3.6
+      "xp": 3.8
      },
      {
       "id": 432,
@@ -718,29 +705,29 @@
     ]
    },
    "odds": {
-    "homeGoals": 2.01,
-    "awayGoals": 1.46,
-    "homeWin": 0.506,
-    "draw": 0.216,
-    "awayWin": 0.279,
-    "homeCleanSheet": 0.233,
-    "awayCleanSheet": 0.134,
-    "btts": 0.664,
+    "homeGoals": 1.97,
+    "awayGoals": 1.57,
+    "homeWin": 0.473,
+    "draw": 0.217,
+    "awayWin": 0.31,
+    "homeCleanSheet": 0.207,
+    "awayCleanSheet": 0.139,
+    "btts": 0.683,
     "scores": [
-     {
-      "home": 2,
-      "away": 1,
-      "p": 0.092
-     },
      {
       "home": 1,
       "away": 1,
-      "p": 0.091
+      "p": 0.089
      },
      {
       "home": 2,
+      "away": 1,
+      "p": 0.088
+     },
+     {
+      "home": 1,
       "away": 2,
-      "p": 0.067
+      "p": 0.07
      }
     ]
    }
@@ -908,7 +895,7 @@
       "name": "\u00d8degaard",
       "code": 184029,
       "position": "MID",
-      "xp": 4.4
+      "xp": 4.5
      },
      {
       "id": 26,
@@ -1063,7 +1050,7 @@
       "name": "Enciso",
       "code": 474120,
       "position": "MID",
-      "xp": 2.8
+      "xp": 2.9
      },
      {
       "id": 310,
@@ -1427,14 +1414,14 @@
       "name": "Yeremy",
       "code": 488024,
       "position": "MID",
-      "xp": 4.3
+      "xp": 4.2
      },
      {
       "id": 647,
       "name": "Osorio",
       "code": 533646,
       "position": "MID",
-      "xp": 4.1
+      "xp": 4.2
      },
      {
       "id": 210,
@@ -1652,7 +1639,7 @@
       "name": "Szoboszlai",
       "code": 424876,
       "position": "MID",
-      "xp": 5.0
+      "xp": 4.9
      },
      {
       "id": 379,
@@ -1666,7 +1653,7 @@
       "name": "Wirtz",
       "code": 494595,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.3
      }
     ]
    },
@@ -1830,7 +1817,7 @@
       "name": "Thomas",
       "code": 461102,
       "position": "DEF",
-      "xp": 3.1
+      "xp": 3.0
      },
      {
       "id": 91,
@@ -2373,21 +2360,21 @@
       "name": "Mukiele",
       "code": 200834,
       "position": "DEF",
-      "xp": 4.7
+      "xp": 4.9
      },
      {
       "id": 534,
       "name": "Hume",
       "code": 487676,
       "position": "DEF",
-      "xp": 4.1
+      "xp": 4.4
      },
      {
-      "id": 613,
-      "name": "Ahoka",
-      "code": 696104,
-      "position": "MID",
-      "xp": 4.0
+      "id": 539,
+      "name": "O'Nien",
+      "code": 167512,
+      "position": "DEF",
+      "xp": 4.1
      }
     ]
    },
@@ -2425,6 +2412,15 @@
       "news": ""
      },
      {
+      "id": 638,
+      "name": "Norton-Cuffy",
+      "code": 496181,
+      "position": "DEF",
+      "p": 0.9,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 586,
       "name": "Mendy",
       "code": 606930,
@@ -2432,15 +2428,6 @@
       "p": 0.75,
       "flag": true,
       "news": "Thigh injury - 75% chance of playing"
-     },
-     {
-      "id": 282,
-      "name": "Giles",
-      "code": 232351,
-      "position": "DEF",
-      "p": 0.08,
-      "flag": true,
-      "news": "Calf injury - 50% chance of playing"
      },
      {
       "id": 290,
@@ -2452,9 +2439,9 @@
       "news": ""
      },
      {
-      "id": 642,
-      "name": "Thomas",
-      "code": 243951,
+      "id": 589,
+      "name": "Gourna-Douath",
+      "code": 469266,
       "position": "MID",
       "p": 1.0,
       "flag": false,
@@ -2470,20 +2457,20 @@
       "news": ""
      },
      {
+      "id": 642,
+      "name": "Thomas",
+      "code": 243951,
+      "position": "MID",
+      "p": 1.0,
+      "flag": false,
+      "news": ""
+     },
+     {
       "id": 286,
       "name": "Belloumi",
       "code": 540324,
       "position": "MID",
       "p": 0.85,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 617,
-      "name": "Cho",
-      "code": 490884,
-      "position": "MID",
-      "p": 0.05,
       "flag": false,
       "news": ""
      },
@@ -2497,71 +2484,8 @@
       "news": ""
      }
     ],
-    "changes": [
-     {
-      "out": {
-       "id": 589,
-       "name": "Gourna-Douath",
-       "code": 469266,
-       "position": "MID",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 2 Jan"
-      },
-      "reason": "Suspended until 2 Jan",
-      "in": {
-       "id": 617,
-       "name": "Cho",
-       "code": 490884,
-       "position": "MID",
-       "p": 0.05,
-       "flag": false,
-       "news": ""
-      },
-      "why": "next in line in his position"
-     },
-     {
-      "out": {
-       "id": 638,
-       "name": "Norton-Cuffy",
-       "code": 496181,
-       "position": "DEF",
-       "p": 0.0,
-       "flag": true,
-       "news": "Suspended until 2 Jan"
-      },
-      "reason": "Suspended until 2 Jan",
-      "in": {
-       "id": 282,
-       "name": "Giles",
-       "code": 232351,
-       "position": "DEF",
-       "p": 0.08,
-       "flag": true,
-       "news": "Calf injury - 50% chance of playing"
-      },
-      "why": "next in line in his position"
-     }
-    ],
+    "changes": [],
     "risks": [
-     {
-      "id": 282,
-      "name": "Giles",
-      "code": 232351,
-      "position": "DEF",
-      "p": 0.08,
-      "flag": true,
-      "news": "Calf injury - 50% chance of playing"
-     },
-     {
-      "id": 617,
-      "name": "Cho",
-      "code": 490884,
-      "position": "MID",
-      "p": 0.05,
-      "flag": false,
-      "news": ""
-     },
      {
       "id": 632,
       "name": "Ansah",
@@ -2575,52 +2499,52 @@
     "pushing": [],
     "picks": [
      {
-      "id": 286,
-      "name": "Belloumi",
-      "code": 540324,
-      "position": "MID",
-      "xp": 3.7
-     },
-     {
-      "id": 277,
-      "name": "Egan",
-      "code": 108416,
-      "position": "DEF",
-      "xp": 3.7
-     },
-     {
       "id": 572,
       "name": "Tzolakis",
       "code": 473284,
       "position": "GKP",
-      "xp": 3.7
+      "xp": 3.5
+     },
+     {
+      "id": 279,
+      "name": "Ajayi",
+      "code": 146426,
+      "position": "DEF",
+      "xp": 3.2
+     },
+     {
+      "id": 290,
+      "name": "Slater",
+      "code": 243413,
+      "position": "MID",
+      "xp": 3.0
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.52,
-    "awayGoals": 1.31,
-    "homeWin": 0.422,
-    "draw": 0.25,
-    "awayWin": 0.328,
-    "homeCleanSheet": 0.271,
-    "awayCleanSheet": 0.22,
-    "btts": 0.569,
+    "homeGoals": 1.63,
+    "awayGoals": 1.19,
+    "homeWin": 0.475,
+    "draw": 0.245,
+    "awayWin": 0.279,
+    "homeCleanSheet": 0.304,
+    "awayCleanSheet": 0.196,
+    "btts": 0.559,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.118
+      "p": 0.116
      },
      {
       "home": 1,
       "away": 0,
-      "p": 0.09
+      "p": 0.097
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.089
+      "p": 0.094
      }
     ]
    }
@@ -3158,7 +3082,7 @@
       "name": "Palmer",
       "code": 244851,
       "position": "MID",
-      "xp": 4.2
+      "xp": 4.3
      },
      {
       "id": 40,
@@ -3455,19 +3379,19 @@
       "name": "Haaland",
       "code": 223094,
       "position": "FWD",
-      "xp": 5.7
+      "xp": 5.6
      },
      {
       "id": 481,
       "name": "Anderson",
       "code": 215379,
       "position": "MID",
-      "xp": 4.0
+      "xp": 3.9
      },
      {
-      "id": 391,
-      "name": "Gvardiol",
-      "code": 477424,
+      "id": 388,
+      "name": "Gu\u00e9hi",
+      "code": 209036,
       "position": "DEF",
       "xp": 3.8
      }
@@ -3525,29 +3449,11 @@
       "news": ""
      },
      {
-      "id": 512,
-      "name": "Kudus",
-      "code": 460842,
-      "position": "MID",
-      "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
       "id": 515,
       "name": "Maddison",
       "code": 172780,
       "position": "MID",
       "p": 1.0,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 455,
-      "name": "Tonali",
-      "code": 432422,
-      "position": "MID",
-      "p": 0.9,
       "flag": false,
       "news": ""
      },
@@ -3570,6 +3476,24 @@
       "news": ""
      },
      {
+      "id": 512,
+      "name": "Kudus",
+      "code": 460842,
+      "position": "MID",
+      "p": 0.75,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing"
+     },
+     {
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
+      "position": "MID",
+      "p": 0.68,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
+     },
+     {
       "id": 526,
       "name": "Solanke",
       "code": 154566,
@@ -3589,6 +3513,15 @@
       "p": 0.6,
       "flag": false,
       "news": ""
+     },
+     {
+      "id": 455,
+      "name": "Tonali",
+      "code": 432422,
+      "position": "MID",
+      "p": 0.68,
+      "flag": true,
+      "news": "Illness - 75% chance of playing"
      }
     ],
     "pushing": [
@@ -3604,52 +3537,52 @@
     ],
     "picks": [
      {
-      "id": 515,
-      "name": "Maddison",
-      "code": 172780,
-      "position": "MID",
-      "xp": 4.0
-     },
-     {
       "id": 112,
       "name": "Van Hecke",
       "code": 469142,
       "position": "DEF",
-      "xp": 3.8
+      "xp": 3.7
      },
      {
-      "id": 512,
-      "name": "Kudus",
-      "code": 460842,
+      "id": 525,
+      "name": "Fernandes",
+      "code": 551226,
       "position": "MID",
       "xp": 3.2
+     },
+     {
+      "id": 499,
+      "name": "Pedro Porro",
+      "code": 441164,
+      "position": "DEF",
+      "xp": 3.1
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.54,
-    "awayGoals": 1.18,
-    "homeWin": 0.456,
-    "draw": 0.252,
-    "awayWin": 0.292,
-    "homeCleanSheet": 0.307,
-    "awayCleanSheet": 0.214,
-    "btts": 0.545,
+    "homeGoals": 1.56,
+    "awayGoals": 1.17,
+    "homeWin": 0.465,
+    "draw": 0.251,
+    "awayWin": 0.284,
+    "homeCleanSheet": 0.312,
+    "awayCleanSheet": 0.21,
+    "btts": 0.544,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.12
+      "p": 0.119
      },
      {
       "home": 1,
       "away": 0,
-      "p": 0.101
+      "p": 0.102
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.092
+      "p": 0.093
      }
     ]
    }

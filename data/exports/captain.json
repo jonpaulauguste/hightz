@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T18:43:28.892098+00:00",
+ "generated_at": "2026-12-30T04:37:27.355565+00:00",
  "gameweek": 19,
  "haulLine": 10,
  "options": [
@@ -12,22 +12,22 @@
    "position": "FWD",
    "price": 15.9,
    "ownership": 79.3,
-   "xp": 5.67,
-   "pHaul": 0.134,
-   "pBlank": 0.393,
+   "xp": 5.61,
+   "pHaul": 0.135,
+   "pBlank": 0.401,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "TOT",
      "isHome": true,
      "difficulty": 3,
-     "teamGoals": 1.54,
+     "teamGoals": 1.56,
      "cleanSheet": 0.31
     }
    ],
-   "p60": 0.95,
-   "xg90": 0.79,
-   "xa90": 0.08
+   "p60": 0.94,
+   "xg90": 0.77,
+   "xa90": 0.07
   },
   {
    "id": 480,
@@ -37,7 +37,7 @@
    "teamCode": 17,
    "position": "MID",
    "price": 7.9,
-   "ownership": 11.8,
+   "ownership": 12.4,
    "xp": 5.53,
    "pHaul": 0.134,
    "pBlank": 0.353,
@@ -56,30 +56,30 @@
    "xa90": 0.19
   },
   {
-   "id": 346,
-   "code": 177815,
-   "name": "Calvert-Lewin",
-   "team": "LEE",
-   "teamCode": 2,
-   "position": "FWD",
-   "price": 6.5,
-   "ownership": 31.2,
-   "xp": 5.13,
-   "pHaul": 0.142,
-   "pBlank": 0.46,
-   "p90": 12.0,
+   "id": 426,
+   "code": 141746,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "teamCode": 1,
+   "position": "MID",
+   "price": 11.8,
+   "ownership": 22.0,
+   "xp": 5.09,
+   "pHaul": 0.134,
+   "pBlank": 0.39,
+   "p90": 10.0,
    "fixtures": [
     {
-     "opponent": "EVE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.83,
-     "cleanSheet": 0.3
+     "opponent": "BHA",
+     "isHome": false,
+     "difficulty": 4,
+     "teamGoals": 1.57,
+     "cleanSheet": 0.14
     }
    ],
    "p60": 0.92,
-   "xg90": 0.58,
-   "xa90": 0.04
+   "xg90": 0.38,
+   "xa90": 0.31
   },
   {
    "id": 368,
@@ -89,10 +89,10 @@
    "teamCode": 14,
    "position": "MID",
    "price": 6.9,
-   "ownership": 16.0,
-   "xp": 4.95,
+   "ownership": 16.2,
+   "xp": 4.94,
    "pHaul": 0.122,
-   "pBlank": 0.349,
+   "pBlank": 0.351,
    "p90": 10.0,
    "fixtures": [
     {
@@ -108,32 +108,6 @@
    "xa90": 0.22
   },
   {
-   "id": 426,
-   "code": 141746,
-   "name": "B.Fernandes",
-   "team": "MUN",
-   "teamCode": 1,
-   "position": "MID",
-   "price": 11.7,
-   "ownership": 23.9,
-   "xp": 4.93,
-   "pHaul": 0.129,
-   "pBlank": 0.398,
-   "p90": 10.0,
-   "fixtures": [
-    {
-     "opponent": "BHA",
-     "isHome": false,
-     "difficulty": 4,
-     "teamGoals": 1.45,
-     "cleanSheet": 0.13
-    }
-   ],
-   "p60": 0.93,
-   "xg90": 0.38,
-   "xa90": 0.31
-  },
-  {
    "id": 4,
    "code": 226597,
    "name": "Gabriel",
@@ -141,10 +115,10 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.4,
-   "ownership": 31.0,
-   "xp": 4.93,
+   "ownership": 31.3,
+   "xp": 4.94,
    "pHaul": 0.112,
-   "pBlank": 0.349,
+   "pBlank": 0.348,
    "p90": 10.0,
    "fixtures": [
     {
@@ -160,6 +134,32 @@
    "xa90": 0.03
   },
   {
+   "id": 533,
+   "code": 200834,
+   "name": "Mukiele",
+   "team": "SUN",
+   "teamCode": 56,
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 1.7,
+   "xp": 4.91,
+   "pHaul": 0.1,
+   "pBlank": 0.299,
+   "p90": 10.0,
+   "fixtures": [
+    {
+     "opponent": "HUL",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.63,
+     "cleanSheet": 0.3
+    }
+   ],
+   "p60": 0.92,
+   "xg90": 0.08,
+   "xa90": 0.08
+  },
+  {
    "id": 379,
    "code": 219168,
    "name": "Isak",
@@ -167,10 +167,10 @@
    "teamCode": 14,
    "position": "FWD",
    "price": 9.1,
-   "ownership": 17.3,
-   "xp": 4.73,
-   "pHaul": 0.14,
-   "pBlank": 0.519,
+   "ownership": 18.0,
+   "xp": 4.68,
+   "pHaul": 0.138,
+   "pBlank": 0.525,
    "p90": 11.0,
    "fixtures": [
     {
@@ -181,35 +181,9 @@
      "cleanSheet": 0.29
     }
    ],
-   "p60": 0.8,
+   "p60": 0.79,
    "xg90": 0.55,
    "xa90": 0.04
-  },
-  {
-   "id": 533,
-   "code": 200834,
-   "name": "Mukiele",
-   "team": "SUN",
-   "teamCode": 56,
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 1.6,
-   "xp": 4.69,
-   "pHaul": 0.092,
-   "pBlank": 0.312,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "HUL",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.52,
-     "cleanSheet": 0.27
-    }
-   ],
-   "p60": 0.92,
-   "xg90": 0.08,
-   "xa90": 0.08
   },
   {
    "id": 106,
@@ -218,8 +192,8 @@
    "team": "BRE",
    "teamCode": 94,
    "position": "FWD",
-   "price": 7.9,
-   "ownership": 14.0,
+   "price": 8.0,
+   "ownership": 13.0,
    "xp": 4.6,
    "pHaul": 0.129,
    "pBlank": 0.517,
@@ -245,10 +219,10 @@
    "teamCode": 91,
    "position": "MID",
    "price": 6.7,
-   "ownership": 27.1,
-   "xp": 4.58,
+   "ownership": 28.0,
+   "xp": 4.59,
    "pHaul": 0.105,
-   "pBlank": 0.432,
+   "pBlank": 0.43,
    "p90": 10.0,
    "fixtures": [
     {
@@ -262,6 +236,32 @@
    "p60": 0.88,
    "xg90": 0.32,
    "xa90": 0.2
+  },
+  {
+   "id": 124,
+   "code": 60307,
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "MID",
+   "price": 6.4,
+   "ownership": 49.8,
+   "xp": 4.54,
+   "pHaul": 0.092,
+   "pBlank": 0.422,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "MUN",
+     "isHome": true,
+     "difficulty": 2,
+     "teamGoals": 1.97,
+     "cleanSheet": 0.21
+    }
+   ],
+   "p60": 0.93,
+   "xg90": 0.23,
+   "xa90": 0.25
   }
  ],
  "record": [

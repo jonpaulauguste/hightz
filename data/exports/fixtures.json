@@ -2046,8 +2046,8 @@
   "finished":0,
   "home":"HUL",
   "away":"LEE",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":0.0,
+  "team_a_score":5.0,
   "team_h_difficulty":3,
   "team_a_difficulty":3
  },
@@ -2058,8 +2058,8 @@
   "finished":0,
   "home":"TOT",
   "away":"BHA",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":1.0,
+  "team_a_score":1.0,
   "team_h_difficulty":4,
   "team_a_difficulty":3
  },
@@ -2070,8 +2070,8 @@
   "finished":0,
   "home":"EVE",
   "away":"MCI",
-  "team_h_score":null,
-  "team_a_score":null,
+  "team_h_score":0.0,
+  "team_a_score":0.0,
   "team_h_difficulty":4,
   "team_a_difficulty":3
  },
