@@ -96,8 +96,10 @@ overnight price changes. About two deploys a day instead of nine, plus one after
 each deadline, when the exports are rebuilt so every page moves to the next
 gameweek.
 
-Trade-off accepted: the price page can be up to about seven hours behind the
-latest snapshot during the day. Skipped builds still appear as canceled
+Trade-off accepted: the last-24-hours price view can be up to about seven hours
+behind the latest snapshot during the day. The predictions are not affected:
+they are read live from FPL (`/api/prices`), and the snapshot is only what shows
+until that arrives or if it fails. Skipped builds still appear as canceled
 deployments and count toward the daily deployment limit, but carry no output.
 
 The snapshot *frequency* is deliberately unchanged. The problem was never how

@@ -40,6 +40,7 @@ STRING_NUMERIC_FIELDS = [
     "expected_goals_conceded",
     "ep_this",
     "ep_next",
+    "price_change_percent",
 ]
 
 POSITION_BY_ELEMENT_TYPE = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
@@ -145,6 +146,8 @@ def players_frame(bootstrap: dict[str, Any], table_columns: list[str]) -> pd.Dat
         position   — "GKP"/"DEF"/"MID"/"FWD" instead of element_type 1-4
         price      — now_cost is in tenths of a million, so 125 means 12.5
         full_name  — first_name + second_name
+        price_change_projected, price_change_likelihood — FPL's projection for
+            the next price change, the first of the nested list it sends
         snapshot_at — UTC timestamp of this pull, for provenance
 
     Args:
@@ -169,6 +172,13 @@ def players_frame(bootstrap: dict[str, Any], table_columns: list[str]) -> pd.Dat
     df["full_name"] = (df["first_name"].fillna("") + " " + df["second_name"].fillna("")).str.strip()
     df["team_id"] = df["team"]
     df["snapshot_at"] = datetime.now(UTC).isoformat()
+    if "price_change_projections" in df.columns:
+        upcoming = df["price_change_projections"].map(
+            lambda p: p[0] if isinstance(p, list) and p else {}
+        )
+        df["price_change_projected"] = upcoming.map(lambda p: p.get("projected_percent"))
+        df["price_change_likelihood"] = upcoming.map(lambda p: p.get("likelihood"))
+        df = coerce_numeric(df, ["price_change_projected", "price_change_likelihood"])
 
     return _select_known_columns(df, table_columns, "players")
 

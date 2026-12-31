@@ -299,3 +299,61 @@ def test_projection_starts_at_the_next_deadline_during_a_live_gameweek(
         projected = export_data.add_projection(players, conn)
 
     assert projected[projected["id"] == 1].iloc[0]["proj"][0] == pytest.approx(4.0)
+
+
+def test_price_watch_carries_fpls_own_figures(tmp_path, bootstrap, populated_db):
+    """FPL's progress, projection and lock survive the trip from API to export."""
+    first, *rest = bootstrap["elements"]
+    first |= {
+        "price_change_percent": "-126.4",
+        "price_change_projections": [
+            {"offset": 0, "projected_percent": "-127.3", "likelihood": -5},
+            {"offset": 1, "projected_percent": "-145.8", "likelihood": -5},
+        ],
+        "price_change_locked_until": None,
+        "price_change_calibrating": False,
+    }
+    for other in rest:
+        other |= {
+            "price_change_percent": "0.0",
+            "price_change_projections": [],
+            "price_change_locked_until": "2027-01-03T17:00:06Z",
+            "price_change_calibrating": True,
+        }
+    with database.connect(populated_db) as conn:
+        columns = database.table_columns(conn, "players")
+        database.upsert(conn, "players", transform.players_frame(bootstrap, columns))
+        export_data.write_price_watch(conn)
+
+    text = (tmp_path / "exports" / "price_watch.json").read_text()
+    assert "NaN" not in text
+    official = json.loads(text)["official"]
+    keys = official["players"]["keys"]
+    rows = {row[0]: dict(zip(keys, row, strict=True)) for row in official["players"]["rows"]}
+    mover = rows.pop(first["id"])
+    assert (mover["progress"], mover["projected"], mover["likelihood"]) == (-126.4, -127.3, -5)
+    assert mover["locked_until"] is None
+    assert mover["calibrating"] is False
+    for other in rows.values():
+        assert (other["projected"], other["likelihood"]) == (0, 0)
+        assert other["locked_until"] == "2027-01-03T17:00:06Z"
+        assert other["calibrating"] is True
+
+
+@pytest.mark.parametrize(
+    ("pulled", "change"),
+    [
+        ("2026-12-31T21:05:43+00:00", "2027-01-01T00:00:00+00:00"),
+        # British Summer Time: midnight in London is 23:00 UTC.
+        ("2026-09-10T21:05:43+00:00", "2026-09-10T23:00:00+00:00"),
+    ],
+)
+def test_next_price_change_is_midnight_in_london(populated_db, pulled, change):
+    with database.connect(populated_db) as conn:
+        conn.execute("UPDATE players SET price_change_percent = 0, snapshot_at = ?", (pulled,))
+        assert export_data.official_prices(conn)["deadlines"] == [change]
+
+
+def test_no_official_prices_when_fpl_sends_none(populated_db):
+    with database.connect(populated_db) as conn:
+        assert export_data.official_prices(conn) is None

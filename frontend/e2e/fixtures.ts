@@ -34,6 +34,10 @@ export const test = base.extend<{ errors: string[] }>({
         const body =
           path === "/api/now"
             ? mocks.now
+            : path === "/api/prices"
+              ? mocks.prices()
+            : /^\/api\/entry\/\d+\/purchases$/.test(path)
+              ? mocks.bought
             : /^\/api\/entry\/\d+\/live\/\d+$/.test(path)
               ? mocks.entryLive
               : /^\/api\/entry\/\d+$/.test(path)

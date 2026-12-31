@@ -684,6 +684,11 @@ almost no sellers left). Re-test calibration once there are 150 nights. If
 the top band stays near 50%, try isotonic calibration on the walk-forward
 predictions instead of printing band rates.
 
+**Update, 2026-12-31:** FPL now publishes its own progress and prediction for
+every player, so the price page shows those instead of this forecast. The model
+still runs with each snapshot and its record still goes into
+`track_record.json`; nothing on the site reads the `forecast` block any more.
+
 ### Experiment 11 — Context for the minutes model, and tuning it
 **Date:** 2026-12-13
 **Hypothesis:** The minutes model (Experiments 1 and 9) reads a team sheet almost

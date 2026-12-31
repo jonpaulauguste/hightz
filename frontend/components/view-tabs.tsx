@@ -39,6 +39,12 @@ export const PLAYER_VIEWS = [
   { href: "/players/leaders", label: "Leaders" },
 ];
 
+export const PRICE_VIEWS = [
+  { href: "/price", label: "Predictions" },
+  { href: "/price/changes", label: "Recent changes" },
+  { href: "/price/transfers", label: "Last 24 hours" },
+];
+
 export const COMPARE_VIEWS = [
   { href: "/compare", label: "Head to head" },
   { href: "/compare/scatter", label: "Scatter" },

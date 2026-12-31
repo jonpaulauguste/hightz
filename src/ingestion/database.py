@@ -118,6 +118,11 @@ ADDED_COLUMNS = {
         ("penalties_order", "INTEGER"),
         ("direct_freekicks_order", "INTEGER"),
         ("corners_and_indirect_freekicks_order", "INTEGER"),
+        ("price_change_percent", "REAL"),
+        ("price_change_projected", "REAL"),
+        ("price_change_likelihood", "INTEGER"),
+        ("price_change_locked_until", "TEXT"),
+        ("price_change_calibrating", "INTEGER"),
     ]
 }
 

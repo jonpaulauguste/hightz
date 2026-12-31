@@ -150,7 +150,7 @@ export function CountdownChip({ gameweeks }: { gameweeks: Deadline[] }) {
  * digits that changed and their CSS entrance (.hz-digit) plays; the rest do
  * not move. Screen readers get the whole number once, not two loose digits.
  */
-function Digits({ value }: { value: string }) {
+export function Digits({ value }: { value: string }) {
   return (
     <span>
       <span className="sr-only">{value}</span>
