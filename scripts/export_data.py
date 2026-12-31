@@ -51,7 +51,7 @@ SNAPSHOT_DIR = PROJECT_ROOT / "data" / "snapshots"
 PRIORS_PATH = PROJECT_ROOT / "data" / "exports" / "priors.json"
 
 # How far back the price-watch window looks. FPL settles price changes once
-# a day at roughly 01:30 UK, so a day of samples is the natural unit.
+# a day at midnight UK time, so a day of samples is the natural unit.
 PRICE_WATCH_HOURS = 24
 
 # Below this many samples the deltas are noise, not a trend.
@@ -472,6 +472,52 @@ def price_forecast(
         return {}
 
 
+def official_prices(conn: sqlite3.Connection) -> dict | None:
+    """FPL's own price-change figures at this pull, for when the site cannot reach FPL.
+
+    The price page reads these live from the API (frontend/app/api/prices), so
+    this is what it draws first and what it keeps if that request fails. The
+    shape is the route's: columns once, then a row per player
+    (frontend/lib/prices.ts, PricePayload).
+
+    Returns:
+        The payload, or None if FPL sent no price-change figures.
+    """
+    rows = pd.read_sql(
+        """
+        SELECT p.id, p.web_name, t.short_name AS team, p.team_code, p.position, p.status,
+               p.now_cost AS cost,
+               COALESCE(p.cost_change_start, 0) AS cost_start,
+               COALESCE(p.transfers_in_event, 0) - COALESCE(p.transfers_out_event, 0) AS net,
+               p.price_change_percent AS progress,
+               COALESCE(p.price_change_projected, p.price_change_percent) AS projected,
+               COALESCE(p.price_change_likelihood, 0) AS likelihood,
+               p.price_change_locked_until AS locked_until,
+               COALESCE(p.price_change_calibrating, 0) AS calibrating,
+               p.snapshot_at
+        FROM players p LEFT JOIN teams t ON t.id = p.team_id
+        WHERE p.price_change_percent IS NOT NULL
+        ORDER BY p.id
+        """,
+        conn,
+    )
+    if rows.empty:
+        return None
+
+    pulled = pd.Timestamp(rows["snapshot_at"].max())
+    rows = rows.drop(columns="snapshot_at")
+    rows["calibrating"] = rows["calibrating"].astype(bool)
+    # Changes land at midnight UK time. The live figures carry FPL's own list.
+    midnight = pulled.tz_convert("Europe/London").normalize() + pd.DateOffset(days=1)
+    table = rows.astype(object).where(rows.notna(), None)
+    return {
+        "updated_at": pulled.isoformat(timespec="seconds"),
+        "deadlines": [midnight.tz_convert("UTC").isoformat()],
+        "players": {"keys": list(table.columns), "rows": table.to_numpy().tolist()},
+        "changes": None,
+    }
+
+
 def write_price_watch(conn: sqlite3.Connection) -> Path:
     """Derive who is gaining and losing owners, and write it for the frontend.
 
@@ -484,9 +530,8 @@ def write_price_watch(conn: sqlite3.Connection) -> Path:
       These count transfers *within the current gameweek*, so they sit at zero
       until Gameweek 1 opens and are the sharper signal once they move.
 
-    Neither is a price prediction. FPL's own change thresholds are unpublished
-    and depend on ownership, so this is deliberately reported as pressure, not
-    as a forecast.
+    Neither is a price prediction. FPL publishes its own, which goes in
+    `official` (see official_prices).
 
     Args:
         conn: Open connection to fpl.db, for current player metadata.
@@ -512,6 +557,7 @@ def write_price_watch(conn: sqlite3.Connection) -> Path:
         "snapshots": 0,
         "has_transfer_data": False,
         "movers": [],
+        "official": official_prices(conn),
     }
 
     if snapshots.empty:

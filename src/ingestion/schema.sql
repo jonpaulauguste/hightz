@@ -125,6 +125,14 @@ CREATE TABLE IF NOT EXISTS players (
     cost_change_start            INTEGER,
     transfers_in_event           INTEGER,
     transfers_out_event          INTEGER,
+    -- FPL's own price-change figures: percent of the way to a change (100 rises,
+    -- -100 falls), where it expects that to be at the next one, and its call
+    -- from -5 (very likely to drop) to 5 (very likely to rise).
+    price_change_percent         REAL,
+    price_change_projected       REAL,
+    price_change_likelihood      INTEGER,
+    price_change_locked_until    TEXT,
+    price_change_calibrating     INTEGER,
     value_form                   REAL,
     value_season                 REAL,
     ep_this                      REAL,

@@ -9,6 +9,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { pack } from "../lib/packed";
+import type { PriceChange, PricePayload, PriceRow, Purchases } from "../lib/prices";
+
 export const TEAM_ID = "1234567";
 export const TEAM_NAME = "Test Eleven FC";
 export const LEAGUE_NAME = "The Test League";
@@ -205,4 +208,54 @@ export const picks = {
     is_vice_captain: i === 10,
     multiplier: i === 9 ? 2 : i < 11 ? 1 : 0,
   })),
+};
+
+const priceRow = (over: Partial<PriceRow> & Pick<PriceRow, "id" | "web_name">): PriceRow => ({
+  team: "LIV",
+  team_code: 14,
+  position: "MID",
+  status: "a",
+  cost: 80,
+  cost_start: 0,
+  net: 0,
+  progress: 0,
+  projected: 0,
+  likelihood: 0,
+  locked_until: null,
+  calibrating: false,
+  ...over,
+});
+
+/** One player in each price status, with the next change at the coming midnight. */
+export function prices(): PricePayload {
+  const day = 86_400_000;
+  const midnight = (Math.floor(Date.now() / day) + 1) * day;
+  return {
+    updated_at: new Date().toISOString(),
+    deadlines: [new Date(midnight).toISOString(), new Date(midnight + day).toISOString()],
+    players: pack<PriceRow>([
+      priceRow({ id: 1, web_name: "Riser", progress: 171.5, projected: 176.4, likelihood: 5, net: 231643 }),
+      priceRow({ id: 2, web_name: "Edgár", progress: 94.1, projected: 96.2, likelihood: 4, net: 5000, position: "DEF" }),
+      priceRow({ id: 3, web_name: "Faller", progress: -126.4, projected: -127.3, likelihood: -5, net: -88435, status: "d" }),
+      priceRow({ id: 4, web_name: "Slider", progress: -95, projected: -96, likelihood: -4, net: -300 }),
+      priceRow({ id: 5, web_name: "Steady", progress: 12, projected: 13, likelihood: 1, net: 10 }),
+      priceRow({ id: 6, web_name: "Shut", locked_until: new Date(Date.now() + 2.5 * day).toISOString() }),
+      priceRow({ id: 7, web_name: "Newboy", calibrating: true }),
+      priceRow({ id: 8, web_name: "Departed", status: "u", progress: -99 }),
+    ]),
+    changes: pack<PriceChange>([
+      { id: 1, at: "2026-12-31T00:00:08Z", from: 79, to: 80 },
+      { id: 3, at: "2026-12-30T00:00:08Z", from: 81, to: 80 },
+    ]),
+  };
+}
+
+/** Riser bought at £7.7m, Steady owned since Gameweek 1. */
+export const bought: Purchases = {
+  gameweek: 10,
+  from_start: true,
+  paid: [
+    { id: 1, cost: 77 },
+    { id: 5, cost: null },
+  ],
 };

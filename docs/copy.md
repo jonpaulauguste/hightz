@@ -708,13 +708,13 @@ FPL rates every club's strength at home and away, and those numbers drive fixtur
 **title**
 
 ```
-Price watch — Hightz
+Price changes — Hightz
 ```
 
 **description**
 
 ```
-See how the market is moving.
+Which Fantasy Premier League players are about to rise or fall in price, and a countdown to the next change.
 ```
 
 **kicker**
@@ -732,19 +732,89 @@ Price Watch.
 **standfirst**
 
 ```
-Who is likely to rise or fall tonight, and who managers are buying and selling, sampled every three hours.
+Who is about to rise or fall, how close each player is, and how long you have.
 ```
 
 **note — lead (shown bold)**
 
 ```
-A forecast, tested every night it has been made.
+The figures are FPL's own.
 ```
 
 **note — body**
 
 ```
-FPL has never published the thresholds that trigger a change. The forecast learns them from every night sampled so far: net transfers since a player's last change, against how many own him, how busy the market is and how near the deadline. Each run is checked against every earlier night it could have forecast, and the chances shown are the ones measured there, not the model's own, which run high.
+Progress is how far a player has moved towards a price change: at +100% he is due a rise, at −100% a drop. Predicted is where FPL expects him to be when prices next change, and that is what decides his status. Very likely means it passes 100%, likely that it gets within a few points. It is a guide, not a guarantee.
+```
+
+**footnote**
+
+```
+What you paid is worked out from your team's public transfer history, up to the last deadline. You sell at today's price if it has dropped since you bought, and otherwise keep half the rise, rounded down to £0.1m. A dash means your team joined after Gameweek 1 and has had the player from the start, which FPL does not show.
+```
+
+## /priceChanges
+
+**title**
+
+```
+Recent price changes — Hightz
+```
+
+**description**
+
+```
+Every recent Fantasy Premier League price rise and fall, night by night.
+```
+
+**kicker**
+
+```
+Price watch
+```
+
+**headline**
+
+```
+What moved.
+```
+
+**standfirst**
+
+```
+Every recent rise and fall, newest first.
+```
+
+## /priceTransfers
+
+**title**
+
+```
+Last 24 hours — Hightz
+```
+
+**description**
+
+```
+Who Fantasy Premier League managers have bought and sold over the last 24 hours.
+```
+
+**kicker**
+
+```
+Price watch
+```
+
+**headline**
+
+```
+In and out.
+```
+
+**standfirst**
+
+```
+Who managers have bought and sold in the last 24 hours, sampled every three.
 ```
 
 ## /news

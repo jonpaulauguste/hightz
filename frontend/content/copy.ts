@@ -255,16 +255,34 @@ export const PAGES = {
   },
 
   price: {
-    title: "Price watch — Hightz",
+    title: "Price changes — Hightz",
     description:
-      "See how the market is moving.",
+      "Which Fantasy Premier League players are about to rise or fall in price, and a countdown to the next change.",
     kicker: "Price watch",
     headline: "Price Watch.",
-    standfirst: "Who is likely to rise or fall tonight, and who managers are buying and selling, sampled every three hours.",
+    standfirst: "Who is about to rise or fall, how close each player is, and how long you have.",
     note: {
-      lead: "A forecast, tested every night it has been made.",
-      body: "FPL has never published the thresholds that trigger a change. The forecast learns them from every night sampled so far: net transfers since a player's last change, against how many own him, how busy the market is and how near the deadline. Each run is checked against every earlier night it could have forecast, and the chances shown are the ones measured there, not the model's own, which run high.",
+      lead: "The figures are FPL's own.",
+      body: "Progress is how far a player has moved towards a price change: at +100% he is due a rise, at −100% a drop. Predicted is where FPL expects him to be when prices next change, and that is what decides his status. Very likely means it passes 100%, likely that it gets within a few points. It is a guide, not a guarantee.",
     },
+    footnote:
+      "What you paid is worked out from your team's public transfer history, up to the last deadline. You sell at today's price if it has dropped since you bought, and otherwise keep half the rise, rounded down to £0.1m. A dash means your team joined after Gameweek 1 and has had the player from the start, which FPL does not show.",
+  },
+
+  priceChanges: {
+    title: "Recent price changes — Hightz",
+    description: "Every recent Fantasy Premier League price rise and fall, night by night.",
+    kicker: "Price watch",
+    headline: "What moved.",
+    standfirst: "Every recent rise and fall, newest first.",
+  },
+
+  priceTransfers: {
+    title: "Last 24 hours — Hightz",
+    description: "Who Fantasy Premier League managers have bought and sold over the last 24 hours.",
+    kicker: "Price watch",
+    headline: "In and out.",
+    standfirst: "Who managers have bought and sold in the last 24 hours, sampled every three.",
   },
 
   news: {
@@ -714,6 +732,97 @@ export const ROTATIONS = {
   starts: "starts",
   nobody: "nobody under the price",
   groups: { keepers: "Keepers", defenders: "Defenders", attackers: "Mids & forwards" },
+};
+
+/** The price pages, below their headers. */
+export const PRICES = {
+  predictions: "Predictions",
+  recent: "Recent changes",
+
+  // The clock.
+  next: "Next price changes in",
+  // {uk}
+  atUk: "At {uk}",
+  // {local} {uk}
+  atLocal: "At {local} your time ({uk})",
+  updated: "Updated",
+  cadence: "FPL recalculates every 15 minutes",
+  stale: "Prices have changed since these figures. New ones are on their way.",
+  offline: "FPL is not answering. These are the last figures we have.",
+
+  // The connected team.
+  connect: "Add your team to see what you paid and what you would get.",
+  connectChanges: "Add your team to pick out your own players.",
+  connectAction: "Add team",
+  badId: "Digits only: it is the number in your FPL team's address.",
+  teamLoading: "Loading your team…",
+  // {team} {gameweek}
+  teamLoaded: "{team}, as it stood at the Gameweek {gameweek} deadline.",
+  yourTeam: "Your team",
+  disconnect: "Disconnect",
+  yours: "Yours",
+
+  // The filters.
+  search: "Search player or club",
+  searchLabel: "Search players",
+  directionLabel: "Direction",
+  directions: { all: "Rise & drop", rise: "Rise", drop: "Drop", locked: "Locked" },
+  groupLabel: "Players",
+  groups: {
+    all: "All players",
+    mine: "My team",
+    GKP: "Goalkeepers",
+    DEF: "Defenders",
+    MID: "Midfielders",
+    FWD: "Forwards",
+  },
+  reset: "Reset",
+
+  // The predictions table.
+  columns: {
+    player: "Player",
+    status: "Status",
+    progress: "Progress",
+    projected: "Predicted",
+    net: "Net transfers",
+    cost: "Price",
+    paid: "You paid",
+    sell: "You'd get",
+  },
+  hints: {
+    player: "Sort by name",
+    status: "How likely FPL thinks a change is next time",
+    progress: "How far he is towards a change now. 100% is due",
+    projected: "Where FPL expects his progress to be when prices next change",
+    net: "Transfers in less transfers out this gameweek",
+    cost: "His price today",
+    paid: "What you bought him for",
+    sell: "What selling him today would give you",
+  },
+  status: {
+    "very-rise": "Very likely to rise",
+    rise: "Likely to rise",
+    hold: "Unlikely to change",
+    drop: "Likely to drop",
+    "very-drop": "Very likely to drop",
+    calibrating: "Calibrating",
+    locked: "Locked",
+  },
+  // {days}
+  unlocks: "Unlocks in {days} days",
+  unlocksOne: "Unlocks in 1 day",
+  up: "Up",
+  down: "Down",
+
+  // The recent changes table.
+  changeColumns: { player: "Player", date: "Date", change: "Change", from: "Was", to: "Now" },
+
+  loading: "Loading…",
+  failed: "FPL is not answering right now. This page will keep trying.",
+  changesFailed: "FPL's list of changes is not available right now. This page will keep trying.",
+  nobody: "Nobody fits that. Loosen a filter, or check the spelling.",
+  noChanges: "No price changes fit that.",
+  mineNeedsTeam: "Add your team above to see only your players.",
 };
 
 /** The lineups page, below its header. Labels live with the components. */

@@ -12,7 +12,7 @@
 # builds as normal, and picks up the accumulated snapshots when it does.
 #
 # One exception. price_watch.json is recomputed with every snapshot, and FPL
-# changes prices overnight (about 01:30 UK). A snapshot committed from 21:00
+# changes prices overnight (midnight UK time). A snapshot committed from 21:00
 # UTC onwards is let through, so the price page is fresh before the changes
 # land, and the 04:30 daily export freshens it again after them.
 #

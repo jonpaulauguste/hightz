@@ -100,7 +100,19 @@ club's upcoming fixtures with difficulty, and season-to-date form.
 **This is the feature with a real data dependency, and it is the reason the
 3-hourly GitHub Action exists.**
 
-FPL changes prices once daily, around 01:30–02:30 UK. A change is driven by net
+**Since 2026-12-31 the page shows FPL's own figures.** The game now publishes
+each player's progress towards a change, where it expects him to be at the next
+one, a call from "very likely to drop" to "very likely to rise", price locks and
+the time of the next change, all in `bootstrap-static`, plus every past change at
+`stats/price-changes/`. `/price` reads them live through `/api/prices` and falls
+back to the last snapshot (`official` in `price_watch.json`). With a team
+connected it adds what the manager paid and would get, worked out from the
+public transfer history (`/api/entry/{id}/purchases`). `/price/changes` lists
+past changes and `/price/transfers` keeps the 24-hour movers.
+
+The rest of this section is the reasoning from before FPL published any of that.
+
+FPL changes prices once daily, at midnight UK time. A change is driven by net
 transfers in/out relative to a player's ownership. The API only exposes the
 *current* value of `transfers_in_event`, never its history — so the rate of
 change is unrecoverable unless you sample it over time. That is exactly what

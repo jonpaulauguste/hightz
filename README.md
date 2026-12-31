@@ -166,8 +166,9 @@ appears where it encodes something.
 | `/luck`, `/compare`, `/compare/scatter` | Static | Finishing luck, radar comparison, two-metric scatter |
 | `/ownership`, `/ownership/template`, `/ownership/differentials` | Static | Effective ownership by rank band, the top 10k template, differentials |
 | `/fixtures`, `/lineups`, `/lineups/[id]`, `/teams`, `/teams/[short]` | Static | Ticker, predicted elevens, club pages |
-| `/price`, `/news` | Static | Ownership pressure, injury and status feed |
-| `/api/entry/…`, `/api/league/[id]/live/[gw]`, `/api/h2h/[id]/live/[gw]`, `/api/live/[gw]`, `/api/now`, `/api/picks/…` | Serverless | Proxies for per-user and live FPL data |
+| `/price`, `/price/changes` | Static, live figures | FPL's price-change progress and countdown, and past changes |
+| `/price/transfers`, `/news` | Static | Ownership pressure, injury and status feed |
+| `/api/entry/…`, `/api/league/[id]/live/[gw]`, `/api/h2h/[id]/live/[gw]`, `/api/live/[gw]`, `/api/now`, `/api/picks/…`, `/api/prices` | Serverless | Proxies for per-user and live FPL data |
 
 The site can be installed to a phone's home screen. There is no service worker,
 because a cached page would be a stale one.
