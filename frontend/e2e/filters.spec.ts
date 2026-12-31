@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import type { Page } from "@playwright/test";
+
 import type { Player, Scout } from "../lib/types";
 import { expect, test } from "./fixtures";
 
@@ -25,6 +27,57 @@ test("the planner lists its dearest player before any filter is touched", async 
   const [dearest] = data<Player[]>("players").sort((a, b) => b.price - a.price);
   await page.getByRole("searchbox", { name: "Search players" }).fill(dearest.web_name);
   await expect(page.getByText(dearest.web_name, { exact: true }).first()).toBeVisible();
+});
+
+const priceSlider = (page: Page) => page.getByRole("slider", { name: "Price" });
+const pricesOf = (players: Player[]) => players.map((p) => p.price);
+/** The planner's "50 of 812" line. */
+const listed = (page: Page, count: number) =>
+  expect(page.getByText(`${Math.min(50, count)} of ${count}`, { exact: true })).toBeVisible();
+
+test("the planner's price slider hides everyone dearer than its limit", async ({ page }) => {
+  await page.goto("/planner");
+  const players = data<Player[]>("players");
+  await expect(page.getByText("Any price")).toBeVisible();
+  await listed(page, players.length);
+
+  await priceSlider(page).fill("5.5");
+  await expect(page.getByText("Up to £5.5m")).toBeVisible();
+  await listed(page, players.filter((p) => p.price <= 5.5).length);
+
+  await priceSlider(page).press("End");
+  await expect(page.getByText("Any price")).toBeVisible();
+  await listed(page, players.length);
+});
+
+test("the planner's price slider spans the position and club picked, and remembers its limit", async ({ page }) => {
+  await page.goto("/planner");
+  const players = data<Player[]>("players");
+  const spans = async (group: Player[]) => {
+    await expect(priceSlider(page)).toHaveAttribute("min", String(Math.min(...pricesOf(group))));
+    await expect(priceSlider(page)).toHaveAttribute("max", String(Math.max(...pricesOf(group))));
+  };
+  const keepers = players.filter((p) => p.position === "GKP");
+  await spans(players);
+  await priceSlider(page).fill("9");
+
+  await page.getByRole("button", { name: "GKP", exact: true }).click();
+  await spans(keepers);
+  await listed(page, keepers.length);
+
+  const club = keepers[0].team;
+  await page.getByLabel("Club", { exact: true }).selectOption(club);
+  await spans(keepers.filter((p) => p.team === club));
+
+  await page.getByLabel("Club", { exact: true }).selectOption("ALL");
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await expect(page.getByText("Up to £9.0m")).toBeVisible();
+});
+
+test("the planner says so when no player matches", async ({ page }) => {
+  await page.goto("/planner");
+  await page.getByRole("searchbox", { name: "Search players" }).fill("zzzz");
+  await expect(page.getByText("Nobody fits that.", { exact: false })).toBeVisible();
 });
 
 test("the News filters stay inside the screen", async ({ page }) => {
