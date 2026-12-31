@@ -442,6 +442,11 @@ export const PLANNER = {
   // The player list.
   inSquad: "In squad",
   listPlayer: "Player",
+  listEmpty: "Nobody fits that. Loosen a filter, or check the spelling.",
+  // The price slider. {price}
+  priceLabel: "Price",
+  anyPrice: "Any price",
+  priceUpTo: "Up to £{price}m",
   sortLabel: "Sort",
   // The Sort menu. Those with a column can be sorted by its heading too.
   sorts: { xp: "xP this week", xp5: "xP to the end", price: "Price", next3: "Next 3 fixtures", owned: "Ownership" },

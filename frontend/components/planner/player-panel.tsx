@@ -9,12 +9,11 @@ import { SIZE_OPTIONS, spanOptions, Toggle } from "@/components/toggle";
 import { DIFFERENTIALS, fill, PLANNER, TRANSFERS } from "@/content/copy";
 import { nextThreeScore } from "@/lib/fdr";
 import type { MoveSet, Suggestion } from "@/lib/plan";
+import { priceCap, type PriceRange, priceRange } from "@/lib/price-range";
 import type { Outlook, RollVerdict } from "@/lib/transfer-outlook";
 import type { Player, Position, TickerCell } from "@/lib/types";
 
 const POSITIONS: Array<Position | "ALL"> = ["ALL", "GKP", "DEF", "MID", "FWD"];
-/** Infinity is "Any price": a fixed top would hide whoever rises past it. */
-const PRICES = [Infinity, 15, 12, 10, 8.5, 7, 6, 5.5, 5, 4.5];
 const PAGE = 50;
 
 /**
@@ -97,7 +96,8 @@ export function PlayerPanel(props: PanelProps) {
   const { tab, onTab: setTab } = props;
   const [position, setPosition] = useState<Position | "ALL">("ALL");
   const [team, setTeam] = useState("ALL");
-  const [maxPrice, setMaxPrice] = useState(Infinity);
+  // As the reader set it. Infinity is "Any price": a fixed top would hide whoever rises past it.
+  const [priceLimit, setPriceLimit] = useState(Infinity);
   const [query, setQuery] = useState("");
   // Best first unless flipped: the highest figure, or the easiest fixtures.
   const [{ sort, flipped }, setOrder] = useState<{ sort: SortKey; flipped: boolean }>({ sort: "xp", flipped: false });
@@ -115,6 +115,17 @@ export function PlayerPanel(props: PanelProps) {
   const locked = props.context.position;
   const activePosition = locked ?? position;
 
+  // Whoever the position and club leave, which is what the price slider spans.
+  const pool = useMemo(
+    () =>
+      props.players
+        .filter((p) => activePosition === "ALL" || p.position === activePosition)
+        .filter((p) => team === "ALL" || p.team === team),
+    [props.players, activePosition, team],
+  );
+  const range = useMemo(() => priceRange(pool), [pool]);
+  const maxPrice = priceCap(priceLimit, range);
+
   const view = `${activePosition}|${team}|${maxPrice}|${query}|${sort}|${flipped}|${props.index}`;
   const limit = paging.view === view ? paging.rows : PAGE;
 
@@ -131,9 +142,7 @@ export function PlayerPanel(props: PanelProps) {
       owned: (p) => p.selected_by_percent,
     };
 
-    return props.players
-      .filter((p) => activePosition === "ALL" || p.position === activePosition)
-      .filter((p) => team === "ALL" || p.team === team)
+    return pool
       .filter((p) => p.price <= maxPrice)
       .filter(
         (p) =>
@@ -143,18 +152,7 @@ export function PlayerPanel(props: PanelProps) {
       )
       .map((p) => ({ player: p, xp5: remaining(p), key: value[sort](p) }))
       .sort((a, b) => (flipped ? a.key - b.key : b.key - a.key) || xp(b.player) - xp(a.player));
-  }, [
-    props.players,
-    props.index,
-    props.horizonLength,
-    props.fixturesByTeam,
-    activePosition,
-    team,
-    maxPrice,
-    query,
-    sort,
-    flipped,
-  ]);
+  }, [pool, props.index, props.horizonLength, props.fixturesByTeam, maxPrice, query, sort, flipped]);
 
   return (
     <section className="@container overflow-hidden rounded-lg border border-line bg-ink-raised">
@@ -208,27 +206,20 @@ export function PlayerPanel(props: PanelProps) {
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-2 @md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 @md:grid-cols-3">
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search"
                 aria-label="Search players"
-                className="col-span-2 @sm:col-span-1 border border-line-bright bg-ink px-2.5 py-1.5 text-sm placeholder:text-faint focus:border-lime focus:outline-none"
+                className="col-span-2 @md:col-span-1 border border-line-bright bg-ink px-2.5 py-1.5 text-sm placeholder:text-faint focus:border-lime focus:outline-none"
               />
               <Select label="Club" value={team} onChange={setTeam}>
                 <option value="ALL">All clubs</option>
                 {props.teams.map((t) => (
                   <option key={t} value={t}>
                     {t}
-                  </option>
-                ))}
-              </Select>
-              <Select label="Max price" value={String(maxPrice)} onChange={(v) => setMaxPrice(Number(v))}>
-                {PRICES.map((price) => (
-                  <option key={price} value={price}>
-                    {price === Infinity ? "Any price" : `Up to £${price.toFixed(1)}m`}
                   </option>
                 ))}
               </Select>
@@ -240,6 +231,7 @@ export function PlayerPanel(props: PanelProps) {
                 ))}
               </Select>
             </div>
+            <PriceSlider range={range} value={maxPrice} onChange={setPriceLimit} />
           </div>
 
           <div className={`grid ${ROW_COLUMNS} border-b border-line`}>
@@ -255,6 +247,7 @@ export function PlayerPanel(props: PanelProps) {
             ))}
           </div>
 
+          {rows.length === 0 && <p className="border-b border-line p-4 text-sm text-dim">{PLANNER.listEmpty}</p>}
           <ul ref={listRef} className="max-h-[70vh] overflow-y-auto">
             {rows.slice(0, limit).map(({ player, xp5 }) => {
               const reason = props.context.reject(player);
@@ -353,6 +346,41 @@ export function PlayerPanel(props: PanelProps) {
         </>
       )}
     </section>
+  );
+}
+
+/** All the way up is no limit at all, so it still is when the range changes. */
+function PriceSlider({
+  range,
+  value,
+  onChange,
+}: {
+  range: PriceRange | null;
+  value: number;
+  onChange: (limit: number) => void;
+}) {
+  const text = !range || value >= range.max ? PLANNER.anyPrice : fill(PLANNER.priceUpTo, { price: value.toFixed(1) });
+  return (
+    <label className="flex items-center gap-3">
+      <span className="kicker">{PLANNER.priceLabel}</span>
+      <input
+        type="range"
+        min={range?.min}
+        max={range?.max}
+        step={0.1}
+        value={range ? value : 0}
+        disabled={!range || range.min === range.max}
+        onChange={(e) => {
+          const next = Number(e.target.value);
+          onChange(range && next >= range.max ? Infinity : next);
+        }}
+        aria-label={PLANNER.priceLabel}
+        aria-valuetext={text}
+        className="min-w-0 flex-1 cursor-pointer accent-lime disabled:cursor-not-allowed disabled:opacity-40"
+      />
+      {/* Sized for the longest wording, so the track keeps its length as it changes. */}
+      <span className="w-24 text-right font-mono text-xs tabular-nums text-chalk">{text}</span>
+    </label>
   );
 }
 
