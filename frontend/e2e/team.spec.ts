@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 
 import { expect, test } from "./fixtures";
-import { entryLive, TEAM_ID, TEAM_NAME } from "./mocks";
+import { entryLive, pricesAfterARise, squadValue, TEAM_ID, TEAM_NAME } from "./mocks";
 
 /**
  * Acting on your own team: the best transfers on My team, and a planner that
@@ -24,9 +24,12 @@ test("My team suggests transfers and adds one to the plan", async ({ page }) => 
   const first = section.getByRole("listitem").first();
   const incoming = (await first.getByRole("link").first().textContent())!.trim();
   await first.getByRole("button", { name: "Add to plan" }).click();
-  await expect(first.getByRole("link", { name: "In your plan" })).toBeVisible();
+  // The move is now part of the squad, and the next suggestions start from it.
+  const planned = section.getByRole("status");
+  await expect(planned).toContainText(incoming);
+  await expect(planned).toBeFocused();
 
-  await first.getByRole("link", { name: "In your plan" }).click();
+  await planned.getByRole("link", { name: "Change in Planner" }).click();
   await expect(page).toHaveURL(/\/planner$/);
   await expect(page.getByRole("heading", { name: /transfers$/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Undo this transfer" })).toHaveCount(1);
@@ -100,7 +103,7 @@ test("My team weighs two transfers together and adds both to the plan", async ({
   await expect(add.or(section.getByText(/^No set of 2 transfers beats rolling/))).toBeVisible();
   if (await add.isVisible()) {
     await add.click();
-    await expect(section.getByRole("link", { name: "In your plan" }).first()).toBeVisible();
+    await expect(section.getByRole("status")).toContainText("In your plan");
   }
 });
 
@@ -249,4 +252,34 @@ test("the live pitch does not move when the picks arrive", async ({ page }) => {
   release();
   await expect(eleven.getByRole("button")).toHaveCount(11);
   expect(Math.abs((await top()) - before)).toBeLessThan(4);
+});
+
+test("My team's money is your squad today, and follows the moves you plan", async ({ page }) => {
+  await page.goto("/team");
+  const figure = (label: string) => page.getByText(label, { exact: true }).locator("..");
+  // Today's prices plus the bank, not the £101.2m FPL recorded at the deadline.
+  await expect(figure("Squad value")).toContainText(`£${squadValue.toFixed(1)}m`);
+  await expect(figure("In the bank")).toContainText("£0.5m");
+
+  const section = page.locator("section", { has: page.getByRole("heading", { name: /^Best transfers for Gameweek/ }) });
+  await section.getByRole("listitem").first().getByRole("button", { name: "Add to plan" }).click();
+
+  await expect(page.getByText("Includes your planned moves")).toBeVisible();
+  const header = (await section.getByText(/in the bank$/).textContent())!;
+  await expect(figure("In the bank")).toContainText(header.match(/£[\d.]+m/)![0]);
+});
+
+test("a price rise overnight shows in the squad value", async ({ page }) => {
+  await page.route("**/api/prices", (route) => route.fulfill({ json: pricesAfterARise() }));
+  await page.goto("/team");
+  const value = page.getByText("Squad value", { exact: true }).locator("..");
+  await expect(value).toContainText(`£${(squadValue + 0.1).toFixed(1)}m`);
+});
+
+test("My team says when it cannot tell what you paid", async ({ page }) => {
+  await page.route(/\/api\/entry\/\d+\/purchases$/, (route) =>
+    route.fulfill({ status: 502, json: { error: "Down." } }),
+  );
+  await page.goto("/team");
+  await expect(page.getByText(/sales are counted at today.s price/)).toBeVisible();
 });

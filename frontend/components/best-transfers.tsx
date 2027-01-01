@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { MoveSetCard } from "@/components/move-set";
 import { PlayerLink } from "@/components/player-link";
@@ -10,116 +10,56 @@ import { BookingNote, RollNote } from "@/components/transfer-notes";
 import { DIFFERENTIALS, fill, TRANSFERS } from "@/content/copy";
 import { bandName, benchmarkBand, type EoBandSummary } from "@/lib/eo";
 import {
-  type ImportedTeam,
-  importTeam,
-  planStatus,
-  refreshPlan,
-} from "@/lib/import-team";
-import type { Packed } from "@/lib/packed";
-import {
   EMPTY_WEEK,
-  emptyPlan,
   HIT_COST,
-  normalisePlan,
   resolve,
+  sellPrice,
   suggestMoves,
   suggestTransfers,
   withTransfer,
 } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
 import type { Player } from "@/lib/types";
-import { type Outlook, rollVerdict, deadlinesInRun, CONGESTED_DEADLINES, NAILED } from "@/lib/transfer-outlook";
-import { useOpenWeeks } from "@/lib/use-open-weeks";
-import { useTeamId } from "@/lib/use-team-id";
-
-/** What a suggestion needs of a player: who, where, the price and the projection. */
-export type TransferPlayer = Pick<
-  Player,
-  "id" | "web_name" | "team" | "position" | "price" | "proj"
->;
-
-type Load =
-  | { teamId: string; status: "ok"; team: ImportedTeam }
-  | { teamId: string; status: "error"; message: string };
+import { rollVerdict, deadlinesInRun, CONGESTED_DEADLINES, NAILED } from "@/lib/transfer-outlook";
+import { type SquadInput, useSquadNow } from "@/lib/use-squad-now";
 
 const SHOWN = 3;
 
 /**
  * Your best transfers this week, on My team.
  *
- * The same search the planner runs in its Suggestions tab, done on the squad
- * FPL last confirmed for you: for each player you own, the best affordable,
- * legal replacement, judged on projected points over every gameweek the
- * projection covers. One click puts a suggestion into your plan.
+ * The same search the planner runs in its Suggestions tab, done on your squad
+ * as it stands, moves already planned included: for each player you own, the
+ * best affordable, legal replacement, judged on projected points over every
+ * gameweek the projection covers. One click puts a suggestion into your plan.
  */
 export function BestTransfers({
   bands,
   ...built
-}: {
-  players: Packed<TransferPlayer>;
-  /** Gameweeks the projections cover, next first, as of the last export. */
-  horizon: Array<{ id: number; deadline: string }>;
+}: SquadInput & {
   /** Effective ownership by rank band, for differential suggestions. */
   bands: EoBandSummary[];
-  outlook: Outlook;
 }) {
-  const {
-    players,
-    horizon: weeksAhead,
-    outlook,
-    roll,
-  } = useOpenWeeks(built.players as Packed<Player>, built.horizon, built.outlook);
+  const { players, byId, outlook, weeksAhead, team, status, plan, first } = useSquadNow(built);
   const horizon = useMemo(() => weeksAhead.map((gw) => gw.id), [weeksAhead]);
   const deadlines = deadlinesInRun(weeksAhead.map((gw) => gw.deadline));
   const nailedOnly = deadlines >= CONGESTED_DEADLINES ? NAILED : undefined;
-  const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
-  const teamId = useTeamId();
-  const [load, setLoad] = useState<Load | null>(null);
   const [differential, setDifferential] = useState(false);
   const [size, setSize] = useState<1 | 2 | 3>(1);
   const [over, setOver] = useState(5);
-  const stored = planStore.use();
-
+  // Set by a click, so the line it added to takes focus and is read out.
+  const justAdded = useRef(false);
+  const plannedLine = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (teamId === null) return;
-    let live = true;
-    importTeam(teamId, byId)
-      .then((team) => live && setLoad({ teamId, status: "ok", team }))
-      .catch(
-        (error: unknown) =>
-          live &&
-          setLoad({
-            teamId,
-            status: "error",
-            message:
-              error instanceof Error
-                ? error.message
-                : "Could not load your squad.",
-          }),
-      );
-    return () => {
-      live = false;
-    };
-  }, [teamId, byId]);
+    if (!justAdded.current) return;
+    justAdded.current = false;
+    plannedLine.current?.focus();
+  }, [plan]);
 
-  const first = horizon[0];
-  const team =
-    load?.status === "ok" && load.teamId === teamId ? load.team : null;
-
-  // The planner can take a suggestion only if it holds this team, or nothing.
-  const planned = useMemo(
-    () => (stored === null ? emptyPlan() : roll(normalisePlan(stored, byId))),
-    [stored, byId, roll],
+  const state = useMemo(
+    () => (plan && first !== undefined ? resolve(plan, [first], byId)[0] : null),
+    [plan, first, byId],
   );
-  const status = team && teamId ? planStatus(planned, teamId, team.gameweek) : "empty";
-
-  const state = useMemo(() => {
-    if (!team || first === undefined) return null;
-    // Until FPL confirms the week just gone, what was planned for it is the
-    // best account of the squad there is, and the one a suggestion joins.
-    const unconfirmed = status === "current" && team.gameweek < first - 1;
-    return resolve({ ...(unconfirmed ? planned : roll(team.plan)), weeks: {} }, [first], byId)[0];
-  }, [team, first, byId, status, planned, roll]);
   // Differential mode measures against the band above your rank.
   const benchmark = benchmarkBand(team?.plan.rank, bands);
   // How far ahead to judge: the next gameweek alone, or a run of fixtures.
@@ -139,43 +79,26 @@ export function BestTransfers({
       ? suggestMoves(state, players, byId, weeks, size as 2 | 3, { weight, outlook, nailedOnly })
       : [];
 
-  if (
-    teamId === null ||
-    first === undefined ||
-    load === null ||
-    load.teamId !== teamId
-  )
-    return null;
-  if (load.status === "error") {
-    // My team already shows the entry's own error above; a second copy of
-    // it here would only repeat it.
-    return null;
-  }
-  if (!state || !team) return null;
+  // My team already shows why a team would not load; a second copy of it here
+  // would only repeat it.
+  if (!state || !team || !plan || first === undefined) return null;
 
   const canAdd = status !== "other";
 
   function addToPlan(moves: Array<{ out: number; in: number }>) {
-    if (!team || first === undefined) return;
-    const base =
-      status === "current" ? planned : refreshPlan(planned, team.plan, first);
+    if (!plan) return;
     const key = String(first);
     const week = moves.reduce(
       (w, m) => withTransfer(w, m.out, m.in),
-      base.weeks[key] ?? EMPTY_WEEK,
+      plan.weeks[key] ?? EMPTY_WEEK,
     );
-    planStore.set({ ...base, weeks: { ...base.weeks, [key]: week } });
+    justAdded.current = true;
+    planStore.set({ ...plan, weeks: { ...plan.weeks, [key]: week } });
   }
 
-  // Read back from the plan, so it stays true after a reload or an undo in the Planner.
-  const added = new Set(
-    status === "other"
-      ? []
-      : (planned.weeks[String(first)]?.transfers ?? []).map(
-          (t) => `${t.out}-${t.in}`,
-        ),
-  );
-  const free = state.freeTransfers;
+  // A wildcard or Free Hit has no transfers to run out of.
+  const unlimited = state.chip === "wildcard" || state.chip === "freehit";
+  const free = unlimited ? state.freeTransfers : Math.max(0, state.freeTransfers - state.made);
   const gainOn = benchmark
     ? DIFFERENTIALS.gainOn.replace("{band}", bandName(benchmark.label))
     : "";
@@ -187,8 +110,8 @@ export function BestTransfers({
           Best transfers for Gameweek {first}
         </h2>
         <p className="font-mono text-xs text-faint">
-          {free} free {free === 1 ? "transfer" : "transfers"} · £
-          {state.bank.toFixed(1)}m in the bank
+          {free} free {free === 1 ? "transfer" : "transfers"}
+          {state.made > 0 && " left"} · £{state.bank.toFixed(1)}m in the bank
         </p>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -223,6 +146,26 @@ export function BestTransfers({
         )}
       </p>
 
+      {state.transfers.length > 0 && (
+        <p
+          ref={plannedLine}
+          role="status"
+          tabIndex={-1}
+          className="mt-3 max-w-2xl border-l-2 border-lime pl-3 text-sm text-dim"
+        >
+          {fill(TRANSFERS.planned, { gameweek: first })}{" "}
+          <span className="text-chalk">
+            {state.transfers
+              .map((t) => `${byId.get(t.out)?.web_name} → ${byId.get(t.in)?.web_name}`)
+              .join(", ")}
+          </span>
+          .{" "}
+          <Link href="/planner" className="link-rule text-chalk">
+            {TRANSFERS.changePlan}
+          </Link>
+        </p>
+      )}
+
       {verdict && <RollNote verdict={verdict} />}
 
       {size > 1 ? (
@@ -241,26 +184,19 @@ export function BestTransfers({
                 set={set}
                 byId={byId}
                 outlook={outlook}
+                paid={state.paid}
                 span={weeks === 1 ? "next GW" : `${weeks} GWs`}
                 gainOn={gainOn}
               >
-                {canAdd &&
-                  (set.moves.every((m) => added.has(`${m.out}-${m.in}`)) ? (
-                    <Link
-                      href="/planner"
-                      className="link-rule font-mono text-xs text-lime"
-                    >
-                      In your plan
-                    </Link>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => addToPlan(set.moves)}
-                      className="shrink-0 border border-line-bright px-2 py-1 font-mono text-xs text-dim hover:text-chalk"
-                    >
-                      Add all to plan
-                    </button>
-                  ))}
+                {canAdd && (
+                  <button
+                    type="button"
+                    onClick={() => addToPlan(set.moves)}
+                    className="shrink-0 border border-line-bright px-2 py-1 font-mono text-xs text-dim hover:text-chalk"
+                  >
+                    Add all to plan
+                  </button>
+                )}
               </MoveSetCard>
             ))}
           </ol>
@@ -294,7 +230,7 @@ export function BestTransfers({
                   </PlayerLink>
                 </div>
                 <div className="mt-1 font-mono text-xs text-faint">
-                  {incoming.team} · £{out.price.toFixed(1)}m → £
+                  {incoming.team} · £{sellPrice(state.paid, out).toFixed(1)}m → £
                   {incoming.price.toFixed(1)}m
                 </div>
                 <BookingNote player={incoming} outlook={outlook} />
@@ -330,23 +266,15 @@ export function BestTransfers({
                       </div>
                     )}
                   </div>
-                  {canAdd &&
-                    (added.has(key) ? (
-                      <Link
-                        href="/planner"
-                        className="link-rule font-mono text-xs text-lime"
-                      >
-                        In your plan
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => addToPlan([suggestion])}
-                        className="shrink-0 border border-line-bright px-2 py-1 font-mono text-xs text-dim hover:text-chalk"
-                      >
-                        Add to plan
-                      </button>
-                    ))}
+                  {canAdd && (
+                    <button
+                      type="button"
+                      onClick={() => addToPlan([suggestion])}
+                      className="shrink-0 border border-line-bright px-2 py-1 font-mono text-xs text-dim hover:text-chalk"
+                    >
+                      Add to plan
+                    </button>
+                  )}
                 </div>
               </li>
             );
@@ -354,9 +282,10 @@ export function BestTransfers({
         </ol>
       )}
 
+      {!plan.paid && <p className="mt-3 max-w-2xl text-xs text-flare">{TRANSFERS.noSellPrices}</p>}
+
       <p className="mt-3 text-xs text-faint max-w-2xl leading-relaxed">
-        From your Gameweek {team.gameweek} squad: transfers you have made since
-        are not public until the deadline.{" "}
+        {fill(TRANSFERS.from, { gameweek: team.gameweek })}{" "}
         {canAdd ? (
           <>
             Try a chip, or plan weeks ahead, in the{" "}

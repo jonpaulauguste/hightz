@@ -708,6 +708,21 @@ export const TRANSFERS = {
   // {size} {span}
   noSets:
     "No set of {size} transfers beats rolling over the next {span}, once hits are counted. Try fewer moves or a longer run.",
+  // {gameweek} — moves already in the planner, above the suggestions
+  planned: "In your plan for Gameweek {gameweek}:",
+  changePlan: "Change in Planner",
+  // {gameweek}
+  from: "From your Gameweek {gameweek} squad, plus whatever your Planner has lined up. Moved on the FPL site? Tell the Planner, or we’ll cheerfully spend that money twice.",
+  noSellPrices:
+    "Couldn’t fetch what you paid, so sales are counted at today’s price. Treat the change as optimistic.",
+};
+
+// Squad value and bank on My team
+export const TEAM_MONEY = {
+  value: "Squad value",
+  bank: "In the bank",
+  planned: "Includes your planned moves",
+  deadline: "As of the last deadline",
 };
 
 /** The rotations page, below its header. */

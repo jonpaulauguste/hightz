@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { Figure } from "@/components/figure";
 import { loadEntry } from "@/lib/entry-cache";
 import { setTeamId, useTeamId } from "@/lib/use-team-id";
 
@@ -21,8 +22,6 @@ interface Entry {
   summary_overall_rank: number | null;
   summary_event_points: number | null;
   current_event: number | null;
-  last_deadline_value: number | null;
-  last_deadline_bank: number | null;
   leagues?: { classic?: EntryLeague[] };
 }
 
@@ -54,7 +53,7 @@ type Result = { status: "ok"; data: Payload } | { status: "error"; message: stri
  * is personal, and storing it client-side means there is no database to secure
  * and nothing of a reader's to leak.
  */
-export function ConnectTeam({ children }: { children?: React.ReactNode }) {
+export function ConnectTeam({ money, children }: { money: React.ReactNode; children?: React.ReactNode }) {
   const teamId = useTeamId();
   const [input, setInput] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
@@ -149,7 +148,7 @@ export function ConnectTeam({ children }: { children?: React.ReactNode }) {
       )}
 
       {result?.status === "ok" && result.data.entry && (
-        <TeamSummary entry={result.data.entry} history={result.data.history}>
+        <TeamSummary entry={result.data.entry} history={result.data.history} money={money}>
           {children}
         </TeamSummary>
       )}
@@ -207,10 +206,12 @@ function ConnectForm({
 function TeamSummary({
   entry,
   history,
+  money,
   children,
 }: {
   entry: Entry;
   history: Payload["history"];
+  money: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const past = history?.past ?? [];
@@ -233,16 +234,7 @@ function TeamSummary({
           value={entry.summary_overall_points ?? null}
         />
         <Figure label="Overall rank" value={entry.summary_overall_rank ?? null} />
-        <Figure
-          label="Squad value"
-          value={entry.last_deadline_value ?? null}
-          format={(v) => `£${(v / 10).toFixed(1)}m`}
-        />
-        <Figure
-          label="In the bank"
-          value={entry.last_deadline_bank ?? null}
-          format={(v) => `£${(v / 10).toFixed(1)}m`}
-        />
+        {money}
       </div>
 
       {!started && (
@@ -279,31 +271,6 @@ function TeamSummary({
           </table>
         </section>
       )}
-    </div>
-  );
-}
-
-function Figure({
-  label,
-  value,
-  format,
-}: {
-  label: string;
-  value: number | null;
-  format?: (v: number) => string;
-}) {
-  return (
-    <div>
-      <div className="kicker">{label}</div>
-      <div className="mt-1 font-mono text-2xl font-bold tabular-nums">
-        {value === null ? (
-          <span className="text-faint">—</span>
-        ) : format ? (
-          format(value)
-        ) : (
-          value.toLocaleString("en-GB")
-        )}
-      </div>
     </div>
   );
 }

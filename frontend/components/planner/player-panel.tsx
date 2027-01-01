@@ -8,7 +8,7 @@ import { MoveSetCard } from "@/components/move-set";
 import { SIZE_OPTIONS, spanOptions, Toggle } from "@/components/toggle";
 import { DIFFERENTIALS, fill, PLANNER, TRANSFERS } from "@/content/copy";
 import { nextThreeScore } from "@/lib/fdr";
-import type { MoveSet, Suggestion } from "@/lib/plan";
+import { type MoveSet, type Paid, sellPrice, type Suggestion } from "@/lib/plan";
 import { priceCap, type PriceRange, priceRange } from "@/lib/price-range";
 import type { Outlook, RollVerdict } from "@/lib/transfer-outlook";
 import type { Player, Position, TickerCell } from "@/lib/types";
@@ -82,6 +82,8 @@ interface PanelProps {
   onChoose: (player: Player) => void;
   onApply: (suggestion: Suggestion) => void;
   onApplySet: (set: MoveSet) => void;
+  /** Purchase prices this gameweek, for what each sale raises. */
+  paid: Paid;
   onCancel: () => void;
 }
 
@@ -484,6 +486,7 @@ function Suggestions(props: PanelProps) {
                   set={set}
                   byId={byId}
                   outlook={outlook}
+                  paid={props.paid}
                   span={weeks === 1 ? `GW${first}` : `${weeks} GWs`}
                   gainOn={fill(DIFFERENTIALS.gainOn, { band: benchmarkLabel ?? "" })}
                 >
@@ -506,7 +509,7 @@ function Suggestions(props: PanelProps) {
   );
 }
 
-function SingleMoves({ suggestions, outlook, byId, onApply, benchmarkLabel }: PanelProps) {
+function SingleMoves({ suggestions, outlook, byId, paid, onApply, benchmarkLabel }: PanelProps) {
   return (
     <ul className="mt-3 space-y-2">
       {suggestions.map((s) => {
@@ -523,7 +526,7 @@ function SingleMoves({ suggestions, outlook, byId, onApply, benchmarkLabel }: Pa
               </span>
               <span className="font-semibold text-chalk">{incoming.web_name}</span>
               <div className="mt-0.5 font-mono text-2xs text-faint">
-                £{out.price.toFixed(1)}m → £{incoming.price.toFixed(1)}m · {incoming.team}
+                £{sellPrice(paid, out).toFixed(1)}m → £{incoming.price.toFixed(1)}m · {incoming.team}
               </div>
               <BookingNote player={incoming} outlook={outlook} />
               <BookingNote player={out} outlook={outlook} />
