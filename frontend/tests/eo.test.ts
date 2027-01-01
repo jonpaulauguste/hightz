@@ -14,6 +14,8 @@ import {
   differentials,
   pointsAhead,
   rankGain,
+  lockedGameweek,
+  squadRows,
 } from "@/lib/eo";
 import type { Player } from "@/lib/types";
 import type { EoBand, Position } from "@/lib/types";
@@ -278,5 +280,89 @@ describe("bandName", () => {
   it("reads mid-sentence", () => {
     expect(bandName("Top 10k")).toBe("top 10k band");
     expect(bandName("10k to 100k")).toBe("10k to 100k band");
+  });
+});
+
+describe("lockedGameweek", () => {
+  const weeks = [
+    { id: 18, deadline_time: "2026-12-29T18:00:00Z" },
+    { id: 19, deadline_time: "2027-01-01T18:30:00Z" },
+    { id: 20, deadline_time: "2027-01-05T18:00:00Z" },
+  ];
+  const at = (iso: string) => lockedGameweek(weeks, Date.parse(iso))?.id ?? null;
+
+  it("is the latest gameweek whose deadline has passed", () => {
+    expect(at("2027-01-01T19:30:00Z")).toBe(19);
+    expect(at("2027-01-01T18:29:59Z")).toBe(18);
+  });
+
+  it("locks at the deadline itself", () => {
+    expect(at("2027-01-01T18:30:00Z")).toBe(19);
+  });
+
+  it("is nothing before the first deadline", () => {
+    expect(at("2026-08-01T00:00:00Z")).toBeNull();
+    expect(lockedGameweek([], Date.now())).toBeNull();
+  });
+
+  it("does not depend on the order the gameweeks arrive in", () => {
+    expect(lockedGameweek([...weeks].reverse(), Date.parse("2027-02-01T00:00:00Z"))?.id).toBe(20);
+  });
+});
+
+describe("squadRows", () => {
+  const elite = band("top10k", 1, 10_000, [
+    { id: 1, eo: 180, owned: 95, starting: 95, captain: 85, projected: 150 },
+    { id: 2, eo: 40, owned: 60, starting: 40, captain: 0 },
+    { id: 9, eo: 70, owned: 70, starting: 70, captain: 0 },
+  ]);
+  const positions = new Map<number, Position>([
+    [1, "FWD"],
+    [2, "DEF"],
+    [3, "GKP"],
+    [4, "MID"],
+    [5, "GKP"],
+  ]);
+  // Deliberately not in position order, with two on the bench.
+  const picks = [
+    { element: 1, multiplier: 2 },
+    { element: 4, multiplier: 1 },
+    { element: 3, multiplier: 1 },
+    { element: 2, multiplier: 1 },
+    { element: 5, multiplier: 0 },
+    { element: 6, multiplier: 0 },
+  ];
+
+  it("lists your eleven from goalkeeper to forwards", () => {
+    expect(squadRows(picks, elite, positions).starters.map((r) => r.id)).toEqual([3, 2, 4, 1]);
+  });
+
+  it("keeps the bench in the order you set it", () => {
+    expect(squadRows(picks, elite, positions).bench.map((r) => r.id)).toEqual([5, 6]);
+  });
+
+  it("gives ownership, EO and your net for each player", () => {
+    const captain = squadRows(picks, elite, positions).starters.find((r) => r.id === 1)!;
+    expect(captain).toMatchObject({ ownedShare: 95, eo: 180, mine: 200, net: 20 });
+  });
+
+  it("marks a player too little owned to be sampled", () => {
+    const keeper = squadRows(picks, elite, positions).starters.find((r) => r.id === 3)!;
+    expect(keeper).toMatchObject({ ownedShare: null, eo: 0, net: 100 });
+  });
+
+  it("does not list players you do not have", () => {
+    const { starters, bench } = squadRows(picks, elite, positions);
+    expect([...starters, ...bench].map((r) => r.id)).not.toContain(9);
+  });
+
+  it("uses projected EO when asked", () => {
+    const rows = squadRows(picks, elite, positions, { projected: true }).starters;
+    expect(rows.find((r) => r.id === 1)).toMatchObject({ eo: 150, net: 50 });
+  });
+
+  it("puts all fifteen in the eleven on a Bench Boost", () => {
+    const boosted = picks.map((p) => ({ ...p, multiplier: Math.max(p.multiplier, 1) }));
+    expect(squadRows(boosted, elite, positions).bench).toEqual([]);
   });
 });
