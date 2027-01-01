@@ -14,8 +14,9 @@ import {
   type EoBandSummary,
 } from "@/lib/eo";
 import { type Packed, unpack } from "@/lib/packed";
-import { plannedPicks } from "@/lib/plan";
+import { normalisePlan, plannedPicks, sellPrice } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
+import { plannedMoney } from "@/lib/squad-now";
 import type { Player, Position } from "@/lib/types";
 import { useRank } from "@/lib/use-rank";
 
@@ -81,14 +82,18 @@ export function Differentials({
     return new Set(picks?.map((p) => p.element) ?? []);
   }, [stored, gameweek, players]);
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
-  const bank = Number((stored as { bank?: unknown } | null)?.bank);
+  // What is left once every move planned up to then is made.
+  const money = useMemo(
+    () => (gameweek === null || !stored ? null : plannedMoney(normalisePlan(stored, byId), gameweek, byId)),
+    [stored, gameweek, byId],
+  );
 
   // Selling one of yours: replacements are his position, not already in your
   // team, and (unless switched off) no dearer than his price plus your bank.
   const seller =
     selling !== null && owned.has(selling) ? byId.get(selling) : undefined;
   const budget = seller
-    ? Math.round((seller.price + (Number.isFinite(bank) ? bank : 0)) * 10) / 10
+    ? Math.round((sellPrice(money?.paid, seller) + (money?.bank ?? 0)) * 10) / 10
     : null;
   const sellerRow =
     seller && benchmark

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { PlayerLink } from "@/components/player-link";
 import { BookingNote } from "@/components/transfer-notes";
-import type { MoveSet } from "@/lib/plan";
+import { type MoveSet, type Paid, sellPrice } from "@/lib/plan";
 import type { Outlook } from "@/lib/transfer-outlook";
 import type { Player } from "@/lib/types";
 
@@ -11,6 +11,7 @@ export function MoveSetCard({
   set,
   byId,
   outlook,
+  paid,
   span,
   gainOn,
   narrow = false,
@@ -19,6 +20,8 @@ export function MoveSetCard({
   set: MoveSet;
   byId: Map<number, Player>;
   outlook: Outlook;
+  /** Purchase prices, for what each sale raises. */
+  paid: Paid;
   /** What the gain is measured over, e.g. "5 GWs". */
   span: string;
   /** Who a differential gain is on, e.g. "on the 10k to 100k band". */
@@ -49,7 +52,7 @@ export function MoveSetCard({
               </PlayerLink>
               {narrow && "\u2002"}
               <span className={`font-mono text-2xs text-faint ${narrow ? "inline-block" : "ml-2"}`}>
-                {incoming.team} · £{out.price.toFixed(1)}m → £
+                {incoming.team} · £{sellPrice(paid, out).toFixed(1)}m → £
                 {incoming.price.toFixed(1)}m
               </span>
               <BookingNote player={incoming} outlook={outlook} />

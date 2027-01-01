@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { COMPARE_PLANS, fill, PLANNER, PLAYER_SHEET } from "@/content/copy";
+import { COMPARE_PLANS, fill, PLANNER, PLAYER_SHEET, TRANSFERS } from "@/content/copy";
 import { loadEntry } from "@/lib/entry-cache";
-import { confirmedGameweek, type EntryResponse, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
+import { confirmedGameweek, type EntryResponse, fetchPaid, importTeam, planStatus, refreshPlan } from "@/lib/import-team";
 import { createLocalStore } from "@/lib/local-store";
 import {
   armbandUntil,
@@ -14,6 +14,7 @@ import {
   EMPTY_WEEK,
   emptyPlan,
   MAX_FREE_TRANSFERS,
+  sellPrice,
   type MoveSet,
   normalisePlan,
   type Plan,
@@ -75,6 +76,28 @@ function refreshOther(imported: Plan, byId: Map<number, Player>, firstOpen: numb
   const plan = normalisePlan(other.plan, byId);
   if (plan.source?.teamId !== imported.source?.teamId) return;
   otherPlanStore.set({ ...other, plan: refreshPlan(plan, imported, firstOpen) });
+}
+
+/** Added to a load notice when sales can only be priced at today's figure. */
+const priceWarning = (plan: Plan) => (plan.paid ? "" : ` ${TRANSFERS.noSellPrices}`);
+
+/**
+ * Give both saved versions of a team's plan their purchase prices, leaving
+ * everything else as it is. Quietly does nothing if they cannot be fetched:
+ * the next visit tries again.
+ */
+async function addPaid(teamId: string, byId: Map<number, Player>) {
+  const paid = await fetchPaid(teamId);
+  if (!paid) return;
+  const lacks = (raw: unknown) => {
+    const plan = normalisePlan(raw, byId);
+    return plan.source?.teamId === teamId && !plan.paid;
+  };
+  // Read after the wait, so nothing edited meanwhile is lost.
+  const stored = planStore.read();
+  if (lacks(stored)) planStore.set({ ...(stored as object), paid });
+  const other = otherPlanStore.read();
+  if (other && lacks(other.plan)) otherPlanStore.set({ ...other, plan: { ...(other.plan as object), paid } });
 }
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
@@ -176,6 +199,8 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
         const confirmed = confirmedGameweek((loaded.body as EntryResponse).history);
         if (confirmed === null) return;
         const status = planStatus(current, teamId, confirmed);
+        // A plan saved before purchase prices were kept: fetch just those.
+        if (status === "current" && !current.paid) return addPaid(teamId, byId);
         if (status === "current" || status === "other") return;
         return importTeam(teamId, byId).then((imported) => {
           // The reader may have started editing while this was in flight.
@@ -183,12 +208,12 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
           refreshOther(imported.plan, byId, gameweeks[0] ?? 0);
           if (status === "empty") {
             planStore.set(imported.plan);
-            setNotice(`Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`);
+            setNotice(`Loaded ${imported.name} as of Gameweek ${imported.gameweek}.${priceWarning(imported.plan)}`);
           } else {
             const kept = Object.keys(current.weeks).some((gw) => Number(gw) >= (gameweeks[0] ?? 0));
             planStore.set(refreshPlan(current, imported.plan, gameweeks[0] ?? 0));
             setNotice(
-              `Updated ${imported.name} to your Gameweek ${imported.gameweek} squad${kept ? "; your plans for the weeks ahead are kept" : ""}.`,
+              `Updated ${imported.name} to your Gameweek ${imported.gameweek} squad${kept ? "; your plans for the weeks ahead are kept" : ""}.${priceWarning(imported.plan)}`,
             );
           }
         });
@@ -312,7 +337,7 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
     if (selling) {
       return {
         position: selling.position,
-        headline: `Replacing ${selling.web_name} · £${round1(state.bank + selling.price).toFixed(1)}m to spend`,
+        headline: `Replacing ${selling.web_name} · £${round1(state.bank + sellPrice(state.paid, selling)).toFixed(1)}m to spend`,
         reject: (player) => transferRejection(state, selling.id, player, byId),
       };
     }
@@ -516,9 +541,9 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
       setActive(0);
       setSelection(null);
       setNotice(
-        imported.revertedFreeHit
+        (imported.revertedFreeHit
           ? `Loaded ${imported.name}: your Gameweek ${imported.gameweek} Free Hit has reverted, so this is the squad and bank from before it.`
-          : `Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`,
+          : `Loaded ${imported.name} as of Gameweek ${imported.gameweek}.`) + priceWarning(imported.plan),
       );
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not load that team.");
@@ -845,6 +870,7 @@ export function Planner({ ownership, eoBands, chipRules, teams, ...built }: Plan
           onDifferential={setDifferential}
           benchmarkLabel={benchmark ? bandName(benchmark.label) : null}
           byId={byId}
+          paid={state.paid}
           onChoose={choose}
           onApply={(s) => saveWeek(withTransfer(week, s.out, s.in))}
           onApplySet={makeAll}
