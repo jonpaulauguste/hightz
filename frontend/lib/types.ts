@@ -479,7 +479,6 @@ export interface EoPlayerInfo {
   code: number;
 }
 
-/** One player in a predicted lineup. */
 /** Where a player lines up in his side's formation. */
 export type Role =
   | "GK"
@@ -497,6 +496,7 @@ export type Role =
   | "LW"
   | "ST";
 
+/** One player in a predicted lineup. */
 export interface LineupPlayer {
   id: number;
   name: string;
