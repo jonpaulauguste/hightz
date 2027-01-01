@@ -24,6 +24,7 @@ const fixtures = [
 
 const score = {
   points: 61,
+  gross: 61,
   provisionalBonus: 0,
   benchPoints: 4,
   transferCost: 0,
@@ -63,15 +64,6 @@ export const entry = {
     chips: [],
     past: [{ season_name: "2025/26", total_points: 2301, rank: 98765 }],
   },
-};
-
-export const entryLive = {
-  gameweek: 10,
-  updatedAt: "2026-11-19T12:00:00Z",
-  chip: null,
-  score,
-  fixtures,
-  players: [],
 };
 
 export const leagueLive = {
@@ -208,6 +200,43 @@ export const picks = {
     is_vice_captain: i === 10,
     multiplier: i === 9 ? 2 : i < 11 ? 1 : 0,
   })),
+};
+
+/**
+ * The same fifteen live: the captain scored, the vice-captain has yet to play,
+ * and everyone else played ninety minutes for two points.
+ */
+export const entryLive = {
+  gameweek: 10,
+  updatedAt: "2026-11-19T12:00:00Z",
+  chip: null,
+  score,
+  fixtures,
+  players: picks.picks.map((pick, i) => {
+    const played = i !== 10;
+    const captain = i === 9;
+    return {
+      element: pick.element,
+      position: pick.position,
+      multiplier: pick.multiplier,
+      isCaptain: pick.is_captain,
+      isViceCaptain: pick.is_vice_captain,
+      minutes: played ? 90 : 0,
+      points: played ? (captain ? 9 : 2) : 0,
+      provisionalBonus: 0,
+      bps: captain ? 40 : 0,
+      breakdown: !played
+        ? []
+        : captain
+          ? [
+              { stat: "minutes", value: 90, points: 2 },
+              { stat: "goals_scored", value: 1, points: 4 },
+              { stat: "bonus", value: 3, points: 3 },
+            ]
+          : [{ stat: "minutes", value: 90, points: 2 }],
+      state: played ? "finished" : "upcoming",
+    };
+  }),
 };
 
 const priceRow = (over: Partial<PriceRow> & Pick<PriceRow, "id" | "web_name">): PriceRow => ({

@@ -41,7 +41,7 @@ export default function TeamPage() {
       <div className="mt-10">
         <ConnectTeam>
           <LiveScore
-            players={pack(getPlayers(), ["id", "code", "web_name", "team", "team_code"])}
+            players={pack(getPlayers(), ["id", "code", "web_name", "team", "team_code", "position"])}
             gameweeks={gameweeks}
           />
           <BestTransfers

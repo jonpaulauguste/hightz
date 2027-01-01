@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PlayerPhoto } from "@/components/crest";
 import { SetPieceTags } from "@/components/set-piece-tags";
 import { FixtureChips } from "@/components/squad-card";
-import { clubColours } from "@/lib/club-colours";
+import { clubBackdrop } from "@/lib/club-colours";
 import type { SetPiece } from "@/lib/set-pieces";
 import type { TickerCell } from "@/lib/types";
 
@@ -64,15 +64,11 @@ export function PitchCard({
   price: ReactNode;
   right: ReactNode;
 }) {
-  const { primary } = clubColours(team);
-
   return (
     <div className="overflow-hidden rounded-md bg-ink text-chalk shadow-[0_2px_6px_rgb(0_0_0/0.35)]">
       <div
         className="relative aspect-[8/9] overflow-hidden text-left @lg:aspect-square"
-        style={{
-          background: `linear-gradient(170deg, color-mix(in srgb, ${primary} 88%, white), color-mix(in srgb, ${primary} 72%, black))`,
-        }}
+        style={{ background: clubBackdrop(team) }}
       >
         {/* Taller than its box, so the crop falls below the chest. Small cards
             keep a little more height, or the tags would reach the chin. */}

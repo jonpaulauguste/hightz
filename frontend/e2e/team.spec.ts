@@ -1,5 +1,7 @@
+import AxeBuilder from "@axe-core/playwright";
+
 import { expect, test } from "./fixtures";
-import { TEAM_ID, TEAM_NAME } from "./mocks";
+import { entryLive, TEAM_ID, TEAM_NAME } from "./mocks";
 
 /**
  * Acting on your own team: the best transfers on My team, and a planner that
@@ -166,4 +168,85 @@ test("the Differentials EO slider lets higher-owned players in", async ({ page }
   await page.getByRole("button", { name: "xP", exact: true }).click();
   await setTo("100");
   await expect.poll(highest).toBeGreaterThan(5);
+});
+
+test("My team shows the live gameweek on a pitch", async ({ page }) => {
+  await page.goto("/team");
+  const eleven = page.getByRole("group", { name: "Starting eleven" });
+  await expect(eleven.getByRole("button")).toHaveCount(11);
+  await expect(page.getByRole("group", { name: "Bench", exact: true }).getByRole("button")).toHaveCount(4);
+
+  // The captain's nine count twice; the vice-captain has no score to show yet.
+  await expect(eleven.getByRole("button", { name: /, captain, 18 points, match finished$/ })).toHaveCount(1);
+  await expect(eleven.getByRole("button", { name: /, vice-captain, no score yet, still to play$/ })).toHaveCount(1);
+});
+
+test("tapping a player on the live pitch shows where the points came from", async ({ page }) => {
+  await page.goto("/team");
+  const card = page.getByRole("button", { name: /, captain, 18 points/ });
+  await card.click();
+
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("row", { name: /^Goals 1 \+4$/ })).toBeVisible();
+  await expect(sheet.getByText("9 × 2")).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(violations).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(card).toBeFocused();
+});
+
+test("an open player sheet follows the live score", async ({ page }) => {
+  // Still being played, so the page keeps asking; a poll later the score has moved.
+  let goals = 1;
+  await page.route(/\/api\/entry\/\d+\/live\/\d+$/, (route) =>
+    route.fulfill({
+      json: {
+        ...entryLive,
+        fixtures: entryLive.fixtures.map((f) => ({ ...f, finished: false })),
+        players: entryLive.players.map((p) =>
+          p.isCaptain
+            ? { ...p, points: 5 + goals * 4, breakdown: [{ stat: "goals_scored", value: goals, points: goals * 4 }] }
+            : p,
+        ),
+      },
+    }),
+  );
+  await page.clock.install();
+  await page.goto("/team");
+  await page.getByRole("button", { name: /, captain, 18 points/ }).click();
+  await expect(page.getByRole("dialog").getByText("9 × 2")).toBeVisible();
+
+  goals = 2;
+  await page.clock.fastForward("01:05");
+  await expect(page.getByRole("dialog").getByText("13 × 2")).toBeVisible();
+});
+
+test("the live pitch fits a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/team");
+  await expect(page.getByRole("group", { name: "Starting eleven" }).getByRole("button")).toHaveCount(11);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});
+
+test("the live pitch does not move when the picks arrive", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/api\/entry\/\d+\/live\/\d+$/, async (route) => {
+    await held;
+    await route.fulfill({ json: entryLive });
+  });
+  await page.goto("/team");
+  await expect(page.getByText("Fetching your team sheet")).toBeVisible();
+  const eleven = page.getByRole("group", { name: "Starting eleven" });
+  const top = async () => (await eleven.boundingBox())!.y;
+  const before = await top();
+
+  release();
+  await expect(eleven.getByRole("button")).toHaveCount(11);
+  expect(Math.abs((await top()) - before)).toBeLessThan(4);
 });

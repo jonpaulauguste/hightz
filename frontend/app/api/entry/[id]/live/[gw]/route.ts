@@ -90,6 +90,9 @@ export async function GET(
             minutes: stat.minutes,
             points: livePoints(stat),
             provisionalBonus: stat.provisionalBonus,
+            // For the breakdown behind each card, so opening one costs no request.
+            bps: stat.bps,
+            breakdown: stat.breakdown ?? [],
             state: playerState(snapshot.teams[String(pick.element)], snapshot.fixtures),
           };
         }),
