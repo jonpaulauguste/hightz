@@ -1,4 +1,26 @@
 {
+ "formations": {
+  "2025-26": {
+   "matches": 688,
+   "xi": 0.7962,
+   "xiOld": 0.7962,
+   "formation": 0.7253,
+   "formationLast": 0.7151,
+   "role": 0.8417,
+   "xiTeamNews": 0.8968,
+   "xiOldTeamNews": 0.8907
+  },
+  "2026-27": {
+   "matches": 300,
+   "xi": 0.807,
+   "xiOld": 0.807,
+   "formation": 0.8633,
+   "formationLast": 0.82,
+   "role": 0.8885,
+   "xiTeamNews": 0.9064,
+   "xiOldTeamNews": 0.8958
+  }
+ },
  "odds": {
   "matches": 991,
   "brier": 0.6039,

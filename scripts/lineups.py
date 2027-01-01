@@ -24,19 +24,36 @@ import pandas as pd
 
 from scripts.scout import project
 from src.features.luck import recorded, team_matches
+from src.ingestion.match_lineups import (
+    PAST_DIR,
+    STORE_DIR,
+    load_store,
+    past_positions,
+    season_label,
+)
+from src.models.formation import (
+    DEFAULT_FORMATION,
+    assign,
+    backtest,
+    formation_history,
+    player_slots,
+    predict_formation,
+    role_fit,
+    slots,
+)
 from src.models.lineups import (
     DEFAULT_WEIGHTS,
     POSITIONS,
     deputies,
     evaluate,
     evaluate_replacements,
-    last_shape,
-    predict_xi,
     start_matrix,
     start_probability,
 )
 from src.models.match import match_odds
 from src.models.scout_eval import MIN_HISTORY, project_gameweek
+
+logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = PROJECT_ROOT / "data" / "fpl.db"
@@ -46,11 +63,19 @@ EVIDENCE_PATH = PROJECT_ROOT / "data" / "exports" / "lineups_evidence.json"
 # Seasons with a complete `starts` column (it arrived partway through 2022-23).
 EVIDENCE_SEASONS = ("2023-24", "2024-25", "2025-26")
 
+# Real formations: tuned on the first season, checked once on the second.
+FORMATION_SEASONS = ("2025-26", "2026-27")
+PLAYERS_PATH = PROJECT_ROOT / "data" / "exports" / "players.json"
+
 # Below this, a predicted starter is flagged as a risk.
 RISK = 0.7
 
 # Above this, a player left out of the eleven is flagged as a possible starter.
 PUSHING = 0.35
+
+# Start chance of a player who is ruled out: below everyone who is fit, so he is
+# only ever picked to make up an eleven.
+RULED_OUT = -1.0
 
 # A doubtful player with no percentage from FPL.
 DOUBTFUL = 0.5
@@ -112,7 +137,21 @@ def run_evidence(conn: sqlite3.Connection) -> int:
         pd.read_sql(ODDS_QUERY.format(seasons=placeholders), conn, params=EVIDENCE_SEASONS)
     )
 
+    tuned, holdout = FORMATION_SEASONS
+    past = load_store(PAST_DIR / f"{tuned}.json")
+    if not past:
+        raise SystemExit(
+            f"No {tuned} lineups — run src.ingestion.match_lineups --season {tuned} first."
+        )
+    current = pd.DataFrame(json.loads(PLAYERS_PATH.read_text(encoding="utf-8")))
+
     evidence = {
+        "formations": {
+            tuned: formation_evidence(past, past_positions(tuned)),
+            holdout: formation_evidence(
+                load_store(STORE_DIR / f"{holdout}.json"), current.set_index("code")["position"]
+            ),
+        },
         "odds": odds_evidence(history),
         "seasons": list(EVIDENCE_SEASONS),
         "xi": round(evaluate(rows, DEFAULT_WEIGHTS), 4),
@@ -125,6 +164,28 @@ def run_evidence(conn: sqlite3.Connection) -> int:
     EVIDENCE_PATH.write_text(json.dumps(evidence, indent=1), encoding="utf-8")
     print(json.dumps(evidence, indent=1))
     return 0
+
+
+def formation_evidence(matches: list[dict], positions: pd.Series) -> dict:
+    """Score the published eleven and formation on one season of real lineups.
+
+    `xi` is measured against the older position-count method on the same
+    matches. It picks the same men whenever everyone is fit, which is why the
+    three-season `xi` in the same file, which needs no formations, still describes it.
+    The `TeamNews` pair tells both methods who is out and scores them again.
+    """
+    blind = backtest(matches, positions)
+    told = backtest(matches, positions, absences_known=True)
+    return {
+        "matches": blind.matches,
+        "xi": round(blind.xi, 4),
+        "xiOld": round(blind.xi_old, 4),
+        "formation": round(blind.formation, 4),
+        "formationLast": round(blind.formation_last, 4),
+        "role": round(blind.role, 4),
+        "xiTeamNews": round(told.xi, 4),
+        "xiOldTeamNews": round(told.xi_old, 4),
+    }
 
 
 def odds_evidence(history: pd.DataFrame) -> dict:
@@ -211,8 +272,22 @@ def odds_evidence(history: pd.DataFrame) -> dict:
     }
 
 
-def side(team_id: int, rows: pd.DataFrame, players: pd.DataFrame, teams: pd.DataFrame) -> dict:
-    """The predicted eleven for one club, with what changed and who is unsure."""
+def side(
+    team_id: int,
+    rows: pd.DataFrame,
+    players: pd.DataFrame,
+    teams: pd.DataFrame,
+    matches: list[dict],
+) -> dict:
+    """The predicted eleven for one club, with what changed and who is unsure.
+
+    Args:
+        team_id: The club.
+        rows: This season's starts, as `CURRENT_QUERY` returns them.
+        players: Every player by id.
+        teams: Every club by id.
+        matches: This season's real lineups, oldest first.
+    """
     squad = players[players["team_id"] == team_id]
     squad = squad[squad["status"] != "u"]  # gone from the league
     positions = squad["position"]
@@ -225,7 +300,14 @@ def side(team_id: int, rows: pd.DataFrame, players: pd.DataFrame, teams: pd.Data
     )
     p = (history_p * available).round(2)
 
-    xi = predict_xi(p, positions, last_shape(matrix, positions))
+    # Formations are the club's, roles are the player's: they follow him here.
+    by_code = player_slots(matches)
+    past = {pid: by_code.get(int(code), []) for pid, code in squad["code"].items()}
+    known = predict_formation(formation_history(matches, int(teams.loc[team_id, "code"])))
+    formation = known or DEFAULT_FORMATION
+    lines = assign(p.where(available > 0, RULED_OUT), positions, past, formation)
+    xi = [pid for line in lines for pid in line]
+    slot_of = dict(zip(xi, slots(formation), strict=True))
     last_xi = set(matrix.columns[matrix.iloc[-1] > 0]) if not matrix.empty else set()
     stand_ins = deputies(matrix, positions)
 
@@ -241,26 +323,40 @@ def side(team_id: int, rows: pd.DataFrame, players: pd.DataFrame, teams: pd.Data
             "news": player["news"] or "",
         }
 
-    changes = []
     arrivals = [pid for pid in xi if pid not in last_xi]
-    for gone in sorted(last_xi - set(xi)):
-        if gone not in squad.index:
-            continue
+    missing = [pid for pid in sorted(last_xi - set(xi)) if pid in squad.index]
+
+    def nearest(gone: int, candidates: list[int]) -> int:
+        """The candidate whose place is most like the one this player has left."""
+        fit = role_fit(past[gone], positions[gone], [slot_of[pid] for pid in candidates])
+        return candidates[fit.argmax()]
+
+    replaced: dict[int, tuple[int, str]] = {}
+    for gone in missing:
         deputy = stand_ins.get(gone)
         same_position = [pid for pid in arrivals if positions[pid] == positions[gone]]
         if deputy is not None and deputy.player in arrivals:
-            comes_in, why = (
-                deputy.player,
+            why = (
                 f"started {deputy.matches} of the matches he missed"
                 if deputy.matches > 1
-                else "started the last match he missed",
+                else "started the last match he missed"
             )
+            replaced[gone] = (deputy.player, why)
         elif same_position:
-            comes_in, why = same_position[0], "next in line in his position"
+            replaced[gone] = (nearest(gone, same_position), "next in line in his position")
         else:
-            comes_in, why = None, ""
-        if comes_in is not None:
-            arrivals.remove(comes_in)
+            continue
+        arrivals.remove(replaced[gone][0])
+    # A real formation can swap a midfielder for a defender. Those pairs come
+    # last, so they never take somebody's like-for-like replacement.
+    for gone in missing:
+        if gone not in replaced and arrivals:
+            replaced[gone] = (nearest(gone, arrivals), "comes in after a reshuffle")
+            arrivals.remove(replaced[gone][0])
+
+    changes = []
+    for gone in missing:
+        comes_in, why = replaced.get(gone, (None, ""))
         changes.append(
             {
                 "out": card(gone),
@@ -273,13 +369,17 @@ def side(team_id: int, rows: pd.DataFrame, players: pd.DataFrame, teams: pd.Data
 
     order = {pos: i for i, pos in enumerate(POSITIONS)}
     team = teams.loc[team_id]
-    shape = last_shape(matrix, positions)
     return {
         "team": team["short_name"],
         "name": team["name"],
         "code": int(team["code"]),
-        "shape": "-".join(str(shape[pos]) for pos in POSITIONS[1:]),
-        "xi": sorted((card(pid) for pid in xi), key=lambda c: (order[c["position"]], -c["p"])),
+        "formation": formation,
+        "formationKnown": known is not None,
+        "lines": [[int(pid) for pid in line] for line in lines],
+        "xi": sorted(
+            (card(pid) | {"role": slot_of[pid].role} for pid in xi),
+            key=lambda c: (order[c["position"]], -c["p"]),
+        ),
         "changes": changes,
         "risks": [card(pid) for pid in xi if p[pid] < RISK],
         "pushing": [
@@ -288,6 +388,16 @@ def side(team_id: int, rows: pd.DataFrame, players: pd.DataFrame, teams: pd.Data
             if p[pid] >= PUSHING
         ],
     }
+
+
+def stored_matches(conn: sqlite3.Connection) -> list[dict]:
+    """This season's real lineups, or none if they have not been fetched yet."""
+    (first,) = conn.execute("SELECT MIN(kickoff_time) FROM fixtures").fetchone()
+    path = STORE_DIR / f"{season_label(first)}.json"
+    matches = load_store(path)
+    if not matches:
+        logger.warning("no lineups in %s: every side gets %s", path, DEFAULT_FORMATION)
+    return matches
 
 
 def build_export(conn: sqlite3.Connection) -> dict:
@@ -323,11 +433,12 @@ def build_export(conn: sqlite3.Connection) -> dict:
         params=(next_gw[0],),
     )
     projection, _ = project(conn, 1)
+    matches = stored_matches(conn)
 
     payload["fixtures"] = []
     for f in fixtures.itertuples():
-        home = side(int(f.team_h), rows, players, teams)
-        away = side(int(f.team_a), rows, players, teams)
+        home = side(int(f.team_h), rows, players, teams, matches)
+        away = side(int(f.team_a), rows, players, teams, matches)
         in_match = projection[projection["fixture"] == f.id]
         home["picks"] = picks(in_match, teams.loc[int(f.team_h), "name"], players)
         away["picks"] = picks(in_match, teams.loc[int(f.team_a), "name"], players)
@@ -395,7 +506,7 @@ def run_export(conn: sqlite3.Connection) -> int:
                 f" -> {c['in']['name'] if c['in'] else '?'}"
                 for c in s["changes"]
             )
-            print(f"  {s['team']} {s['shape']}: {', '.join(p['name'] for p in s['xi'])}")
+            print(f"  {s['team']} {s['formation']}: {', '.join(p['name'] for p in s['xi'])}")
             if changes:
                 print(f"      changes: {changes}")
     return 0
