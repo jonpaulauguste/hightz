@@ -121,6 +121,14 @@ jobs:
         # needs the archive. The live record and this week's options do not.
         run: python -m scripts.captain export
 
+      - name: Fetch real lineups for finished matches
+        # One request per new match, about ten a week. The feed is
+        # undocumented and may go away: an outage is logged and the next run
+        # tries again, and even a crash here leaves the lineups page on the
+        # matches already in data/formations.
+        continue-on-error: true
+        run: python -m src.ingestion.match_lineups
+
       - name: Rebuild predicted lineups
         # lineups_evidence.json is committed: the back-test needs the archive.
         run: python -m scripts.lineups export
@@ -138,7 +146,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/exports data/snapshots data/predictions
+          git add data/exports data/snapshots data/predictions data/formations
           if git diff --cached --quiet; then
             echo "No export changes."
           else
