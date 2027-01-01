@@ -1,16 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { Badge } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
 import { fill, OWNERSHIP } from "@/content/copy";
-import { bandForRank, type Exposure, exposure, extremes } from "@/lib/eo";
+import { bandForRank, type Exposure, exposure, extremes, lockedGameweek, squadRows } from "@/lib/eo";
 import { plannedPicks } from "@/lib/plan";
 import { planStore } from "@/lib/plan-store";
-import type { Eo, EoPlayerInfo } from "@/lib/types";
+import type { Eo, EoPlayerInfo, Gameweek } from "@/lib/types";
+import { useNow } from "@/lib/use-now";
 import { useTeamId } from "@/lib/use-team-id";
 
+import { Net, SquadExposure, youMark } from "./squad-exposure";
 import { TeamIdField } from "./team-id-field";
 
 const CHIP_NAMES: Record<string, string> = {
@@ -22,117 +25,167 @@ const CHIP_NAMES: Record<string, string> = {
 
 const ROWS = 30;
 
+// Nothing re-renders the page just because a deadline passed.
+const subscribe = () => () => {};
+
 interface LoadedTeam {
-  name: string;
   rank: number;
   picks: Array<{ element: number; multiplier: number }>;
   chip: string | null;
-  /** Your planner team for the next deadline, or the last confirmed one. */
-  source: "plan" | "confirmed";
 }
 
-/** A manager's confirmed picks for a gameweek, with their name and rank. */
+/** A manager's confirmed picks for a gameweek, with their overall rank. */
 async function fetchTeam(id: string, gameweek: number): Promise<LoadedTeam> {
   const entryResponse = await fetch(`/api/entry/${id}`);
   const entry = await entryResponse.json();
-  if (!entryResponse.ok) throw new Error(entry.error ?? "Could not load that team.");
+  if (!entryResponse.ok) throw new Error(entry.error ?? OWNERSHIP.loadFailed);
   const picksResponse = await fetch(`/api/picks/${id}/${gameweek}`);
   const picks = await picksResponse.json();
   if (!picksResponse.ok) throw new Error(picks.error ?? OWNERSHIP.noPicks);
   return {
-    name: entry.entry.name,
     rank: Number(entry.entry.summary_overall_rank),
     picks: picks.picks,
     chip: picks.active_chip ?? null,
-    source: "confirmed",
   };
+}
+
+/** The outcome of the last load, and which team and gameweek it was for. */
+interface Loaded {
+  id: string;
+  gameweek: number;
+  attempt: number;
+  team?: LoadedTeam;
+  error?: string;
 }
 
 export function OwnershipBoard({
   eo,
   players,
+  gameweeks,
   nextGameweek,
 }: {
   eo: Eo;
   players: EoPlayerInfo[];
-  /** The next deadline's gameweek, for the team you have planned. */
+  gameweeks: Gameweek[];
+  /** The gameweek the export's projected EO is for. */
   nextGameweek: number | null;
 }) {
   const byId = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
+  const positions = useMemo(() => new Map(players.map((p) => [p.id, p.position])), [players]);
   const [bandKey, setBandKey] = useState<string | null>(null);
-  const [confirmed, setConfirmed] = useState<LoadedTeam | null>(null);
-  const [preferConfirmed, setPreferConfirmed] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
+  const [chosenView, setChosenView] = useState<"current" | "planned" | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [invalid, setInvalid] = useState(false);
   const [rows, setRows] = useState(ROWS);
   const storedId = useTeamId();
 
+  // The gameweek being played, by the clock: the page is built once a day, so
+  // for hours after a deadline the export still calls it the next one.
+  const builtLocked = gameweeks.find((gw) => gw.is_current === 1)?.id ?? null;
+  const locked = useSyncExternalStore(
+    subscribe,
+    () => lockedGameweek(gameweeks, Date.now())?.id ?? null,
+    () => builtLocked,
+  );
+  const upcoming = gameweeks.find((gw) => gw.id === (locked ?? 0) + 1)?.id ?? null;
+  const now = useNow();
+  const finished =
+    now && now.currentEvent === locked
+      ? now.currentEventFinished
+      : Boolean(gameweeks.find((gw) => gw.id === locked)?.finished);
+
+  useEffect(() => {
+    if (storedId === null || locked === null) return;
+    let current = true;
+    const key = { id: storedId, gameweek: locked, attempt };
+    fetchTeam(storedId, locked).then(
+      (team) => {
+        if (current) setLoaded({ ...key, team });
+      },
+      (error: unknown) => {
+        if (current) setLoaded({ ...key, error: error instanceof Error ? error.message : OWNERSHIP.loadFailed });
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [storedId, locked, attempt]);
+
+  const mineNow = loaded && loaded.id === storedId && loaded.gameweek === locked ? loaded : null;
+  const loading = storedId !== null && locked !== null && mineNow?.attempt !== attempt;
+
   // The team you have planned for the next deadline, straight from the
   // planner: the only place a transfer you made on the FPL site this week
-  // can be known before the deadline. Used whenever there is one.
+  // can be known before the deadline.
   const storedPlan = planStore.use();
   const planned = useMemo((): LoadedTeam | null => {
-    if (nextGameweek === null) return null;
-    const picks = plannedPicks(storedPlan, nextGameweek, new Set(byId.keys()));
+    if (upcoming === null) return null;
+    const picks = plannedPicks(storedPlan, upcoming, new Set(byId.keys()));
     if (!picks) return null;
     const rank = Number((storedPlan as { rank?: unknown }).rank);
-    return { name: "", rank: Number.isInteger(rank) ? rank : 0, picks, chip: null, source: "plan" };
-  }, [storedPlan, nextGameweek, byId]);
+    return { rank: Number.isInteger(rank) ? rank : 0, picks, chip: null };
+  }, [storedPlan, upcoming, byId]);
 
-  const team = preferConfirmed || !planned ? confirmed : planned;
-  const autoBand = team?.rank ? bandForRank(team.rank, eo.bands) : null;
+  // The team that is playing, until its matches are over.
+  const view =
+    locked === null ? "planned" : upcoming === null ? "current" : (chosenView ?? (finished && planned ? "planned" : "current"));
+  const team = view === "current" ? (mineNow?.team ?? null) : planned;
+  const viewGameweek = view === "current" ? locked : upcoming;
+
+  const rank = mineNow?.team?.rank || planned?.rank || 0;
+  const autoBand = rank ? bandForRank(rank, eo.bands) : null;
   const band = eo.bands.find((b) => b.key === (bandKey ?? autoBand?.key)) ?? eo.bands[0];
-  const mine = useMemo(() => new Map(team?.picks.map((p) => [p.element, p.multiplier]) ?? []), [team]);
-  // Next gameweek's projection exists between deadlines (see projectBand).
-  // A planned team is compared with it; last week's confirmed team with what
-  // actually counted last week.
-  const projected = nextGameweek !== null && Boolean(band?.players.some((p) => p.projected !== undefined));
-  const forward = team?.source === "plan" && projected;
-  const split = useMemo(
-    () => (team && band ? extremes(exposure(team.picks, band, { projected: forward }), 6) : null),
-    [team, band, forward],
-  );
+  const mine = useMemo(() => new Map(team?.picks.map((p) => [p.element, p.multiplier * 100]) ?? []), [team]);
 
-  // A team ID saved anywhere on the site loads here on arrival, so nobody
-  // types it twice. It doesn't take over from a planned team: that stays the
-  // default, with this one a click away, exactly as if loaded by hand.
-  const autoLoaded = useRef(false);
-  useEffect(() => {
-    if (storedId === null || autoLoaded.current) return;
-    autoLoaded.current = true;
-    fetchTeam(storedId, eo.gameweek)
-      .then((loaded) => setConfirmed(loaded))
-      .catch(() => {
-        // Left for the reader to load by hand, where any error is shown.
-      });
-  }, [storedId, eo.gameweek]);
+  // Next gameweek's projection exists between deadlines (see projectBand).
+  // The team being played is compared with what has actually been counted.
+  const projected =
+    view === "planned" && upcoming === nextGameweek && Boolean(band?.players.some((p) => p.projected !== undefined));
+  const eoGameweek = projected ? upcoming! : eo.gameweek;
+  const waiting = view === "current" && locked !== null && eo.gameweek < locked;
 
   if (!band) return null;
 
-  async function load(id: string) {
-    setStatus("Loading your team…");
-    try {
-      const loaded = await fetchTeam(id, eo.gameweek);
-      const rank = loaded.rank;
-      setConfirmed(loaded);
-      setPreferConfirmed(true);
-      setBandKey(null);
-      const near = bandForRank(rank, eo.bands);
-      setStatus(fill(OWNERSHIP.rankLine, { rank: rank.toLocaleString("en-GB"), band: near?.label ?? "" }));
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Could not load that team.");
-    }
-  }
-
+  const squad = team ? squadRows(team.picks, band, positions, { projected }) : null;
+  const threats = team ? extremes(exposure(team.picks, band, { projected }), 6).threats : [];
   const tableRows = projected
     ? [...band.players].sort((a, b) => (b.projected ?? b.eo) - (a.projected ?? a.eo))
     : band.players;
   const topCaptains = [...band.players].sort((a, b) => b.captain - a.captain).slice(0, 3);
   const chips = Object.entries(band.chips).filter(([name]) => name in CHIP_NAMES);
 
+  const status = invalid
+    ? OWNERSHIP.invalidId
+    : loading
+      ? OWNERSHIP.loading
+      : (mineNow?.error ??
+        (mineNow?.team
+          ? fill(OWNERSHIP.rankLine, {
+              rank: mineNow.team.rank.toLocaleString("en-GB"),
+              band: bandForRank(mineNow.team.rank, eo.bands)?.label ?? "",
+            })
+          : null));
+
+  const toggle = (on: boolean) =>
+    `font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
+      on ? "bg-lime text-ink border-lime" : "border-line-bright text-dim hover:text-chalk"
+    }`;
+
   return (
     <section className="mt-10">
       <div className="rule flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
-        <div className="flex flex-wrap">
+        {locked !== null && upcoming !== null && (
+          <div role="group" aria-label={OWNERSHIP.gameweekSwitch} className="flex flex-wrap">
+            <button type="button" onClick={() => setChosenView("current")} aria-pressed={view === "current"} className={toggle(view === "current")}>
+              {fill(finished ? OWNERSHIP.viewPlayed : OWNERSHIP.viewPlaying, { gameweek: locked })}
+            </button>
+            <button type="button" onClick={() => setChosenView("planned")} aria-pressed={view === "planned"} className={toggle(view === "planned")}>
+              {fill(OWNERSHIP.viewPlanned, { gameweek: upcoming })}
+            </button>
+          </div>
+        )}
+        <div role="group" aria-label={OWNERSHIP.bandSwitch} className="flex flex-wrap">
           {eo.bands.map((b) => (
             <button
               key={b.key}
@@ -142,9 +195,7 @@ export function OwnershipBoard({
                 setRows(ROWS);
               }}
               aria-pressed={b.key === band.key}
-              className={`font-mono text-xs px-2.5 py-1 border -ml-px first:ml-0 rounded-none first:rounded-l-md last:rounded-r-md transition-colors ${
-                b.key === band.key ? "bg-lime text-ink border-lime" : "border-line-bright text-dim hover:text-chalk"
-              }`}
+              className={toggle(b.key === band.key)}
             >
               {b.label}
             </button>
@@ -152,9 +203,13 @@ export function OwnershipBoard({
         </div>
         <div className="flex items-center gap-2">
           <TeamIdField
-            action="Compare my team"
-            onLoad={load}
-            onInvalid={() => setStatus("Enter your FPL team ID — the number in your team's URL on the FPL site.")}
+            action={OWNERSHIP.compare}
+            onLoad={() => {
+              setInvalid(false);
+              setBandKey(null);
+              setAttempt((n) => n + 1);
+            }}
+            onInvalid={() => setInvalid(true)}
           />
         </div>
         <span className="ml-auto font-mono text-xs text-faint tabular-nums">
@@ -162,7 +217,16 @@ export function OwnershipBoard({
         </span>
       </div>
 
-      {status && <p className="mt-3 border-l-2 border-lime pl-3 text-sm text-dim">{status}</p>}
+      {status && (
+        <p role="status" className="mt-3 border-l-2 border-lime pl-3 text-sm text-dim">
+          {status}
+        </p>
+      )}
+      {waiting && (
+        <p className="mt-3 border-l-2 border-caution pl-3 text-sm text-dim">
+          {fill(OWNERSHIP.waiting, { gameweek: locked!, sample: eo.gameweek })}
+        </p>
+      )}
 
       <div className="mt-8 grid gap-x-12 gap-y-4 sm:grid-cols-2 max-w-4xl">
         <Facts
@@ -175,47 +239,45 @@ export function OwnershipBoard({
         />
       </div>
 
-      {team && split && (
-        <section className="mt-12">
-          <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{OWNERSHIP.yourTeam}</h2>
-          <p className="mt-2 max-w-2xl text-sm text-dim">
-            {team.source === "plan"
-              ? fill(OWNERSHIP.plannedNote, { gameweek: nextGameweek ?? "" })
-              : fill(team.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, {
-                  gameweek: eo.gameweek,
-                })}{" "}
-            {planned && (team.source === "confirmed" || confirmed || storedId) && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (team.source === "confirmed") setPreferConfirmed(false);
-                  else if (confirmed) setPreferConfirmed(true);
-                  else if (storedId) void load(storedId);
-                }}
-                className="link-rule text-chalk"
-              >
-                {team.source === "plan"
-                  ? fill(OWNERSHIP.useConfirmed, { gameweek: eo.gameweek })
-                  : OWNERSHIP.usePlanned}
-              </button>
-            )}
-          </p>
-          <div className="mt-5 grid gap-8 lg:grid-cols-2">
-            <ExposureList
-              title={OWNERSHIP.threats}
-              blurb={OWNERSHIP.threatsBlurb}
-              rows={split.threats}
-              byId={byId}
-              eoLabel={forward ? `GW${nextGameweek} EO` : "EO"}
-            />
-            <ExposureList
-              title={OWNERSHIP.differentials}
-              blurb={OWNERSHIP.differentialsBlurb}
-              rows={split.differentials}
-              byId={byId}
-              eoLabel={forward ? `GW${nextGameweek} EO` : "EO"}
-            />
-          </div>
+      {viewGameweek !== null && (
+        <section aria-labelledby="your-squad" className="mt-12">
+          <h2 id="your-squad" className="font-display text-2xl font-black tracking-[-0.03em]">
+            {fill(OWNERSHIP.squad, { gameweek: viewGameweek })}
+          </h2>
+          {squad ? (
+            <>
+              <p className="mt-2 max-w-2xl text-sm text-dim">
+                {view === "planned"
+                  ? fill(OWNERSHIP.plannedNote, { gameweek: viewGameweek })
+                  : fill(team!.chip === "freehit" ? OWNERSHIP.freeHitNote : OWNERSHIP.yourTeamNote, {
+                      gameweek: viewGameweek,
+                    })}
+              </p>
+              <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                <SquadExposure {...squad} byId={byId} eoLabel={`GW${eoGameweek} EO`} />
+                <div className="xl:mt-5">
+                  <ExposureList
+                    title={OWNERSHIP.threats}
+                    blurb={OWNERSHIP.threatsBlurb}
+                    rows={threats}
+                    byId={byId}
+                    eoLabel={`GW${eoGameweek} EO`}
+                  />
+                </div>
+              </div>
+            </>
+          ) : view === "planned" ? (
+            <p className="mt-2 max-w-2xl text-sm text-dim">
+              {fill(OWNERSHIP.noPlan, { gameweek: viewGameweek })}{" "}
+              <Link href="/planner" className="link-rule text-chalk">
+                {OWNERSHIP.openPlanner}
+              </Link>
+            </p>
+          ) : (
+            storedId === null && (
+              <p className="mt-2 max-w-2xl text-sm text-dim">{fill(OWNERSHIP.noTeam, { gameweek: viewGameweek })}</p>
+            )
+          )}
         </section>
       )}
 
@@ -223,7 +285,7 @@ export function OwnershipBoard({
         <h2 className="kicker">{OWNERSHIP.table}</h2>
         {projected && (
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-faint">
-            {fill(OWNERSHIP.projectedNote, { next: nextGameweek ?? "", sample: eo.gameweek })}
+            {fill(OWNERSHIP.projectedNote, { next: eoGameweek, sample: eo.gameweek })}
           </p>
         )}
         <div tabIndex={0} className="mt-3 overflow-x-auto">
@@ -231,7 +293,7 @@ export function OwnershipBoard({
             <thead>
               <tr>
                 <Th align="left">Player</Th>
-                <Th align="left">{projected ? `GW${nextGameweek} EO, projected` : "EO"}</Th>
+                <Th align="left">{projected ? `GW${eoGameweek} EO, projected` : `GW${eoGameweek} EO`}</Th>
                 {projected && <Th>GW{eo.gameweek} EO</Th>}
                 <Th>Owned</Th>
                 <Th>{projected ? "Picked" : "Starting"}</Th>
@@ -243,6 +305,7 @@ export function OwnershipBoard({
               {tableRows.slice(0, rows).map((row) => {
                 const player = byId.get(row.id);
                 const you = mine.get(row.id);
+                const share = projected ? (row.projected ?? row.eo) : row.eo;
                 return (
                   <tr key={row.id} className="hover:bg-ink-raised transition-colors">
                     <th scope="row" className="py-2 pr-4 border-b border-line text-left">
@@ -261,11 +324,11 @@ export function OwnershipBoard({
                         <span className="h-1.5 flex-1 bg-line">
                           <span
                             className="block h-full bg-data"
-                            style={{ width: `${Math.min((row.projected ?? row.eo) / 2, 100)}%` }}
+                            style={{ width: `${Math.min(share / 2, 100)}%` }}
                           />
                         </span>
                         <span className="w-12 text-right font-mono text-sm font-bold tabular-nums">
-                          {(row.projected ?? row.eo).toFixed(0)}%
+                          {share.toFixed(0)}%
                         </span>
                       </span>
                     </td>
@@ -275,7 +338,7 @@ export function OwnershipBoard({
                     <Td>{row.captain.toFixed(0)}%</Td>
                     {team && (
                       <Td strong={you !== undefined && you > 0}>
-                        {you === undefined ? "—" : you === 0 ? "Bench" : you >= 3 ? "TC" : you === 2 ? "C" : "✓"}
+                        {you === undefined ? "—" : youMark(you)}
                       </Td>
                     )}
                   </tr>
@@ -347,10 +410,7 @@ function ExposureList({
                   {row.eo.toFixed(0)}% {eoLabel}
                 </span>
               </span>
-              <span className={`font-mono font-bold tabular-nums ${row.net < 0 ? "text-flare" : "text-rise"}`}>
-                {row.net > 0 ? "+" : "−"}
-                {Math.abs(row.net).toFixed(0)}
-              </span>
+              <Net value={row.net} />
             </li>
           );
         })}

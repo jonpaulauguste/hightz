@@ -3,16 +3,17 @@ name: Refresh effective ownership
 # Samples managers' picks by rank band, once per gameweek, after the deadline.
 #
 # Picks are private until a deadline passes, so there is nothing to do most of
-# the time: the job checks every six hours, and exits in seconds if the latest
+# the time: the job checks every hour, and exits in seconds if the latest
 # locked gameweek has already been sampled. When there is a new one it makes
 # roughly 4,200 requests at one a second (about 70 minutes).
 #
-# Cost: ~1 min per idle check x 4 a day ~= 120 min/month, plus ~75 min per
-# gameweek ~= 320 min/month, against 2,000 free minutes.
+# Cost: nothing. Standard runners are free for public repositories, which this
+# one is. If it ever goes private, check hourly no longer: idle checks alone
+# would be ~720 of the 2,000 free minutes a month.
 
 on:
   schedule:
-    - cron: "20 */6 * * *"
+    - cron: "20 * * * *"
   workflow_dispatch:
     inputs:
       scale:
@@ -39,6 +40,10 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The branch as it is now, not as it was when this run was queued:
+          # a check that waited behind a sample must see it and skip.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
