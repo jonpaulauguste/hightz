@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { PlayerLink } from "@/components/player-link";
+import { PointsBreakdown } from "@/components/points-breakdown";
 import { CARD_SIZE, SquadCard } from "@/components/squad-card";
 import { autoSubs, livePoints, playerStat, type LiveSnapshot, type Pick } from "@/lib/live";
 import type { SetPiece } from "@/lib/set-pieces";
@@ -27,23 +28,6 @@ interface PicksPayload {
 type Loaded = { picks: PicksPayload; live: LiveSnapshot };
 
 const ROWS: Position[] = ["GKP", "DEF", "MID", "FWD"];
-
-/** What each of FPL's scoring identifiers is called on screen. */
-const STAT_LABELS: Record<string, string> = {
-  minutes: "Minutes played",
-  goals_scored: "Goals",
-  assists: "Assists",
-  clean_sheets: "Clean sheet",
-  goals_conceded: "Goals conceded",
-  own_goals: "Own goals",
-  penalties_saved: "Penalties saved",
-  penalties_missed: "Penalties missed",
-  yellow_cards: "Yellow card",
-  red_cards: "Red card",
-  saves: "Saves",
-  bonus: "Bonus",
-  defensive_contribution: "Defensive contributions",
-};
 
 const CHIPS: Record<string, string> = {
   "3xc": "Triple Captain",
@@ -206,44 +190,19 @@ export function TeamBreakdown({
 
 function Breakdown({ pick, live, player }: { pick: Pick; live: LiveSnapshot; player?: RosterPlayer }) {
   const stat = playerStat(live, pick.element);
-  const lines = stat.breakdown ?? [];
-  const points = livePoints(stat);
 
   return (
     <div>
       <h3 className="font-display text-xl font-black tracking-[-0.02em]">
         <PlayerLink id={pick.element}>{player?.web_name ?? `#${pick.element}`}</PlayerLink>
       </h3>
-      {lines.length === 0 && stat.provisionalBonus === 0 ? (
-        <p className="mt-2 text-sm text-dim">Nothing yet: no minutes, no points.</p>
-      ) : (
-        <table className="mt-3 w-full font-mono text-xs tabular-nums [&_td]:border-b [&_td]:border-line [&_td]:py-1.5">
-          <tbody>
-            {lines.map((line) => (
-              <tr key={line.stat}>
-                <td className="text-dim">{STAT_LABELS[line.stat] ?? line.stat.replaceAll("_", " ")}</td>
-                <td className="text-right text-faint">{line.value}</td>
-                <td className={`w-10 text-right font-bold ${line.points < 0 ? "text-flare" : "text-chalk"}`}>
-                  {line.points > 0 ? `+${line.points}` : line.points}
-                </td>
-              </tr>
-            ))}
-            {stat.provisionalBonus > 0 && (
-              <tr>
-                <td className="text-dim">Bonus, provisional</td>
-                <td className="text-right text-faint">{stat.bps} BPS</td>
-                <td className="w-10 text-right font-bold text-lime">+{stat.provisionalBonus}</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      )}
-      <p className="mt-3 flex justify-between font-mono text-sm">
-        <span className="text-dim">
-          {pick.multiplier > 1 ? `${points} × ${pick.multiplier}` : pick.multiplier === 0 ? "On the bench" : "Total"}
-        </span>
-        <span className="font-bold text-chalk">{pick.multiplier === 0 ? points : points * pick.multiplier}</span>
-      </p>
+      <PointsBreakdown
+        lines={stat.breakdown ?? []}
+        bps={stat.bps}
+        provisionalBonus={stat.provisionalBonus}
+        points={livePoints(stat)}
+        multiplier={pick.multiplier}
+      />
     </div>
   );
 }

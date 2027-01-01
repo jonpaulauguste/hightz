@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PlayerPhoto } from "@/components/crest";
 import { PlayerLink } from "@/components/player-link";
 import { SetPieceTags } from "@/components/set-piece-tags";
-import { clubColours } from "@/lib/club-colours";
+import { clubBackdrop } from "@/lib/club-colours";
 import { fdrStyle } from "@/lib/fdr";
 import type { SetPiece } from "@/lib/set-pieces";
 import type { TickerCell } from "@/lib/types";
@@ -49,8 +49,6 @@ export function SquadCard({
   /** First-choice set-piece duties, shown as P / FK / C tags on the photo. */
   setPieces?: readonly SetPiece[];
 }) {
-  const { primary } = clubColours(team);
-
   return (
     <div className="relative flex h-full flex-col overflow-hidden rounded-md text-left shadow-[0_1px_0_rgb(0_0_0/0.25)]">
       {marker && (
@@ -77,9 +75,7 @@ export function SquadCard({
 
       <div
         className="relative flex justify-center pt-2"
-        style={{
-          background: `linear-gradient(170deg, color-mix(in srgb, ${primary} 88%, white), color-mix(in srgb, ${primary} 72%, black))`,
-        }}
+        style={{ background: clubBackdrop(team) }}
       >
         <PlayerPhoto playerCode={photoCode} name={name} size={52} className="!bg-transparent" />
         <SetPieceTags roles={setPieces} className="absolute bottom-0.5 left-1" />

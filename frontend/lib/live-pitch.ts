@@ -5,8 +5,25 @@
  * stand, and what figure and armband each card carries.
  */
 
-import type { FixtureState } from "./live";
+import type { FixtureState, PointsLine } from "./live";
 import type { Position } from "./types";
+
+/** One pick as /api/entry/{id}/live/{gw} sends it. */
+export interface LivePickRow {
+  element: number;
+  /** FPL's slot, 1 to 15. */
+  position: number;
+  multiplier: number;
+  isCaptain: boolean;
+  isViceCaptain: boolean;
+  minutes: number;
+  /** Includes any provisional bonus; before the captain's multiplier. */
+  points: number;
+  provisionalBonus: number;
+  bps: number;
+  breakdown: PointsLine[];
+  state: FixtureState;
+}
 
 const LINES: Position[] = ["GKP", "DEF", "MID", "FWD"];
 

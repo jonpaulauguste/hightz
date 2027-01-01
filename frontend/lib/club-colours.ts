@@ -95,6 +95,15 @@ export function comparisonColours(teams: string[]): string[] {
   });
 }
 
+/**
+ * What a player's photo sits on: his club's colour, a touch lighter at the top
+ * and darker at the foot, so dark kits do not disappear into a dark page.
+ */
+export function clubBackdrop(team: string): string {
+  const { primary } = clubColours(team);
+  return `linear-gradient(170deg, color-mix(in srgb, ${primary} 88%, white), color-mix(in srgb, ${primary} 72%, black))`;
+}
+
 /** Neutral colours used only when both of a club's own colours already clash. */
 const LAST_RESORT = ["#f5f5f5", "#c7f53f", "#7fd6ec"];
 
