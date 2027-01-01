@@ -24,6 +24,11 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // The image in app/opengraph-image.png must be linked by a whole address.
+  metadataBase: new URL("https://hightz-rgde-xi.vercel.app"),
+  // No titles or descriptions here: each page's own are carried into these.
+  openGraph: { type: "website", siteName: "Hightz", locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
   title: "Hightz",
   description:
     "Fixture difficulty, player numbers, expected points and price movement for Fantasy Premier League — with the working shown, so you can make your own call.",

@@ -103,7 +103,7 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
         const picks = pool.filter((pick) => pick.band === band.key).slice(0, PER_BAND);
 
         return (
-          <div key={band.key} className="mt-12">
+          <div key={band.key} className="@container mt-12">
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <h2 className="font-display text-2xl font-black tracking-[-0.03em]">{band.title}</h2>
               <p className="text-sm text-dim">{band.blurb}</p>
@@ -114,10 +114,10 @@ export function ScoutBoard({ scout }: { scout: Scout }) {
                 Nothing in this band matches those filters.
               </p>
             ) : (
-              <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
+              <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 @5xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] @5xl:gap-8">
                 <LeadPick pick={picks[0]} />
                 {picks.length > 1 && (
-                  <ol className="rule">
+                  <ol className="rule @container">
                     {picks.slice(1).map((pick, index) => (
                       <PickRow key={pick.id} pick={pick} rank={index + 2} />
                     ))}
@@ -158,6 +158,11 @@ function LeadPick({ pick }: { pick: ScoutPick }) {
 /**
  * The rest of the shelf: a line each, so six picks compare at a glance.
  *
+ * Rows size themselves by the list's width, not the window's: the sidebar and
+ * the lead card take their share first. 40rem is what a row needs to show its
+ * fixtures, which is why the lead card only moves alongside at 64rem (22rem
+ * card, 2rem gap, 40rem list).
+ *
  * The line carries the one reason that says most; the button opens the rest.
  */
 function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
@@ -171,9 +176,9 @@ function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
         <span className="w-4 shrink-0 font-mono text-xs tabular-nums text-faint">{rank}</span>
         <PlayerPhoto playerCode={pick.code} name={pick.name} size={36} />
 
-        <div className="min-w-0 flex-1 xl:grid xl:grid-cols-[12.5rem_minmax(0,1fr)] xl:items-center xl:gap-4">
+        <div className="min-w-0 flex-1 @min-[49rem]:grid @min-[49rem]:grid-cols-[12.5rem_minmax(0,1fr)] @min-[49rem]:items-center @min-[49rem]:gap-4">
           <div className="min-w-0">
-            <h3 className="flex items-center gap-1.5 font-display font-semibold tracking-tight">
+            <h3 className="flex flex-wrap items-center gap-x-1.5 font-display font-semibold tracking-tight">
               <PlayerLink id={pick.id} className="truncate">
                 {pick.name}
               </PlayerLink>
@@ -187,7 +192,7 @@ function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
             </div>
           </div>
           <p
-            className={`mt-1 text-xs leading-snug xl:mt-0 ${
+            className={`mt-1 text-xs leading-snug @min-[49rem]:mt-0 ${
               headline.kind === "warning" ? "text-flare" : "text-dim"
             }`}
           >
@@ -195,7 +200,7 @@ function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
           </p>
         </div>
 
-        <Fixtures pick={pick} className="hidden w-56 shrink-0 md:flex" />
+        <Fixtures pick={pick} className="hidden w-56 shrink-0 @min-[40rem]:flex" />
 
         <span className="w-12 shrink-0 text-right font-mono text-lg font-bold tabular-nums leading-none">
           {pick.xp.toFixed(1)}
@@ -214,7 +219,7 @@ function PickRow({ pick, rank }: { pick: ScoutPick; rank: number }) {
 
       <div id={detail} hidden={!open} className="hz-unfold pb-4 pl-7 pr-2 md:pl-[4.75rem]">
         <Reasons pick={pick} className="text-sm" />
-        <Fixtures pick={pick} className="mt-3 md:hidden" />
+        <Fixtures pick={pick} className="mt-3 @min-[40rem]:hidden" />
       </div>
     </li>
   );
