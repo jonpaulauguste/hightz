@@ -2,15 +2,18 @@
  * Loading a real FPL team into the planner.
  *
  * Built from what is public without a login: the manager's season history
- * (bank, transfers per week, chips played) and the picks for the last
- * gameweek whose deadline has passed. The picks for the *next* gameweek are
+ * (bank, transfers per week, chips played), the picks for the last gameweek
+ * whose deadline has passed, and the transfer history that shows what each
+ * of those players cost. The picks for the *next* gameweek are
  * private until its deadline — which is exactly when a planner is used — so
  * the squad always comes from the most recent confirmed one.
  */
 
-import { loadEntry } from "./entry-cache";
-import { freeTransfersFromHistory, type ChipName, CHIP_NAMES, type HistoryWeek, type Plan } from "./plan";
-import { emptySquad, ensureLegalXI, SQUAD_SHAPE, STARTING_XI, type Squad } from "./squad";
+import { loadCached, loadEntry } from "./entry-cache";
+import { unpack } from "./packed";
+import { freeTransfersFromHistory, type ChipName, CHIP_NAMES, type HistoryWeek, type Paid, type Plan } from "./plan";
+import type { PricePayload, Purchases } from "./prices";
+import { allIds, emptySquad, ensureLegalXI, SQUAD_SHAPE, STARTING_XI, type Squad } from "./squad";
 import type { Player, Position } from "./types";
 
 export interface Pick {
@@ -78,10 +81,40 @@ export interface ImportedTeam {
 }
 
 async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url);
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error ?? "Could not load that team.");
-  return body as T;
+  // Not kept: "Load my team" has to ask again.
+  const loaded = await loadCached(url, 0);
+  if (!loaded.ok) throw new Error(loaded.message);
+  return loaded.body as T;
+}
+
+/**
+ * What the team paid for each player it owns, in tenths of £m.
+ *
+ * A player held since the opening deadline has no transfer on record: he cost
+ * his opening price.
+ *
+ * @returns Undefined if it cannot be worked out just now. The squad is still
+ *   usable, with everyone selling at today's price.
+ */
+export async function fetchPaid(teamId: string): Promise<Paid | undefined> {
+  const [purchases, prices] = await Promise.all([
+    loadCached(`/api/entry/${encodeURIComponent(teamId)}/purchases`),
+    loadCached("/api/prices"),
+  ]);
+  if (!purchases.ok) return undefined;
+
+  const { from_start, paid } = purchases.body as Purchases;
+  if (from_start && !prices.ok && paid.some((player) => player.cost === null)) return undefined;
+  const opening = new Map(
+    prices.ok ? unpack((prices.body as PricePayload).players).map((p) => [p.id, p.cost - p.cost_start]) : [],
+  );
+
+  return Object.fromEntries(
+    paid.flatMap(({ id, cost }) => {
+      const price = cost ?? (from_start ? opening.get(id) : undefined);
+      return price === undefined ? [] : [[String(id), price]];
+    }),
+  );
 }
 
 /**
@@ -99,11 +132,14 @@ export async function importTeam(teamId: string, byId: Map<number, Player>): Pro
   const gameweek = confirmedGameweek(history);
   if (gameweek === null) throw new Error("That team has not played a gameweek yet.");
 
+  const paying = fetchPaid(teamId);
   let picks = await getJson<PicksResponse>(`/api/picks/${teamId}/${gameweek}`);
   const revertedFreeHit = picks.active_chip === "freehit" && gameweek > 1;
   if (revertedFreeHit) {
     picks = await getJson<PicksResponse>(`/api/picks/${teamId}/${gameweek - 1}`);
   }
+
+  const paid = await paying;
 
   return {
     gameweek,
@@ -115,6 +151,7 @@ export async function importTeam(teamId: string, byId: Map<number, Player>): Pro
       freeTransfers: freeTransfersFromHistory(history.current, history.chips ?? []),
       usedChips: playedChips(history),
       weeks: {},
+      ...(paid ? { paid } : {}),
       ...(entry.summary_overall_rank ? { rank: entry.summary_overall_rank } : {}),
       source: { teamId, gameweek },
     },
@@ -137,6 +174,27 @@ export function planStatus(plan: Plan, teamId: string, confirmed: number): PlanS
   if (!filled && Object.keys(plan.weeks).length === 0) return "empty";
   if (!plan.source || plan.source.teamId !== teamId) return "other";
   return plan.source.gameweek < confirmed ? "behind" : "current";
+}
+
+/**
+ * The plan that says what your squad is right now.
+ *
+ * A transfer made for the next gameweek is private until its deadline, so the
+ * planner is the only record of it: a plan of this team keeps what it holds
+ * for `firstOpen`. Any other plan is a different squad, and the confirmed one
+ * stands.
+ *
+ * @param planned The stored plan, already rolled past gone deadlines.
+ * @param confirmed The imported team's plan, rolled the same way.
+ */
+export function squadPlan(planned: Plan, confirmed: Plan, status: PlanStatus, firstOpen: number): Plan {
+  // A squad with a player missing is still being put together.
+  if (status === "current" && allIds(planned.base).length === 15) {
+    // A plan saved before purchase prices were kept borrows them.
+    return planned.paid ? planned : { ...planned, paid: confirmed.paid };
+  }
+  if (status === "behind") return refreshPlan(planned, confirmed, firstOpen);
+  return { ...confirmed, weeks: {} };
 }
 
 /**

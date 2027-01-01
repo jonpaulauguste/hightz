@@ -9,14 +9,18 @@
  *
  * Everything here is pure, so every rule is a unit test rather than a hope.
  *
- * Two assumptions, both forced by what FPL makes public:
- * - **Sale value is the current price.** FPL pays half of any rise since
- *   purchase, but purchase prices are only visible to the logged-in owner.
+ * A sale raises the selling price, not the market price: half of any rise since
+ * purchase. FPL shows purchase prices only to the owner, but they follow from
+ * the public transfer history; without them (a hand-built squad) a player
+ * sells at today's price.
+ *
+ * One assumption, forced by what FPL makes public:
  * - **Free transfers roll over one per week, up to five.** A Wildcard or Free
  *   Hit week keeps the ones saved but adds none, so four before it are four
  *   after it (the rules since 2024/25).
  */
 
+import { sellingPrice } from "./prices";
 import type { Outlook } from "@/lib/transfer-outlook";
 import {
   allIds,
@@ -68,6 +72,9 @@ export interface WeekPlan {
   bench?: number[];
 }
 
+/** What each player was bought for, by id, in tenths of £m as FPL stores money. */
+export type Paid = Record<string, number>;
+
 export interface Plan {
   /** The squad before the first planned gameweek. */
   base: Squad;
@@ -79,6 +86,11 @@ export interface Plan {
   usedChips: Array<{ name: ChipName; event: number }>;
   /** Keyed by gameweek id. */
   weeks: Record<string, WeekPlan>;
+  /**
+   * Purchase prices for the base squad, which set what each player sells for.
+   * Absent for a squad built by hand, or loaded before these were kept.
+   */
+  paid?: Paid;
   /** Overall rank when the team was loaded, for ownership near you. */
   rank?: number;
   /**
@@ -107,6 +119,8 @@ export interface WeekState {
   index: number;
   squad: Squad;
   bank: number;
+  /** Purchase prices for this week's squad. */
+  paid: Paid;
   freeTransfers: number;
   made: number;
   /** Points docked for this week's extra transfers. */
@@ -122,6 +136,22 @@ export interface WeekState {
 export const EMPTY_WEEK: WeekPlan = { transfers: [], chip: null };
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
+
+const tenths = (value: number) => Math.round(value * 10);
+
+/** What selling a player raises: his price, less half of any rise since he was bought. */
+export function sellPrice(paid: Paid | undefined, player: Player): number {
+  const cost = paid?.[player.id];
+  return cost === undefined ? player.price : sellingPrice(cost, tenths(player.price)) / 10;
+}
+
+/**
+ * What signing a player costs this week. One sold this week is not really
+ * gone yet: taking him back costs what his sale raised.
+ */
+function signingPrice(state: WeekState, player: Player): number {
+  return state.transfers.some((t) => t.out === player.id) ? sellPrice(state.paid, player) : player.price;
+}
 
 const proj = (player: Player | undefined, index: number) => player?.proj?.[index] ?? 0;
 
@@ -420,6 +450,7 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
   const states: WeekState[] = [];
   let squad = plan.base;
   let bank = plan.bank;
+  let paid = plan.paid ?? {};
   let available = plan.freeTransfers;
   // The last vice-captain the reader chose. Automatic picks are not carried:
   // each week without a choice gets its own best.
@@ -432,6 +463,7 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
     const applied: Transfer[] = [];
     let current = squad;
     let money = bank;
+    let bought = paid;
 
     for (const transfer of week.transfers) {
       const outgoing = byId.get(transfer.out);
@@ -449,7 +481,8 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
         continue;
       }
       current = next;
-      money = round1(money + outgoing!.price - incoming!.price);
+      money = round1(money + sellPrice(bought, outgoing!) - incoming!.price);
+      bought = { ...bought, [transfer.in]: tenths(incoming!.price) };
       applied.push(transfer);
     }
     // An eleven saved before a transfer names the player sold; his place is the signing's.
@@ -498,6 +531,7 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
       index,
       squad: current,
       bank: money,
+      paid: bought,
       freeTransfers: available,
       made: applied.length,
       hitPoints: hits,
@@ -511,6 +545,7 @@ export function resolve(plan: Plan, horizon: number[], byId: Map<number, Player>
       chosenVice = wantedVice;
       squad = current;
       bank = money;
+      paid = bought;
     }
     available = freeTransfersAfter(available, applied.length, week.chip);
   });
@@ -560,6 +595,7 @@ export function rollPlan(plan: Plan, horizon: number[], passed: number, byId: Ma
     const { picks, starters } = state.squad;
     rolled.base = { picks, starters, captain: state.squad.captain === captain ? captain : null, ...(vice && { vice }) };
     rolled.bank = state.bank;
+    if (plan.paid) rolled.paid = state.paid;
   }
   return rolled;
 }
@@ -626,9 +662,10 @@ export function transferRejection(
   const owned = allIds(state.squad);
   if (owned.includes(candidate.id)) return "Already in your squad";
 
-  const budget = round1(state.bank + outgoing.price);
-  if (candidate.price > budget + 1e-9) {
-    return `£${candidate.price.toFixed(1)}m — you have £${budget.toFixed(1)}m`;
+  const budget = round1(state.bank + sellPrice(state.paid, outgoing));
+  const cost = signingPrice(state, candidate);
+  if (cost > budget + 1e-9) {
+    return `£${cost.toFixed(1)}m — you have £${budget.toFixed(1)}m`;
   }
 
   const fromClub = owned.filter((id) => id !== outId && byId.get(id)?.team === candidate.team).length;
@@ -800,7 +837,7 @@ export function suggestTransfers(
     let best: Rated | null = null;
     let bestValue = 0;
     for (const candidate of market.candidates[out.position]) {
-      if (candidate.player.price > state.bank + out.price + 1e-9) continue;
+      if (signingPrice(state, candidate.player) > state.bank + sellPrice(state.paid, out) + 1e-9) continue;
       const sameClub = candidate.player.team === out.team ? 1 : 0;
       if ((market.clubs.get(candidate.player.team) ?? 0) - sameClub >= MAX_PER_CLUB) continue;
       const { value } = market.gain([{ slot, in: candidate }]);
@@ -935,7 +972,7 @@ export function suggestMoves(
     const out = outgoing.player;
     const moves: Array<Move & { raw: number }> = [];
     for (const candidate of market.candidates[out.position]) {
-      const cost = round1(candidate.player.price - out.price);
+      const cost = round1(signingPrice(state, candidate.player) - sellPrice(state.paid, out));
       if (cost > state.bank + MAX_STRETCH) continue;
       let raw = 0;
       let ceiling = 0;
@@ -1122,6 +1159,15 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
     }
   }
 
+  const paid =
+    input.paid && typeof input.paid === "object"
+      ? Object.fromEntries(
+          Object.entries(input.paid).filter(
+            (entry): entry is [string, number] => isId(Number(entry[0])) && isId(entry[1]),
+          ),
+        )
+      : undefined;
+
   const rank = isId(input.rank) ? input.rank : undefined;
   const rawSource = input.source as { teamId?: unknown; gameweek?: unknown } | undefined;
   const source =
@@ -1138,6 +1184,7 @@ export function normalisePlan(raw: unknown, byId: Map<number, Player>): Plan {
     freeTransfers,
     usedChips,
     weeks,
+    ...(paid ? { paid } : {}),
     ...(rank ? { rank } : {}),
     ...(source ? { source } : {}),
     ...(isId(input.rolledTo) ? { rolledTo: input.rolledTo } : {}),
