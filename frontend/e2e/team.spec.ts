@@ -232,3 +232,21 @@ test("the live pitch fits a narrow phone", async ({ page }) => {
   );
   expect(overflow).toBe(0);
 });
+
+test("the live pitch does not move when the picks arrive", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/api\/entry\/\d+\/live\/\d+$/, async (route) => {
+    await held;
+    await route.fulfill({ json: entryLive });
+  });
+  await page.goto("/team");
+  await expect(page.getByText("Fetching your team sheet")).toBeVisible();
+  const eleven = page.getByRole("group", { name: "Starting eleven" });
+  const top = async () => (await eleven.boundingBox())!.y;
+  const before = await top();
+
+  release();
+  await expect(eleven.getByRole("button")).toHaveCount(11);
+  expect(Math.abs((await top()) - before)).toBeLessThan(4);
+});

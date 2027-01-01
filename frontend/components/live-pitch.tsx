@@ -14,9 +14,10 @@ export type LivePlayer = Pick<Player, "id" | "code" | "web_name" | "team" | "tea
 
 /**
  * Card width, the smallest of: a fifth of the pitch, so five fit a row on a
- * phone; and what lets the four lines of the eleven sit in a laptop's window.
+ * phone; and what lets the four lines of the eleven sit in a laptop's window
+ * (four photos, each as tall as it is wide, plus 25rem of names and spacing).
  */
-const CARD_SIZE = "min-w-0 w-[min(calc((100cqw-1.75rem)/5),clamp(5.5rem,calc((100svh-14rem)/6),8.5rem))]";
+const CARD_SIZE = "min-w-0 w-[min(calc((100cqw-1.75rem)/5),clamp(5.5rem,calc((100svh-25rem)/4),8.5rem))]";
 
 const ROW = "flex justify-center gap-1 @lg:justify-around";
 
@@ -76,7 +77,7 @@ export function LivePitch({
 }
 
 /** The pitch's shape before the picks arrive, so nothing below it jumps. */
-export function LivePitchSkeleton({ gameweek }: { gameweek: number }) {
+export function LivePitchSkeleton() {
   const blank = (i: number) => (
     <div key={i} aria-hidden className={`${CARD_SIZE} overflow-hidden rounded-md bg-ink/60`}>
       <div className={PHOTO} />
@@ -86,41 +87,38 @@ export function LivePitchSkeleton({ gameweek }: { gameweek: number }) {
   );
   const blanks = (count: number) => Array.from({ length: count }, (_, i) => blank(i));
 
-  return (
-    <section className="mt-12">
-      <div className="rule pt-4">
-        <h3 className="kicker">Gameweek {gameweek}, live</h3>
-      </div>
-      <p role="status" className="mt-6 font-mono text-sm text-faint">
-        Fetching your team sheet…
-      </p>
-      <PitchFrame lines={[1, 4, 4, 2].map(blanks)} bench={blanks(4)} />
-    </section>
-  );
+  return <PitchFrame lines={[1, 4, 4, 2].map(blanks)} bench={blanks(4)} />;
 }
 
 function PitchFrame({ lines, bench }: { lines: React.ReactNode[][]; bench: React.ReactNode[] }) {
   return (
     // On phones the pitch runs to the screen's edges, as the planner's does.
-    <div className="@container relative -mx-4 mt-8 max-w-[56rem] sm:mx-0">
-      <div role="group" aria-label="Starting eleven" className="pitch isolate px-1 py-4 sm:rounded-t-lg @lg:py-6">
-        <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
-        <span aria-hidden className="pitch-box top-0 h-[6%] w-[20%]" />
-        <div className="relative z-10 flex flex-col gap-3 @lg:gap-5">
-          {lines.map((line, i) => (
-            <div key={i} className={ROW}>
-              {line}
-            </div>
-          ))}
+    // Given the width, the bench moves from underneath to a column beside it.
+    <div className="@container relative -mx-4 mt-8 max-w-[76rem] sm:mx-0">
+      <div className="flex flex-col @5xl:flex-row">
+        <div
+          role="group"
+          aria-label="Starting eleven"
+          className="pitch isolate min-w-0 flex-1 px-1 py-4 sm:rounded-t-lg @lg:py-6 @5xl:rounded-l-lg @5xl:rounded-r-none"
+        >
+          <span aria-hidden className="pitch-box top-0 h-[14%] w-[44%]" />
+          <span aria-hidden className="pitch-box top-0 h-[6%] w-[20%]" />
+          <div className="relative z-10 flex flex-col gap-3 @lg:gap-5">
+            {lines.map((line, i) => (
+              <div key={i} className={ROW}>
+                {line}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-      <div
-        role="group"
-        aria-label="Bench"
-        className="border border-t-0 border-line bg-ink-raised px-1 pb-3 pt-2 max-sm:border-x-0 sm:rounded-b-lg"
-      >
-        <div className="kicker mb-2 text-center">Bench</div>
-        <div className={ROW}>{bench}</div>
+        <div
+          role="group"
+          aria-label="Bench"
+          className="flex flex-col justify-center border border-t-0 border-line bg-ink-raised px-1 pb-3 pt-2 max-sm:border-x-0 sm:rounded-b-lg @5xl:w-44 @5xl:rounded-l-none @5xl:rounded-r-lg @5xl:border-l-0 @5xl:border-t"
+        >
+          <div className="kicker mb-2 text-center">Bench</div>
+          <div className={`${ROW} @5xl:flex-col @5xl:items-center @5xl:gap-3`}>{bench}</div>
+        </div>
       </div>
     </div>
   );
@@ -168,8 +166,8 @@ function LiveCard({
       <span className={`${PHOTO} block`} style={{ background: clubBackdrop(player?.team ?? "") }}>
         <PlayerPhoto playerCode={player?.code ?? null} name={name} fill className="!bg-transparent" />
         {/* Match state: lime while he is playing, minutes once it is over. */}
-        <span className="absolute left-0.5 top-0.5 flex items-center gap-1 rounded-sm bg-ink/85 px-1 font-mono text-2xs tabular-nums">
-          {row.state === "live" && <span className="size-1.5 animate-pulse bg-lime" />}
+        <span className="absolute bottom-0.5 left-0.5 flex items-center gap-1 rounded-sm bg-ink/85 px-1 font-mono text-2xs tabular-nums">
+          {row.state === "live" && <span className="size-1.5 bg-lime" />}
           {row.state === "upcoming" && row.minutes === 0 ? (
             <span className="text-dim">to play</span>
           ) : (

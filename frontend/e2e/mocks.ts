@@ -24,6 +24,7 @@ const fixtures = [
 
 const score = {
   points: 61,
+  gross: 61,
   provisionalBonus: 0,
   benchPoints: 4,
   transferCost: 0,

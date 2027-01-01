@@ -51,7 +51,7 @@ export function LiveScore({ players: packed, gameweeks }: { players: Packed<Live
   // simply nothing to show. Say nothing rather than showing an empty shell.
   if (url === null) return null;
   if (poll.data === null) {
-    if (poll.error === null) return <LivePitchSkeleton gameweek={gameweek!.id} />;
+    if (poll.error === null) return <Loading gameweek={gameweek!.id} />;
     return (
       <section className="mt-12 rule pt-4">
         <p className="text-sm text-dim">
@@ -124,6 +124,34 @@ export function LiveScore({ players: packed, gameweeks }: { players: Packed<Live
       />
 
       <LiveNote />
+    </section>
+  );
+}
+
+/** The same shape as the loaded view, so the pitch does not move when it fills. */
+function Loading({ gameweek }: { gameweek: number }) {
+  return (
+    <section className="mt-12">
+      <div className="rule pt-4 flex flex-wrap items-baseline justify-between gap-4">
+        <h3 className="kicker">Gameweek {gameweek}, live</h3>
+        <p role="status" className="font-mono text-xs text-faint">
+          Fetching your team sheet…
+        </p>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-baseline gap-x-10 gap-y-4">
+        <div aria-hidden className="figure text-[clamp(3.5rem,11vw,6rem)] text-faint">
+          –
+        </div>
+        {/* Holds the figures' room, wording included, so they wrap the same way. */}
+        <div aria-hidden className="invisible flex flex-wrap gap-x-10 gap-y-3">
+          <Figure label="Bonus" value="all confirmed" />
+          <Figure label="On the bench" value="0" />
+          <Figure label="Still to play" value="0 of 11" />
+        </div>
+      </div>
+
+      <LivePitchSkeleton />
     </section>
   );
 }
