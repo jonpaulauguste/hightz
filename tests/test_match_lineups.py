@@ -8,7 +8,7 @@ import sqlite3
 import pytest
 import requests
 
-from src.ingestion import match_lineups
+from src.ingestion import archive, match_lineups
 from src.ingestion.fpl_client import FPLClient
 from src.ingestion.match_lineups import (
     finished_fixtures,
@@ -89,6 +89,13 @@ class TestParse:
     def test_lines_that_do_not_spell_the_formation_are_none(self):
         broken = payload()
         broken["home_team"]["formation"]["formation"] = "4-3-3"
+        assert parse_lineups(broken) is None
+
+    @pytest.mark.parametrize("sizes", [(5, 5), (4, 4, 2, 0), (10,)])
+    def test_lines_no_side_lines_up_in_are_none(self, sizes):
+        # The export has a role for every line, so these must never reach the store.
+        broken = payload()
+        broken["home_team"] = team(3, "-".join(str(n) for n in sizes))
         assert parse_lineups(broken) is None
 
     def test_two_keepers_are_none(self):
@@ -289,6 +296,31 @@ class TestCommand:
         with caplog.at_level(logging.WARNING):
             assert match_lineups.main(["--db", str(db), "--store", str(tmp_path / "f")]) == 0
         assert "no route" in caplog.text
+
+
+def test_a_past_season_comes_from_the_archive_and_stays_out_of_git(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive, "ARCHIVE_DIR", tmp_path / "archive")
+    (tmp_path / "archive").mkdir()
+    (tmp_path / "archive" / "2025-26-fixtures.csv").write_text(
+        "code,event,kickoff_time,team_h,team_a\n"
+        "21,2.0,2025-08-22T19:00:00Z,2,1\n"
+        "20,1.0,2025-08-15T19:00:00Z,1,2\n"
+    )
+    (tmp_path / "archive" / "2025-26-players_raw.csv").write_text(
+        "code,element_type,team,team_code\n100,1,1,3\n200,1,2,54\n201,4,2,54\n"
+    )
+    monkeypatch.setattr(match_lineups, "PAST_DIR", tmp_path / "raw")
+    monkeypatch.setattr(requests.Session, "get", lambda *_a, **_k: StubResponse(payload()))
+    monkeypatch.setattr("time.sleep", lambda _s: None)
+
+    assert match_lineups.main(["--season", "2025-26"]) == 0
+    stored = load_store(tmp_path / "raw" / "2025-26.json")
+    assert [(m["code"], m["round"]) for m in stored] == [(20, 1), (21, 2)]
+    assert match_lineups.past_positions("2025-26").to_dict() == {
+        100: "GKP",
+        200: "GKP",
+        201: "FWD",
+    }
 
 
 def test_the_client_can_point_at_another_host(monkeypatch):

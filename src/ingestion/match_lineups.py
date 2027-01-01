@@ -1,6 +1,7 @@
 """Real starting lineups from the Premier League's match feed.
 
-    python -m src.ingestion.match_lineups
+    python -m src.ingestion.match_lineups                    # this season, what is missing
+    python -m src.ingestion.match_lineups --season 2025-26   # a past one, for back-tests
 
 FPL knows a player as a defender or a midfielder, never as a left-back or a
 number ten. The match feed gives each side's real formation and who stood where
@@ -27,17 +28,24 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import requests
 
+from src.ingestion import archive
 from src.ingestion.database import DEFAULT_DB_PATH, PROJECT_ROOT
 from src.ingestion.fpl_client import FPLClient
+from src.ingestion.transform import POSITION_BY_ELEMENT_TYPE
 
 logger = logging.getLogger(__name__)
 
 FEED_URL = "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3"
 STORE_DIR = PROJECT_ROOT / "data" / "formations"
 
+# Past seasons serve the back-test only, so they stay out of git.
+PAST_DIR = PROJECT_ROOT / "data" / "raw" / "formations"
+
 ELEVEN = 11
+MIN_LINES = 4  # keeper, defence, midfield, attack
 
 # The client has already retried each of these, so three in a row is an outage
 # rather than bad luck. Waiting out hundreds of matches would take hours.
@@ -62,6 +70,8 @@ def _parse_side(side: dict[str, Any]) -> tuple[int, dict]:
         raise ValueError(f"{len(lines[0])} goalkeepers")
     if "-".join(str(len(line)) for line in lines[1:]) != formation:
         raise ValueError(f"lines do not spell {formation}")
+    if len(lines) < MIN_LINES or not all(lines):
+        raise ValueError(f"{formation} is not a formation")
     return int(side["teamId"]), {"formation": formation, "lines": lines}
 
 
@@ -185,18 +195,44 @@ def finished_fixtures(conn: sqlite3.Connection) -> list[dict]:
     ]
 
 
+def past_fixtures(season: str) -> list[dict]:
+    """A completed season's matches from the archive, oldest first."""
+    players = pd.read_csv(archive.download_table(season, "players_raw"))
+    codes = players.drop_duplicates("team").set_index("team")["team_code"]
+    fixtures = pd.read_csv(archive.download_table(season, "fixtures")).dropna(subset="event")
+    return [
+        {
+            "code": int(f.code),
+            "round": int(f.event),
+            "kickoff": f.kickoff_time,
+            "teams": (int(codes[f.team_h]), int(codes[f.team_a])),
+        }
+        for f in fixtures.sort_values(["kickoff_time", "code"]).itertuples()
+    ]
+
+
+def past_positions(season: str) -> pd.Series:
+    """FPL position by player code in a completed season."""
+    players = pd.read_csv(archive.download_table(season, "players_raw"))
+    return players.set_index("code")["element_type"].map(POSITION_BY_ELEMENT_TYPE).dropna()
+
+
 def main(argv: list[str] | None = None) -> int:
     """Fetch what is missing. A feed that is down is logged, not fatal."""
     parser = argparse.ArgumentParser(description="Store real lineups for finished matches.")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="the SQLite database")
     parser.add_argument("--store", type=Path, default=STORE_DIR, help="where season files live")
+    parser.add_argument("--season", choices=archive.SEASONS, help="a past season instead")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
 
-    if not args.db.exists():
+    if args.season:
+        args.store, finished = PAST_DIR, past_fixtures(args.season)
+    elif args.db.exists():
+        with sqlite3.connect(args.db) as conn:
+            finished = finished_fixtures(conn)
+    else:
         raise SystemExit(f"No database at {args.db} — run the ingestion pipeline first.")
-    with sqlite3.connect(args.db) as conn:
-        finished = finished_fixtures(conn)
     if not finished:
         logger.info("no finished matches yet, nothing to fetch")
         return 0
