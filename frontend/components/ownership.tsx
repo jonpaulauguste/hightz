@@ -228,17 +228,6 @@ export function OwnershipBoard({
         </p>
       )}
 
-      <div className="mt-8 grid gap-x-12 gap-y-4 sm:grid-cols-2 max-w-4xl">
-        <Facts
-          label="Most captained"
-          items={topCaptains.map((p) => [byId.get(p.id)?.name ?? `#${p.id}`, `${p.captain.toFixed(0)}%`])}
-        />
-        <Facts
-          label="Chips played"
-          items={chips.length ? chips.map(([name, share]) => [CHIP_NAMES[name], `${share.toFixed(0)}%`]) : [["None", "—"]]}
-        />
-      </div>
-
       {viewGameweek !== null && (
         <section aria-labelledby="your-squad" className="mt-12">
           <h2 id="your-squad" className="font-display text-2xl font-black tracking-[-0.03em]">
@@ -253,7 +242,7 @@ export function OwnershipBoard({
                       gameweek: viewGameweek,
                     })}
               </p>
-              <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+              <div className="grid grid-cols-1 gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <SquadExposure {...squad} byId={byId} eoLabel={`GW${eoGameweek} EO`} />
                 <div className="xl:mt-5">
                   <ExposureList
@@ -280,6 +269,17 @@ export function OwnershipBoard({
           )}
         </section>
       )}
+
+      <div className="mt-14 grid gap-x-12 gap-y-4 sm:grid-cols-2 max-w-4xl">
+        <Facts
+          label="Most captained"
+          items={topCaptains.map((p) => [byId.get(p.id)?.name ?? `#${p.id}`, `${p.captain.toFixed(0)}%`])}
+        />
+        <Facts
+          label="Chips played"
+          items={chips.length ? chips.map(([name, share]) => [CHIP_NAMES[name], `${share.toFixed(0)}%`]) : [["None", "—"]]}
+        />
+      </div>
 
       <section className="mt-14">
         <h2 className="kicker">{OWNERSHIP.table}</h2>

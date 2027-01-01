@@ -40,7 +40,7 @@ test("opens on the gameweek being played, with all fifteen of your players", asy
   await page.goto("/ownership");
   await asked;
 
-  await expect(page.getByRole("button", { name: `Gameweek ${sample} · playing now` })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: `GW${sample} · playing now` })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -78,13 +78,13 @@ test("moves on to your planned team once the gameweek is over, and back", async 
   await expect(page.getByText(/^Loaded Test Eleven FC/)).toBeVisible();
   await page.goto("/ownership");
 
-  await expect(page.getByRole("button", { name: `Gameweek ${sample + 1} · planned` })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: `GW${sample + 1} · planned` })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   await expect(squad(page, sample + 1).getByRole("rowheader")).toHaveCount(15);
 
-  await page.getByRole("button", { name: `Gameweek ${sample} · last played` }).click();
+  await page.getByRole("button", { name: `GW${sample} · last played` }).click();
   await expect(squad(page, sample).getByRole("rowheader")).toHaveCount(15);
 });
 

@@ -623,11 +623,11 @@ export const OWNERSHIP = {
   gameweekSwitch: "Gameweek",
   bandSwitch: "Rank level",
   // {gameweek}
-  viewPlaying: "Gameweek {gameweek} · playing now",
+  viewPlaying: "GW{gameweek} · playing now",
   // {gameweek}
-  viewPlayed: "Gameweek {gameweek} · last played",
+  viewPlayed: "GW{gameweek} · last played",
   // {gameweek}
-  viewPlanned: "Gameweek {gameweek} · planned",
+  viewPlanned: "GW{gameweek} · planned",
   // {gameweek}
   squad: "Your Gameweek {gameweek} squad",
   bench: "Your bench",
