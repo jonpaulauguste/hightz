@@ -36,14 +36,18 @@ RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 class FPLClient:
     """Fetches JSON from the FPL API, one request per second, with retries."""
 
-    def __init__(self, min_interval: float = MIN_SECONDS_BETWEEN_REQUESTS) -> None:
+    def __init__(
+        self, min_interval: float = MIN_SECONDS_BETWEEN_REQUESTS, base_url: str = BASE_URL
+    ) -> None:
         """Create a client.
 
         Args:
             min_interval: Minimum seconds between requests. Lower it only in
                 tests — the 1/sec default is a project constraint.
+            base_url: API root. The match feed shares this client's manners.
         """
         self.min_interval = min_interval
+        self.base_url = base_url
         self._last_request_at: float | None = None
 
         self.session = requests.Session()
@@ -78,7 +82,7 @@ class FPLClient:
                 retry budget is exhausted.
             requests.RequestException: on network failures that keep failing.
         """
-        url = f"{BASE_URL}/{path.lstrip('/')}"
+        url = f"{self.base_url}/{path.lstrip('/')}"
         last_error: Exception | None = None
 
         for attempt in range(1, MAX_RETRIES + 1):
