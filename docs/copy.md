@@ -370,13 +370,13 @@ Predicted elevens, odds and form for every Gameweek {gameweek} fixture.
 **note — lead (shown bold)**
 
 ```
-Positions are the game's four, not the manager's.
+The shape is the one each club has been playing lately.
 ```
 
 **note — body**
 
 ```
-A wing-back the game calls a midfielder is a midfielder here, so a back five can read as 3-6-1. The eleven is what matters; the shape is a rough guide.
+Managers change their minds, usually just after you have settled on a captain. Trust the eleven first and the formation second. Where it says our guess, we have not seen enough of a side to know, so it gets a 4-2-3-1 and our best wishes.
 ```
 
 **footnote**
