@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T18:06:48+00:00",
+ "generated_at": "2027-01-01T19:13:14+00:00",
  "window_hours": 24,
  "snapshots": 10,
- "has_transfer_data": true,
+ "has_transfer_data": false,
  "movers": [
   {
    "id": 68,
@@ -10,11 +10,11 @@
    "team": "BOU",
    "position": "MID",
    "price": 6.6,
-   "ownership": 20.6,
+   "ownership": 20.4,
    "ownership_delta": -3.7,
-   "net_transfer_delta": -343222,
-   "transfers_per_hour": -14303.6,
-   "cost_change_event": -1
+   "net_transfer_delta": 408307,
+   "transfers_per_hour": 18454.6,
+   "cost_change_event": 0
   },
   {
    "id": 366,
@@ -22,10 +22,10 @@
    "team": "LIV",
    "position": "MID",
    "price": 8.1,
-   "ownership": 40.1,
-   "ownership_delta": 2.9,
-   "net_transfer_delta": 262787,
-   "transfers_per_hour": 10951.5,
+   "ownership": 40.2,
+   "ownership_delta": 2.8,
+   "net_transfer_delta": -221692,
+   "transfers_per_hour": -10020.0,
    "cost_change_event": 0
   },
   {
@@ -34,11 +34,11 @@
    "team": "CHE",
    "position": "FWD",
    "price": 7.8,
-   "ownership": 41.4,
-   "ownership_delta": 2.8,
-   "net_transfer_delta": 288941,
-   "transfers_per_hour": 12041.4,
-   "cost_change_event": 1
+   "ownership": 41.5,
+   "ownership_delta": 2.7,
+   "net_transfer_delta": -365189,
+   "transfers_per_hour": -16505.7,
+   "cost_change_event": 0
   },
   {
    "id": 79,
@@ -46,11 +46,11 @@
    "team": "BOU",
    "position": "FWD",
    "price": 6.5,
-   "ownership": 15.4,
-   "ownership_delta": -2.6,
-   "net_transfer_delta": -256787,
-   "transfers_per_hour": -10701.4,
-   "cost_change_event": -1
+   "ownership": 15.3,
+   "ownership_delta": -2.5,
+   "net_transfer_delta": 290508,
+   "transfers_per_hour": 13130.3,
+   "cost_change_event": 0
   },
   {
    "id": 60,
@@ -58,10 +58,10 @@
    "team": "BOU",
    "position": "DEF",
    "price": 6.0,
-   "ownership": 9.8,
-   "ownership_delta": -2.2,
-   "net_transfer_delta": -196056,
-   "transfers_per_hour": -8170.5,
+   "ownership": 9.7,
+   "ownership_delta": -2.1,
+   "net_transfer_delta": 181441,
+   "transfers_per_hour": 8200.7,
    "cost_change_event": 0
   },
   {
@@ -70,11 +70,11 @@
    "team": "LIV",
    "position": "DEF",
    "price": 5.4,
-   "ownership": 13.1,
-   "ownership_delta": 2.2,
-   "net_transfer_delta": 184578,
-   "transfers_per_hour": 7692.2,
-   "cost_change_event": 1
+   "ownership": 13.2,
+   "ownership_delta": 2.1,
+   "net_transfer_delta": -120331,
+   "transfers_per_hour": -5438.7,
+   "cost_change_event": 0
   },
   {
    "id": 8,
@@ -82,11 +82,11 @@
    "team": "ARS",
    "position": "DEF",
    "price": 5.4,
-   "ownership": 30.4,
+   "ownership": 30.3,
    "ownership_delta": -1.8,
-   "net_transfer_delta": -159136,
-   "transfers_per_hour": -6631.9,
-   "cost_change_event": -1
+   "net_transfer_delta": 213413,
+   "transfers_per_hour": 9645.8,
+   "cost_change_event": 0
   },
   {
    "id": 368,
@@ -94,10 +94,10 @@
    "team": "LIV",
    "position": "MID",
    "price": 6.9,
-   "ownership": 18.8,
+   "ownership": 18.9,
    "ownership_delta": 1.6,
-   "net_transfer_delta": 117356,
-   "transfers_per_hour": 4890.7,
+   "net_transfer_delta": -83577,
+   "transfers_per_hour": -3777.5,
    "cost_change_event": 0
   },
   {
@@ -106,10 +106,10 @@
    "team": "AVL",
    "position": "FWD",
    "price": 7.0,
-   "ownership": 27.8,
-   "ownership_delta": -1.4,
-   "net_transfer_delta": -100785,
-   "transfers_per_hour": -4200.2,
+   "ownership": 27.7,
+   "ownership_delta": -1.5,
+   "net_transfer_delta": 59611,
+   "transfers_per_hour": 2694.3,
    "cost_change_event": 0
   },
   {
@@ -118,10 +118,34 @@
    "team": "NFO",
    "position": "MID",
    "price": 7.9,
-   "ownership": 13.8,
+   "ownership": 13.9,
    "ownership_delta": 1.1,
-   "net_transfer_delta": 38643,
-   "transfers_per_hour": 1610.4,
+   "net_transfer_delta": 2798,
+   "transfers_per_hour": 126.5,
+   "cost_change_event": 0
+  },
+  {
+   "id": 534,
+   "web_name": "Hume",
+   "team": "SUN",
+   "position": "DEF",
+   "price": 4.2,
+   "ownership": 5.0,
+   "ownership_delta": 1.0,
+   "net_transfer_delta": -27298,
+   "transfers_per_hour": -1233.8,
+   "cost_change_event": 0
+  },
+  {
+   "id": 346,
+   "web_name": "Calvert-Lewin",
+   "team": "LEE",
+   "position": "FWD",
+   "price": 6.6,
+   "ownership": 33.2,
+   "ownership_delta": 0.9,
+   "net_transfer_delta": -111003,
+   "transfers_per_hour": -5017.1,
    "cost_change_event": 0
   },
   {
@@ -131,22 +155,10 @@
    "position": "MID",
    "price": 6.9,
    "ownership": 23.7,
-   "ownership_delta": 1.0,
-   "net_transfer_delta": 64173,
-   "transfers_per_hour": 2674.4,
-   "cost_change_event": 1
-  },
-  {
-   "id": 346,
-   "web_name": "Calvert-Lewin",
-   "team": "LEE",
-   "position": "FWD",
-   "price": 6.6,
-   "ownership": 33.2,
-   "ownership_delta": 1.0,
-   "net_transfer_delta": 112369,
-   "transfers_per_hour": 4682.9,
-   "cost_change_event": 1
+   "ownership_delta": 0.9,
+   "net_transfer_delta": -56065,
+   "transfers_per_hour": -2534.0,
+   "cost_change_event": 0
   },
   {
    "id": 112,
@@ -155,58 +167,10 @@
    "position": "DEF",
    "price": 5.1,
    "ownership": 17.9,
-   "ownership_delta": -0.9,
-   "net_transfer_delta": -36751,
-   "transfers_per_hour": -1531.6,
-   "cost_change_event": 0
-  },
-  {
-   "id": 534,
-   "web_name": "Hume",
-   "team": "SUN",
-   "position": "DEF",
-   "price": 4.2,
-   "ownership": 4.9,
-   "ownership_delta": 0.9,
-   "net_transfer_delta": 50851,
-   "transfers_per_hour": 2119.2,
-   "cost_change_event": 0
-  },
-  {
-   "id": 598,
-   "web_name": "Elvedi",
-   "team": "LEE",
-   "position": "DEF",
-   "price": 4.6,
-   "ownership": 2.8,
-   "ownership_delta": 0.9,
-   "net_transfer_delta": 69235,
-   "transfers_per_hour": 2885.3,
-   "cost_change_event": 1
-  },
-  {
-   "id": 95,
-   "web_name": "O.Dango",
-   "team": "BRE",
-   "position": "MID",
-   "price": 6.4,
-   "ownership": 4.9,
-   "ownership_delta": -0.9,
-   "net_transfer_delta": -74154,
-   "transfers_per_hour": -3090.3,
-   "cost_change_event": 0
-  },
-  {
-   "id": 31,
-   "web_name": "Konsa",
-   "team": "ARS",
-   "position": "DEF",
-   "price": 4.4,
-   "ownership": 13.2,
    "ownership_delta": -0.8,
-   "net_transfer_delta": -62384,
-   "transfers_per_hour": -2599.8,
-   "cost_change_event": -1
+   "net_transfer_delta": 19133,
+   "transfers_per_hour": 864.8,
+   "cost_change_event": 0
   },
   {
    "id": 249,
@@ -216,9 +180,45 @@
    "price": 5.6,
    "ownership": 8.1,
    "ownership_delta": -0.8,
-   "net_transfer_delta": -71828,
-   "transfers_per_hour": -2993.4,
-   "cost_change_event": -1
+   "net_transfer_delta": 80118,
+   "transfers_per_hour": 3621.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 598,
+   "web_name": "Elvedi",
+   "team": "LEE",
+   "position": "DEF",
+   "price": 4.6,
+   "ownership": 2.8,
+   "ownership_delta": 0.8,
+   "net_transfer_delta": -78748,
+   "transfers_per_hour": -3559.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 95,
+   "web_name": "O.Dango",
+   "team": "BRE",
+   "position": "MID",
+   "price": 6.4,
+   "ownership": 4.9,
+   "ownership_delta": -0.8,
+   "net_transfer_delta": 76934,
+   "transfers_per_hour": 3477.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 154,
+   "web_name": "Palmer",
+   "team": "CHE",
+   "position": "MID",
+   "price": 9.5,
+   "ownership": 15.4,
+   "ownership_delta": -0.8,
+   "net_transfer_delta": 71538,
+   "transfers_per_hour": 3233.4,
+   "cost_change_event": 0
   },
   {
    "id": 124,
@@ -228,8 +228,20 @@
    "price": 6.4,
    "ownership": 48.5,
    "ownership_delta": -0.8,
-   "net_transfer_delta": -18345,
-   "transfers_per_hour": -764.5,
+   "net_transfer_delta": 9318,
+   "transfers_per_hour": 421.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 31,
+   "web_name": "Konsa",
+   "team": "ARS",
+   "position": "DEF",
+   "price": 4.4,
+   "ownership": 13.2,
+   "ownership_delta": -0.7,
+   "net_transfer_delta": 85688,
+   "transfers_per_hour": 3872.9,
    "cost_change_event": 0
   },
   {
@@ -240,8 +252,8 @@
    "price": 5.2,
    "ownership": 4.8,
    "ownership_delta": 0.7,
-   "net_transfer_delta": 25080,
-   "transfers_per_hour": 1045.2,
+   "net_transfer_delta": -1208,
+   "transfers_per_hour": -54.6,
    "cost_change_event": 0
   },
   {
@@ -252,32 +264,8 @@
    "price": 8.0,
    "ownership": 14.1,
    "ownership_delta": 0.7,
-   "net_transfer_delta": 17817,
-   "transfers_per_hour": 742.5,
-   "cost_change_event": 1
-  },
-  {
-   "id": 449,
-   "web_name": "Hall",
-   "team": "NEW",
-   "position": "DEF",
-   "price": 5.3,
-   "ownership": 17.7,
-   "ownership_delta": -0.7,
-   "net_transfer_delta": -38713,
-   "transfers_per_hour": -1613.3,
-   "cost_change_event": 1
-  },
-  {
-   "id": 154,
-   "web_name": "Palmer",
-   "team": "CHE",
-   "position": "MID",
-   "price": 9.5,
-   "ownership": 15.5,
-   "ownership_delta": -0.7,
-   "net_transfer_delta": -71396,
-   "transfers_per_hour": -2975.4,
+   "net_transfer_delta": -9823,
+   "transfers_per_hour": -444.0,
    "cost_change_event": 0
   },
   {
@@ -288,8 +276,32 @@
    "price": 5.0,
    "ownership": 28.5,
    "ownership_delta": -0.7,
-   "net_transfer_delta": -5118,
-   "transfers_per_hour": -213.3,
+   "net_transfer_delta": -8905,
+   "transfers_per_hour": -402.5,
+   "cost_change_event": 0
+  },
+  {
+   "id": 40,
+   "web_name": "Rogers",
+   "team": "CHE",
+   "position": "MID",
+   "price": 8.2,
+   "ownership": 45.2,
+   "ownership_delta": 0.6,
+   "net_transfer_delta": -105476,
+   "transfers_per_hour": -4767.3,
+   "cost_change_event": 0
+  },
+  {
+   "id": 449,
+   "web_name": "Hall",
+   "team": "NEW",
+   "position": "DEF",
+   "price": 5.3,
+   "ownership": 17.7,
+   "ownership_delta": -0.6,
+   "net_transfer_delta": 18570,
+   "transfers_per_hour": 839.3,
    "cost_change_event": 0
   },
   {
@@ -300,56 +312,20 @@
    "price": 5.6,
    "ownership": 18.1,
    "ownership_delta": 0.6,
-   "net_transfer_delta": 70909,
-   "transfers_per_hour": 2955.1,
-   "cost_change_event": 1
-  },
-  {
-   "id": 40,
-   "web_name": "Rogers",
-   "team": "CHE",
-   "position": "MID",
-   "price": 8.2,
-   "ownership": 45.2,
-   "ownership_delta": 0.6,
-   "net_transfer_delta": 80585,
-   "transfers_per_hour": 3358.3,
-   "cost_change_event": 1
-  },
-  {
-   "id": 429,
-   "web_name": "Rashford",
-   "team": "MUN",
-   "position": "MID",
-   "price": 6.9,
-   "ownership": 4.0,
-   "ownership_delta": 0.6,
-   "net_transfer_delta": 61780,
-   "transfers_per_hour": 2574.6,
-   "cost_change_event": 1
-  },
-  {
-   "id": 411,
-   "web_name": "Haaland",
-   "team": "MCI",
-   "position": "FWD",
-   "price": 15.9,
-   "ownership": 78.4,
-   "ownership_delta": -0.6,
-   "net_transfer_delta": -27427,
-   "transfers_per_hour": -1143.0,
+   "net_transfer_delta": -107865,
+   "transfers_per_hour": -4875.3,
    "cost_change_event": 0
   },
   {
-   "id": 496,
-   "web_name": "Kinsky",
-   "team": "TOT",
+   "id": 385,
+   "web_name": "Trafford",
+   "team": "LEE",
    "position": "GKP",
-   "price": 4.5,
-   "ownership": 15.6,
-   "ownership_delta": -0.5,
-   "net_transfer_delta": -8570,
-   "transfers_per_hour": -357.1,
+   "price": 5.3,
+   "ownership": 12.7,
+   "ownership_delta": 0.6,
+   "net_transfer_delta": -36077,
+   "transfers_per_hour": -1630.6,
    "cost_change_event": 0
   },
   {
@@ -360,21 +336,21 @@
    "price": 9.0,
    "ownership": 18.2,
    "ownership_delta": 0.5,
-   "net_transfer_delta": 2383,
-   "transfers_per_hour": 99.3,
-   "cost_change_event": -1
+   "net_transfer_delta": 59655,
+   "transfers_per_hour": 2696.3,
+   "cost_change_event": 0
   },
   {
-   "id": 385,
-   "web_name": "Trafford",
-   "team": "LEE",
-   "position": "GKP",
-   "price": 5.3,
-   "ownership": 12.6,
+   "id": 429,
+   "web_name": "Rashford",
+   "team": "MUN",
+   "position": "MID",
+   "price": 6.9,
+   "ownership": 4.0,
    "ownership_delta": 0.5,
-   "net_transfer_delta": 30587,
-   "transfers_per_hour": 1274.7,
-   "cost_change_event": 1
+   "net_transfer_delta": -122475,
+   "transfers_per_hour": -5535.6,
+   "cost_change_event": 0
   },
   {
    "id": 557,
@@ -384,33 +360,21 @@
    "price": 6.0,
    "ownership": 4.7,
    "ownership_delta": 0.5,
-   "net_transfer_delta": 42297,
-   "transfers_per_hour": 1762.7,
+   "net_transfer_delta": -41315,
+   "transfers_per_hour": -1867.3,
    "cost_change_event": 0
   },
   {
-   "id": 391,
-   "web_name": "Gvardiol",
+   "id": 411,
+   "web_name": "Haaland",
    "team": "MCI",
-   "position": "DEF",
-   "price": 5.5,
-   "ownership": 17.1,
-   "ownership_delta": -0.5,
-   "net_transfer_delta": -32457,
-   "transfers_per_hour": -1352.6,
-   "cost_change_event": 0
-  },
-  {
-   "id": 26,
-   "web_name": "Havertz",
-   "team": "ARS",
    "position": "FWD",
-   "price": 7.6,
-   "ownership": 9.7,
-   "ownership_delta": 0.5,
-   "net_transfer_delta": 44348,
-   "transfers_per_hour": 1848.2,
-   "cost_change_event": 1
+   "price": 15.9,
+   "ownership": 78.4,
+   "ownership_delta": -0.5,
+   "net_transfer_delta": 19391,
+   "transfers_per_hour": 876.4,
+   "cost_change_event": 0
   },
   {
    "id": 212,
@@ -418,10 +382,34 @@
    "team": "CRY",
    "position": "MID",
    "price": 4.1,
-   "ownership": 5.2,
-   "ownership_delta": 0.4,
-   "net_transfer_delta": 8191,
-   "transfers_per_hour": 341.4,
+   "ownership": 5.3,
+   "ownership_delta": 0.5,
+   "net_transfer_delta": -8721,
+   "transfers_per_hour": -394.2,
+   "cost_change_event": 0
+  },
+  {
+   "id": 427,
+   "web_name": "Mbeumo",
+   "team": "MUN",
+   "position": "MID",
+   "price": 7.5,
+   "ownership": 9.9,
+   "ownership_delta": -0.4,
+   "net_transfer_delta": 30792,
+   "transfers_per_hour": 1391.7,
+   "cost_change_event": 0
+  },
+  {
+   "id": 496,
+   "web_name": "Kinsky",
+   "team": "TOT",
+   "position": "GKP",
+   "price": 4.5,
+   "ownership": 15.6,
+   "ownership_delta": -0.4,
+   "net_transfer_delta": 1348,
+   "transfers_per_hour": 60.9,
    "cost_change_event": 0
   },
   {
@@ -432,20 +420,8 @@
    "price": 6.6,
    "ownership": 5.1,
    "ownership_delta": -0.4,
-   "net_transfer_delta": -38782,
-   "transfers_per_hour": -1616.2,
-   "cost_change_event": 0
-  },
-  {
-   "id": 236,
-   "web_name": "Dewsbury-Hall",
-   "team": "EVE",
-   "position": "MID",
-   "price": 6.6,
-   "ownership": 4.8,
-   "ownership_delta": -0.4,
-   "net_transfer_delta": -32308,
-   "transfers_per_hour": -1346.4,
+   "net_transfer_delta": 48109,
+   "transfers_per_hour": 2174.4,
    "cost_change_event": 0
   },
   {
@@ -456,8 +432,8 @@
    "price": 3.8,
    "ownership": 3.6,
    "ownership_delta": 0.4,
-   "net_transfer_delta": 14091,
-   "transfers_per_hour": 587.2,
+   "net_transfer_delta": -13221,
+   "transfers_per_hour": -597.6,
    "cost_change_event": 0
   },
   {
@@ -468,8 +444,8 @@
    "price": 5.3,
    "ownership": 3.0,
    "ownership_delta": 0.4,
-   "net_transfer_delta": 34002,
-   "transfers_per_hour": 1417.0,
+   "net_transfer_delta": -26805,
+   "transfers_per_hour": -1211.5,
    "cost_change_event": 0
   },
   {
@@ -480,8 +456,32 @@
    "price": 4.6,
    "ownership": 4.1,
    "ownership_delta": 0.4,
-   "net_transfer_delta": 42585,
-   "transfers_per_hour": 1774.7,
+   "net_transfer_delta": -43814,
+   "transfers_per_hour": -1980.3,
+   "cost_change_event": 0
+  },
+  {
+   "id": 4,
+   "web_name": "Gabriel",
+   "team": "ARS",
+   "position": "DEF",
+   "price": 8.4,
+   "ownership": 31.9,
+   "ownership_delta": 0.4,
+   "net_transfer_delta": 10789,
+   "transfers_per_hour": 487.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 391,
+   "web_name": "Gvardiol",
+   "team": "MCI",
+   "position": "DEF",
+   "price": 5.5,
+   "ownership": 17.1,
+   "ownership_delta": -0.4,
+   "net_transfer_delta": 32751,
+   "transfers_per_hour": 1480.3,
    "cost_change_event": 0
   },
   {
@@ -492,20 +492,20 @@
    "price": 6.4,
    "ownership": 13.2,
    "ownership_delta": 0.4,
-   "net_transfer_delta": 67478,
-   "transfers_per_hour": 2812.1,
-   "cost_change_event": 1
+   "net_transfer_delta": -116954,
+   "transfers_per_hour": -5286.1,
+   "cost_change_event": 0
   },
   {
-   "id": 4,
-   "web_name": "Gabriel",
+   "id": 26,
+   "web_name": "Havertz",
    "team": "ARS",
-   "position": "DEF",
-   "price": 8.4,
-   "ownership": 31.9,
+   "position": "FWD",
+   "price": 7.6,
+   "ownership": 9.7,
    "ownership_delta": 0.4,
-   "net_transfer_delta": -5311,
-   "transfers_per_hour": -221.3,
+   "net_transfer_delta": -52356,
+   "transfers_per_hour": -2366.4,
    "cost_change_event": 0
   },
   {
@@ -516,44 +516,8 @@
    "price": 6.2,
    "ownership": 43.1,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 9077,
-   "transfers_per_hour": 378.3,
-   "cost_change_event": 0
-  },
-  {
-   "id": 453,
-   "web_name": "Barnes",
-   "team": "NEW",
-   "position": "MID",
-   "price": 6.8,
-   "ownership": 30.5,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 91498,
-   "transfers_per_hour": 3813.1,
-   "cost_change_event": 1
-  },
-  {
-   "id": 399,
-   "web_name": "Cherki",
-   "team": "MCI",
-   "position": "MID",
-   "price": 7.4,
-   "ownership": 16.0,
-   "ownership_delta": -0.3,
-   "net_transfer_delta": -30376,
-   "transfers_per_hour": -1265.9,
-   "cost_change_event": 0
-  },
-  {
-   "id": 175,
-   "web_name": "van Ewijk",
-   "team": "COV",
-   "position": "DEF",
-   "price": 3.8,
-   "ownership": 6.4,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 2719,
-   "transfers_per_hour": 113.3,
+   "net_transfer_delta": 8645,
+   "transfers_per_hour": 390.7,
    "cost_change_event": 0
   },
   {
@@ -564,20 +528,44 @@
    "price": 6.3,
    "ownership": 10.2,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -25369,
-   "transfers_per_hour": -1057.2,
-   "cost_change_event": -1
+   "net_transfer_delta": 30936,
+   "transfers_per_hour": 1398.2,
+   "cost_change_event": 0
   },
   {
-   "id": 427,
-   "web_name": "Mbeumo",
-   "team": "MUN",
+   "id": 286,
+   "web_name": "Belloumi",
+   "team": "HUL",
    "position": "MID",
-   "price": 7.5,
-   "ownership": 10.0,
+   "price": 5.0,
+   "ownership": 5.6,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -34190,
-   "transfers_per_hour": -1424.8,
+   "net_transfer_delta": 26435,
+   "transfers_per_hour": 1194.8,
+   "cost_change_event": 0
+  },
+  {
+   "id": 453,
+   "web_name": "Barnes",
+   "team": "NEW",
+   "position": "MID",
+   "price": 6.8,
+   "ownership": 30.5,
+   "ownership_delta": 0.3,
+   "net_transfer_delta": -202853,
+   "transfers_per_hour": -9168.5,
+   "cost_change_event": 0
+  },
+  {
+   "id": 399,
+   "web_name": "Cherki",
+   "team": "MCI",
+   "position": "MID",
+   "price": 7.4,
+   "ownership": 16.0,
+   "ownership_delta": -0.3,
+   "net_transfer_delta": 41778,
+   "transfers_per_hour": 1888.3,
    "cost_change_event": 0
   },
   {
@@ -588,33 +576,9 @@
    "price": 11.8,
    "ownership": 21.7,
    "ownership_delta": -0.3,
-   "net_transfer_delta": -28570,
-   "transfers_per_hour": -1190.6,
-   "cost_change_event": 1
-  },
-  {
-   "id": 286,
-   "web_name": "Belloumi",
-   "team": "HUL",
-   "position": "MID",
-   "price": 5.0,
-   "ownership": 5.6,
-   "ownership_delta": -0.3,
-   "net_transfer_delta": -22711,
-   "transfers_per_hour": -946.5,
+   "net_transfer_delta": -5864,
+   "transfers_per_hour": -265.0,
    "cost_change_event": 0
-  },
-  {
-   "id": 330,
-   "web_name": "Bogle",
-   "team": "LEE",
-   "position": "DEF",
-   "price": 5.0,
-   "ownership": 13.4,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 32094,
-   "transfers_per_hour": 1337.5,
-   "cost_change_event": 1
   },
   {
    "id": 6,
@@ -624,20 +588,8 @@
    "price": 6.0,
    "ownership": 2.7,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 28621,
-   "transfers_per_hour": 1192.8,
-   "cost_change_event": 0
-  },
-  {
-   "id": 159,
-   "web_name": "Caicedo",
-   "team": "CHE",
-   "position": "MID",
-   "price": 5.3,
-   "ownership": 2.0,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 25563,
-   "transfers_per_hour": 1065.3,
+   "net_transfer_delta": -42545,
+   "transfers_per_hour": -1922.9,
    "cost_change_event": 0
   },
   {
@@ -648,32 +600,20 @@
    "price": 5.2,
    "ownership": 1.5,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 29397,
-   "transfers_per_hour": 1225.1,
+   "net_transfer_delta": -37336,
+   "transfers_per_hour": -1687.5,
    "cost_change_event": 0
   },
   {
-   "id": 86,
-   "web_name": "Lewis-Potter",
-   "team": "BRE",
+   "id": 159,
+   "web_name": "Caicedo",
+   "team": "CHE",
    "position": "MID",
-   "price": 5.7,
-   "ownership": 4.5,
-   "ownership_delta": -0.3,
-   "net_transfer_delta": -19483,
-   "transfers_per_hour": -811.9,
-   "cost_change_event": 0
-  },
-  {
-   "id": 138,
-   "web_name": "Kostoulas",
-   "team": "BHA",
-   "position": "FWD",
-   "price": 5.4,
-   "ownership": 6.0,
+   "price": 5.3,
+   "ownership": 2.0,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 22727,
-   "transfers_per_hour": 947.1,
+   "net_transfer_delta": -30918,
+   "transfers_per_hour": -1397.4,
    "cost_change_event": 0
   },
   {
@@ -684,49 +624,109 @@
    "price": 5.5,
    "ownership": 5.0,
    "ownership_delta": 0.3,
-   "net_transfer_delta": 25217,
-   "transfers_per_hour": 1050.9,
+   "net_transfer_delta": -20994,
+   "transfers_per_hour": -948.9,
    "cost_change_event": 0
   },
   {
-   "id": 111,
-   "web_name": "Steele",
-   "team": "BHA",
+   "id": 236,
+   "web_name": "Dewsbury-Hall",
+   "team": "EVE",
+   "position": "MID",
+   "price": 6.6,
+   "ownership": 4.8,
+   "ownership_delta": -0.3,
+   "net_transfer_delta": 34261,
+   "transfers_per_hour": 1548.5,
+   "cost_change_event": 0
+  },
+  {
+   "id": 330,
+   "web_name": "Bogle",
+   "team": "LEE",
+   "position": "DEF",
+   "price": 5.0,
+   "ownership": 13.4,
+   "ownership_delta": 0.2,
+   "net_transfer_delta": -50375,
+   "transfers_per_hour": -2276.8,
+   "cost_change_event": 0
+  },
+  {
+   "id": 572,
+   "web_name": "Tzolakis",
+   "team": "HUL",
    "position": "GKP",
-   "price": 3.8,
-   "ownership": 3.3,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 1974,
-   "transfers_per_hour": 82.3,
+   "price": 4.8,
+   "ownership": 15.2,
+   "ownership_delta": -0.2,
+   "net_transfer_delta": 2265,
+   "transfers_per_hour": 102.4,
    "cost_change_event": 0
   },
   {
-   "id": 277,
-   "web_name": "Egan",
+   "id": 175,
+   "web_name": "van Ewijk",
+   "team": "COV",
+   "position": "DEF",
+   "price": 3.8,
+   "ownership": 6.4,
+   "ownership_delta": 0.2,
+   "net_transfer_delta": -7938,
+   "transfers_per_hour": -358.8,
+   "cost_change_event": 0
+  },
+  {
+   "id": 428,
+   "web_name": "Cunha",
+   "team": "MUN",
+   "position": "MID",
+   "price": 7.6,
+   "ownership": 4.1,
+   "ownership_delta": -0.2,
+   "net_transfer_delta": 33245,
+   "transfers_per_hour": 1502.6,
+   "cost_change_event": 0
+  },
+  {
+   "id": 350,
+   "web_name": "A.Becker",
+   "team": "LIV",
+   "position": "GKP",
+   "price": 5.5,
+   "ownership": 5.2,
+   "ownership_delta": 0.2,
+   "net_transfer_delta": -12473,
+   "transfers_per_hour": -563.8,
+   "cost_change_event": 0
+  },
+  {
+   "id": 138,
+   "web_name": "Kostoulas",
+   "team": "BHA",
+   "position": "FWD",
+   "price": 5.4,
+   "ownership": 6.0,
+   "ownership_delta": 0.2,
+   "net_transfer_delta": -31291,
+   "transfers_per_hour": -1414.3,
+   "cost_change_event": 0
+  },
+  {
+   "id": 586,
+   "web_name": "Mendy",
    "team": "HUL",
    "position": "DEF",
-   "price": 3.9,
-   "ownership": 5.7,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 15005,
-   "transfers_per_hour": 625.3,
-   "cost_change_event": 0
-  },
-  {
-   "id": 539,
-   "web_name": "O'Nien",
-   "team": "SUN",
-   "position": "DEF",
-   "price": 3.9,
+   "price": 4.1,
    "ownership": 3.8,
-   "ownership_delta": 0.3,
-   "net_transfer_delta": 11025,
-   "transfers_per_hour": 459.5,
+   "ownership_delta": -0.2,
+   "net_transfer_delta": 19709,
+   "transfers_per_hour": 890.8,
    "cost_change_event": 0
   }
  ],
  "official": {
-  "updated_at": "2027-01-01T18:06:46+00:00",
+  "updated_at": "2027-01-01T19:12:53+00:00",
   "deadlines": [
    "2027-01-02T00:00:00+00:00"
   ],
@@ -757,12 +757,12 @@
      "a",
      62,
      2,
-     259,
-     -1.0,
-     5.9,
-     1,
+     0,
+     -0.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      2,
@@ -773,12 +773,12 @@
      "a",
      49,
      -1,
-     -174,
+     0,
      -54.7,
-     -61.6,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      3,
@@ -789,12 +789,12 @@
      "a",
      48,
      -2,
-     3,
+     0,
      -1.6,
-     -15.5,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      4,
@@ -805,12 +805,12 @@
      "a",
      84,
      4,
-     -15336,
-     -3.9,
-     -0.8,
-     -1,
+     0,
+     -3.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      5,
@@ -821,12 +821,12 @@
      "a",
      65,
      0,
-     -2308,
-     76.9,
-     76.0,
-     3,
+     0,
+     76.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      6,
@@ -837,12 +837,12 @@
      "a",
      60,
      0,
-     68736,
-     51.3,
-     65.3,
-     3,
+     0,
+     53.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      7,
@@ -853,12 +853,12 @@
      "a",
      52,
      -3,
-     -644,
-     -52.2,
-     -54.8,
-     -3,
+     0,
+     -52.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      8,
@@ -869,12 +869,12 @@
      "a",
      54,
      -1,
-     -359892,
-     -33.7,
-     -49.8,
-     -3,
+     0,
+     -17.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      9,
@@ -885,12 +885,12 @@
      "a",
      52,
      -3,
-     64319,
-     52.5,
-     67.1,
-     3,
+     0,
+     54.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      10,
@@ -901,12 +901,12 @@
      "a",
      52,
      -3,
-     25265,
-     71.4,
-     87.9,
-     3,
+     0,
+     73.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      11,
@@ -917,12 +917,12 @@
      "a",
      50,
      -5,
-     -961,
-     -38.3,
-     -40.9,
-     -3,
+     0,
+     -38.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      12,
@@ -933,12 +933,12 @@
      "i",
      94,
      -1,
-     -3674,
-     -58.7,
-     -59.5,
-     -3,
+     0,
+     -58.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      13,
@@ -949,12 +949,12 @@
      "a",
      74,
      -1,
-     -38641,
-     -67.2,
-     -74.1,
-     -3,
+     0,
+     -68.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      14,
@@ -965,12 +965,12 @@
      "a",
      62,
      -3,
-     5897,
-     -17.2,
-     2.6,
-     1,
+     0,
+     -10.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      15,
@@ -981,12 +981,12 @@
      "a",
      69,
      4,
-     116612,
-     27.7,
-     40.8,
-     3,
+     0,
+     22.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      16,
@@ -997,12 +997,12 @@
      "a",
      62,
      -3,
-     1667,
+     0,
      33.0,
-     29.9,
-     2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      17,
@@ -1013,12 +1013,12 @@
      "a",
      56,
      -4,
-     -219,
+     0,
      -55.4,
-     -55.7,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      18,
@@ -1029,12 +1029,12 @@
      "u",
      63,
      -2,
-     -25,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      19,
@@ -1045,12 +1045,12 @@
      "a",
      52,
      -3,
-     -153,
-     -8.3,
-     -7.2,
-     -1,
+     0,
+     -8.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      20,
@@ -1061,12 +1061,12 @@
      "a",
      52,
      -3,
-     847,
-     0.8,
-     1.2,
-     1,
+     0,
+     0.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      21,
@@ -1077,12 +1077,12 @@
      "i",
      48,
      -2,
-     -55,
-     -76.9,
-     -79.2,
-     -3,
+     0,
+     -77.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      22,
@@ -1098,7 +1098,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      23,
@@ -1109,12 +1109,12 @@
      "u",
      55,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      24,
@@ -1125,12 +1125,12 @@
      "u",
      55,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      25,
@@ -1141,12 +1141,12 @@
      "a",
      69,
      -6,
-     179,
-     -24.6,
-     -17.4,
-     -1,
+     0,
+     -23.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      26,
@@ -1157,12 +1157,12 @@
      "a",
      76,
      1,
-     93079,
-     23.6,
-     30.1,
-     2,
+     0,
+     18.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      27,
@@ -1173,12 +1173,12 @@
      "u",
      59,
      -1,
-     -41,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      28,
@@ -1189,12 +1189,12 @@
      "a",
      49,
      -1,
-     -1224,
-     21.0,
-     20.5,
-     2,
+     0,
+     20.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      29,
@@ -1205,12 +1205,12 @@
      "a",
      44,
      -1,
-     -59,
+     0,
      -5.3,
-     -4.2,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      30,
@@ -1221,12 +1221,12 @@
      "u",
      45,
      0,
-     -15,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      31,
@@ -1237,12 +1237,12 @@
      "a",
      44,
      -1,
-     -142196,
-     -14.6,
-     -28.6,
-     -2,
+     0,
+     -7.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      32,
@@ -1253,12 +1253,12 @@
      "a",
      43,
      -2,
-     -817,
-     -40.6,
-     -41.4,
-     -3,
+     0,
+     -40.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      33,
@@ -1269,12 +1269,12 @@
      "s",
      44,
      -1,
-     -2329,
-     -22.9,
-     -28.6,
-     -2,
+     0,
+     -24.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      34,
@@ -1285,12 +1285,12 @@
      "a",
      44,
      -1,
-     2279,
+     0,
      10.1,
-     10.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      35,
@@ -1301,12 +1301,12 @@
      "a",
      48,
      -2,
-     -47,
-     -46.6,
-     -46.6,
-     -3,
+     0,
+     -46.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      36,
@@ -1317,12 +1317,12 @@
      "a",
      44,
      -1,
-     10776,
-     27.9,
-     29.2,
-     2,
+     0,
+     28.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      37,
@@ -1333,12 +1333,12 @@
      "d",
      45,
      0,
-     -3033,
+     0,
      -0.3,
-     -0.3,
-     -1,
+     0.0,
+     0,
      "2027-01-06T14:30:06.615862Z",
-     false
+     true
     ],
     [
      38,
@@ -1349,12 +1349,12 @@
      "u",
      40,
      0,
-     -1711,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      39,
@@ -1365,12 +1365,12 @@
      "u",
      40,
      0,
-     -107,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      40,
@@ -1381,12 +1381,12 @@
      "a",
      82,
      7,
-     178008,
-     14.7,
-     26.1,
-     2,
+     0,
+     12.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      41,
@@ -1397,12 +1397,12 @@
      "a",
      56,
      -4,
-     -2394,
-     -47.3,
-     -55.4,
-     -3,
+     0,
+     -48.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      42,
@@ -1413,12 +1413,12 @@
      "a",
      53,
      -2,
-     -22,
-     -17.4,
-     -14.0,
-     -1,
+     0,
+     -17.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      43,
@@ -1429,12 +1429,12 @@
      "a",
      55,
      -5,
-     -437,
+     0,
      2.9,
-     2.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      44,
@@ -1445,12 +1445,12 @@
      "u",
      54,
      -1,
-     -22,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      45,
@@ -1461,12 +1461,12 @@
      "a",
      53,
      -2,
-     12217,
-     -55.3,
-     -41.8,
-     -3,
+     0,
+     -53.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      46,
@@ -1477,12 +1477,12 @@
      "a",
      48,
      -2,
-     -229,
-     -57.5,
-     -64.8,
-     -3,
+     0,
+     -57.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      47,
@@ -1493,12 +1493,12 @@
      "a",
      49,
      -1,
-     652,
+     0,
      0.7,
-     1.0,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      48,
@@ -1509,12 +1509,12 @@
      "i",
      49,
      -1,
-     8,
+     0,
      -64.5,
-     -66.2,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      49,
@@ -1530,7 +1530,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      50,
@@ -1541,12 +1541,12 @@
      "a",
      43,
      -2,
-     -718,
-     -98.6,
-     -101.7,
-     -5,
+     0,
+     -99.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      51,
@@ -1557,12 +1557,12 @@
      "a",
      42,
      -3,
-     -747,
+     0,
      2.8,
-     2.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      52,
@@ -1573,12 +1573,12 @@
      "a",
      51,
      1,
-     55,
-     -19.0,
-     -15.9,
-     -1,
+     0,
+     -18.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      53,
@@ -1589,12 +1589,12 @@
      "a",
      64,
      4,
-     179031,
-     25.8,
-     39.3,
-     2,
+     0,
+     20.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      54,
@@ -1605,12 +1605,12 @@
      "a",
      55,
      0,
-     -634,
+     0,
      2.6,
-     2.6,
-     1,
+     0.0,
+     0,
      "2027-01-07T23:30:06.020833Z",
-     false
+     true
     ],
     [
      55,
@@ -1621,12 +1621,12 @@
      "u",
      78,
      -2,
-     -674,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      56,
@@ -1637,12 +1637,12 @@
      "a",
      55,
      0,
-     -166,
+     0,
      1.2,
-     1.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      57,
@@ -1653,12 +1653,12 @@
      "a",
      45,
      0,
-     -1579,
-     77.5,
-     77.4,
-     3,
+     0,
+     77.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      58,
@@ -1669,12 +1669,12 @@
      "a",
      39,
      -1,
-     -1849,
-     -65.8,
-     -68.4,
-     -3,
+     0,
+     -66.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      59,
@@ -1685,12 +1685,12 @@
      "u",
      40,
      0,
-     -151,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      60,
@@ -1701,12 +1701,12 @@
      "d",
      60,
      5,
-     -362366,
-     -123.3,
-     -190.2,
-     -5,
+     0,
+     -134.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      61,
@@ -1717,12 +1717,12 @@
      "a",
      54,
      -1,
-     -17504,
+     0,
      -0.7,
-     -0.7,
-     -1,
+     0.0,
+     0,
      "2027-01-07T21:30:05.889002Z",
-     false
+     true
     ],
     [
      62,
@@ -1733,12 +1733,12 @@
      "a",
      49,
      -1,
-     -35,
-     -36.1,
-     -39.0,
-     -2,
+     0,
+     -36.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      63,
@@ -1749,12 +1749,12 @@
      "a",
      49,
      -1,
-     39,
+     0,
      0.2,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      64,
@@ -1765,12 +1765,12 @@
      "a",
      45,
      0,
-     -2613,
+     0,
      15.5,
-     14.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      65,
@@ -1781,12 +1781,12 @@
      "a",
      44,
      -1,
-     96,
+     0,
      0.0,
-     -3.9,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      66,
@@ -1797,12 +1797,12 @@
      "a",
      40,
      0,
-     1680,
-     1.0,
-     1.4,
-     1,
+     0,
+     1.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      67,
@@ -1813,12 +1813,12 @@
      "a",
      63,
      -2,
-     -11817,
-     -46.4,
-     -73.8,
-     -3,
+     0,
+     -49.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      68,
@@ -1829,12 +1829,12 @@
      "a",
      66,
      6,
-     -725762,
-     -109.5,
-     -166.8,
-     -5,
+     0,
+     -111.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      69,
@@ -1845,12 +1845,12 @@
      "a",
      59,
      -1,
-     -3565,
-     -45.0,
-     -48.5,
-     -3,
+     0,
+     -45.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      70,
@@ -1861,12 +1861,12 @@
      "a",
      59,
      -1,
-     3637,
-     39.8,
-     40.6,
-     3,
+     0,
+     39.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      71,
@@ -1877,12 +1877,12 @@
      "a",
      48,
      -2,
-     -114,
-     -69.8,
-     -77.5,
-     -3,
+     0,
+     -70.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      72,
@@ -1893,12 +1893,12 @@
      "i",
      47,
      -3,
-     -166,
-     -14.1,
-     -20.6,
-     -2,
+     0,
+     -15.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      73,
@@ -1909,12 +1909,12 @@
      "a",
      50,
      0,
-     1357,
-     5.0,
-     5.3,
-     1,
+     0,
+     5.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      74,
@@ -1925,12 +1925,12 @@
      "a",
      49,
      -1,
-     208,
-     -37.3,
-     -18.8,
-     -1,
+     0,
+     -34.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      75,
@@ -1941,12 +1941,12 @@
      "s",
      50,
      0,
-     -517,
+     0,
      0.4,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      76,
@@ -1957,12 +1957,12 @@
      "i",
      48,
      -2,
-     -10,
-     -10.7,
-     -10.7,
-     -1,
+     0,
+     -11.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      77,
@@ -1973,12 +1973,12 @@
      "d",
      48,
      -2,
-     -190,
+     0,
      1.2,
-     1.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      78,
@@ -1989,12 +1989,12 @@
      "a",
      73,
      -2,
-     -6659,
-     20.5,
-     18.7,
-     1,
+     0,
+     20.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      79,
@@ -2005,12 +2005,12 @@
      "a",
      65,
      5,
-     -528367,
-     -142.8,
-     -198.5,
-     -5,
+     0,
+     -106.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      80,
@@ -2021,12 +2021,12 @@
      "u",
      55,
      0,
-     -8,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      81,
@@ -2037,12 +2037,12 @@
      "a",
      60,
      0,
-     -99,
+     0,
      2.9,
-     2.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      82,
@@ -2053,12 +2053,12 @@
      "a",
      50,
      0,
-     5047,
+     0,
      -0.2,
-     -0.2,
-     -1,
+     0.0,
+     0,
      "2027-01-03T17:00:06.758879Z",
-     false
+     true
     ],
     [
      83,
@@ -2069,12 +2069,12 @@
      "a",
      44,
      -1,
-     -2933,
-     5.2,
-     4.4,
-     1,
+     0,
+     5.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      84,
@@ -2085,12 +2085,12 @@
      "i",
      54,
      -1,
-     -900,
-     -81.2,
-     -82.0,
-     -3,
+     0,
+     -81.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      85,
@@ -2101,12 +2101,12 @@
      "a",
      49,
      -1,
-     12589,
-     74.5,
-     77.9,
-     3,
+     0,
+     74.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      86,
@@ -2117,12 +2117,12 @@
      "a",
      57,
      2,
-     -41470,
-     16.3,
-     8.3,
-     1,
+     0,
+     15.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      87,
@@ -2133,12 +2133,12 @@
      "a",
      48,
      3,
-     10896,
-     32.6,
-     36.4,
-     2,
+     0,
+     33.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      88,
@@ -2149,12 +2149,12 @@
      "a",
      46,
      1,
-     -5495,
+     0,
      3.2,
-     3.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      89,
@@ -2165,12 +2165,12 @@
      "i",
      43,
      -2,
-     -129,
-     -41.7,
-     -42.4,
-     -3,
+     0,
+     -41.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      90,
@@ -2181,12 +2181,12 @@
      "i",
      44,
      -1,
-     -84,
-     -49.1,
-     -51.0,
-     -3,
+     0,
+     -49.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      91,
@@ -2197,12 +2197,12 @@
      "a",
      45,
      0,
-     -213,
+     0,
      0.9,
-     0.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      92,
@@ -2213,12 +2213,12 @@
      "a",
      44,
      -1,
-     -17,
+     0,
      -19.9,
-     -19.9,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      93,
@@ -2229,12 +2229,12 @@
      "i",
      43,
      -2,
-     -802,
-     -85.4,
-     -89.2,
-     -3,
+     0,
+     -85.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      94,
@@ -2245,12 +2245,12 @@
      "a",
      57,
      -3,
-     -31560,
-     -95.8,
-     -112.3,
-     -5,
+     0,
+     -98.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      95,
@@ -2261,12 +2261,12 @@
      "a",
      64,
      -1,
-     -145720,
-     -55.2,
-     -157.4,
-     -5,
+     0,
+     -69.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      96,
@@ -2277,12 +2277,12 @@
      "a",
      52,
      -3,
-     -669,
+     0,
      6.0,
-     6.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      97,
@@ -2293,12 +2293,12 @@
      "i",
      54,
      -1,
-     -377,
-     -21.5,
-     -23.4,
-     -2,
+     0,
+     -22.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      98,
@@ -2309,12 +2309,12 @@
      "a",
      50,
      0,
-     -3717,
-     9.4,
-     8.5,
-     1,
+     0,
+     9.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      99,
@@ -2325,12 +2325,12 @@
      "a",
      50,
      0,
-     14,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      100,
@@ -2341,12 +2341,12 @@
      "a",
      50,
      0,
-     202,
+     0,
      0.2,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      101,
@@ -2357,12 +2357,12 @@
      "a",
      49,
      -1,
-     -3178,
-     7.4,
-     6.7,
-     1,
+     0,
+     7.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      102,
@@ -2373,12 +2373,12 @@
      "a",
      46,
      -4,
-     -275,
-     -59.9,
-     -61.7,
-     -3,
+     0,
+     -60.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      103,
@@ -2389,12 +2389,12 @@
      "a",
      48,
      -2,
-     21,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      104,
@@ -2405,12 +2405,12 @@
      "s",
      47,
      -3,
-     -199,
-     -11.3,
-     -11.3,
-     -1,
+     0,
+     -11.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      105,
@@ -2421,12 +2421,12 @@
      "a",
      59,
      -1,
-     7835,
-     47.8,
-     50.3,
-     3,
+     0,
+     48.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      106,
@@ -2437,12 +2437,12 @@
      "a",
      80,
      0,
-     26045,
-     7.4,
-     10.3,
-     1,
+     0,
+     5.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      107,
@@ -2453,12 +2453,12 @@
      "a",
      44,
      -1,
-     -75,
+     0,
      0.0,
-     -0.8,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      108,
@@ -2469,12 +2469,12 @@
      "i",
      53,
      -2,
-     -424,
-     -83.2,
-     -84.6,
-     -3,
+     0,
+     -83.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      109,
@@ -2485,12 +2485,12 @@
      "a",
      50,
      5,
-     3655,
-     51.4,
-     49.9,
-     3,
+     0,
+     51.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      110,
@@ -2501,12 +2501,12 @@
      "a",
      44,
      -1,
-     2585,
+     0,
      4.8,
-     5.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      111,
@@ -2517,12 +2517,12 @@
      "a",
      38,
      -2,
-     2536,
-     -47.4,
-     -47.5,
-     -3,
+     0,
+     -46.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      112,
@@ -2533,12 +2533,12 @@
      "a",
      51,
      1,
-     -53699,
-     -35.1,
-     -59.2,
-     -3,
+     0,
+     -38.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      113,
@@ -2549,12 +2549,12 @@
      "a",
      43,
      -2,
-     6900,
-     20.3,
-     21.9,
-     2,
+     0,
+     20.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      114,
@@ -2565,12 +2565,12 @@
      "a",
      45,
      0,
-     -216,
-     30.6,
+     0,
      30.7,
-     2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      115,
@@ -2581,12 +2581,12 @@
      "a",
      59,
      14,
-     61951,
-     13.2,
-     17.0,
-     1,
+     0,
+     10.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      116,
@@ -2597,12 +2597,12 @@
      "i",
      44,
      -1,
-     -3300,
-     -31.8,
-     -35.4,
-     -2,
+     0,
+     -32.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      117,
@@ -2613,12 +2613,12 @@
      "a",
      45,
      0,
-     9,
-     -1.3,
-     -1.3,
-     -1,
+     0,
+     -1.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      118,
@@ -2629,12 +2629,12 @@
      "u",
      45,
      0,
-     -19,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      119,
@@ -2645,12 +2645,12 @@
      "a",
      45,
      0,
-     -208,
+     0,
      0.9,
-     0.9,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      120,
@@ -2661,12 +2661,12 @@
      "a",
      50,
      0,
-     -78,
+     0,
      1.0,
-     1.0,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      121,
@@ -2677,12 +2677,12 @@
      "i",
      59,
      -1,
-     -17,
+     0,
      -76.1,
-     -78.5,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      122,
@@ -2693,12 +2693,12 @@
      "a",
      58,
      -2,
-     -101,
+     0,
      1.5,
-     1.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      123,
@@ -2709,12 +2709,12 @@
      "a",
      58,
      -2,
-     4879,
-     31.0,
-     32.4,
-     2,
+     0,
+     31.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      124,
@@ -2725,12 +2725,12 @@
      "a",
      64,
      9,
-     -25994,
-     32.0,
-     27.4,
-     2,
+     0,
+     31.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      125,
@@ -2741,12 +2741,12 @@
      "a",
      51,
      -4,
-     -572,
-     -35.0,
-     -38.9,
-     -2,
+     0,
+     -35.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      126,
@@ -2757,12 +2757,12 @@
      "a",
      54,
      -1,
-     11,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      127,
@@ -2773,12 +2773,12 @@
      "a",
      51,
      1,
-     17776,
-     79.9,
-     87.6,
-     3,
+     0,
+     80.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      128,
@@ -2789,12 +2789,12 @@
      "u",
      50,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      129,
@@ -2805,12 +2805,12 @@
      "a",
      52,
      -3,
-     -10177,
-     -110.9,
-     -133.7,
-     -5,
+     0,
+     -113.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      130,
@@ -2821,12 +2821,12 @@
      "a",
      48,
      -2,
-     -60,
+     0,
      -8.0,
-     -11.4,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      131,
@@ -2837,12 +2837,12 @@
      "i",
      48,
      -2,
-     -267,
-     -33.0,
-     -35.4,
-     -2,
+     0,
+     -33.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      132,
@@ -2853,12 +2853,12 @@
      "u",
      45,
      0,
-     -29,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      133,
@@ -2874,7 +2874,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      134,
@@ -2885,12 +2885,12 @@
      "a",
      42,
      -3,
-     -25,
+     0,
      0.0,
-     -0.4,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      135,
@@ -2901,12 +2901,12 @@
      "i",
      47,
      -3,
-     -20,
-     -34.9,
-     -36.1,
-     -2,
+     0,
+     -34.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      136,
@@ -2917,12 +2917,12 @@
      "d",
      57,
      -3,
-     -4283,
-     -25.0,
-     -33.3,
-     -2,
+     0,
+     -26.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      137,
@@ -2933,12 +2933,12 @@
      "d",
      54,
      -1,
-     12,
-     -5.8,
-     -5.8,
-     -1,
+     0,
+     -5.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      138,
@@ -2949,12 +2949,12 @@
      "a",
      54,
      -1,
-     52246,
-     53.9,
-     65.2,
-     3,
+     0,
+     55.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      139,
@@ -2965,12 +2965,12 @@
      "i",
      49,
      -1,
-     -4,
+     0,
      -39.7,
-     -40.6,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      140,
@@ -2981,12 +2981,12 @@
      "u",
      49,
      -1,
-     -325,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      141,
@@ -2997,12 +2997,12 @@
      "u",
      50,
      0,
-     -2,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      142,
@@ -3013,12 +3013,12 @@
      "i",
      52,
      -3,
-     -2426,
-     -77.4,
-     -78.0,
-     -3,
+     0,
+     -77.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      143,
@@ -3029,12 +3029,12 @@
      "u",
      55,
      0,
-     -25,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      144,
@@ -3045,12 +3045,12 @@
      "a",
      47,
      -3,
-     32973,
-     29.0,
-     35.9,
-     2,
+     0,
+     29.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      145,
@@ -3061,12 +3061,12 @@
      "a",
      50,
      0,
-     -583,
+     0,
      4.5,
-     4.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      146,
@@ -3077,12 +3077,12 @@
      "u",
      45,
      0,
-     -5,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      147,
@@ -3093,12 +3093,12 @@
      "i",
      43,
      -2,
-     -157,
-     -21.2,
-     -22.3,
-     -2,
+     0,
+     -21.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      148,
@@ -3109,12 +3109,12 @@
      "i",
      44,
      -1,
-     -625,
-     -95.7,
-     -97.6,
-     -4,
+     0,
+     -96.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      149,
@@ -3125,12 +3125,12 @@
      "a",
      48,
      -2,
-     4623,
+     0,
      -0.5,
-     -0.5,
-     -1,
+     0.0,
+     0,
      "2027-01-04T16:00:06.547303Z",
-     false
+     true
     ],
     [
      150,
@@ -3141,12 +3141,12 @@
      "u",
      45,
      0,
-     -11,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      151,
@@ -3157,12 +3157,12 @@
      "a",
      45,
      0,
-     -5242,
-     24.5,
-     23.1,
-     2,
+     0,
+     24.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      152,
@@ -3173,12 +3173,12 @@
      "i",
      52,
      -3,
-     -5218,
-     -30.0,
-     -37.3,
-     -2,
+     0,
+     -31.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      153,
@@ -3189,12 +3189,12 @@
      "a",
      44,
      -1,
-     611,
+     0,
      3.7,
-     3.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      154,
@@ -3205,12 +3205,12 @@
      "a",
      95,
      0,
-     -137400,
-     -65.9,
-     -99.2,
-     -4,
+     0,
+     -70.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      155,
@@ -3221,12 +3221,12 @@
      "a",
      68,
      -2,
-     -38495,
-     35.6,
-     27.8,
-     2,
+     0,
+     34.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      156,
@@ -3237,12 +3237,12 @@
      "a",
      66,
      1,
-     -83582,
-     -52.0,
-     -91.7,
-     -3,
+     0,
+     -57.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      157,
@@ -3253,12 +3253,12 @@
      "a",
      63,
      -2,
-     -8982,
-     8.5,
-     6.8,
-     1,
+     0,
+     8.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      158,
@@ -3269,12 +3269,12 @@
      "a",
      58,
      -2,
-     22,
+     0,
      0.0,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      159,
@@ -3285,12 +3285,12 @@
      "a",
      53,
      -2,
-     54130,
-     68.2,
-     80.7,
-     3,
+     0,
+     69.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      160,
@@ -3301,12 +3301,12 @@
      "a",
      56,
      -4,
-     -170,
+     0,
      -4.9,
-     -5.4,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      161,
@@ -3317,12 +3317,12 @@
      "a",
      50,
      0,
-     -67,
+     0,
      2.6,
-     2.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      162,
@@ -3333,12 +3333,12 @@
      "s",
      46,
      -4,
-     -1710,
-     -34.7,
-     -38.4,
-     -2,
+     0,
+     -35.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      163,
@@ -3349,12 +3349,12 @@
      "u",
      45,
      0,
-     -72,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      164,
@@ -3365,12 +3365,12 @@
      "a",
      52,
      -3,
-     -39,
-     -56.5,
-     -56.5,
-     -3,
+     0,
+     -56.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      165,
@@ -3381,12 +3381,12 @@
      "a",
      78,
      3,
-     631435,
-     118.5,
-     182.6,
-     5,
+     0,
+     96.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      166,
@@ -3397,12 +3397,12 @@
      "a",
      70,
      5,
-     -154386,
-     -37.8,
-     -97.4,
-     -4,
+     0,
+     -47.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      167,
@@ -3413,12 +3413,12 @@
      "a",
      53,
      -2,
-     58424,
-     106.3,
-     132.2,
-     5,
+     0,
+     109.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      168,
@@ -3429,12 +3429,12 @@
      "u",
      50,
      0,
-     -96,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      169,
@@ -3445,12 +3445,12 @@
      "a",
      45,
      0,
-     -643,
-     -72.4,
-     -77.0,
-     -3,
+     0,
+     -72.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      170,
@@ -3461,12 +3461,12 @@
      "i",
      49,
      -1,
-     -7765,
-     13.3,
-     11.4,
-     1,
+     0,
+     13.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      171,
@@ -3477,12 +3477,12 @@
      "u",
      40,
      0,
-     -1308,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      172,
@@ -3493,12 +3493,12 @@
      "a",
      43,
      -2,
-     -73,
-     -5.3,
-     -4.7,
-     -1,
+     0,
+     -5.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      173,
@@ -3509,12 +3509,12 @@
      "a",
      39,
      -1,
-     -13792,
-     -53.4,
-     -64.0,
-     -3,
+     0,
+     -54.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      174,
@@ -3525,12 +3525,12 @@
      "u",
      40,
      0,
-     -269,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      175,
@@ -3541,12 +3541,12 @@
      "a",
      38,
      -2,
-     10236,
-     0.7,
-     1.4,
-     1,
+     0,
+     0.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      176,
@@ -3557,12 +3557,12 @@
      "a",
      39,
      -1,
-     -3923,
-     -6.9,
-     -13.8,
-     -1,
+     0,
+     -3.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      177,
@@ -3573,12 +3573,12 @@
      "a",
      39,
      -1,
-     -86,
-     -82.0,
-     -92.6,
-     -3,
+     0,
+     -82.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      178,
@@ -3589,12 +3589,12 @@
      "a",
      39,
      -1,
-     -24,
-     -7.3,
-     -2.8,
-     -1,
+     0,
+     -7.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      179,
@@ -3605,12 +3605,12 @@
      "a",
      39,
      -1,
-     -20,
-     -75.4,
-     -79.8,
-     -3,
+     0,
+     -75.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      180,
@@ -3621,12 +3621,12 @@
      "i",
      39,
      -1,
-     -185,
-     -80.2,
-     -85.6,
-     -3,
+     0,
+     -80.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      181,
@@ -3637,12 +3637,12 @@
      "u",
      40,
      0,
-     -14,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      182,
@@ -3653,12 +3653,12 @@
      "a",
      38,
      -2,
-     1769,
+     0,
      2.8,
-     3.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      183,
@@ -3669,12 +3669,12 @@
      "a",
      50,
      0,
-     6087,
-     -9.0,
-     -7.6,
-     -1,
+     0,
+     -8.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      184,
@@ -3685,12 +3685,12 @@
      "a",
      47,
      -3,
-     -168,
-     -100.2,
+     0,
      -101.2,
-     -5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      185,
@@ -3701,12 +3701,12 @@
      "a",
      48,
      -2,
-     -421,
+     0,
      2.8,
-     2.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      186,
@@ -3717,12 +3717,12 @@
      "a",
      52,
      -3,
-     -78,
-     -40.4,
-     -44.0,
-     -3,
+     0,
+     -40.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      187,
@@ -3733,12 +3733,12 @@
      "i",
      47,
      -3,
-     41,
+     0,
      0.0,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      188,
@@ -3749,12 +3749,12 @@
      "a",
      52,
      -3,
-     -140,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      189,
@@ -3765,12 +3765,12 @@
      "a",
      42,
      -3,
-     -244,
+     0,
      0.8,
-     0.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      190,
@@ -3781,12 +3781,12 @@
      "a",
      52,
      -3,
-     -37,
-     -68.1,
-     -68.9,
-     -3,
+     0,
+     -68.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      191,
@@ -3797,12 +3797,12 @@
      "u",
      45,
      0,
-     -77,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      192,
@@ -3813,12 +3813,12 @@
      "u",
      45,
      0,
-     -266,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      193,
@@ -3829,12 +3829,12 @@
      "i",
      53,
      -2,
-     -51,
-     -90.7,
-     -90.3,
-     -3,
+     0,
+     -90.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      194,
@@ -3845,12 +3845,12 @@
      "a",
      50,
      0,
-     -1080,
-     13.4,
-     13.0,
-     1,
+     0,
+     13.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      195,
@@ -3861,12 +3861,12 @@
      "a",
      47,
      -3,
-     -142,
-     -18.2,
-     -18.8,
-     -1,
+     0,
+     -18.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      196,
@@ -3877,12 +3877,12 @@
      "u",
      50,
      0,
-     -2,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      197,
@@ -3893,12 +3893,12 @@
      "u",
      45,
      0,
-     -16,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      198,
@@ -3909,12 +3909,12 @@
      "a",
      49,
      -1,
-     -359,
+     0,
      -7.5,
-     -7.9,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      199,
@@ -3925,12 +3925,12 @@
      "a",
      44,
      -1,
-     -72,
-     -57.2,
-     -61.3,
-     -3,
+     0,
+     -57.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      200,
@@ -3941,12 +3941,12 @@
      "a",
      58,
      -2,
-     1294,
+     0,
      5.6,
-     5.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      201,
@@ -3957,12 +3957,12 @@
      "d",
      52,
      -3,
-     -27811,
-     -105.2,
-     -117.5,
-     -5,
+     0,
+     -107.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      202,
@@ -3973,12 +3973,12 @@
      "a",
      48,
      -2,
-     -517,
-     -27.4,
-     -33.4,
-     -2,
+     0,
+     -28.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      203,
@@ -3989,12 +3989,12 @@
      "a",
      47,
      -3,
-     -48,
-     -73.3,
-     -72.2,
-     -3,
+     0,
+     -73.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      204,
@@ -4005,12 +4005,12 @@
      "a",
      42,
      -3,
-     -6891,
-     -23.5,
-     -31.1,
-     -2,
+     0,
+     -24.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      205,
@@ -4021,12 +4021,12 @@
      "u",
      45,
      0,
-     -8,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      206,
@@ -4037,12 +4037,12 @@
      "i",
      43,
      -2,
-     -31,
-     -63.5,
-     -65.7,
-     -3,
+     0,
+     -63.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      207,
@@ -4053,12 +4053,12 @@
      "a",
      42,
      -3,
-     -74,
-     -27.2,
-     -33.2,
-     -2,
+     0,
+     -27.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      208,
@@ -4069,12 +4069,12 @@
      "i",
      61,
      -4,
-     -345,
-     -8.6,
-     -9.5,
-     -1,
+     0,
+     -8.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      209,
@@ -4085,12 +4085,12 @@
      "a",
      57,
      -3,
-     -15,
-     -61.1,
-     -52.3,
-     -3,
+     0,
+     -60.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      210,
@@ -4101,12 +4101,12 @@
      "a",
      52,
      -3,
-     -909,
-     -16.5,
-     -21.9,
-     -2,
+     0,
+     -16.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      211,
@@ -4117,12 +4117,12 @@
      "a",
      55,
      0,
-     -4196,
-     13.9,
-     12.5,
-     1,
+     0,
+     13.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      212,
@@ -4133,12 +4133,12 @@
      "a",
      41,
      -4,
-     16335,
-     9.5,
-     13.1,
-     1,
+     0,
+     10.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      213,
@@ -4149,12 +4149,12 @@
      "a",
      48,
      -2,
-     -170,
-     -6.7,
-     -13.7,
-     -1,
+     0,
+     -6.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      214,
@@ -4165,12 +4165,12 @@
      "s",
      50,
      0,
-     -4897,
-     -46.9,
-     -59.1,
-     -3,
+     0,
+     -49.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      215,
@@ -4181,12 +4181,12 @@
      "u",
      50,
      0,
-     -3,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      216,
@@ -4197,12 +4197,12 @@
      "u",
      50,
      0,
-     -5,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      217,
@@ -4213,12 +4213,12 @@
      "u",
      49,
      -1,
-     -8,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      218,
@@ -4229,12 +4229,12 @@
      "d",
      47,
      -3,
-     -84,
-     -98.4,
-     -98.4,
-     -4,
+     0,
+     -98.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      219,
@@ -4245,12 +4245,12 @@
      "u",
      49,
      -1,
-     -2,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      220,
@@ -4261,12 +4261,12 @@
      "u",
      45,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      221,
@@ -4277,12 +4277,12 @@
      "a",
      43,
      -2,
-     -64,
-     -81.1,
-     -82.8,
-     -3,
+     0,
+     -82.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      222,
@@ -4293,12 +4293,12 @@
      "a",
      58,
      -2,
-     -157,
+     0,
      0.5,
-     0.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      223,
@@ -4309,12 +4309,12 @@
      "i",
      63,
      -2,
-     -30310,
-     -94.8,
-     -114.7,
-     -5,
+     0,
+     -98.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      224,
@@ -4325,12 +4325,12 @@
      "a",
      52,
      -3,
-     -422,
-     -0.8,
-     -10.5,
-     -1,
+     0,
+     -0.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      225,
@@ -4346,7 +4346,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      226,
@@ -4357,12 +4357,12 @@
      "a",
      54,
      -1,
-     -16312,
-     -6.7,
-     -10.1,
-     -1,
+     0,
+     -3.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      227,
@@ -4373,12 +4373,12 @@
      "a",
      50,
      0,
-     -8,
-     -40.0,
-     -35.4,
-     -2,
+     0,
+     -40.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      228,
@@ -4389,12 +4389,12 @@
      "a",
      44,
      -1,
-     -19,
-     -27.5,
-     -27.5,
-     -2,
+     0,
+     -27.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      229,
@@ -4405,12 +4405,12 @@
      "a",
      61,
      1,
-     -5287,
-     -57.1,
-     -59.5,
-     -3,
+     0,
+     -57.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      230,
@@ -4421,12 +4421,12 @@
      "a",
      55,
      0,
-     -2179,
-     33.7,
-     31.8,
-     2,
+     0,
+     33.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      231,
@@ -4437,12 +4437,12 @@
      "a",
      46,
      -4,
-     -1011,
-     -53.7,
-     -57.0,
-     -3,
+     0,
+     -54.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      232,
@@ -4453,12 +4453,12 @@
      "a",
      48,
      -2,
-     111,
+     0,
      0.3,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      233,
@@ -4469,12 +4469,12 @@
      "a",
      44,
      -1,
-     -5139,
-     -30.6,
-     -37.8,
-     -2,
+     0,
+     -31.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      234,
@@ -4485,12 +4485,12 @@
      "u",
      45,
      0,
-     -8,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      235,
@@ -4501,12 +4501,12 @@
      "u",
      40,
      0,
-     -70,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      236,
@@ -4517,12 +4517,12 @@
      "a",
      66,
      1,
-     -64212,
-     -130.3,
-     -163.6,
-     -5,
+     0,
+     -135.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      237,
@@ -4533,12 +4533,12 @@
      "a",
      56,
      -4,
-     -27449,
-     -114.2,
-     -132.6,
-     -5,
+     0,
+     -116.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      238,
@@ -4549,12 +4549,12 @@
      "a",
      65,
      0,
-     -597,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-06T22:30:07.010704Z",
-     false
+     true
     ],
     [
      239,
@@ -4565,12 +4565,12 @@
      "a",
      60,
      0,
-     184,
+     0,
      0.7,
-     0.7,
-     1,
+     0.0,
+     0,
      "2027-01-03T17:00:06.980649Z",
-     false
+     true
     ],
     [
      240,
@@ -4581,12 +4581,12 @@
      "i",
      49,
      -1,
-     -95,
+     0,
      -8.7,
-     -10.7,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      241,
@@ -4597,12 +4597,12 @@
      "a",
      52,
      -3,
-     -15,
-     -59.0,
-     -60.5,
-     -3,
+     0,
+     -59.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      242,
@@ -4613,12 +4613,12 @@
      "a",
      54,
      -1,
-     -339,
-     -12.2,
-     -13.5,
-     -1,
+     0,
+     -12.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      243,
@@ -4629,12 +4629,12 @@
      "a",
      47,
      -3,
-     325,
+     0,
      0.2,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      244,
@@ -4645,12 +4645,12 @@
      "a",
      50,
      0,
-     -393,
+     0,
      0.5,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      245,
@@ -4661,12 +4661,12 @@
      "a",
      53,
      -2,
-     -174,
+     0,
      -2.8,
-     -26.2,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      246,
@@ -4677,12 +4677,12 @@
      "a",
      49,
      -1,
-     -66,
-     -24.2,
-     -27.3,
-     -2,
+     0,
+     -24.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      247,
@@ -4693,12 +4693,12 @@
      "a",
      52,
      -3,
-     -169,
-     -55.1,
-     -58.5,
-     -3,
+     0,
+     -55.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      248,
@@ -4709,12 +4709,12 @@
      "u",
      54,
      -1,
-     -296,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      249,
@@ -4725,12 +4725,12 @@
      "a",
      56,
      1,
-     -146737,
-     -71.8,
-     -123.3,
-     -5,
+     0,
+     -36.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      250,
@@ -4741,12 +4741,12 @@
      "a",
      45,
      0,
-     -9805,
-     -58.8,
-     -67.8,
-     -3,
+     0,
+     -59.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      251,
@@ -4757,12 +4757,12 @@
      "i",
      39,
      -1,
-     -2004,
-     -27.3,
-     -30.0,
-     -2,
+     0,
+     -27.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      252,
@@ -4773,12 +4773,12 @@
      "u",
      40,
      0,
-     -166,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      253,
@@ -4789,12 +4789,12 @@
      "a",
      50,
      0,
-     -29,
-     -8.4,
-     -15.7,
-     -1,
+     0,
+     -8.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      254,
@@ -4805,12 +4805,12 @@
      "a",
      43,
      -2,
-     -2464,
+     0,
      -0.3,
-     -0.3,
-     -1,
+     0.0,
+     0,
      "2027-01-03T17:00:07.009299Z",
-     false
+     true
     ],
     [
      255,
@@ -4821,12 +4821,12 @@
      "a",
      44,
      -1,
-     -79,
+     0,
      -112.3,
-     -118.4,
-     -5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      256,
@@ -4837,12 +4837,12 @@
      "a",
      44,
      -1,
-     -418,
-     -58.1,
-     -63.5,
-     -3,
+     0,
+     -58.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      257,
@@ -4853,12 +4853,12 @@
      "a",
      45,
      0,
-     884,
-     -34.1,
-     -34.1,
-     -2,
+     0,
+     -33.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      258,
@@ -4869,12 +4869,12 @@
      "a",
      44,
      -1,
-     -3601,
-     -19.0,
-     -26.7,
-     -2,
+     0,
+     -9.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      259,
@@ -4885,12 +4885,12 @@
      "a",
      38,
      -2,
-     -9661,
-     -90.5,
-     -94.9,
-     -3,
+     0,
+     -90.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      260,
@@ -4901,12 +4901,12 @@
      "a",
      61,
      -4,
-     -1136,
-     -60.4,
-     -63.4,
-     -3,
+     0,
+     -60.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      261,
@@ -4917,12 +4917,12 @@
      "a",
      53,
      -2,
-     -4963,
-     -12.5,
-     -22.5,
-     -2,
+     0,
+     -6.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      262,
@@ -4933,12 +4933,12 @@
      "a",
      52,
      -3,
-     -52,
-     -5.2,
-     -10.2,
-     -1,
+     0,
+     -5.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      263,
@@ -4949,12 +4949,12 @@
      "a",
      51,
      -4,
-     -51,
+     0,
      0.0,
-     -2.0,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      264,
@@ -4965,12 +4965,12 @@
      "i",
      54,
      -1,
-     -723,
-     -55.8,
-     -58.8,
-     -3,
+     0,
+     -56.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      265,
@@ -4981,12 +4981,12 @@
      "a",
      48,
      -2,
-     -644,
-     -98.2,
-     -103.4,
-     -5,
+     0,
+     -98.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      266,
@@ -4997,12 +4997,12 @@
      "a",
      49,
      -1,
-     39,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      267,
@@ -5013,12 +5013,12 @@
      "d",
      49,
      -1,
-     -197,
-     -52.2,
-     -56.5,
-     -3,
+     0,
+     -53.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      268,
@@ -5029,12 +5029,12 @@
      "i",
      50,
      -5,
-     -6989,
-     -12.1,
-     -18.0,
-     -1,
+     0,
+     -6.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      269,
@@ -5045,12 +5045,12 @@
      "i",
      42,
      -3,
-     -653,
-     -2.9,
-     -5.2,
-     -1,
+     0,
+     -1.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      270,
@@ -5061,12 +5061,12 @@
      "a",
      42,
      -3,
-     -1487,
-     -16.1,
-     -21.5,
-     -2,
+     0,
+     -16.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      271,
@@ -5077,12 +5077,12 @@
      "a",
      53,
      -2,
-     -11002,
-     23.2,
-     20.7,
-     2,
+     0,
+     22.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      272,
@@ -5093,12 +5093,12 @@
      "a",
      42,
      -3,
-     -7595,
-     -28.9,
-     -36.5,
-     -2,
+     0,
+     -29.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      273,
@@ -5109,12 +5109,12 @@
      "a",
      39,
      -1,
-     -1339,
-     -80.5,
-     -83.9,
-     -3,
+     0,
+     -81.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      274,
@@ -5125,12 +5125,12 @@
      "a",
      44,
      -1,
-     -10,
+     0,
      0.0,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      275,
@@ -5141,12 +5141,12 @@
      "u",
      40,
      0,
-     -7,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      276,
@@ -5157,12 +5157,12 @@
      "u",
      40,
      0,
-     -30,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      277,
@@ -5173,12 +5173,12 @@
      "a",
      39,
      -1,
-     27860,
-     2.4,
-     8.3,
-     1,
+     0,
+     3.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      278,
@@ -5189,12 +5189,12 @@
      "a",
      39,
      -1,
-     88,
+     0,
      0.0,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      279,
@@ -5205,12 +5205,12 @@
      "a",
      42,
      2,
-     -4782,
-     -6.3,
-     -5.9,
-     -1,
+     0,
+     -6.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      280,
@@ -5221,12 +5221,12 @@
      "a",
      40,
      0,
-     -2486,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-08T15:30:06.972594Z",
-     false
+     true
     ],
     [
      281,
@@ -5237,12 +5237,12 @@
      "u",
      40,
      0,
-     -22,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      282,
@@ -5253,12 +5253,12 @@
      "a",
      40,
      0,
-     -1460,
-     -3.4,
-     -7.4,
-     -1,
+     0,
+     -3.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      283,
@@ -5269,12 +5269,12 @@
      "u",
      40,
      0,
-     -5,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      284,
@@ -5285,12 +5285,12 @@
      "a",
      40,
      0,
-     -11,
+     0,
      0.2,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      285,
@@ -5301,12 +5301,12 @@
      "a",
      39,
      -1,
-     -27,
-     -14.5,
-     -14.9,
-     -1,
+     0,
+     -13.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      286,
@@ -5317,12 +5317,12 @@
      "a",
      50,
      0,
-     -47223,
-     -104.3,
-     -126.7,
-     -5,
+     0,
+     -107.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      287,
@@ -5333,12 +5333,12 @@
      "u",
      50,
      0,
-     -17,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      288,
@@ -5349,12 +5349,12 @@
      "a",
      42,
      -3,
-     87,
+     0,
      1.3,
-     1.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      289,
@@ -5365,12 +5365,12 @@
      "a",
      43,
      -2,
-     6623,
-     9.1,
-     11.5,
-     1,
+     0,
+     9.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      290,
@@ -5381,12 +5381,12 @@
      "a",
      45,
      0,
-     -6123,
-     -77.8,
-     -84.3,
-     -3,
+     0,
+     -78.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      291,
@@ -5397,12 +5397,12 @@
      "i",
      45,
      0,
-     -1,
-     -75.9,
-     -75.9,
-     -3,
+     0,
+     -75.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      292,
@@ -5413,12 +5413,12 @@
      "a",
      48,
      -2,
-     -15,
+     0,
      -51.4,
-     -51.4,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      293,
@@ -5434,7 +5434,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      294,
@@ -5445,12 +5445,12 @@
      "a",
      44,
      -1,
-     -49,
-     -49.9,
-     -48.6,
-     -3,
+     0,
+     -50.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      295,
@@ -5461,12 +5461,12 @@
      "i",
      54,
      -1,
-     -22708,
-     -15.0,
-     -21.8,
-     -2,
+     0,
+     -7.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      296,
@@ -5477,12 +5477,12 @@
      "u",
      50,
      0,
-     -12,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      297,
@@ -5493,12 +5493,12 @@
      "d",
      44,
      -1,
-     -11,
-     -77.3,
-     -77.3,
-     -3,
+     0,
+     -76.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      298,
@@ -5509,12 +5509,12 @@
      "u",
      45,
      0,
-     -155,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      299,
@@ -5525,12 +5525,12 @@
      "u",
      45,
      0,
-     -26,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      300,
@@ -5541,12 +5541,12 @@
      "a",
      44,
      -1,
-     1569,
+     0,
      5.2,
-     5.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      301,
@@ -5557,12 +5557,12 @@
      "a",
      38,
      -2,
-     26233,
-     9.8,
-     13.0,
-     1,
+     0,
+     10.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      302,
@@ -5573,12 +5573,12 @@
      "a",
      39,
      -1,
-     -467,
-     -76.6,
-     -81.6,
-     -3,
+     0,
+     -77.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      303,
@@ -5589,12 +5589,12 @@
      "a",
      38,
      -2,
-     -877,
-     -7.1,
-     -12.5,
-     -1,
+     0,
+     -7.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      304,
@@ -5605,12 +5605,12 @@
      "a",
      38,
      -2,
-     1868,
-     1.6,
-     1.9,
-     1,
+     0,
+     0.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      305,
@@ -5621,12 +5621,12 @@
      "a",
      38,
      -2,
-     -15430,
-     -4.2,
-     -7.5,
-     -1,
+     0,
+     -2.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      306,
@@ -5637,12 +5637,12 @@
      "a",
      38,
      -2,
-     -2112,
-     1.9,
-     1.2,
-     1,
+     0,
+     1.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      307,
@@ -5653,12 +5653,12 @@
      "u",
      40,
      0,
-     -57,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      308,
@@ -5669,12 +5669,12 @@
      "i",
      38,
      -2,
-     -980,
-     -7.7,
-     -11.4,
-     -1,
+     0,
+     -8.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      309,
@@ -5685,12 +5685,12 @@
      "a",
      47,
      -3,
-     -58,
-     -67.3,
-     -66.6,
-     -3,
+     0,
+     -67.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      310,
@@ -5701,12 +5701,12 @@
      "a",
      49,
      -1,
-     33,
+     0,
      0.0,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      311,
@@ -5722,7 +5722,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      312,
@@ -5733,12 +5733,12 @@
      "a",
      44,
      -1,
-     -25,
-     -84.6,
-     -76.7,
-     -3,
+     0,
+     -83.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      313,
@@ -5749,12 +5749,12 @@
      "a",
      51,
      -4,
-     -148,
-     -9.4,
-     -12.9,
-     -1,
+     0,
+     -9.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      314,
@@ -5765,12 +5765,12 @@
      "u",
      49,
      -1,
-     -2,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      315,
@@ -5781,12 +5781,12 @@
      "a",
      53,
      -2,
-     -156,
-     -36.2,
-     -40.0,
-     -3,
+     0,
+     -36.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      316,
@@ -5797,12 +5797,12 @@
      "a",
      52,
      -3,
-     -4099,
-     -7.9,
-     -10.5,
-     -1,
+     0,
+     -3.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      317,
@@ -5813,12 +5813,12 @@
      "u",
      50,
      0,
-     -40,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      318,
@@ -5829,12 +5829,12 @@
      "a",
      53,
      -2,
-     -29,
-     -15.9,
-     -19.5,
-     -1,
+     0,
+     -16.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      319,
@@ -5850,7 +5850,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      320,
@@ -5861,12 +5861,12 @@
      "a",
      49,
      -1,
-     -858,
-     -70.5,
-     -73.9,
-     -3,
+     0,
+     -71.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      321,
@@ -5877,12 +5877,12 @@
      "a",
      42,
      -3,
-     3420,
-     2.1,
-     2.6,
-     1,
+     0,
+     0.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      322,
@@ -5893,12 +5893,12 @@
      "u",
      50,
      0,
-     -34,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      323,
@@ -5909,12 +5909,12 @@
      "a",
      42,
      -3,
-     -1831,
+     0,
      0.9,
-     0.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      324,
@@ -5925,12 +5925,12 @@
      "a",
      47,
      -3,
-     -29,
-     -76.8,
-     -80.6,
-     -3,
+     0,
+     -78.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      325,
@@ -5941,12 +5941,12 @@
      "a",
      44,
      -1,
-     -6,
-     -39.1,
-     -42.0,
-     -3,
+     0,
+     -38.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      326,
@@ -5957,12 +5957,12 @@
      "u",
      45,
      0,
-     -210,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      327,
@@ -5973,12 +5973,12 @@
      "a",
      48,
      -2,
-     -563,
-     -10.1,
-     -14.8,
-     -1,
+     0,
+     -10.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      328,
@@ -5989,12 +5989,12 @@
      "a",
      49,
      -1,
-     2151,
-     6.0,
-     6.5,
-     1,
+     0,
+     6.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      329,
@@ -6005,12 +6005,12 @@
      "a",
      42,
      -3,
-     975,
-     -38.6,
-     -30.3,
-     -2,
+     0,
+     -37.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      330,
@@ -6021,12 +6021,12 @@
      "a",
      50,
      5,
-     79317,
-     7.0,
-     12.8,
-     1,
+     0,
+     6.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      331,
@@ -6037,12 +6037,12 @@
      "a",
      45,
      0,
-     533,
+     0,
      8.4,
-     8.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      332,
@@ -6053,12 +6053,12 @@
      "a",
      46,
      1,
-     83513,
-     72.3,
-     94.0,
-     3,
+     0,
+     75.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      333,
@@ -6074,7 +6074,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      334,
@@ -6085,12 +6085,12 @@
      "a",
      56,
      6,
-     172019,
-     15.4,
-     27.1,
-     2,
+     0,
+     13.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      335,
@@ -6101,12 +6101,12 @@
      "a",
      59,
      -1,
-     8439,
-     6.4,
-     8.7,
-     1,
+     0,
+     6.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      336,
@@ -6117,12 +6117,12 @@
      "a",
      56,
      -4,
-     -1336,
-     -7.0,
-     -10.2,
-     -1,
+     0,
+     -8.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      337,
@@ -6133,12 +6133,12 @@
      "i",
      51,
      -4,
-     -577,
-     -53.2,
-     -55.4,
-     -3,
+     0,
+     -53.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      338,
@@ -6149,12 +6149,12 @@
      "a",
      53,
      -2,
-     -872,
+     0,
      -0.1,
-     -0.1,
-     -1,
+     0.0,
+     0,
      "2027-01-03T15:00:06.122272Z",
-     false
+     true
     ],
     [
      339,
@@ -6165,12 +6165,12 @@
      "a",
      48,
      -2,
-     9273,
-     23.0,
-     26.2,
-     2,
+     0,
+     23.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      340,
@@ -6181,12 +6181,12 @@
      "a",
      50,
      0,
-     1,
-     -9.7,
-     -14.4,
-     -1,
+     0,
+     -10.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      341,
@@ -6197,12 +6197,12 @@
      "u",
      50,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      342,
@@ -6213,12 +6213,12 @@
      "u",
      50,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      343,
@@ -6229,12 +6229,12 @@
      "a",
      49,
      -1,
-     -22,
+     0,
      0.8,
-     0.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      344,
@@ -6245,12 +6245,12 @@
      "a",
      50,
      0,
-     45,
+     0,
      0.2,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      345,
@@ -6261,12 +6261,12 @@
      "a",
      49,
      -1,
-     -520,
+     0,
      1.5,
-     1.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      346,
@@ -6277,12 +6277,12 @@
      "a",
      66,
      6,
-     215596,
-     51.3,
-     76.7,
-     3,
+     0,
+     41.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      347,
@@ -6293,12 +6293,12 @@
      "a",
      52,
      -3,
-     -442,
-     -68.4,
-     -69.5,
-     -3,
+     0,
+     -68.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      348,
@@ -6309,12 +6309,12 @@
      "u",
      50,
      0,
-     -37,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      349,
@@ -6325,12 +6325,12 @@
      "i",
      44,
      -1,
-     -63,
-     -47.2,
-     -52.0,
-     -3,
+     0,
+     -47.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      350,
@@ -6341,12 +6341,12 @@
      "a",
      55,
      0,
-     28236,
-     69.0,
-     78.9,
-     3,
+     0,
+     70.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      351,
@@ -6357,12 +6357,12 @@
      "a",
      48,
      -2,
-     -69,
-     -97.0,
-     -98.0,
-     -4,
+     0,
+     -96.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      352,
@@ -6373,12 +6373,12 @@
      "a",
      39,
      -1,
-     -1126,
-     -86.1,
-     -90.4,
-     -3,
+     0,
+     -86.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      353,
@@ -6389,12 +6389,12 @@
      "u",
      40,
      0,
-     -15,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      354,
@@ -6405,12 +6405,12 @@
      "i",
      40,
      0,
-     -46,
-     -51.4,
-     -54.0,
-     -3,
+     0,
+     -53.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      355,
@@ -6421,12 +6421,12 @@
      "a",
      39,
      -1,
-     -64,
+     0,
      -15.3,
-     -16.4,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      356,
@@ -6437,12 +6437,12 @@
      "d",
      63,
      -2,
-     -54162,
-     -4.8,
-     -10.6,
-     -1,
+     0,
+     -2.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      357,
@@ -6453,12 +6453,12 @@
      "a",
      51,
      -4,
-     2920,
-     1.1,
-     2.3,
-     1,
+     0,
+     1.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      358,
@@ -6469,12 +6469,12 @@
      "d",
      52,
      -3,
-     836,
+     0,
      -0.1,
-     -0.1,
-     -1,
+     0.0,
+     0,
      "2027-01-07T23:30:06.300344Z",
-     false
+     true
     ],
     [
      359,
@@ -6485,12 +6485,12 @@
      "a",
      49,
      -1,
-     1185,
-     2.6,
-     3.2,
-     1,
+     0,
+     2.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      360,
@@ -6501,12 +6501,12 @@
      "i",
      49,
      -1,
-     12,
-     -8.1,
-     -10.4,
-     -1,
+     0,
+     -8.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      361,
@@ -6517,12 +6517,12 @@
      "a",
      39,
      -1,
-     -28,
+     0,
      -77.0,
-     -77.8,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      362,
@@ -6533,12 +6533,12 @@
      "a",
      54,
      4,
-     292424,
-     37.1,
-     83.1,
-     3,
+     0,
+     32.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      363,
@@ -6549,12 +6549,12 @@
      "a",
      39,
      -1,
-     691,
+     0,
      0.2,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      364,
@@ -6565,12 +6565,12 @@
      "a",
      48,
      -2,
-     701,
-     0.3,
-     0.8,
-     1,
+     0,
+     0.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      365,
@@ -6581,12 +6581,12 @@
      "u",
      40,
      0,
-     -75,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      366,
@@ -6597,12 +6597,12 @@
      "a",
      81,
      6,
-     463792,
-     153.6,
-     308.9,
-     5,
+     0,
+     173.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      367,
@@ -6613,12 +6613,12 @@
      "d",
      70,
      0,
-     -41791,
-     19.2,
-     7.1,
-     1,
+     0,
+     17.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      368,
@@ -6629,12 +6629,12 @@
      "a",
      69,
      -1,
-     193205,
-     4.5,
-     82.4,
-     3,
+     0,
+     15.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      369,
@@ -6645,12 +6645,12 @@
      "a",
      57,
      -3,
-     9174,
-     20.9,
-     25.9,
-     2,
+     0,
+     21.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      370,
@@ -6661,12 +6661,12 @@
      "a",
      53,
      -2,
-     844,
+     0,
      0.5,
-     0.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      371,
@@ -6677,12 +6677,12 @@
      "d",
      58,
      -2,
-     -631,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-09T14:00:06.703068Z",
-     false
+     true
     ],
     [
      372,
@@ -6693,12 +6693,12 @@
      "a",
      54,
      -1,
-     34140,
-     30.5,
-     41.4,
-     3,
+     0,
+     31.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      373,
@@ -6709,12 +6709,12 @@
      "u",
      55,
      0,
-     -5,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      374,
@@ -6725,12 +6725,12 @@
      "i",
      48,
      -2,
-     -74,
-     -48.3,
-     -49.5,
-     -3,
+     0,
+     -48.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      375,
@@ -6741,12 +6741,12 @@
      "a",
      48,
      -2,
-     26453,
-     24.8,
-     31.1,
-     2,
+     0,
+     25.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      376,
@@ -6757,12 +6757,12 @@
      "u",
      50,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      377,
@@ -6773,12 +6773,12 @@
      "d",
      64,
      -1,
-     -3884,
-     -29.8,
-     -38.5,
-     -2,
+     0,
+     -31.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      378,
@@ -6789,12 +6789,12 @@
      "a",
      43,
      -2,
-     -242,
-     -93.6,
-     -96.9,
-     -4,
+     0,
+     -94.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      379,
@@ -6805,12 +6805,12 @@
      "a",
      90,
      0,
-     -54932,
-     5.3,
-     25.6,
-     2,
+     0,
+     1.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      380,
@@ -6821,12 +6821,12 @@
      "i",
      74,
      -1,
-     5,
+     0,
      -69.7,
-     -70.1,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      381,
@@ -6837,12 +6837,12 @@
      "a",
      48,
      -2,
-     342,
+     0,
      0.2,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      382,
@@ -6853,12 +6853,12 @@
      "a",
      45,
      0,
-     -282,
-     -5.6,
-     -9.3,
-     -1,
+     0,
+     -6.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      383,
@@ -6869,12 +6869,12 @@
      "u",
      54,
      -1,
-     -9,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      384,
@@ -6885,12 +6885,12 @@
      "a",
      53,
      -2,
-     -31602,
-     -71.7,
-     -86.0,
-     -3,
+     0,
+     -73.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      385,
@@ -6901,12 +6901,12 @@
      "a",
      53,
      3,
-     64403,
-     9.1,
-     14.1,
-     1,
+     0,
+     7.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      386,
@@ -6917,12 +6917,12 @@
      "a",
      44,
      -1,
-     50,
-     -28.0,
-     -28.0,
-     -2,
+     0,
+     -28.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      387,
@@ -6933,12 +6933,12 @@
      "a",
      61,
      -4,
-     -2661,
-     -16.2,
-     -17.3,
-     -1,
+     0,
+     -16.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      388,
@@ -6949,12 +6949,12 @@
      "a",
      58,
      -2,
-     6544,
-     -10.5,
-     -9.7,
-     -1,
+     0,
+     -10.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      389,
@@ -6965,12 +6965,12 @@
      "a",
      59,
      -1,
-     -381,
-     -54.9,
-     -56.6,
-     -3,
+     0,
+     -55.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      390,
@@ -6981,12 +6981,12 @@
      "a",
      54,
      -1,
-     594,
+     0,
      -4.1,
-     -4.0,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      391,
@@ -6997,12 +6997,12 @@
      "a",
      55,
      0,
-     -62751,
-     -42.4,
-     -51.3,
-     -3,
+     0,
+     -43.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      392,
@@ -7013,12 +7013,12 @@
      "a",
      51,
      -4,
-     -199,
-     -56.7,
-     -57.2,
-     -3,
+     0,
+     -56.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      393,
@@ -7029,12 +7029,12 @@
      "a",
      53,
      -2,
-     -1116,
+     0,
      0.6,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      394,
@@ -7045,12 +7045,12 @@
      "u",
      50,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      395,
@@ -7061,12 +7061,12 @@
      "a",
      42,
      -3,
-     -113,
+     0,
      -6.8,
-     -7.7,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      396,
@@ -7077,12 +7077,12 @@
      "a",
      44,
      -1,
-     -18,
-     -49.0,
-     -49.0,
-     -3,
+     0,
+     -49.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      397,
@@ -7093,12 +7093,12 @@
      "a",
      81,
      -4,
-     -8153,
-     -19.3,
-     -23.8,
-     -2,
+     0,
+     -19.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      398,
@@ -7109,12 +7109,12 @@
      "a",
      67,
      -3,
-     -2754,
-     -38.7,
-     -44.3,
-     -3,
+     0,
+     -39.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      399,
@@ -7125,12 +7125,12 @@
      "a",
      74,
      -1,
-     -69553,
-     -95.5,
-     -107.0,
-     -5,
+     0,
+     -97.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      400,
@@ -7141,12 +7141,12 @@
      "a",
      74,
      -1,
-     -22842,
-     -31.1,
-     -53.6,
-     -3,
+     0,
+     -34.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      401,
@@ -7157,12 +7157,12 @@
      "n",
      70,
      0,
-     -6011,
-     -37.1,
-     -40.7,
-     -3,
+     0,
+     -37.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      402,
@@ -7173,12 +7173,12 @@
      "u",
      65,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      403,
@@ -7189,12 +7189,12 @@
      "i",
      64,
      -1,
-     -273,
-     -70.0,
-     -71.6,
-     -3,
+     0,
+     -70.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      404,
@@ -7205,12 +7205,12 @@
      "u",
      60,
      0,
-     -13,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      405,
@@ -7221,12 +7221,12 @@
      "a",
      55,
      0,
-     -217,
-     -89.2,
-     -92.5,
-     -3,
+     0,
+     -89.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      406,
@@ -7237,12 +7237,12 @@
      "i",
      53,
      -2,
-     -76,
+     0,
      -64.0,
-     -64.5,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      407,
@@ -7253,12 +7253,12 @@
      "u",
      49,
      -1,
-     -5,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      408,
@@ -7269,12 +7269,12 @@
      "u",
      50,
      0,
-     -1,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      409,
@@ -7285,12 +7285,12 @@
      "u",
      45,
      0,
-     -53,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      410,
@@ -7301,12 +7301,12 @@
      "u",
      49,
      -1,
-     -3,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      411,
@@ -7317,12 +7317,12 @@
      "a",
      159,
      4,
-     -45036,
-     11.8,
-     -8.2,
-     -1,
+     0,
+     9.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      412,
@@ -7333,12 +7333,12 @@
      "a",
      47,
      -3,
-     -5742,
-     -85.9,
-     -88.8,
-     -3,
+     0,
+     -86.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      413,
@@ -7349,12 +7349,12 @@
      "u",
      45,
      0,
-     -10,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      414,
@@ -7365,12 +7365,12 @@
      "a",
      40,
      0,
-     218,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      415,
@@ -7381,12 +7381,12 @@
      "a",
      57,
      -3,
-     600,
-     -19.1,
-     -11.4,
-     -1,
+     0,
+     -18.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      416,
@@ -7397,12 +7397,12 @@
      "d",
      49,
      -1,
-     -364,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      417,
@@ -7413,12 +7413,12 @@
      "a",
      46,
      -4,
-     -2928,
-     -14.7,
-     -20.9,
-     -2,
+     0,
+     -15.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      418,
@@ -7429,12 +7429,12 @@
      "a",
      45,
      -5,
-     9127,
-     4.9,
-     6.6,
-     1,
+     0,
+     5.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      419,
@@ -7445,12 +7445,12 @@
      "d",
      48,
      -2,
-     -1135,
-     -6.0,
-     -7.9,
-     -1,
+     0,
+     -6.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      420,
@@ -7461,12 +7461,12 @@
      "i",
      48,
      -2,
-     -631,
-     -57.8,
-     -59.3,
-     -3,
+     0,
+     -58.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      421,
@@ -7477,12 +7477,12 @@
      "a",
      42,
      -3,
-     -262,
-     -71.8,
-     -74.8,
-     -3,
+     0,
+     -71.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      422,
@@ -7493,12 +7493,12 @@
      "a",
      43,
      -2,
-     2151,
+     0,
      2.5,
-     2.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      423,
@@ -7509,12 +7509,12 @@
      "a",
      42,
      -3,
-     2861,
+     0,
      1.8,
-     2.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      424,
@@ -7525,12 +7525,12 @@
      "a",
      39,
      -1,
-     -100,
-     -66.0,
-     -67.2,
-     -3,
+     0,
+     -66.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      425,
@@ -7541,12 +7541,12 @@
      "u",
      40,
      0,
-     -9,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      426,
@@ -7557,12 +7557,12 @@
      "a",
      118,
      -2,
-     -21294,
-     -8.7,
-     -22.7,
-     -2,
+     0,
+     -2.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      427,
@@ -7573,12 +7573,12 @@
      "a",
      75,
      -5,
-     -62695,
-     -77.6,
-     -99.0,
-     -4,
+     0,
+     -80.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      428,
@@ -7589,12 +7589,12 @@
      "d",
      76,
      -4,
-     -50316,
-     -9.2,
-     -17.4,
-     -1,
+     0,
+     -4.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      429,
@@ -7605,12 +7605,12 @@
      "a",
      69,
      -1,
-     178546,
-     47.3,
-     57.9,
-     3,
+     0,
+     36.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      430,
@@ -7621,12 +7621,12 @@
      "i",
      54,
      -1,
-     -1825,
+     0,
      0.9,
-     0.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      431,
@@ -7637,12 +7637,12 @@
      "a",
      56,
      -4,
-     -468,
-     -30.9,
-     -35.1,
-     -2,
+     0,
+     -31.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      432,
@@ -7653,12 +7653,12 @@
      "a",
      55,
      0,
-     1444,
-     -69.7,
-     -66.8,
-     -3,
+     0,
+     -69.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      433,
@@ -7670,11 +7670,11 @@
      50,
      0,
      0,
-     -53.6,
-     -48.5,
-     -3,
+     -52.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      434,
@@ -7685,12 +7685,12 @@
      "a",
      48,
      -2,
-     -3,
-     -14.2,
-     -3.3,
-     -1,
+     0,
+     -13.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      435,
@@ -7701,12 +7701,12 @@
      "a",
      49,
      -1,
-     -352,
+     0,
      0.8,
-     0.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      436,
@@ -7717,12 +7717,12 @@
      "u",
      50,
      0,
-     -5,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      437,
@@ -7733,12 +7733,12 @@
      "a",
      43,
      -2,
-     -84,
+     0,
      -28.6,
-     -31.5,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      438,
@@ -7749,12 +7749,12 @@
      "a",
      43,
      -2,
-     -337,
-     -75.9,
-     -79.5,
-     -3,
+     0,
+     -76.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      439,
@@ -7765,12 +7765,12 @@
      "i",
      68,
      -2,
-     -751,
-     -17.4,
-     -17.7,
-     -1,
+     0,
+     -17.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      440,
@@ -7781,12 +7781,12 @@
      "a",
      52,
      -3,
-     -806,
-     -3.3,
-     -4.7,
-     -1,
+     0,
+     -1.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      441,
@@ -7797,12 +7797,12 @@
      "u",
      45,
      0,
-     -731,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      442,
@@ -7813,12 +7813,12 @@
      "a",
      48,
      -2,
-     -754,
-     -76.0,
-     -78.0,
-     -3,
+     0,
+     -76.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      443,
@@ -7829,12 +7829,12 @@
      "a",
      44,
      -1,
-     -10,
-     -27.7,
-     -27.7,
-     -2,
+     0,
+     -27.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      444,
@@ -7845,12 +7845,12 @@
      "i",
      44,
      -1,
-     -31,
-     -59.2,
-     -60.7,
-     -3,
+     0,
+     -59.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      445,
@@ -7861,12 +7861,12 @@
      "a",
      49,
      -1,
-     -6807,
-     17.0,
-     15.6,
-     1,
+     0,
+     16.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      446,
@@ -7877,12 +7877,12 @@
      "a",
      48,
      -2,
-     -311,
-     -57.5,
-     -61.5,
-     -3,
+     0,
+     -57.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      447,
@@ -7893,12 +7893,12 @@
      "a",
      49,
      -1,
-     -986,
-     -7.2,
-     -9.6,
-     -1,
+     0,
+     -3.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      448,
@@ -7909,12 +7909,12 @@
      "s",
      48,
      -2,
-     -8967,
-     6.3,
-     4.3,
-     1,
+     0,
+     6.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      449,
@@ -7925,12 +7925,12 @@
      "a",
      53,
      3,
-     -54890,
-     -19.1,
-     -31.6,
-     -2,
+     0,
+     -9.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      450,
@@ -7941,12 +7941,12 @@
      "i",
      48,
      -2,
-     -167,
-     -28.2,
-     -33.8,
-     -2,
+     0,
+     -28.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      451,
@@ -7957,12 +7957,12 @@
      "u",
      40,
      0,
-     -44,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      452,
@@ -7973,12 +7973,12 @@
      "a",
      67,
      -3,
-     -3286,
-     -34.0,
-     -36.7,
-     -2,
+     0,
+     -34.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      453,
@@ -7989,12 +7989,12 @@
      "a",
      68,
      8,
-     285266,
-     43.9,
-     60.8,
-     3,
+     0,
+     35.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      454,
@@ -8005,12 +8005,12 @@
      "a",
      59,
      -1,
-     -3196,
-     -21.6,
-     -25.9,
-     -2,
+     0,
+     -22.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      455,
@@ -8021,12 +8021,12 @@
      "d",
      51,
      -4,
-     -8680,
-     -41.8,
-     -51.0,
-     -3,
+     0,
+     -43.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      456,
@@ -8037,12 +8037,12 @@
      "a",
      48,
      -2,
-     264,
+     0,
      1.5,
-     1.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      457,
@@ -8053,12 +8053,12 @@
      "a",
      59,
      -1,
-     -2112,
-     8.6,
-     7.8,
-     1,
+     0,
+     8.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      458,
@@ -8069,12 +8069,12 @@
      "a",
      54,
      -1,
-     -181,
+     0,
      0.7,
-     0.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      459,
@@ -8085,12 +8085,12 @@
      "a",
      55,
      0,
-     -112,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      460,
@@ -8101,12 +8101,12 @@
      "a",
      50,
      0,
-     -1318,
-     -37.1,
-     -47.6,
-     -3,
+     0,
+     -38.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      461,
@@ -8117,12 +8117,12 @@
      "a",
      56,
      -4,
-     -103,
-     -53.1,
+     0,
      -53.8,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      462,
@@ -8133,12 +8133,12 @@
      "a",
      46,
      -4,
-     -36,
-     -42.2,
-     -44.5,
-     -3,
+     0,
+     -42.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      463,
@@ -8149,12 +8149,12 @@
      "u",
      59,
      -1,
-     -129,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      464,
@@ -8165,12 +8165,12 @@
      "a",
      57,
      -3,
-     -10586,
+     0,
      -0.1,
-     -0.1,
-     -1,
+     0.0,
+     0,
      "2027-01-03T22:00:06.821144Z",
-     false
+     true
     ],
     [
      465,
@@ -8181,12 +8181,12 @@
      "a",
      58,
      -2,
-     -1848,
+     0,
      4.4,
-     3.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      466,
@@ -8197,12 +8197,12 @@
      "u",
      45,
      0,
-     -476,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      467,
@@ -8213,12 +8213,12 @@
      "a",
      49,
      -1,
-     1701,
-     -35.7,
-     -13.6,
-     -1,
+     0,
+     -34.5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      468,
@@ -8229,12 +8229,12 @@
      "a",
      44,
      -1,
-     -25,
-     -75.7,
-     -73.9,
-     -3,
+     0,
+     -76.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      469,
@@ -8245,12 +8245,12 @@
      "a",
      47,
      -3,
-     -4704,
-     -11.1,
-     -20.8,
-     -2,
+     0,
+     -10.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      470,
@@ -8261,12 +8261,12 @@
      "u",
      50,
      0,
-     -9,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      471,
@@ -8277,12 +8277,12 @@
      "d",
      54,
      -1,
-     -1399,
-     -37.2,
-     -44.3,
-     -3,
+     0,
+     -37.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      472,
@@ -8293,12 +8293,12 @@
      "a",
      55,
      0,
-     1999,
-     -0.6,
-     5.2,
-     1,
+     0,
+     -0.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      473,
@@ -8309,12 +8309,12 @@
      "a",
      40,
      -5,
-     -966,
+     0,
      -24.1,
-     -25.5,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      474,
@@ -8325,12 +8325,12 @@
      "a",
      44,
      -1,
-     681,
-     7.9,
-     8.4,
-     1,
+     0,
+     8.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      475,
@@ -8341,12 +8341,12 @@
      "i",
      45,
      0,
-     9,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      476,
@@ -8357,12 +8357,12 @@
      "a",
      39,
      -1,
-     -208,
+     0,
      0.0,
-     -3.9,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      477,
@@ -8373,12 +8373,12 @@
      "u",
      40,
      0,
-     -146,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      478,
@@ -8389,12 +8389,12 @@
      "a",
      44,
      -1,
-     187,
-     -10.1,
+     0,
+     -5.6,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      479,
@@ -8405,12 +8405,12 @@
      "u",
      40,
      0,
-     -115,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      480,
@@ -8421,12 +8421,12 @@
      "a",
      79,
      -1,
-     34286,
-     -8.3,
-     29.4,
-     2,
+     0,
+     -4.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      481,
@@ -8437,12 +8437,12 @@
      "a",
      62,
      -3,
-     -6043,
-     4.3,
-     2.9,
-     1,
+     0,
+     4.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      482,
@@ -8453,12 +8453,12 @@
      "a",
      57,
      -3,
-     -86,
-     -34.3,
-     -36.3,
-     -2,
+     0,
+     -34.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      483,
@@ -8469,12 +8469,12 @@
      "d",
      54,
      -1,
-     -7692,
-     0.4,
-     -27.8,
-     -2,
+     0,
+     0.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      484,
@@ -8485,12 +8485,12 @@
      "u",
      54,
      -1,
-     -23,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      485,
@@ -8501,12 +8501,12 @@
      "u",
      55,
      0,
-     -4,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      486,
@@ -8517,12 +8517,12 @@
      "a",
      55,
      0,
-     187,
+     0,
      0.1,
-     0.8,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      487,
@@ -8533,12 +8533,12 @@
      "a",
      47,
      -3,
-     40,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      488,
@@ -8549,12 +8549,12 @@
      "a",
      46,
      -4,
-     806,
-     0.1,
-     0.3,
-     1,
+     0,
+     0.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      489,
@@ -8565,12 +8565,12 @@
      "a",
      43,
      -2,
-     -656,
+     0,
      3.4,
-     3.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      490,
@@ -8581,12 +8581,12 @@
      "a",
      56,
      -4,
-     -310,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-07T18:30:06.254146Z",
-     false
+     true
     ],
     [
      491,
@@ -8597,12 +8597,12 @@
      "a",
      56,
      -4,
-     -341,
-     0.1,
-     0.1,
-     1,
+     0,
+     0.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      492,
@@ -8613,12 +8613,12 @@
      "i",
      53,
      -2,
-     -467,
-     -11.5,
-     -14.3,
-     -1,
+     0,
+     -11.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      493,
@@ -8629,12 +8629,12 @@
      "a",
      53,
      -2,
-     -40,
-     -45.0,
-     -45.0,
-     -3,
+     0,
+     -45.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      494,
@@ -8645,12 +8645,12 @@
      "u",
      45,
      0,
-     -110,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      495,
@@ -8661,12 +8661,12 @@
      "i",
      40,
      0,
-     -2855,
-     -47.7,
-     -50.7,
-     -3,
+     0,
+     -48.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      496,
@@ -8677,12 +8677,12 @@
      "a",
      45,
      0,
-     -9460,
-     -13.8,
-     -16.4,
-     -1,
+     0,
+     -14.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      497,
@@ -8693,12 +8693,12 @@
      "i",
      38,
      -2,
-     -43637,
-     -29.8,
-     -33.6,
-     -2,
+     0,
+     -30.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      498,
@@ -8709,12 +8709,12 @@
      "a",
      56,
      -4,
-     -4016,
-     -62.8,
-     -66.5,
-     -3,
+     0,
+     -63.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      499,
@@ -8725,12 +8725,12 @@
      "a",
      53,
      -2,
-     -10595,
-     14.2,
-     10.3,
-     1,
+     0,
+     13.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      500,
@@ -8741,12 +8741,12 @@
      "u",
      50,
      0,
-     -24,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      501,
@@ -8757,12 +8757,12 @@
      "a",
      50,
      0,
-     1963,
+     0,
      4.9,
-     5.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      502,
@@ -8773,12 +8773,12 @@
      "a",
      43,
      -2,
-     -12464,
-     55.8,
-     51.8,
-     3,
+     0,
+     55.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      503,
@@ -8789,12 +8789,12 @@
      "a",
      50,
      0,
-     -5769,
-     -74.6,
-     -81.1,
-     -3,
+     0,
+     -75.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      504,
@@ -8805,12 +8805,12 @@
      "a",
      57,
      7,
-     31890,
-     9.4,
-     8.3,
-     1,
+     0,
+     7.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      505,
@@ -8821,12 +8821,12 @@
      "u",
      45,
      0,
-     -78,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      506,
@@ -8837,12 +8837,12 @@
      "a",
      44,
      -1,
-     -356,
-     -68.4,
-     -73.8,
-     -3,
+     0,
+     -68.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      507,
@@ -8853,12 +8853,12 @@
      "u",
      45,
      0,
-     -6,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      508,
@@ -8869,12 +8869,12 @@
      "a",
      38,
      -2,
-     4209,
-     4.6,
-     5.3,
-     1,
+     0,
+     4.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      509,
@@ -8885,12 +8885,12 @@
      "a",
      40,
      0,
-     -43,
-     -68.7,
-     -64.5,
-     -3,
+     0,
+     -69.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      510,
@@ -8901,12 +8901,12 @@
      "a",
      39,
      -1,
-     84,
+     0,
      0.3,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      511,
@@ -8917,12 +8917,12 @@
      "u",
      40,
      0,
-     -141,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      512,
@@ -8933,12 +8933,12 @@
      "d",
      63,
      -2,
-     -33480,
-     -79.0,
-     -128.7,
-     -5,
+     0,
+     -41.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      513,
@@ -8949,12 +8949,12 @@
      "i",
      59,
      -1,
-     8,
+     0,
      -32.9,
-     -32.9,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      514,
@@ -8965,12 +8965,12 @@
      "a",
      56,
      -4,
-     140,
-     -30.7,
-     -30.3,
-     -2,
+     0,
+     -31.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      515,
@@ -8981,12 +8981,12 @@
      "a",
      63,
      -2,
-     -19318,
-     -14.2,
-     -40.4,
-     -3,
+     0,
+     -17.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      516,
@@ -8997,12 +8997,12 @@
      "a",
      54,
      -1,
-     -72,
-     -31.3,
-     -32.4,
-     -2,
+     0,
+     -31.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      517,
@@ -9013,12 +9013,12 @@
      "i",
      55,
      0,
-     5,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      518,
@@ -9029,12 +9029,12 @@
      "u",
      49,
      -1,
-     -35,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      519,
@@ -9045,12 +9045,12 @@
      "a",
      52,
      -3,
-     -226,
-     -79.6,
-     -81.8,
-     -3,
+     0,
+     -80.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      520,
@@ -9061,12 +9061,12 @@
      "a",
      53,
      -2,
-     -71,
-     -6.1,
-     -10.1,
-     -1,
+     0,
+     -6.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      521,
@@ -9077,12 +9077,12 @@
      "a",
      64,
      -1,
-     -159,
-     -6.0,
-     -12.6,
-     -1,
+     0,
+     -2.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      522,
@@ -9093,12 +9093,12 @@
      "a",
      48,
      -2,
-     -269,
-     -36.7,
-     -39.8,
-     -2,
+     0,
+     -37.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      523,
@@ -9109,12 +9109,12 @@
      "u",
      50,
      0,
-     -25,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      524,
@@ -9125,12 +9125,12 @@
      "a",
      43,
      -2,
-     -1174,
-     -85.8,
-     -89.8,
-     -3,
+     0,
+     -86.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      525,
@@ -9141,12 +9141,12 @@
      "a",
      55,
      -5,
-     -843,
-     -26.0,
-     -29.1,
-     -2,
+     0,
+     -26.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      526,
@@ -9157,12 +9157,12 @@
      "a",
      58,
      -2,
-     -5536,
-     -14.0,
-     -20.7,
-     -2,
+     0,
+     -16.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      527,
@@ -9173,12 +9173,12 @@
      "u",
      59,
      -1,
-     -234,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      528,
@@ -9189,12 +9189,12 @@
      "u",
      45,
      0,
-     -1064,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      529,
@@ -9205,12 +9205,12 @@
      "a",
      48,
      -2,
-     1602,
-     8.1,
-     10.5,
-     1,
+     0,
+     8.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      530,
@@ -9221,12 +9221,12 @@
      "u",
      40,
      0,
-     -119,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      531,
@@ -9237,12 +9237,12 @@
      "a",
      44,
      -1,
-     -106,
+     0,
      -86.9,
-     -100.3,
-     -5,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      532,
@@ -9253,12 +9253,12 @@
      "a",
      47,
      -3,
-     -70,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-03T14:00:06.592947Z",
-     false
+     true
     ],
     [
      533,
@@ -9269,12 +9269,12 @@
      "a",
      53,
      -2,
-     4820,
-     22.1,
-     34.3,
-     2,
+     0,
+     22.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      534,
@@ -9285,12 +9285,12 @@
      "a",
      42,
      -3,
-     74920,
-     47.9,
-     77.6,
-     3,
+     0,
+     51.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      535,
@@ -9301,12 +9301,12 @@
      "d",
      47,
      -3,
-     -287,
-     -8.7,
-     -11.8,
-     -1,
+     0,
+     -9.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      536,
@@ -9317,12 +9317,12 @@
      "a",
      44,
      -1,
-     -55,
-     -52.1,
-     -46.9,
-     -3,
+     0,
+     -51.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      537,
@@ -9333,12 +9333,12 @@
      "u",
      45,
      0,
-     -6,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      538,
@@ -9349,12 +9349,12 @@
      "u",
      40,
      0,
-     -38,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      539,
@@ -9365,12 +9365,12 @@
      "a",
      39,
      -1,
-     21121,
-     64.2,
-     69.7,
-     3,
+     0,
+     65.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      540,
@@ -9381,12 +9381,12 @@
      "u",
      40,
      0,
-     -148,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      541,
@@ -9397,12 +9397,12 @@
      "d",
      44,
      -1,
-     -563,
-     -34.5,
-     -39.8,
-     -2,
+     0,
+     -35.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      542,
@@ -9413,12 +9413,12 @@
      "a",
      56,
      -4,
-     -1837,
-     -3.9,
-     -3.0,
-     -1,
+     0,
+     -4.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      543,
@@ -9429,12 +9429,12 @@
      "d",
      53,
      -2,
-     -340,
+     0,
      0.2,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      544,
@@ -9445,12 +9445,12 @@
      "i",
      52,
      -3,
-     -2814,
-     -55.6,
-     -57.2,
-     -3,
+     0,
+     -55.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      545,
@@ -9461,12 +9461,12 @@
      "a",
      47,
      -3,
-     2730,
-     6.6,
-     7.4,
-     1,
+     0,
+     6.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      546,
@@ -9477,12 +9477,12 @@
      "u",
      49,
      -1,
-     -16,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      547,
@@ -9493,12 +9493,12 @@
      "d",
      48,
      -2,
-     -3,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-09T14:00:06.936824Z",
-     false
+     true
     ],
     [
      548,
@@ -9509,12 +9509,12 @@
      "d",
      47,
      -3,
-     -134,
-     -2.4,
-     -6.9,
-     -1,
+     0,
+     -3.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      549,
@@ -9525,12 +9525,12 @@
      "i",
      52,
      -3,
-     -182,
-     -54.1,
-     -54.9,
-     -3,
+     0,
+     -54.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      550,
@@ -9541,12 +9541,12 @@
      "a",
      49,
      -1,
-     4,
+     0,
      -43.2,
-     -43.2,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      551,
@@ -9557,12 +9557,12 @@
      "a",
      49,
      -1,
-     37,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-07T21:30:06.528666Z",
-     false
+     true
     ],
     [
      552,
@@ -9573,12 +9573,12 @@
      "i",
      56,
      -4,
-     -7911,
-     -33.1,
-     -35.4,
-     -2,
+     0,
+     -33.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      553,
@@ -9589,12 +9589,12 @@
      "a",
      53,
      -2,
-     -1357,
-     -17.0,
-     -20.9,
-     -2,
+     0,
+     -17.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      554,
@@ -9605,12 +9605,12 @@
      "u",
      45,
      0,
-     -20,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      555,
@@ -9621,12 +9621,12 @@
      "a",
      39,
      -1,
-     -1183,
-     -23.6,
-     -26.0,
-     -2,
+     0,
+     -23.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      556,
@@ -9637,12 +9637,12 @@
      "i",
      38,
      -2,
-     -202,
+     0,
      -9.7,
-     -9.9,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      557,
@@ -9653,12 +9653,12 @@
      "a",
      60,
      -5,
-     80630,
-     90.1,
-     113.8,
-     5,
+     0,
+     93.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      558,
@@ -9669,12 +9669,12 @@
      "a",
      49,
      -1,
-     -331,
+     0,
      3.1,
-     3.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      559,
@@ -9685,12 +9685,12 @@
      "a",
      47,
      -3,
-     -72,
-     -36.9,
-     -36.9,
-     -2,
+     0,
+     -37.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      560,
@@ -9701,12 +9701,12 @@
      "a",
      44,
      -1,
-     -970,
-     2.2,
-     1.9,
-     1,
+     0,
+     2.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      561,
@@ -9717,12 +9717,12 @@
      "i",
      45,
      0,
-     -13,
-     -28.3,
-     -29.6,
-     -2,
+     0,
+     -28.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      562,
@@ -9733,12 +9733,12 @@
      "a",
      51,
      -4,
-     -243,
-     -82.4,
-     -88.0,
-     -3,
+     0,
+     -83.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      563,
@@ -9749,12 +9749,12 @@
      "i",
      49,
      -1,
-     -12,
+     0,
      -88.3,
-     -91.5,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      564,
@@ -9765,12 +9765,12 @@
      "a",
      43,
      -2,
-     -67,
+     0,
      -11.7,
-     -15.1,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      565,
@@ -9781,12 +9781,12 @@
      "a",
      52,
      -3,
-     -12689,
-     -82.6,
-     -89.4,
-     -3,
+     0,
+     -83.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      566,
@@ -9797,12 +9797,12 @@
      "a",
      53,
      3,
-     55083,
-     51.6,
-     56.4,
-     3,
+     0,
+     52.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      567,
@@ -9813,12 +9813,12 @@
      "a",
      50,
      0,
-     -6176,
-     4.3,
-     2.1,
-     1,
+     0,
+     4.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      568,
@@ -9829,12 +9829,12 @@
      "a",
      53,
      -2,
-     -89,
+     0,
      -60.8,
-     -61.9,
-     -3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      569,
@@ -9845,12 +9845,12 @@
      "a",
      55,
      -5,
-     -5007,
-     -21.6,
-     -34.3,
-     -2,
+     0,
+     -22.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      570,
@@ -9861,12 +9861,12 @@
      "a",
      51,
      -4,
-     -193,
-     -6.3,
-     -10.8,
-     -1,
+     0,
+     -3.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      571,
@@ -9877,12 +9877,12 @@
      "a",
      48,
      -2,
-     -30,
+     0,
      0.6,
-     0.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      572,
@@ -9893,12 +9893,12 @@
      "a",
      48,
      3,
-     -3027,
-     -2.4,
-     -2.5,
-     -1,
+     0,
+     -1.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      573,
@@ -9909,12 +9909,12 @@
      "i",
      43,
      -2,
-     -142,
+     0,
      -20.7,
-     -22.1,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      574,
@@ -9925,12 +9925,12 @@
      "a",
      47,
      -3,
-     -28,
-     -50.4,
-     -50.4,
-     -3,
+     0,
+     -50.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      575,
@@ -9941,12 +9941,12 @@
      "a",
      46,
      -4,
-     -171,
+     0,
      -0.3,
-     -0.3,
-     -1,
+     0.0,
+     0,
      "2027-01-07T21:30:06.587631Z",
-     false
+     true
     ],
     [
      576,
@@ -9957,12 +9957,12 @@
      "d",
      48,
      -2,
-     -113,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-09T14:00:07.009648Z",
-     false
+     true
     ],
     [
      577,
@@ -9973,12 +9973,12 @@
      "a",
      43,
      -2,
-     -103,
-     -16.2,
-     -18.2,
-     -1,
+     0,
+     -16.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      578,
@@ -9989,12 +9989,12 @@
      "i",
      52,
      -3,
-     -23,
-     -11.3,
-     -15.2,
-     -1,
+     0,
+     -11.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      579,
@@ -10005,12 +10005,12 @@
      "a",
      55,
      0,
-     44491,
+     0,
      -0.2,
-     -0.2,
-     -1,
+     0.0,
+     0,
      "2027-01-03T19:30:06.552034Z",
-     false
+     true
     ],
     [
      580,
@@ -10021,12 +10021,12 @@
      "a",
      49,
      -1,
-     -164,
+     0,
      -0.4,
-     -0.4,
-     -1,
+     0.0,
+     0,
      "2027-01-03T17:00:07.385875Z",
-     false
+     true
     ],
     [
      581,
@@ -10037,12 +10037,12 @@
      "d",
      53,
      -2,
-     -2085,
-     -63.8,
-     -68.7,
-     -3,
+     0,
+     -64.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      582,
@@ -10053,12 +10053,12 @@
      "a",
      53,
      -2,
-     -1398,
+     0,
      2.3,
-     2.0,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      583,
@@ -10069,12 +10069,12 @@
      "a",
      49,
      -1,
-     779,
+     0,
      7.5,
-     7.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      584,
@@ -10085,12 +10085,12 @@
      "a",
      52,
      -3,
-     -83,
-     -35.7,
-     -37.5,
-     -2,
+     0,
+     -36.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      585,
@@ -10101,12 +10101,12 @@
      "a",
      39,
      -1,
-     -614,
-     -68.7,
-     -71.3,
-     -3,
+     0,
+     -69.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      586,
@@ -10117,12 +10117,12 @@
      "i",
      41,
      1,
-     -36924,
-     -56.6,
-     -67.3,
-     -3,
+     0,
+     -58.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      587,
@@ -10133,12 +10133,12 @@
      "a",
      49,
      -1,
-     5966,
-     4.1,
-     4.9,
-     1,
+     0,
+     4.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      588,
@@ -10149,12 +10149,12 @@
      "a",
      49,
      -1,
-     -274,
-     -57.2,
-     -60.5,
-     -3,
+     0,
+     -58.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      589,
@@ -10165,12 +10165,12 @@
      "a",
      49,
      -1,
-     56,
+     0,
      0.3,
-     0.3,
-     1,
+     0.0,
+     0,
      "2027-01-06T21:30:07.177416Z",
-     false
+     true
     ],
     [
      590,
@@ -10182,11 +10182,11 @@
      45,
      0,
      0,
-     -60.4,
-     -55.4,
-     -3,
+     -60.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      591,
@@ -10197,12 +10197,12 @@
      "a",
      55,
      0,
-     -6841,
-     -81.2,
-     -132.5,
-     -5,
+     0,
+     -85.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      592,
@@ -10213,12 +10213,12 @@
      "a",
      40,
      0,
-     906,
-     -37.5,
-     -32.0,
-     -2,
+     0,
+     -36.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      593,
@@ -10229,12 +10229,12 @@
      "a",
      42,
      -3,
-     -2556,
-     -6.3,
-     -12.3,
-     -1,
+     0,
+     -3.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      594,
@@ -10245,12 +10245,12 @@
      "a",
      59,
      -1,
-     -269,
+     0,
      -31.8,
-     -31.3,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      595,
@@ -10261,12 +10261,12 @@
      "a",
      48,
      -2,
-     -10,
-     -35.0,
-     -35.0,
-     -2,
+     0,
+     -35.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      596,
@@ -10277,12 +10277,12 @@
      "a",
      43,
      -2,
-     2,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      597,
@@ -10293,12 +10293,12 @@
      "a",
      51,
      1,
-     -2999,
-     27.9,
-     26.7,
-     2,
+     0,
+     27.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      598,
@@ -10309,12 +10309,12 @@
      "a",
      46,
      1,
-     141905,
-     12.1,
-     23.7,
-     2,
+     0,
+     10.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      599,
@@ -10325,12 +10325,12 @@
      "a",
      50,
      0,
-     -869,
+     0,
      1.2,
-     1.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      600,
@@ -10341,12 +10341,12 @@
      "a",
      49,
      -1,
-     -15,
-     -9.2,
-     -5.7,
-     -1,
+     0,
+     -8.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      601,
@@ -10357,12 +10357,12 @@
      "a",
      44,
      -1,
-     -1252,
+     0,
      33.5,
-     33.2,
-     2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      602,
@@ -10373,12 +10373,12 @@
      "u",
      45,
      0,
-     -17,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      603,
@@ -10389,12 +10389,12 @@
      "a",
      39,
      -1,
-     51,
+     0,
      0.0,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      604,
@@ -10405,12 +10405,12 @@
      "a",
      44,
      -1,
-     -158,
-     -62.9,
-     -59.6,
-     -3,
+     0,
+     -63.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      605,
@@ -10421,12 +10421,12 @@
      "i",
      42,
      -3,
-     -5096,
-     -31.5,
-     -36.1,
-     -2,
+     0,
+     -32.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      606,
@@ -10437,12 +10437,12 @@
      "a",
      39,
      -1,
-     22,
-     -0.3,
-     -1.8,
-     -1,
+     0,
+     -0.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      607,
@@ -10453,12 +10453,12 @@
      "u",
      45,
      0,
-     -50,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      608,
@@ -10469,12 +10469,12 @@
      "a",
      49,
      -1,
-     -97,
-     -39.9,
-     -45.9,
-     -3,
+     0,
+     -40.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      609,
@@ -10485,12 +10485,12 @@
      "u",
      40,
      0,
-     -143,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      610,
@@ -10501,12 +10501,12 @@
      "u",
      40,
      0,
-     -61,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      611,
@@ -10517,12 +10517,12 @@
      "a",
      45,
      0,
-     -292,
+     0,
      1.8,
-     1.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      612,
@@ -10533,12 +10533,12 @@
      "d",
      45,
      0,
-     -59,
+     0,
      0.0,
-     -19.9,
-     -1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      613,
@@ -10549,12 +10549,12 @@
      "a",
      44,
      -1,
-     5080,
-     16.5,
-     19.5,
-     1,
+     0,
+     16.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      614,
@@ -10565,12 +10565,12 @@
      "a",
      45,
      0,
-     522,
+     0,
      0.3,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      615,
@@ -10581,12 +10581,12 @@
      "a",
      45,
      0,
-     -51,
-     -33.0,
-     -36.7,
-     -2,
+     0,
+     -33.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      616,
@@ -10597,12 +10597,12 @@
      "a",
      55,
      0,
-     -290,
+     0,
      5.5,
-     5.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      617,
@@ -10613,12 +10613,12 @@
      "a",
      50,
      0,
-     -11,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      618,
@@ -10629,12 +10629,12 @@
      "i",
      59,
      -1,
-     -228,
+     0,
      0.2,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      619,
@@ -10645,12 +10645,12 @@
      "i",
      49,
      -1,
-     -126,
-     -36.1,
-     -33.6,
-     -2,
+     0,
+     -36.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      620,
@@ -10661,12 +10661,12 @@
      "a",
      44,
      -1,
-     -109,
-     -33.0,
-     -34.6,
-     -2,
+     0,
+     -33.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      621,
@@ -10677,12 +10677,12 @@
      "a",
      43,
      -2,
-     -158,
-     -33.5,
-     -37.9,
-     -2,
+     0,
+     -34.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      622,
@@ -10693,12 +10693,12 @@
      "a",
      39,
      -1,
-     -171,
-     -11.8,
-     -13.1,
-     -1,
+     0,
+     -12.1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      623,
@@ -10709,12 +10709,12 @@
      "a",
      39,
      -1,
-     -555,
-     -57.5,
-     -65.3,
-     -3,
+     0,
+     -59.2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      624,
@@ -10730,7 +10730,7 @@
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      625,
@@ -10741,12 +10741,12 @@
      "a",
      39,
      -1,
-     -76,
-     -17.2,
-     -20.4,
-     -2,
+     0,
+     -17.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      626,
@@ -10757,12 +10757,12 @@
      "a",
      43,
      -2,
-     -491,
-     -13.8,
-     -16.0,
-     -1,
+     0,
+     -14.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      627,
@@ -10773,12 +10773,12 @@
      "d",
      79,
      -1,
-     -23665,
-     -23.0,
-     -34.0,
-     -2,
+     0,
+     -11.7,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      628,
@@ -10789,12 +10789,12 @@
      "a",
      60,
      0,
-     -21,
+     0,
      0.1,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      629,
@@ -10805,12 +10805,12 @@
      "a",
      39,
      -1,
-     -725,
-     -1.9,
-     -4.2,
-     -1,
+     0,
+     -0.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      630,
@@ -10821,12 +10821,12 @@
      "a",
      45,
      0,
-     1327,
+     0,
      3.9,
-     4.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      631,
@@ -10837,12 +10837,12 @@
      "a",
      60,
      0,
-     -346,
+     0,
      3.5,
-     3.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      632,
@@ -10853,12 +10853,12 @@
      "a",
      49,
      -1,
-     628,
+     0,
      4.5,
-     4.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      633,
@@ -10869,12 +10869,12 @@
      "i",
      44,
      -1,
-     -51,
-     -2.2,
-     -8.6,
-     -1,
+     0,
+     -1.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      634,
@@ -10885,12 +10885,12 @@
      "a",
      58,
      -2,
-     -12050,
-     47.9,
-     45.0,
-     3,
+     0,
+     47.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      635,
@@ -10901,12 +10901,12 @@
      "a",
      50,
      0,
-     -7,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      636,
@@ -10917,12 +10917,12 @@
      "a",
      50,
      0,
-     -10,
-     -72.6,
-     -117.4,
-     -5,
+     0,
+     -79.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      637,
@@ -10933,12 +10933,12 @@
      "a",
      50,
      0,
-     -113,
-     -63.2,
-     -63.2,
-     -3,
+     0,
+     -63.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      638,
@@ -10949,12 +10949,12 @@
      "a",
      39,
      -1,
-     -99,
+     0,
      1.9,
-     1.9,
-     1,
+     0.0,
+     0,
      "2027-01-06T21:30:07.220174Z",
-     false
+     true
     ],
     [
      639,
@@ -10965,12 +10965,12 @@
      "a",
      55,
      0,
-     8,
+     0,
      2.3,
-     2.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      640,
@@ -10981,12 +10981,12 @@
      "a",
      54,
      -1,
-     -124,
-     -4.0,
-     -10.4,
-     -1,
+     0,
+     -6.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      641,
@@ -10997,12 +10997,12 @@
      "a",
      45,
      0,
-     -5,
+     0,
      0.5,
-     0.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      642,
@@ -11013,12 +11013,12 @@
      "a",
      55,
      0,
-     -446,
+     0,
      2.3,
-     2.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      643,
@@ -11029,12 +11029,12 @@
      "i",
      43,
      -2,
-     -633,
+     0,
      -0.1,
-     -0.1,
-     -1,
+     0.0,
+     0,
      "2027-01-06T17:00:07.379655Z",
-     false
+     true
     ],
     [
      644,
@@ -11045,12 +11045,12 @@
      "d",
      48,
      -2,
-     -102,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-08T17:00:06.389104Z",
-     false
+     true
     ],
     [
      645,
@@ -11061,12 +11061,12 @@
      "a",
      50,
      0,
-     -2,
+     0,
      -28.0,
-     -28.0,
-     -2,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      646,
@@ -11077,12 +11077,12 @@
      "a",
      53,
      -2,
-     -41,
-     -98.6,
-     -107.7,
-     -5,
+     0,
+     -99.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      647,
@@ -11093,12 +11093,12 @@
      "a",
      54,
      -1,
-     -2004,
-     15.4,
-     14.6,
-     1,
+     0,
+     15.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      648,
@@ -11109,12 +11109,12 @@
      "a",
      47,
      -3,
-     9,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      649,
@@ -11125,12 +11125,12 @@
      "a",
      43,
      -2,
-     -2051,
-     -84.2,
-     -91.1,
-     -3,
+     0,
+     -85.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      650,
@@ -11141,12 +11141,12 @@
      "a",
      42,
      -3,
-     -2082,
-     -34.1,
-     -102.6,
-     -5,
+     0,
+     -17.3,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      651,
@@ -11157,12 +11157,12 @@
      "a",
      44,
      -1,
-     -717,
-     -66.1,
-     -71.2,
-     -3,
+     0,
+     -67.0,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      652,
@@ -11173,12 +11173,12 @@
      "a",
      55,
      0,
-     -13,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      653,
@@ -11189,12 +11189,12 @@
      "a",
      44,
      -1,
-     -52,
-     -100.8,
-     -103.7,
-     -5,
+     0,
+     -100.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      654,
@@ -11205,12 +11205,12 @@
      "a",
      43,
      -2,
-     -102,
-     -15.5,
-     -19.6,
-     -1,
+     0,
+     -15.9,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      655,
@@ -11221,12 +11221,12 @@
      "a",
      55,
      0,
-     -45,
+     0,
      0.4,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      656,
@@ -11237,12 +11237,12 @@
      "a",
      40,
      0,
-     -532,
+     0,
      4.9,
-     4.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      657,
@@ -11253,12 +11253,12 @@
      "a",
      45,
      0,
-     -5,
+     0,
      0.5,
-     0.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      658,
@@ -11269,12 +11269,12 @@
      "a",
      45,
      0,
-     13,
+     0,
      0.5,
-     0.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      659,
@@ -11285,12 +11285,12 @@
      "a",
      45,
      0,
-     -10,
+     0,
      1.5,
-     1.6,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      660,
@@ -11301,12 +11301,12 @@
      "a",
      40,
      0,
-     38,
+     0,
      0.9,
-     0.9,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      661,
@@ -11317,12 +11317,12 @@
      "a",
      40,
      0,
-     5082,
-     8.4,
-     9.1,
-     1,
+     0,
+     8.6,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      662,
@@ -11333,12 +11333,12 @@
      "a",
      45,
      0,
-     -9,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      663,
@@ -11349,12 +11349,12 @@
      "a",
      40,
      0,
-     4,
+     0,
      0.5,
-     0.5,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      664,
@@ -11365,12 +11365,12 @@
      "a",
      45,
      0,
-     -556,
+     0,
      2.3,
-     2.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      665,
@@ -11381,12 +11381,12 @@
      "a",
      45,
      0,
-     3,
+     0,
      0.3,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      666,
@@ -11397,12 +11397,12 @@
      "a",
      45,
      0,
-     -3,
+     0,
      0.3,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      667,
@@ -11413,12 +11413,12 @@
      "a",
      40,
      0,
-     -499,
+     0,
      2.5,
-     2.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      668,
@@ -11429,12 +11429,12 @@
      "a",
      46,
      -4,
-     -132,
-     0.5,
+     0,
      0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      669,
@@ -11445,12 +11445,12 @@
      "a",
      39,
      -1,
-     -32,
-     -26.6,
-     -29.8,
-     -2,
+     0,
+     -26.4,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      670,
@@ -11461,12 +11461,12 @@
      "a",
      40,
      0,
-     19,
+     0,
      0.2,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      671,
@@ -11477,12 +11477,12 @@
      "a",
      39,
      -1,
-     576,
+     0,
      0.3,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      672,
@@ -11493,12 +11493,12 @@
      "a",
      45,
      0,
-     46,
+     0,
      0.4,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      673,
@@ -11509,12 +11509,12 @@
      "i",
      45,
      0,
-     -6,
+     0,
      0.0,
      0.0,
      0,
      null,
-     false
+     true
     ],
     [
      674,
@@ -11525,12 +11525,12 @@
      "a",
      40,
      0,
-     45,
+     0,
      0.3,
-     0.3,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      675,
@@ -11541,12 +11541,12 @@
      "a",
      45,
      0,
-     -7,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      676,
@@ -11557,12 +11557,12 @@
      "a",
      40,
      0,
-     2527,
-     4.7,
-     5.2,
-     1,
+     0,
+     4.8,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      677,
@@ -11573,12 +11573,12 @@
      "a",
      40,
      0,
-     47,
+     0,
      0.3,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      678,
@@ -11589,12 +11589,12 @@
      "a",
      40,
      0,
-     52,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      679,
@@ -11605,12 +11605,12 @@
      "a",
      45,
      0,
-     48,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      680,
@@ -11621,12 +11621,12 @@
      "a",
      45,
      0,
-     110,
+     0,
      0.2,
-     0.2,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      681,
@@ -11637,12 +11637,12 @@
      "a",
      45,
      0,
-     264,
+     0,
      0.6,
-     0.7,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      682,
@@ -11653,12 +11653,12 @@
      "a",
      40,
      0,
-     230,
+     0,
      0.3,
-     0.4,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      683,
@@ -11669,12 +11669,12 @@
      "a",
      40,
      0,
-     49,
+     0,
      0.1,
-     0.1,
-     1,
+     0.0,
+     0,
      null,
-     false
+     true
     ],
     [
      684,
@@ -11685,12 +11685,12 @@
      "a",
      40,
      0,
-     57,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-02T19:21:16.807679Z",
-     false
+     true
     ],
     [
      685,
@@ -11701,12 +11701,12 @@
      "a",
      45,
      0,
-     25,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-02T19:22:25.740801Z",
-     false
+     true
     ],
     [
      686,
@@ -11717,12 +11717,12 @@
      "a",
      40,
      0,
-     196,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-02T19:24:19.918275Z",
-     false
+     true
     ],
     [
      687,
@@ -11733,12 +11733,12 @@
      "a",
      45,
      0,
-     79,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-08T22:29:25.018399Z",
-     false
+     true
     ],
     [
      688,
@@ -11749,12 +11749,12 @@
      "a",
      45,
      0,
-     390,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-08T22:29:55.207069Z",
-     false
+     true
     ],
     [
      689,
@@ -11765,12 +11765,12 @@
      "a",
      40,
      0,
-     163,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-08T22:30:12.339236Z",
-     false
+     true
     ],
     [
      690,
@@ -11781,12 +11781,12 @@
      "a",
      45,
      0,
-     51,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-09T21:43:59.407209Z",
-     false
+     true
     ],
     [
      691,
@@ -11797,12 +11797,12 @@
      "a",
      40,
      0,
-     142,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-09T21:44:45.337273Z",
-     false
+     true
     ],
     [
      692,
@@ -11813,12 +11813,12 @@
      "a",
      40,
      0,
-     177,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-11T23:02:20.401219Z",
-     false
+     true
     ],
     [
      693,
@@ -11829,12 +11829,12 @@
      "a",
      45,
      0,
-     2200,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-12T22:33:00.994467Z",
-     false
+     true
     ],
     [
      694,
@@ -11845,12 +11845,12 @@
      "a",
      40,
      0,
-     115,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-12T22:33:17.066380Z",
-     false
+     true
     ],
     [
      695,
@@ -11861,50 +11861,32 @@
      "a",
      45,
      0,
-     189,
+     0,
      0.0,
      0.0,
      0,
      "2027-01-12T22:33:39.654626Z",
-     false
+     true
     ]
    ]
   },
   "changes": null
  },
- "window_from": "2026-12-31T18:07:03+00:00",
- "window_to": "2027-01-01T18:06:47+00:00",
+ "window_from": "2026-12-31T21:05:43+00:00",
+ "window_to": "2027-01-01T19:13:13+00:00",
  "forecast": {
-  "as_of": "2027-01-01T18:06:47+00:00",
+  "as_of": "2027-01-01T19:13:13+00:00",
   "nights_tested": 113,
   "top": 10,
   "rise": {
    "players": [
-    {
-     "id": 366,
-     "web_name": "Wirtz",
-     "team": "LIV",
-     "position": "MID",
-     "price": 8.1,
-     "probability": 0.943,
-     "observed": 0.545
-    },
     {
      "id": 167,
      "web_name": "Delap",
      "team": "NFO",
      "position": "FWD",
      "price": 5.3,
-     "probability": 0.885,
-     "observed": 0.545
-    },
-    {
-     "id": 165,
-     "web_name": "Jo\u00e3o Pedro",
-     "team": "CHE",
-     "position": "FWD",
-     "price": 7.8,
-     "probability": 0.821,
+     "probability": 0.921,
      "observed": 0.545
     },
     {
@@ -11913,7 +11895,7 @@
      "team": "LIV",
      "position": "MID",
      "price": 6.9,
-     "probability": 0.691,
+     "probability": 0.755,
      "observed": 0.545
     },
     {
@@ -11922,25 +11904,34 @@
      "team": "ARS",
      "position": "MID",
      "price": 6.0,
-     "probability": 0.161,
+     "probability": 0.525,
+     "observed": 0.545
+    },
+    {
+     "id": 165,
+     "web_name": "Jo\u00e3o Pedro",
+     "team": "CHE",
+     "position": "FWD",
+     "price": 7.8,
+     "probability": 0.411,
+     "observed": 0.449
+    },
+    {
+     "id": 362,
+     "web_name": "Jacquet",
+     "team": "LIV",
+     "position": "DEF",
+     "price": 5.4,
+     "probability": 0.118,
      "observed": 0.242
     },
     {
-     "id": 539,
-     "web_name": "O'Nien",
-     "team": "SUN",
-     "position": "DEF",
-     "price": 3.9,
-     "probability": 0.061,
-     "observed": 0.242
-    },
-    {
-     "id": 332,
-     "web_name": "Justin",
-     "team": "LEE",
-     "position": "DEF",
-     "price": 4.6,
-     "probability": 0.054,
+     "id": 366,
+     "web_name": "Wirtz",
+     "team": "LIV",
+     "position": "MID",
+     "price": 8.1,
+     "probability": 0.089,
      "observed": 0.242
     }
    ],
@@ -11971,12 +11962,12 @@
   "fall": {
    "players": [
     {
-     "id": 286,
-     "web_name": "Belloumi",
-     "team": "HUL",
+     "id": 68,
+     "web_name": "Tavernier",
+     "team": "BOU",
      "position": "MID",
-     "price": 5.0,
-     "probability": 0.772,
+     "price": 6.6,
+     "probability": 0.58,
      "observed": 0.339
     },
     {
@@ -11985,17 +11976,44 @@
      "team": "BOU",
      "position": "DEF",
      "price": 6.0,
-     "probability": 0.621,
+     "probability": 0.522,
      "observed": 0.339
     },
     {
-     "id": 223,
-     "web_name": "Mateta",
-     "team": "CRY",
+     "id": 286,
+     "web_name": "Belloumi",
+     "team": "HUL",
+     "position": "MID",
+     "price": 5.0,
+     "probability": 0.49,
+     "observed": 0.21
+    },
+    {
+     "id": 79,
+     "web_name": "Evanilson",
+     "team": "BOU",
      "position": "FWD",
-     "price": 6.3,
-     "probability": 0.588,
-     "observed": 0.339
+     "price": 6.5,
+     "probability": 0.464,
+     "observed": 0.21
+    },
+    {
+     "id": 280,
+     "web_name": "Coyle",
+     "team": "HUL",
+     "position": "DEF",
+     "price": 4.0,
+     "probability": 0.334,
+     "observed": 0.21
+    },
+    {
+     "id": 256,
+     "web_name": "Tete",
+     "team": "FUL",
+     "position": "DEF",
+     "price": 4.4,
+     "probability": 0.238,
+     "observed": 0.21
     },
     {
      "id": 166,
@@ -12003,17 +12021,8 @@
      "team": "AVL",
      "position": "FWD",
      "price": 7.0,
-     "probability": 0.57,
-     "observed": 0.339
-    },
-    {
-     "id": 236,
-     "web_name": "Dewsbury-Hall",
-     "team": "EVE",
-     "position": "MID",
-     "price": 6.6,
-     "probability": 0.514,
-     "observed": 0.339
+     "probability": 0.214,
+     "observed": 0.21
     },
     {
      "id": 154,
@@ -12021,8 +12030,8 @@
      "team": "CHE",
      "position": "MID",
      "price": 9.5,
-     "probability": 0.504,
-     "observed": 0.339
+     "probability": 0.199,
+     "observed": 0.118
     },
     {
      "id": 427,
@@ -12030,35 +12039,17 @@
      "team": "MUN",
      "position": "MID",
      "price": 7.5,
-     "probability": 0.434,
-     "observed": 0.21
+     "probability": 0.196,
+     "observed": 0.118
     },
     {
-     "id": 391,
-     "web_name": "Gvardiol",
-     "team": "MCI",
+     "id": 61,
+     "web_name": "Truffert",
+     "team": "BOU",
      "position": "DEF",
-     "price": 5.5,
-     "probability": 0.37,
-     "observed": 0.21
-    },
-    {
-     "id": 399,
-     "web_name": "Cherki",
-     "team": "MCI",
-     "position": "MID",
-     "price": 7.4,
-     "probability": 0.33,
-     "observed": 0.21
-    },
-    {
-     "id": 184,
-     "web_name": "Grimes",
-     "team": "COV",
-     "position": "MID",
-     "price": 4.7,
-     "probability": 0.267,
-     "observed": 0.21
+     "price": 5.4,
+     "probability": 0.169,
+     "observed": 0.118
     }
    ],
    "moves": 816,

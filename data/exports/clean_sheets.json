@@ -1,14 +1,7 @@
 {
- "generated_at": "2027-01-01T04:36:04.702088+00:00",
+ "generated_at": "2027-01-01T19:14:23.838479+00:00",
  "teams": {
   "ARS": [
-   {
-    "round": 19,
-    "opponent": "IPS",
-    "isHome": true,
-    "p": 0.371,
-    "goals": 2.22
-   },
    {
     "round": 20,
     "opponent": "BRE",
@@ -106,337 +99,16 @@
     "isHome": false,
     "p": 0.187,
     "goals": 1.73
-   }
-  ],
-  "IPS": [
-   {
-    "round": 19,
-    "opponent": "ARS",
-    "isHome": false,
-    "p": 0.107,
-    "goals": 0.99
    },
    {
-    "round": 20,
-    "opponent": "COV",
-    "isHome": true,
-    "p": 0.232,
-    "goals": 1.51
-   },
-   {
-    "round": 21,
-    "opponent": "BOU",
-    "isHome": false,
-    "p": 0.137,
-    "goals": 1.03
-   },
-   {
-    "round": 22,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.272,
-    "goals": 1.39
-   },
-   {
-    "round": 23,
-    "opponent": "AVL",
-    "isHome": false,
-    "p": 0.12,
-    "goals": 1.04
-   },
-   {
-    "round": 24,
+    "round": 34,
     "opponent": "TOT",
     "isHome": true,
-    "p": 0.216,
-    "goals": 0.97
-   },
-   {
-    "round": 25,
-    "opponent": "ARS",
-    "isHome": true,
-    "p": 0.138,
-    "goals": 1.11
-   },
-   {
-    "round": 26,
-    "opponent": "CHE",
-    "isHome": false,
-    "p": 0.14,
-    "goals": 0.99
-   },
-   {
-    "round": 27,
-    "opponent": "BHA",
-    "isHome": true,
-    "p": 0.143,
-    "goals": 1.09
-   },
-   {
-    "round": 28,
-    "opponent": "BRE",
-    "isHome": false,
-    "p": 0.142,
-    "goals": 1.2
-   },
-   {
-    "round": 29,
-    "opponent": "LIV",
-    "isHome": false,
-    "p": 0.109,
-    "goals": 1.11
-   },
-   {
-    "round": 30,
-    "opponent": "CRY",
-    "isHome": true,
-    "p": 0.262,
-    "goals": 1.41
-   },
-   {
-    "round": 31,
-    "opponent": "SUN",
-    "isHome": false,
-    "p": 0.219,
-    "goals": 1.08
-   },
-   {
-    "round": 32,
-    "opponent": "MUN",
-    "isHome": true,
-    "p": 0.158,
-    "goals": 1.08
-   },
-   {
-    "round": 33,
-    "opponent": "NEW",
-    "isHome": false,
-    "p": 0.17,
-    "goals": 1.05
-   }
-  ],
-  "AVL": [
-   {
-    "round": 19,
-    "opponent": "BOU",
-    "isHome": false,
-    "p": 0.171,
-    "goals": 1.65
-   },
-   {
-    "round": 20,
-    "opponent": "EVE",
-    "isHome": false,
-    "p": 0.214,
-    "goals": 1.72
-   },
-   {
-    "round": 21,
-    "opponent": "MUN",
-    "isHome": true,
-    "p": 0.193,
-    "goals": 1.72
-   },
-   {
-    "round": 22,
-    "opponent": "FUL",
-    "isHome": false,
-    "p": 0.265,
-    "goals": 2.2
-   },
-   {
-    "round": 23,
-    "opponent": "IPS",
-    "isHome": true,
-    "p": 0.352,
-    "goals": 2.11
-   },
-   {
-    "round": 24,
-    "opponent": "SUN",
-    "isHome": false,
-    "p": 0.259,
-    "goals": 1.73
-   },
-   {
-    "round": 25,
-    "opponent": "BOU",
-    "isHome": true,
-    "p": 0.209,
-    "goals": 1.86
-   },
-   {
-    "round": 26,
-    "opponent": "LEE",
-    "isHome": false,
-    "p": 0.19,
-    "goals": 1.45
-   },
-   {
-    "round": 27,
-    "opponent": "CHE",
-    "isHome": true,
-    "p": 0.212,
-    "goals": 1.78
-   },
-   {
-    "round": 28,
-    "opponent": "LIV",
-    "isHome": false,
-    "p": 0.139,
-    "goals": 1.78
-   },
-   {
-    "round": 29,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.315,
-    "goals": 2.22
-   },
-   {
-    "round": 30,
-    "opponent": "NFO",
-    "isHome": false,
-    "p": 0.174,
-    "goals": 1.69
-   },
-   {
-    "round": 31,
-    "opponent": "BHA",
-    "isHome": true,
-    "p": 0.177,
-    "goals": 1.75
-   },
-   {
-    "round": 32,
-    "opponent": "ARS",
-    "isHome": false,
-    "p": 0.137,
-    "goals": 1.58
-   },
-   {
-    "round": 33,
-    "opponent": "COV",
-    "isHome": true,
-    "p": 0.272,
-    "goals": 2.43
-   }
-  ],
-  "BOU": [
-   {
-    "round": 19,
-    "opponent": "AVL",
-    "isHome": true,
-    "p": 0.191,
-    "goals": 1.76
-   },
-   {
-    "round": 20,
-    "opponent": "BHA",
-    "isHome": false,
-    "p": 0.145,
-    "goals": 1.45
-   },
-   {
-    "round": 21,
-    "opponent": "IPS",
-    "isHome": true,
-    "p": 0.356,
-    "goals": 1.98
-   },
-   {
-    "round": 22,
-    "opponent": "NFO",
-    "isHome": false,
-    "p": 0.177,
-    "goals": 1.58
-   },
-   {
-    "round": 23,
-    "opponent": "FUL",
-    "isHome": true,
-    "p": 0.312,
-    "goals": 2.32
-   },
-   {
-    "round": 24,
-    "opponent": "LEE",
-    "isHome": false,
-    "p": 0.194,
-    "goals": 1.35
-   },
-   {
-    "round": 25,
-    "opponent": "AVL",
-    "isHome": false,
-    "p": 0.155,
-    "goals": 1.56
-   },
-   {
-    "round": 26,
-    "opponent": "CRY",
-    "isHome": true,
-    "p": 0.308,
-    "goals": 2.11
-   },
-   {
-    "round": 27,
-    "opponent": "COV",
-    "isHome": false,
-    "p": 0.235,
-    "goals": 2.02
-   },
-   {
-    "round": 28,
-    "opponent": "TOT",
-    "isHome": true,
-    "p": 0.26,
-    "goals": 1.46
-   },
-   {
-    "round": 29,
-    "opponent": "NEW",
-    "isHome": true,
-    "p": 0.252,
-    "goals": 1.77
-   },
-   {
-    "round": 30,
-    "opponent": "BRE",
-    "isHome": false,
-    "p": 0.18,
-    "goals": 1.8
-   },
-   {
-    "round": 31,
-    "opponent": "MCI",
-    "isHome": true,
-    "p": 0.187,
-    "goals": 1.52
-   },
-   {
-    "round": 32,
-    "opponent": "EVE",
-    "isHome": false,
-    "p": 0.218,
-    "goals": 1.61
-   },
-   {
-    "round": 33,
-    "opponent": "ARS",
-    "isHome": true,
-    "p": 0.176,
-    "goals": 1.67
+    "p": 0.274,
+    "goals": 1.64
    }
   ],
   "BRE": [
-   {
-    "round": 19,
-    "opponent": "CRY",
-    "isHome": true,
-    "p": 0.254,
-    "goals": 2.08
-   },
    {
     "round": 20,
     "opponent": "ARS",
@@ -534,123 +206,123 @@
     "isHome": true,
     "p": 0.258,
     "goals": 2.28
-   }
-  ],
-  "CRY": [
-   {
-    "round": 19,
-    "opponent": "BRE",
-    "isHome": false,
-    "p": 0.125,
-    "goals": 1.37
    },
    {
+    "round": 34,
+    "opponent": "MCI",
+    "isHome": false,
+    "p": 0.111,
+    "goals": 1.32
+   }
+  ],
+  "BOU": [
+   {
     "round": 20,
-    "opponent": "CHE",
-    "isHome": true,
-    "p": 0.155,
-    "goals": 1.27
+    "opponent": "BHA",
+    "isHome": false,
+    "p": 0.145,
+    "goals": 1.45
    },
    {
     "round": 21,
-    "opponent": "LIV",
-    "isHome": false,
-    "p": 0.093,
-    "goals": 1.27
+    "opponent": "IPS",
+    "isHome": true,
+    "p": 0.356,
+    "goals": 1.98
    },
    {
     "round": 22,
-    "opponent": "TOT",
-    "isHome": true,
-    "p": 0.195,
-    "goals": 1.11
+    "opponent": "NFO",
+    "isHome": false,
+    "p": 0.177,
+    "goals": 1.58
    },
    {
     "round": 23,
-    "opponent": "HUL",
-    "isHome": false,
-    "p": 0.209,
-    "goals": 1.4
+    "opponent": "FUL",
+    "isHome": true,
+    "p": 0.312,
+    "goals": 2.32
    },
    {
     "round": 24,
-    "opponent": "COV",
-    "isHome": true,
-    "p": 0.21,
-    "goals": 1.73
+    "opponent": "LEE",
+    "isHome": false,
+    "p": 0.194,
+    "goals": 1.35
    },
    {
     "round": 25,
-    "opponent": "BRE",
-    "isHome": true,
-    "p": 0.158,
-    "goals": 1.54
+    "opponent": "AVL",
+    "isHome": false,
+    "p": 0.155,
+    "goals": 1.56
    },
    {
     "round": 26,
-    "opponent": "BOU",
-    "isHome": false,
-    "p": 0.12,
-    "goals": 1.17
+    "opponent": "CRY",
+    "isHome": true,
+    "p": 0.308,
+    "goals": 2.11
    },
    {
     "round": 27,
-    "opponent": "SUN",
-    "isHome": true,
-    "p": 0.237,
-    "goals": 1.39
+    "opponent": "COV",
+    "isHome": false,
+    "p": 0.235,
+    "goals": 2.02
    },
    {
     "round": 28,
-    "opponent": "ARS",
-    "isHome": false,
-    "p": 0.092,
-    "goals": 1.13
+    "opponent": "TOT",
+    "isHome": true,
+    "p": 0.26,
+    "goals": 1.46
    },
    {
     "round": 29,
-    "opponent": "FUL",
+    "opponent": "NEW",
     "isHome": true,
-    "p": 0.243,
+    "p": 0.252,
     "goals": 1.77
    },
    {
     "round": 30,
-    "opponent": "IPS",
+    "opponent": "BRE",
     "isHome": false,
-    "p": 0.243,
-    "goals": 1.34
+    "p": 0.18,
+    "goals": 1.8
    },
    {
     "round": 31,
-    "opponent": "EVE",
+    "opponent": "MCI",
     "isHome": true,
-    "p": 0.194,
-    "goals": 1.38
+    "p": 0.187,
+    "goals": 1.52
    },
    {
     "round": 32,
-    "opponent": "MCI",
+    "opponent": "EVE",
     "isHome": false,
-    "p": 0.101,
-    "goals": 1.02
+    "p": 0.218,
+    "goals": 1.61
    },
    {
     "round": 33,
-    "opponent": "MUN",
+    "opponent": "ARS",
+    "isHome": true,
+    "p": 0.176,
+    "goals": 1.67
+   },
+   {
+    "round": 34,
+    "opponent": "HUL",
     "isHome": false,
-    "p": 0.108,
-    "goals": 1.09
+    "p": 0.276,
+    "goals": 1.85
    }
   ],
   "BHA": [
-   {
-    "round": 19,
-    "opponent": "MUN",
-    "isHome": true,
-    "p": 0.218,
-    "goals": 1.78
-   },
    {
     "round": 20,
     "opponent": "BOU",
@@ -748,123 +420,16 @@
     "isHome": false,
     "p": 0.239,
     "goals": 1.78
-   }
-  ],
-  "MUN": [
-   {
-    "round": 19,
-    "opponent": "BHA",
-    "isHome": false,
-    "p": 0.167,
-    "goals": 1.52
    },
    {
-    "round": 20,
-    "opponent": "NEW",
-    "isHome": true,
-    "p": 0.278,
-    "goals": 1.86
-   },
-   {
-    "round": 21,
-    "opponent": "AVL",
-    "isHome": false,
-    "p": 0.177,
-    "goals": 1.64
-   },
-   {
-    "round": 22,
-    "opponent": "LIV",
-    "isHome": true,
-    "p": 0.201,
-    "goals": 1.97
-   },
-   {
-    "round": 23,
-    "opponent": "BRE",
-    "isHome": false,
-    "p": 0.204,
-    "goals": 1.88
-   },
-   {
-    "round": 24,
-    "opponent": "CHE",
-    "isHome": true,
-    "p": 0.241,
-    "goals": 1.75
-   },
-   {
-    "round": 25,
-    "opponent": "BHA",
-    "isHome": true,
-    "p": 0.205,
-    "goals": 1.71
-   },
-   {
-    "round": 26,
+    "round": 34,
     "opponent": "NFO",
-    "isHome": false,
-    "p": 0.201,
-    "goals": 1.66
-   },
-   {
-    "round": 27,
-    "opponent": "ARS",
     "isHome": true,
-    "p": 0.199,
-    "goals": 1.75
-   },
-   {
-    "round": 28,
-    "opponent": "SUN",
-    "isHome": false,
-    "p": 0.29,
-    "goals": 1.7
-   },
-   {
-    "round": 29,
-    "opponent": "EVE",
-    "isHome": true,
-    "p": 0.286,
-    "goals": 1.9
-   },
-   {
-    "round": 30,
-    "opponent": "MCI",
-    "isHome": false,
-    "p": 0.174,
-    "goals": 1.41
-   },
-   {
-    "round": 31,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.346,
-    "goals": 2.18
-   },
-   {
-    "round": 32,
-    "opponent": "IPS",
-    "isHome": false,
-    "p": 0.34,
-    "goals": 1.84
-   },
-   {
-    "round": 33,
-    "opponent": "CRY",
-    "isHome": true,
-    "p": 0.335,
-    "goals": 2.22
+    "p": 0.237,
+    "goals": 1.97
    }
   ],
   "CHE": [
-   {
-    "round": 19,
-    "opponent": "NEW",
-    "isHome": true,
-    "p": 0.266,
-    "goals": 1.76
-   },
    {
     "round": 20,
     "opponent": "CRY",
@@ -962,123 +527,230 @@
     "isHome": true,
     "p": 0.201,
     "goals": 1.5
-   }
-  ],
-  "NEW": [
-   {
-    "round": 19,
-    "opponent": "CHE",
-    "isHome": false,
-    "p": 0.172,
-    "goals": 1.32
    },
    {
-    "round": 20,
-    "opponent": "MUN",
+    "round": 34,
+    "opponent": "LIV",
     "isHome": false,
+    "p": 0.154,
+    "goals": 1.65
+   }
+  ],
+  "CRY": [
+   {
+    "round": 20,
+    "opponent": "CHE",
+    "isHome": true,
     "p": 0.155,
     "goals": 1.27
    },
    {
     "round": 21,
-    "opponent": "FUL",
-    "isHome": true,
-    "p": 0.305,
-    "goals": 2.07
+    "opponent": "LIV",
+    "isHome": false,
+    "p": 0.093,
+    "goals": 1.27
    },
    {
     "round": 22,
-    "opponent": "ARS",
-    "isHome": false,
-    "p": 0.136,
-    "goals": 1.32
+    "opponent": "TOT",
+    "isHome": true,
+    "p": 0.195,
+    "goals": 1.11
    },
    {
     "round": 23,
-    "opponent": "BHA",
-    "isHome": true,
-    "p": 0.175,
-    "goals": 1.45
+    "opponent": "HUL",
+    "isHome": false,
+    "p": 0.209,
+    "goals": 1.4
    },
    {
     "round": 24,
-    "opponent": "EVE",
-    "isHome": false,
-    "p": 0.212,
-    "goals": 1.43
+    "opponent": "COV",
+    "isHome": true,
+    "p": 0.21,
+    "goals": 1.73
    },
    {
     "round": 25,
-    "opponent": "CHE",
+    "opponent": "BRE",
     "isHome": true,
-    "p": 0.21,
-    "goals": 1.49
+    "p": 0.158,
+    "goals": 1.54
    },
    {
     "round": 26,
-    "opponent": "MCI",
+    "opponent": "BOU",
     "isHome": false,
-    "p": 0.146,
-    "goals": 1.2
+    "p": 0.12,
+    "goals": 1.17
    },
    {
     "round": 27,
-    "opponent": "BRE",
+    "opponent": "SUN",
     "isHome": true,
-    "p": 0.213,
-    "goals": 1.8
+    "p": 0.237,
+    "goals": 1.39
    },
    {
     "round": 28,
-    "opponent": "NFO",
+    "opponent": "ARS",
     "isHome": false,
-    "p": 0.172,
-    "goals": 1.41
+    "p": 0.092,
+    "goals": 1.13
    },
    {
     "round": 29,
-    "opponent": "BOU",
-    "isHome": false,
-    "p": 0.169,
-    "goals": 1.37
+    "opponent": "FUL",
+    "isHome": true,
+    "p": 0.243,
+    "goals": 1.77
    },
    {
     "round": 30,
-    "opponent": "LEE",
-    "isHome": true,
-    "p": 0.227,
-    "goals": 1.36
+    "opponent": "IPS",
+    "isHome": false,
+    "p": 0.243,
+    "goals": 1.34
    },
    {
     "round": 31,
-    "opponent": "LIV",
-    "isHome": false,
-    "p": 0.137,
-    "goals": 1.48
+    "opponent": "EVE",
+    "isHome": true,
+    "p": 0.194,
+    "goals": 1.38
    },
    {
     "round": 32,
-    "opponent": "TOT",
-    "isHome": true,
-    "p": 0.254,
-    "goals": 1.3
+    "opponent": "MCI",
+    "isHome": false,
+    "p": 0.101,
+    "goals": 1.02
    },
    {
     "round": 33,
+    "opponent": "MUN",
+    "isHome": false,
+    "p": 0.108,
+    "goals": 1.09
+   },
+   {
+    "round": 34,
+    "opponent": "AVL",
+    "isHome": true,
+    "p": 0.134,
+    "goals": 1.34
+   }
+  ],
+  "AVL": [
+   {
+    "round": 20,
+    "opponent": "EVE",
+    "isHome": false,
+    "p": 0.214,
+    "goals": 1.72
+   },
+   {
+    "round": 21,
+    "opponent": "MUN",
+    "isHome": true,
+    "p": 0.193,
+    "goals": 1.72
+   },
+   {
+    "round": 22,
+    "opponent": "FUL",
+    "isHome": false,
+    "p": 0.265,
+    "goals": 2.2
+   },
+   {
+    "round": 23,
     "opponent": "IPS",
     "isHome": true,
-    "p": 0.35,
-    "goals": 1.76
+    "p": 0.352,
+    "goals": 2.11
+   },
+   {
+    "round": 24,
+    "opponent": "SUN",
+    "isHome": false,
+    "p": 0.259,
+    "goals": 1.73
+   },
+   {
+    "round": 25,
+    "opponent": "BOU",
+    "isHome": true,
+    "p": 0.209,
+    "goals": 1.86
+   },
+   {
+    "round": 26,
+    "opponent": "LEE",
+    "isHome": false,
+    "p": 0.19,
+    "goals": 1.45
+   },
+   {
+    "round": 27,
+    "opponent": "CHE",
+    "isHome": true,
+    "p": 0.212,
+    "goals": 1.78
+   },
+   {
+    "round": 28,
+    "opponent": "LIV",
+    "isHome": false,
+    "p": 0.139,
+    "goals": 1.78
+   },
+   {
+    "round": 29,
+    "opponent": "HUL",
+    "isHome": true,
+    "p": 0.315,
+    "goals": 2.22
+   },
+   {
+    "round": 30,
+    "opponent": "NFO",
+    "isHome": false,
+    "p": 0.174,
+    "goals": 1.69
+   },
+   {
+    "round": 31,
+    "opponent": "BHA",
+    "isHome": true,
+    "p": 0.177,
+    "goals": 1.75
+   },
+   {
+    "round": 32,
+    "opponent": "ARS",
+    "isHome": false,
+    "p": 0.137,
+    "goals": 1.58
+   },
+   {
+    "round": 33,
+    "opponent": "COV",
+    "isHome": true,
+    "p": 0.272,
+    "goals": 2.43
+   },
+   {
+    "round": 34,
+    "opponent": "CRY",
+    "isHome": false,
+    "p": 0.261,
+    "goals": 2.0
    }
   ],
   "EVE": [
-   {
-    "round": 19,
-    "opponent": "LEE",
-    "isHome": false,
-    "p": 0.18,
-    "goals": 1.18
-   },
    {
     "round": 20,
     "opponent": "AVL",
@@ -1176,337 +848,16 @@
     "isHome": true,
     "p": 0.168,
     "goals": 1.43
-   }
-  ],
-  "LEE": [
-   {
-    "round": 19,
-    "opponent": "EVE",
-    "isHome": true,
-    "p": 0.305,
-    "goals": 1.71
    },
    {
-    "round": 20,
-    "opponent": "MCI",
-    "isHome": true,
-    "p": 0.23,
-    "goals": 1.43
-   },
-   {
-    "round": 21,
-    "opponent": "TOT",
-    "isHome": false,
-    "p": 0.264,
-    "goals": 1.22
-   },
-   {
-    "round": 22,
-    "opponent": "CHE",
-    "isHome": true,
-    "p": 0.26,
-    "goals": 1.57
-   },
-   {
-    "round": 23,
-    "opponent": "COV",
-    "isHome": false,
-    "p": 0.28,
-    "goals": 1.9
-   },
-   {
-    "round": 24,
-    "opponent": "BOU",
-    "isHome": true,
-    "p": 0.257,
-    "goals": 1.64
-   },
-   {
-    "round": 25,
-    "opponent": "EVE",
-    "isHome": false,
-    "p": 0.263,
-    "goals": 1.51
-   },
-   {
-    "round": 26,
-    "opponent": "AVL",
-    "isHome": true,
-    "p": 0.234,
-    "goals": 1.66
-   },
-   {
-    "round": 27,
+    "round": 34,
     "opponent": "FUL",
     "isHome": false,
-    "p": 0.316,
-    "goals": 1.94
-   },
-   {
-    "round": 28,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.367,
-    "goals": 1.96
-   },
-   {
-    "round": 29,
-    "opponent": "BHA",
-    "isHome": true,
-    "p": 0.223,
-    "goals": 1.54
-   },
-   {
-    "round": 30,
-    "opponent": "NEW",
-    "isHome": false,
-    "p": 0.255,
-    "goals": 1.48
-   },
-   {
-    "round": 31,
-    "opponent": "NFO",
-    "isHome": true,
-    "p": 0.26,
-    "goals": 1.68
-   },
-   {
-    "round": 32,
-    "opponent": "BRE",
-    "isHome": false,
-    "p": 0.222,
-    "goals": 1.69
-   },
-   {
-    "round": 33,
-    "opponent": "LIV",
-    "isHome": true,
-    "p": 0.219,
-    "goals": 1.77
-   }
-  ],
-  "COV": [
-   {
-    "round": 19,
-    "opponent": "LIV",
-    "isHome": false,
-    "p": 0.078,
-    "goals": 1.38
-   },
-   {
-    "round": 20,
-    "opponent": "IPS",
-    "isHome": false,
-    "p": 0.219,
-    "goals": 1.46
-   },
-   {
-    "round": 21,
-    "opponent": "EVE",
-    "isHome": true,
-    "p": 0.171,
-    "goals": 1.51
-   },
-   {
-    "round": 22,
-    "opponent": "SUN",
-    "isHome": false,
-    "p": 0.175,
-    "goals": 1.35
-   },
-   {
-    "round": 23,
-    "opponent": "LEE",
-    "isHome": true,
-    "p": 0.149,
-    "goals": 1.27
-   },
-   {
-    "round": 24,
-    "opponent": "CRY",
-    "isHome": false,
-    "p": 0.176,
-    "goals": 1.56
-   },
-   {
-    "round": 25,
-    "opponent": "LIV",
-    "isHome": true,
-    "p": 0.104,
-    "goals": 1.56
-   },
-   {
-    "round": 26,
-    "opponent": "BRE",
-    "isHome": false,
-    "p": 0.106,
-    "goals": 1.49
-   },
-   {
-    "round": 27,
-    "opponent": "BOU",
-    "isHome": true,
-    "p": 0.132,
-    "goals": 1.44
-   },
-   {
-    "round": 28,
-    "opponent": "CHE",
-    "isHome": false,
-    "p": 0.104,
-    "goals": 1.23
-   },
-   {
-    "round": 29,
-    "opponent": "MCI",
-    "isHome": true,
-    "p": 0.112,
-    "goals": 1.26
-   },
-   {
-    "round": 30,
-    "opponent": "BHA",
-    "isHome": false,
-    "p": 0.081,
-    "goals": 1.2
-   },
-   {
-    "round": 31,
-    "opponent": "ARS",
-    "isHome": true,
-    "p": 0.103,
-    "goals": 1.39
-   },
-   {
-    "round": 32,
-    "opponent": "HUL",
-    "isHome": false,
-    "p": 0.186,
-    "goals": 1.53
-   },
-   {
-    "round": 33,
-    "opponent": "AVL",
-    "isHome": false,
-    "p": 0.087,
-    "goals": 1.3
-   }
-  ],
-  "LIV": [
-   {
-    "round": 19,
-    "opponent": "COV",
-    "isHome": true,
-    "p": 0.25,
-    "goals": 2.54
-   },
-   {
-    "round": 20,
-    "opponent": "SUN",
-    "isHome": false,
-    "p": 0.237,
-    "goals": 1.81
-   },
-   {
-    "round": 21,
-    "opponent": "CRY",
-    "isHome": true,
-    "p": 0.28,
-    "goals": 2.36
-   },
-   {
-    "round": 22,
-    "opponent": "MUN",
-    "isHome": false,
-    "p": 0.138,
-    "goals": 1.6
-   },
-   {
-    "round": 23,
-    "opponent": "EVE",
-    "isHome": true,
-    "p": 0.232,
-    "goals": 2.03
-   },
-   {
-    "round": 24,
-    "opponent": "ARS",
-    "isHome": false,
-    "p": 0.12,
-    "goals": 1.66
-   },
-   {
-    "round": 25,
-    "opponent": "COV",
-    "isHome": false,
-    "p": 0.209,
-    "goals": 2.25
-   },
-   {
-    "round": 26,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.291,
-    "goals": 2.33
-   },
-   {
-    "round": 27,
-    "opponent": "TOT",
-    "isHome": false,
-    "p": 0.194,
-    "goals": 1.45
-   },
-   {
-    "round": 28,
-    "opponent": "AVL",
-    "isHome": true,
-    "p": 0.168,
-    "goals": 1.97
-   },
-   {
-    "round": 29,
-    "opponent": "IPS",
-    "isHome": true,
-    "p": 0.328,
-    "goals": 2.21
-   },
-   {
-    "round": 30,
-    "opponent": "FUL",
-    "isHome": false,
-    "p": 0.242,
-    "goals": 2.3
-   },
-   {
-    "round": 31,
-    "opponent": "NEW",
-    "isHome": true,
-    "p": 0.226,
-    "goals": 1.98
-   },
-   {
-    "round": 32,
-    "opponent": "NFO",
-    "isHome": false,
-    "p": 0.155,
-    "goals": 1.77
-   },
-   {
-    "round": 33,
-    "opponent": "LEE",
-    "isHome": false,
-    "p": 0.17,
-    "goals": 1.51
+    "p": 0.254,
+    "goals": 1.8
    }
   ],
   "TOT": [
-   {
-    "round": 19,
-    "opponent": "MCI",
-    "isHome": false,
-    "p": 0.205,
-    "goals": 1.17
-   },
    {
     "round": 20,
     "opponent": "FUL",
@@ -1604,230 +955,16 @@
     "isHome": true,
     "p": 0.384,
     "goals": 1.81
-   }
-  ],
-  "MCI": [
-   {
-    "round": 19,
-    "opponent": "TOT",
-    "isHome": true,
-    "p": 0.309,
-    "goals": 1.58
    },
    {
-    "round": 20,
-    "opponent": "LEE",
-    "isHome": false,
-    "p": 0.239,
-    "goals": 1.46
-   },
-   {
-    "round": 21,
-    "opponent": "NFO",
-    "isHome": true,
-    "p": 0.263,
-    "goals": 1.93
-   },
-   {
-    "round": 22,
-    "opponent": "BHA",
-    "isHome": false,
-    "p": 0.186,
-    "goals": 1.57
-   },
-   {
-    "round": 23,
+    "round": 34,
     "opponent": "ARS",
-    "isHome": true,
-    "p": 0.22,
-    "goals": 1.81
-   },
-   {
-    "round": 24,
-    "opponent": "FUL",
     "isHome": false,
-    "p": 0.318,
-    "goals": 2.23
-   },
-   {
-    "round": 25,
-    "opponent": "TOT",
-    "isHome": false,
-    "p": 0.266,
-    "goals": 1.4
-   },
-   {
-    "round": 26,
-    "opponent": "NEW",
-    "isHome": true,
-    "p": 0.301,
-    "goals": 1.92
-   },
-   {
-    "round": 27,
-    "opponent": "HUL",
-    "isHome": false,
-    "p": 0.325,
-    "goals": 2.0
-   },
-   {
-    "round": 28,
-    "opponent": "EVE",
-    "isHome": true,
-    "p": 0.308,
-    "goals": 1.96
-   },
-   {
-    "round": 29,
-    "opponent": "COV",
-    "isHome": false,
-    "p": 0.283,
-    "goals": 2.18
-   },
-   {
-    "round": 30,
-    "opponent": "MUN",
-    "isHome": true,
-    "p": 0.243,
-    "goals": 1.75
-   },
-   {
-    "round": 31,
-    "opponent": "BOU",
-    "isHome": false,
-    "p": 0.218,
-    "goals": 1.67
-   },
-   {
-    "round": 32,
-    "opponent": "CRY",
-    "isHome": true,
-    "p": 0.358,
-    "goals": 2.29
-   },
-   {
-    "round": 33,
-    "opponent": "CHE",
-    "isHome": false,
-    "p": 0.221,
-    "goals": 1.6
-   }
-  ],
-  "NFO": [
-   {
-    "round": 19,
-    "opponent": "FUL",
-    "isHome": true,
-    "p": 0.303,
-    "goals": 2.3
-   },
-   {
-    "round": 20,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.309,
-    "goals": 2.06
-   },
-   {
-    "round": 21,
-    "opponent": "MCI",
-    "isHome": false,
-    "p": 0.144,
-    "goals": 1.33
-   },
-   {
-    "round": 22,
-    "opponent": "BOU",
-    "isHome": true,
-    "p": 0.204,
-    "goals": 1.72
-   },
-   {
-    "round": 23,
-    "opponent": "CHE",
-    "isHome": false,
-    "p": 0.169,
-    "goals": 1.47
-   },
-   {
-    "round": 24,
-    "opponent": "BRE",
-    "isHome": true,
-    "p": 0.21,
-    "goals": 2.01
-   },
-   {
-    "round": 25,
-    "opponent": "FUL",
-    "isHome": false,
-    "p": 0.26,
-    "goals": 2.04
-   },
-   {
-    "round": 26,
-    "opponent": "MUN",
-    "isHome": true,
-    "p": 0.189,
-    "goals": 1.6
-   },
-   {
-    "round": 27,
-    "opponent": "EVE",
-    "isHome": false,
-    "p": 0.209,
-    "goals": 1.59
-   },
-   {
-    "round": 28,
-    "opponent": "NEW",
-    "isHome": true,
-    "p": 0.243,
-    "goals": 1.75
-   },
-   {
-    "round": 29,
-    "opponent": "TOT",
-    "isHome": false,
-    "p": 0.211,
-    "goals": 1.28
-   },
-   {
-    "round": 30,
-    "opponent": "AVL",
-    "isHome": true,
-    "p": 0.183,
-    "goals": 1.74
-   },
-   {
-    "round": 31,
-    "opponent": "LEE",
-    "isHome": false,
-    "p": 0.185,
-    "goals": 1.34
-   },
-   {
-    "round": 32,
-    "opponent": "LIV",
-    "isHome": true,
-    "p": 0.169,
-    "goals": 1.86
-   },
-   {
-    "round": 33,
-    "opponent": "SUN",
-    "isHome": true,
-    "p": 0.297,
-    "goals": 1.81
+    "p": 0.193,
+    "goals": 1.29
    }
   ],
   "FUL": [
-   {
-    "round": 19,
-    "opponent": "NFO",
-    "isHome": false,
-    "p": 0.099,
-    "goals": 1.19
-   },
    {
     "round": 20,
     "opponent": "TOT",
@@ -1925,16 +1062,765 @@
     "isHome": false,
     "p": 0.101,
     "goals": 1.35
+   },
+   {
+    "round": 34,
+    "opponent": "EVE",
+    "isHome": true,
+    "p": 0.165,
+    "goals": 1.36
+   }
+  ],
+  "COV": [
+   {
+    "round": 20,
+    "opponent": "IPS",
+    "isHome": false,
+    "p": 0.219,
+    "goals": 1.46
+   },
+   {
+    "round": 21,
+    "opponent": "EVE",
+    "isHome": true,
+    "p": 0.171,
+    "goals": 1.51
+   },
+   {
+    "round": 22,
+    "opponent": "SUN",
+    "isHome": false,
+    "p": 0.175,
+    "goals": 1.35
+   },
+   {
+    "round": 23,
+    "opponent": "LEE",
+    "isHome": true,
+    "p": 0.149,
+    "goals": 1.27
+   },
+   {
+    "round": 24,
+    "opponent": "CRY",
+    "isHome": false,
+    "p": 0.176,
+    "goals": 1.56
+   },
+   {
+    "round": 25,
+    "opponent": "LIV",
+    "isHome": true,
+    "p": 0.104,
+    "goals": 1.56
+   },
+   {
+    "round": 26,
+    "opponent": "BRE",
+    "isHome": false,
+    "p": 0.106,
+    "goals": 1.49
+   },
+   {
+    "round": 27,
+    "opponent": "BOU",
+    "isHome": true,
+    "p": 0.132,
+    "goals": 1.44
+   },
+   {
+    "round": 28,
+    "opponent": "CHE",
+    "isHome": false,
+    "p": 0.104,
+    "goals": 1.23
+   },
+   {
+    "round": 29,
+    "opponent": "MCI",
+    "isHome": true,
+    "p": 0.112,
+    "goals": 1.26
+   },
+   {
+    "round": 30,
+    "opponent": "BHA",
+    "isHome": false,
+    "p": 0.081,
+    "goals": 1.2
+   },
+   {
+    "round": 31,
+    "opponent": "ARS",
+    "isHome": true,
+    "p": 0.103,
+    "goals": 1.39
+   },
+   {
+    "round": 32,
+    "opponent": "HUL",
+    "isHome": false,
+    "p": 0.186,
+    "goals": 1.53
+   },
+   {
+    "round": 33,
+    "opponent": "AVL",
+    "isHome": false,
+    "p": 0.087,
+    "goals": 1.3
+   },
+   {
+    "round": 34,
+    "opponent": "MUN",
+    "isHome": true,
+    "p": 0.12,
+    "goals": 1.34
+   }
+  ],
+  "IPS": [
+   {
+    "round": 20,
+    "opponent": "COV",
+    "isHome": true,
+    "p": 0.232,
+    "goals": 1.51
+   },
+   {
+    "round": 21,
+    "opponent": "BOU",
+    "isHome": false,
+    "p": 0.137,
+    "goals": 1.03
+   },
+   {
+    "round": 22,
+    "opponent": "HUL",
+    "isHome": true,
+    "p": 0.272,
+    "goals": 1.39
+   },
+   {
+    "round": 23,
+    "opponent": "AVL",
+    "isHome": false,
+    "p": 0.12,
+    "goals": 1.04
+   },
+   {
+    "round": 24,
+    "opponent": "TOT",
+    "isHome": true,
+    "p": 0.216,
+    "goals": 0.97
+   },
+   {
+    "round": 25,
+    "opponent": "ARS",
+    "isHome": true,
+    "p": 0.138,
+    "goals": 1.11
+   },
+   {
+    "round": 26,
+    "opponent": "CHE",
+    "isHome": false,
+    "p": 0.14,
+    "goals": 0.99
+   },
+   {
+    "round": 27,
+    "opponent": "BHA",
+    "isHome": true,
+    "p": 0.143,
+    "goals": 1.09
+   },
+   {
+    "round": 28,
+    "opponent": "BRE",
+    "isHome": false,
+    "p": 0.142,
+    "goals": 1.2
+   },
+   {
+    "round": 29,
+    "opponent": "LIV",
+    "isHome": false,
+    "p": 0.109,
+    "goals": 1.11
+   },
+   {
+    "round": 30,
+    "opponent": "CRY",
+    "isHome": true,
+    "p": 0.262,
+    "goals": 1.41
+   },
+   {
+    "round": 31,
+    "opponent": "SUN",
+    "isHome": false,
+    "p": 0.219,
+    "goals": 1.08
+   },
+   {
+    "round": 32,
+    "opponent": "MUN",
+    "isHome": true,
+    "p": 0.158,
+    "goals": 1.08
+   },
+   {
+    "round": 33,
+    "opponent": "NEW",
+    "isHome": false,
+    "p": 0.17,
+    "goals": 1.05
+   },
+   {
+    "round": 34,
+    "opponent": "LEE",
+    "isHome": true,
+    "p": 0.191,
+    "goals": 1.02
+   }
+  ],
+  "LEE": [
+   {
+    "round": 20,
+    "opponent": "MCI",
+    "isHome": true,
+    "p": 0.23,
+    "goals": 1.43
+   },
+   {
+    "round": 21,
+    "opponent": "TOT",
+    "isHome": false,
+    "p": 0.264,
+    "goals": 1.22
+   },
+   {
+    "round": 22,
+    "opponent": "CHE",
+    "isHome": true,
+    "p": 0.26,
+    "goals": 1.57
+   },
+   {
+    "round": 23,
+    "opponent": "COV",
+    "isHome": false,
+    "p": 0.28,
+    "goals": 1.9
+   },
+   {
+    "round": 24,
+    "opponent": "BOU",
+    "isHome": true,
+    "p": 0.257,
+    "goals": 1.64
+   },
+   {
+    "round": 25,
+    "opponent": "EVE",
+    "isHome": false,
+    "p": 0.263,
+    "goals": 1.51
+   },
+   {
+    "round": 26,
+    "opponent": "AVL",
+    "isHome": true,
+    "p": 0.234,
+    "goals": 1.66
+   },
+   {
+    "round": 27,
+    "opponent": "FUL",
+    "isHome": false,
+    "p": 0.316,
+    "goals": 1.94
+   },
+   {
+    "round": 28,
+    "opponent": "HUL",
+    "isHome": true,
+    "p": 0.367,
+    "goals": 1.96
+   },
+   {
+    "round": 29,
+    "opponent": "BHA",
+    "isHome": true,
+    "p": 0.223,
+    "goals": 1.54
+   },
+   {
+    "round": 30,
+    "opponent": "NEW",
+    "isHome": false,
+    "p": 0.255,
+    "goals": 1.48
+   },
+   {
+    "round": 31,
+    "opponent": "NFO",
+    "isHome": true,
+    "p": 0.26,
+    "goals": 1.68
+   },
+   {
+    "round": 32,
+    "opponent": "BRE",
+    "isHome": false,
+    "p": 0.222,
+    "goals": 1.69
+   },
+   {
+    "round": 33,
+    "opponent": "LIV",
+    "isHome": true,
+    "p": 0.219,
+    "goals": 1.77
+   },
+   {
+    "round": 34,
+    "opponent": "IPS",
+    "isHome": false,
+    "p": 0.36,
+    "goals": 1.65
+   }
+  ],
+  "MCI": [
+   {
+    "round": 20,
+    "opponent": "LEE",
+    "isHome": false,
+    "p": 0.239,
+    "goals": 1.46
+   },
+   {
+    "round": 21,
+    "opponent": "NFO",
+    "isHome": true,
+    "p": 0.263,
+    "goals": 1.93
+   },
+   {
+    "round": 22,
+    "opponent": "BHA",
+    "isHome": false,
+    "p": 0.186,
+    "goals": 1.57
+   },
+   {
+    "round": 23,
+    "opponent": "ARS",
+    "isHome": true,
+    "p": 0.22,
+    "goals": 1.81
+   },
+   {
+    "round": 24,
+    "opponent": "FUL",
+    "isHome": false,
+    "p": 0.318,
+    "goals": 2.23
+   },
+   {
+    "round": 25,
+    "opponent": "TOT",
+    "isHome": false,
+    "p": 0.266,
+    "goals": 1.4
+   },
+   {
+    "round": 26,
+    "opponent": "NEW",
+    "isHome": true,
+    "p": 0.301,
+    "goals": 1.92
+   },
+   {
+    "round": 27,
+    "opponent": "HUL",
+    "isHome": false,
+    "p": 0.325,
+    "goals": 2.0
+   },
+   {
+    "round": 28,
+    "opponent": "EVE",
+    "isHome": true,
+    "p": 0.308,
+    "goals": 1.96
+   },
+   {
+    "round": 29,
+    "opponent": "COV",
+    "isHome": false,
+    "p": 0.283,
+    "goals": 2.18
+   },
+   {
+    "round": 30,
+    "opponent": "MUN",
+    "isHome": true,
+    "p": 0.243,
+    "goals": 1.75
+   },
+   {
+    "round": 31,
+    "opponent": "BOU",
+    "isHome": false,
+    "p": 0.218,
+    "goals": 1.67
+   },
+   {
+    "round": 32,
+    "opponent": "CRY",
+    "isHome": true,
+    "p": 0.358,
+    "goals": 2.29
+   },
+   {
+    "round": 33,
+    "opponent": "CHE",
+    "isHome": false,
+    "p": 0.221,
+    "goals": 1.6
+   },
+   {
+    "round": 34,
+    "opponent": "BRE",
+    "isHome": true,
+    "p": 0.266,
+    "goals": 2.19
+   }
+  ],
+  "MUN": [
+   {
+    "round": 20,
+    "opponent": "NEW",
+    "isHome": true,
+    "p": 0.278,
+    "goals": 1.86
+   },
+   {
+    "round": 21,
+    "opponent": "AVL",
+    "isHome": false,
+    "p": 0.177,
+    "goals": 1.64
+   },
+   {
+    "round": 22,
+    "opponent": "LIV",
+    "isHome": true,
+    "p": 0.201,
+    "goals": 1.97
+   },
+   {
+    "round": 23,
+    "opponent": "BRE",
+    "isHome": false,
+    "p": 0.204,
+    "goals": 1.88
+   },
+   {
+    "round": 24,
+    "opponent": "CHE",
+    "isHome": true,
+    "p": 0.241,
+    "goals": 1.75
+   },
+   {
+    "round": 25,
+    "opponent": "BHA",
+    "isHome": true,
+    "p": 0.205,
+    "goals": 1.71
+   },
+   {
+    "round": 26,
+    "opponent": "NFO",
+    "isHome": false,
+    "p": 0.201,
+    "goals": 1.66
+   },
+   {
+    "round": 27,
+    "opponent": "ARS",
+    "isHome": true,
+    "p": 0.199,
+    "goals": 1.75
+   },
+   {
+    "round": 28,
+    "opponent": "SUN",
+    "isHome": false,
+    "p": 0.29,
+    "goals": 1.7
+   },
+   {
+    "round": 29,
+    "opponent": "EVE",
+    "isHome": true,
+    "p": 0.286,
+    "goals": 1.9
+   },
+   {
+    "round": 30,
+    "opponent": "MCI",
+    "isHome": false,
+    "p": 0.174,
+    "goals": 1.41
+   },
+   {
+    "round": 31,
+    "opponent": "HUL",
+    "isHome": true,
+    "p": 0.346,
+    "goals": 2.18
+   },
+   {
+    "round": 32,
+    "opponent": "IPS",
+    "isHome": false,
+    "p": 0.34,
+    "goals": 1.84
+   },
+   {
+    "round": 33,
+    "opponent": "CRY",
+    "isHome": true,
+    "p": 0.335,
+    "goals": 2.22
+   },
+   {
+    "round": 34,
+    "opponent": "COV",
+    "isHome": false,
+    "p": 0.261,
+    "goals": 2.11
+   }
+  ],
+  "NEW": [
+   {
+    "round": 20,
+    "opponent": "MUN",
+    "isHome": false,
+    "p": 0.155,
+    "goals": 1.27
+   },
+   {
+    "round": 21,
+    "opponent": "FUL",
+    "isHome": true,
+    "p": 0.305,
+    "goals": 2.07
+   },
+   {
+    "round": 22,
+    "opponent": "ARS",
+    "isHome": false,
+    "p": 0.136,
+    "goals": 1.32
+   },
+   {
+    "round": 23,
+    "opponent": "BHA",
+    "isHome": true,
+    "p": 0.175,
+    "goals": 1.45
+   },
+   {
+    "round": 24,
+    "opponent": "EVE",
+    "isHome": false,
+    "p": 0.212,
+    "goals": 1.43
+   },
+   {
+    "round": 25,
+    "opponent": "CHE",
+    "isHome": true,
+    "p": 0.21,
+    "goals": 1.49
+   },
+   {
+    "round": 26,
+    "opponent": "MCI",
+    "isHome": false,
+    "p": 0.146,
+    "goals": 1.2
+   },
+   {
+    "round": 27,
+    "opponent": "BRE",
+    "isHome": true,
+    "p": 0.213,
+    "goals": 1.8
+   },
+   {
+    "round": 28,
+    "opponent": "NFO",
+    "isHome": false,
+    "p": 0.172,
+    "goals": 1.41
+   },
+   {
+    "round": 29,
+    "opponent": "BOU",
+    "isHome": false,
+    "p": 0.169,
+    "goals": 1.37
+   },
+   {
+    "round": 30,
+    "opponent": "LEE",
+    "isHome": true,
+    "p": 0.227,
+    "goals": 1.36
+   },
+   {
+    "round": 31,
+    "opponent": "LIV",
+    "isHome": false,
+    "p": 0.137,
+    "goals": 1.48
+   },
+   {
+    "round": 32,
+    "opponent": "TOT",
+    "isHome": true,
+    "p": 0.254,
+    "goals": 1.3
+   },
+   {
+    "round": 33,
+    "opponent": "IPS",
+    "isHome": true,
+    "p": 0.35,
+    "goals": 1.76
+   },
+   {
+    "round": 34,
+    "opponent": "SUN",
+    "isHome": false,
+    "p": 0.257,
+    "goals": 1.45
+   }
+  ],
+  "NFO": [
+   {
+    "round": 20,
+    "opponent": "HUL",
+    "isHome": true,
+    "p": 0.309,
+    "goals": 2.06
+   },
+   {
+    "round": 21,
+    "opponent": "MCI",
+    "isHome": false,
+    "p": 0.144,
+    "goals": 1.33
+   },
+   {
+    "round": 22,
+    "opponent": "BOU",
+    "isHome": true,
+    "p": 0.204,
+    "goals": 1.72
+   },
+   {
+    "round": 23,
+    "opponent": "CHE",
+    "isHome": false,
+    "p": 0.169,
+    "goals": 1.47
+   },
+   {
+    "round": 24,
+    "opponent": "BRE",
+    "isHome": true,
+    "p": 0.21,
+    "goals": 2.01
+   },
+   {
+    "round": 25,
+    "opponent": "FUL",
+    "isHome": false,
+    "p": 0.26,
+    "goals": 2.04
+   },
+   {
+    "round": 26,
+    "opponent": "MUN",
+    "isHome": true,
+    "p": 0.189,
+    "goals": 1.6
+   },
+   {
+    "round": 27,
+    "opponent": "EVE",
+    "isHome": false,
+    "p": 0.209,
+    "goals": 1.59
+   },
+   {
+    "round": 28,
+    "opponent": "NEW",
+    "isHome": true,
+    "p": 0.243,
+    "goals": 1.75
+   },
+   {
+    "round": 29,
+    "opponent": "TOT",
+    "isHome": false,
+    "p": 0.211,
+    "goals": 1.28
+   },
+   {
+    "round": 30,
+    "opponent": "AVL",
+    "isHome": true,
+    "p": 0.183,
+    "goals": 1.74
+   },
+   {
+    "round": 31,
+    "opponent": "LEE",
+    "isHome": false,
+    "p": 0.185,
+    "goals": 1.34
+   },
+   {
+    "round": 32,
+    "opponent": "LIV",
+    "isHome": true,
+    "p": 0.169,
+    "goals": 1.86
+   },
+   {
+    "round": 33,
+    "opponent": "SUN",
+    "isHome": true,
+    "p": 0.297,
+    "goals": 1.81
+   },
+   {
+    "round": 34,
+    "opponent": "BHA",
+    "isHome": false,
+    "p": 0.138,
+    "goals": 1.43
    }
   ],
   "HUL": [
-   {
-    "round": 19,
-    "opponent": "SUN",
-    "isHome": false,
-    "p": 0.203,
-    "goals": 1.2
-   },
    {
     "round": 20,
     "opponent": "NFO",
@@ -2032,16 +1918,123 @@
     "isHome": false,
     "p": 0.163,
     "goals": 0.95
+   },
+   {
+    "round": 34,
+    "opponent": "BOU",
+    "isHome": true,
+    "p": 0.157,
+    "goals": 1.28
+   }
+  ],
+  "LIV": [
+   {
+    "round": 20,
+    "opponent": "SUN",
+    "isHome": false,
+    "p": 0.237,
+    "goals": 1.81
+   },
+   {
+    "round": 21,
+    "opponent": "CRY",
+    "isHome": true,
+    "p": 0.28,
+    "goals": 2.36
+   },
+   {
+    "round": 22,
+    "opponent": "MUN",
+    "isHome": false,
+    "p": 0.138,
+    "goals": 1.6
+   },
+   {
+    "round": 23,
+    "opponent": "EVE",
+    "isHome": true,
+    "p": 0.232,
+    "goals": 2.03
+   },
+   {
+    "round": 24,
+    "opponent": "ARS",
+    "isHome": false,
+    "p": 0.12,
+    "goals": 1.66
+   },
+   {
+    "round": 25,
+    "opponent": "COV",
+    "isHome": false,
+    "p": 0.209,
+    "goals": 2.25
+   },
+   {
+    "round": 26,
+    "opponent": "HUL",
+    "isHome": true,
+    "p": 0.291,
+    "goals": 2.33
+   },
+   {
+    "round": 27,
+    "opponent": "TOT",
+    "isHome": false,
+    "p": 0.194,
+    "goals": 1.45
+   },
+   {
+    "round": 28,
+    "opponent": "AVL",
+    "isHome": true,
+    "p": 0.168,
+    "goals": 1.97
+   },
+   {
+    "round": 29,
+    "opponent": "IPS",
+    "isHome": true,
+    "p": 0.328,
+    "goals": 2.21
+   },
+   {
+    "round": 30,
+    "opponent": "FUL",
+    "isHome": false,
+    "p": 0.242,
+    "goals": 2.3
+   },
+   {
+    "round": 31,
+    "opponent": "NEW",
+    "isHome": true,
+    "p": 0.226,
+    "goals": 1.98
+   },
+   {
+    "round": 32,
+    "opponent": "NFO",
+    "isHome": false,
+    "p": 0.155,
+    "goals": 1.77
+   },
+   {
+    "round": 33,
+    "opponent": "LEE",
+    "isHome": false,
+    "p": 0.17,
+    "goals": 1.51
+   },
+   {
+    "round": 34,
+    "opponent": "CHE",
+    "isHome": true,
+    "p": 0.191,
+    "goals": 1.87
    }
   ],
   "SUN": [
-   {
-    "round": 19,
-    "opponent": "HUL",
-    "isHome": true,
-    "p": 0.3,
-    "goals": 1.59
-   },
    {
     "round": 20,
     "opponent": "LIV",
@@ -2139,6 +2132,13 @@
     "isHome": false,
     "p": 0.162,
     "goals": 1.21
+   },
+   {
+    "round": 34,
+    "opponent": "NEW",
+    "isHome": true,
+    "p": 0.234,
+    "goals": 1.35
    }
   ]
  }

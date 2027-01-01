@@ -1,0 +1,173 @@
+{
+ "gameweek": 20,
+ "deadline": "2027-01-05T18:00:00+00:00",
+ "frozenAt": "2027-01-01T19:15:04.068942+00:00",
+ "minutesModel": true,
+ "shortlist": [
+  {
+   "id": 426,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "position": "MID",
+   "xp": 5.97,
+   "p60": 0.94
+  },
+  {
+   "id": 480,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "position": "MID",
+   "xp": 5.44,
+   "p60": 0.94
+  },
+  {
+   "id": 411,
+   "name": "Haaland",
+   "team": "MCI",
+   "position": "FWD",
+   "xp": 5.41,
+   "p60": 0.93
+  },
+  {
+   "id": 112,
+   "name": "Van Hecke",
+   "team": "TOT",
+   "position": "DEF",
+   "xp": 4.74,
+   "p60": 0.9
+  },
+  {
+   "id": 124,
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "position": "MID",
+   "xp": 4.56,
+   "p60": 0.93
+  },
+  {
+   "id": 366,
+   "name": "Wirtz",
+   "team": "LIV",
+   "position": "MID",
+   "xp": 4.54,
+   "p60": 0.89
+  },
+  {
+   "id": 368,
+   "name": "Szoboszlai",
+   "team": "LIV",
+   "position": "MID",
+   "xp": 4.43,
+   "p60": 0.91
+  },
+  {
+   "id": 166,
+   "name": "N.Jackson",
+   "team": "AVL",
+   "position": "FWD",
+   "xp": 4.39,
+   "p60": 0.86
+  },
+  {
+   "id": 4,
+   "name": "Gabriel",
+   "team": "ARS",
+   "position": "DEF",
+   "xp": 4.33,
+   "p60": 0.92
+  },
+  {
+   "id": 15,
+   "name": "\u00d8degaard",
+   "team": "ARS",
+   "position": "MID",
+   "xp": 4.31,
+   "p60": 0.9
+  },
+  {
+   "id": 106,
+   "name": "Thiago",
+   "team": "BRE",
+   "position": "FWD",
+   "xp": 4.2,
+   "p60": 0.85
+  },
+  {
+   "id": 138,
+   "name": "Kostoulas",
+   "team": "BHA",
+   "position": "FWD",
+   "xp": 4.2,
+   "p60": 0.77
+  },
+  {
+   "id": 236,
+   "name": "Dewsbury-Hall",
+   "team": "EVE",
+   "position": "MID",
+   "xp": 4.2,
+   "p60": 0.9
+  },
+  {
+   "id": 453,
+   "name": "Barnes",
+   "team": "NEW",
+   "position": "MID",
+   "xp": 4.17,
+   "p60": 0.89
+  },
+  {
+   "id": 499,
+   "name": "Pedro Porro",
+   "team": "TOT",
+   "position": "DEF",
+   "xp": 4.16,
+   "p60": 0.83
+  },
+  {
+   "id": 40,
+   "name": "Rogers",
+   "team": "CHE",
+   "position": "MID",
+   "xp": 4.14,
+   "p60": 0.92
+  },
+  {
+   "id": 346,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "position": "FWD",
+   "xp": 4.14,
+   "p60": 0.81
+  },
+  {
+   "id": 26,
+   "name": "Havertz",
+   "team": "ARS",
+   "position": "FWD",
+   "xp": 4.12,
+   "p60": 0.83
+  },
+  {
+   "id": 154,
+   "name": "Palmer",
+   "team": "CHE",
+   "position": "MID",
+   "xp": 4.08,
+   "p60": 0.81
+  },
+  {
+   "id": 127,
+   "name": "Gomez",
+   "team": "BHA",
+   "position": "MID",
+   "xp": 4.07,
+   "p60": 0.84
+  }
+ ],
+ "captain": {
+  "id": 426,
+  "name": "B.Fernandes",
+  "xp": 5.97
+ }
+}
