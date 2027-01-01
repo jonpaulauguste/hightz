@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { OwnershipBoard } from "@/components/ownership";
 import { PageMethod, PageHeader } from "@/components/page-header";
 import { fill, PAGES } from "@/content/copy";
-import { getNextGameweek, getPlayers, getProjectedEo } from "@/lib/data";
+import { getGameweeks, getNextGameweek, getPlayers, getProjectedEo } from "@/lib/data";
 import { marginOfError } from "@/lib/eo";
 import type { EoPlayerInfo } from "@/lib/types";
 import { OWNERSHIP_VIEWS, ViewTabs } from "@/components/view-tabs";
@@ -36,7 +36,7 @@ export default function OwnershipPage() {
     <div className="mx-auto max-w-[1600px] px-4 sm:px-6 py-10 sm:py-14">
       <PageHeader copy={PAGES.ownership} values={{ gameweek: eo.gameweek }} />
       <ViewTabs tabs={OWNERSHIP_VIEWS} active="/ownership" />
-      <OwnershipBoard eo={eo} players={info} nextGameweek={next} />
+      <OwnershipBoard eo={eo} players={info} gameweeks={getGameweeks()} nextGameweek={next} />
       <PageMethod note={PAGES.ownership.note}>
         {fill(PAGES.ownership.footnote, {
           sampled: smallest.toLocaleString("en-GB"),

@@ -620,7 +620,17 @@ export const PLAYER_SHEET = {
 /** The ownership page, below its header. */
 export const OWNERSHIP = {
   table: "Highest effective ownership",
-  yourTeam: "Your team against this band",
+  gameweekSwitch: "Gameweek",
+  bandSwitch: "Rank level",
+  // {gameweek}
+  viewPlaying: "GW{gameweek} · playing now",
+  // {gameweek}
+  viewPlayed: "GW{gameweek} · last played",
+  // {gameweek}
+  viewPlanned: "GW{gameweek} · planned",
+  // {gameweek}
+  squad: "Your Gameweek {gameweek} squad",
+  bench: "Your bench",
   // {gameweek}
   yourTeamNote:
     "Your Gameweek {gameweek} team, bench and all, as it lined up at the deadline. Anyone you've signed since joins in from the next one.",
@@ -629,17 +639,24 @@ export const OWNERSHIP = {
     "You played your Free Hit in Gameweek {gameweek}, so this is that one-week team, not the squad you went back to.",
   // {gameweek}
   plannedNote:
-    "Your planner team for Gameweek {gameweek}, transfers, captain and bench included, against how this band is projected to line up for it (below). Made a move on the FPL site? Make it in the planner too and it shows up here.",
+    "Your planner team for Gameweek {gameweek}, transfers, captain and bench included. Made a move on the FPL site? Make it in the planner too and it shows up here.",
+  // {gameweek} {sample}
+  waiting:
+    "Gameweek {gameweek} ownership is still being counted, so these are Gameweek {sample} numbers. The new ones usually land within a couple of hours of the deadline.",
+  // {gameweek}
+  noTeam: "Add your team ID above to see your Gameweek {gameweek} squad.",
+  // {gameweek}
+  noPlan: "No plan for Gameweek {gameweek} yet.",
+  openPlanner: "Open the planner",
   // {next} {sample}
   projectedNote:
     "Gameweek {next} is projected from Gameweek {sample} picks, adjusted for each player's fixture and fitness. Transfers since that deadline aren't in it.",
-  // {gameweek}
-  useConfirmed: "Use my Gameweek {gameweek} team instead",
-  usePlanned: "Back to my planned team",
   threats: "Working against you",
   threatsBlurb: "Every point these score costs you ground on managers at this level.",
-  differentials: "Working for you",
-  differentialsBlurb: "Every point these score gains you ground.",
+  compare: "Compare my team",
+  loading: "Loading your team…",
+  loadFailed: "Could not load that team.",
+  invalidId: "Enter your FPL team ID — the number in your team's URL on the FPL site.",
   // {rank} {band}
   rankLine: "Ranked {rank} — comparing you with {band}.",
   noPicks: "No picks for that team this gameweek.",

@@ -177,6 +177,56 @@ export function exposure(
   });
 }
 
+/**
+ * The latest gameweek whose deadline has passed: the one being played, or the
+ * last one played. Null before the season's first deadline.
+ *
+ * Worked out from the deadlines and the time rather than the export's flags,
+ * which can be hours behind a deadline.
+ */
+export function lockedGameweek<T extends { id: number; deadline_time: string }>(
+  gameweeks: T[],
+  now: number,
+): T | null {
+  return gameweeks
+    .filter((gw) => Date.parse(gw.deadline_time) <= now)
+    .reduce<T | null>((latest, gw) => (latest && latest.id > gw.id ? latest : gw), null);
+}
+
+export interface SquadRow extends Exposure {
+  /** Share of the band owning him, or null if too few to have been sampled. */
+  ownedShare: number | null;
+}
+
+const PITCH_ORDER: Position[] = ["GKP", "DEF", "MID", "FWD"];
+
+/**
+ * Every player in your team against one band: the eleven from goalkeeper to
+ * forwards, and the bench in the order you set it.
+ *
+ * @param picks Your squad, with FPL multipliers (0 on the bench).
+ * @param positions Player id to position.
+ * @param projected Compare with next gameweek's projected EO.
+ */
+export function squadRows(
+  picks: Array<{ element: number; multiplier: number }>,
+  band: EoBand,
+  positions: Map<number, Position>,
+  options: { projected?: boolean } = {},
+): { starters: SquadRow[]; bench: SquadRow[] } {
+  const owned = new Map(band.players.map((p) => [p.id, p.owned]));
+  const byId = new Map(exposure(picks, band, options).map((row) => [row.id, row]));
+  const rows = picks.map((pick) => ({
+    ...byId.get(pick.element)!,
+    ownedShare: owned.get(pick.element) ?? null,
+  }));
+  const line = (row: SquadRow) => PITCH_ORDER.indexOf(positions.get(row.id) as Position);
+  return {
+    starters: rows.filter((r) => r.mine > 0).sort((a, b) => line(a) - line(b)),
+    bench: rows.filter((r) => r.mine === 0),
+  };
+}
+
 /** A player's chance of playing next, as a percentage: unflagged is 100. */
 export function chanceNow(status: string, chance: number | null): number {
   return status === "a" ? 100 : (chance ?? 0);
