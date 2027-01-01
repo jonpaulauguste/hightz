@@ -141,10 +141,10 @@ function Legend() {
     ["ring-flare", "In doubt, under 50%"],
   ];
   return (
-    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-dim" aria-label="Legend">
+    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-dim" aria-label="Legend">
       {items.map(([ring, label]) => (
         <li key={label} className="flex items-center gap-2">
-          <span aria-hidden className={`inline-block size-3 rounded-full ring-2 ${ring}`} />
+          <span aria-hidden className={`inline-block size-3 rounded-[3px] ring-2 ${ring}`} />
           {label}
         </li>
       ))}

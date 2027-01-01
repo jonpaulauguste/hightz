@@ -213,6 +213,11 @@ Components are plain and typographic.
 - A player on the planner's pitch. The photo is the card. Tapping it opens his sheet; a 24px arrow mark in its top left corner, with a 44px target, starts a swap. The armband and other markers sit top right.
 - **Swapping:** the chosen card has a lime ring and a cross, legal partners a white ring, and everyone else fades to 35%. Dragging a card (after a short hold on a touch screen) does the same: a copy follows the pointer, and the partner beneath it gets a thick lime ring. The arrows are the keyboard's way to do it.
 
+### Lineups pitch
+- Both elevens on one pitch, in each club's real formation. The pitch card at marker size: a 6px photo tile with the chance of starting on its lower edge, a ring for nailed, likely or in doubt, and the name beneath, on two lines if it needs them and never cut short.
+- It stands upright until its own column is 38rem wide, then turns on its side. Wide players stay wide, a double pivot stays narrow, and lines step into each other's gaps (`lib/formation.ts`); never an evenly spaced grid.
+- Markings are 1px white hairlines at 16%, in a real pitch's proportions. The formation is set as a Figure beside the club's badge.
+
 ### Sheet
 - What opens when you tap a player on the planner's pitch: a native modal dialog, up from the bottom on a phone, and on anything wider a panel of up to 64rem with the actions on the left and his fixtures and details on the right. Raised Ink with a 1px Bright Hairline edge, over a dimmed page. Actions come first, each with a line saying what it would do; one is filled lime and the rest are outlined. An action that cannot apply stays in place with its reason.
 

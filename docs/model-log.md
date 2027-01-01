@@ -812,3 +812,62 @@ first week's.
   expected cost of the ban off the projection, and is flagged.
 
 **Next step:** Backtest rolling against moving on past seasons' projections.
+
+### Experiment 13 — Real formations on the lineups page
+**Date:** 2026-12-31
+**Hypothesis:** Counting FPL positions in the last eleven gives shapes nobody
+plays (3-7-0). Real formations and roles should fix the shape without getting
+fewer starters right.
+
+**What changed:** Real lineups for every match (`data/formations/`), turned into
+a role per place. The formation is a recency-weighted vote. Eleven players then
+go to eleven places by start probability plus role fit, as one assignment.
+
+**Results:** Same team-matches for both methods, each predicted only from
+earlier ones, after three matches. Settings were chosen on 2025-26; 2026-27
+(to GW18) was scored once.
+
+| | 2025-26 | 2026-27 (holdout) |
+|---|---|---|
+| Team-matches | 688 | 300 |
+| Starters right, old method | 79.6% | 80.7% |
+| **Starters right, new** | **79.6%** | **80.7%** |
+| Formation right, same as last match | 71.5% | 82.0% |
+| **Formation right, new** | **72.5%** | **86.3%** |
+| Right starters given their actual role | 84.2% | 88.9% |
+| Starters right if told who is out, old | 89.1% | 89.6% |
+| **Starters right if told who is out, new** | **89.7%** | **90.6%** |
+
+| Setting | Chosen | Tried |
+|---|---|---|
+| Formation vote, decay per match | 0.7 | 0 to 1 |
+| Role history, decay per match | 0.7 | 0.3 to 1 |
+| Role fit against start probability | 0.2 | 0.001 to 0.5 |
+
+**What I learned:** Without team news both methods pick the same eleven, in all
+988 team-matches: last week's. Anyone who started last time scores at least
+0.6 and anyone who did not at most 0.4, and a fit weight of 0.2 does not
+bridge that. So the published 79.5% over three seasons still describes the
+page; picking by the new method over those seasons gives the same figure. From
+0.3, fit begins to overrule the favourites and the score slips.
+
+Fit earns its keep when somebody is missing. The last two rows tell both
+methods which of last week's eleven will not start. They stand in for injury
+flags and are not a forecast, since the absences come from the real team sheet.
+
+The formation gain is small: seven matches in 2025-26, thirteen in 2026-27.
+The vote mostly avoids copying a one-off. It costs about 0.8 points of role
+accuracy in 2025-26 against copying the last match. The other constants
+barely matter.
+
+Six matches in 2025-26 are missing: the feed calls one side 4-5-1 but lists it
+in 4-3-2-1 lines, so they are refused. None in 2026-27.
+
+**Shipped:** (`src/models/formation.py`)
+- `lineups.json` carries `formation`, `formationKnown`, `lines` and a role for
+  each starter. 4-2-3-1 is the default when nothing is stored.
+- Roles follow a player to a new club. With none on record, his FPL position
+  places him.
+- The comparison is under `formations` in `lineups_evidence.json`.
+
+**Next step:** Learn stand-ins by role rather than by FPL position.

@@ -1,9 +1,9 @@
 """Predicted starting elevens, from who has been starting and who is fit.
 
-FPL knows four positions — GKP, DEF, MID, FWD — not left-wing or holding
-midfield. So a club's *shape* here is the count of each it started last time
-out (4-3-3 in FPL's classes), and a prediction keeps that shape and fills it
-with the likeliest starters in each class.
+The published eleven is arranged in the club's real formation by
+`src/models/formation.py`. `last_shape` and `predict_xi` are the older method,
+which counted FPL's four positions (GKP, DEF, MID, FWD) in the last eleven and
+refilled the count. They stay as the yardstick the new one is measured against.
 
 **Start probability** is a recency-weighted share of the club's recent matches
 a player started, times FPL's own availability flag. The weights are chosen by

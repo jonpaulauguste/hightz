@@ -305,61 +305,170 @@
   }
 
   /* Both teams on one pitch, facing each other. On a phone the pitch runs
-     top to bottom (home at the top); from md up it turns on its side, home
-     on the left — the layout people know from match apps. Same markings as
-     .pitch, redrawn for each orientation. */
+     top to bottom (home at the top); given the width it turns on its side,
+     home on the left — the layout people know from match apps.
+
+     Everything is placed in percentages of the pitch, so the markings keep a
+     real pitch's proportions (105m by 68m) whichever way up it is. --long is
+     the goal-to-goal length and --radius is 9.15m, both as lengths, because a
+     circle has to stay a circle. The smallest sizes here (46.5rem tall on a phone,
+     38rem by 34rem on its side, and the markers) are what lib/formation.ts plans
+     for; change them together. */
   .match-pitch {
-    background-color: #10391f;
+    --mark: rgba(255, 255, 255, 0.16);
+    --long: 46.5rem;
+    --radius: min(13.5cqw, 5rem);
+    --marker: 4.5rem;
     position: relative;
-    overflow: hidden;
-    background-image:
-      linear-gradient(
-        to bottom,
-        transparent calc(50% - 1px),
-        rgba(255, 255, 255, 0.14) calc(50% - 1px),
-        rgba(255, 255, 255, 0.14) calc(50% + 1px),
-        transparent calc(50% + 1px)
-      ),
-      radial-gradient(
-        circle at 50% 50%,
-        transparent 3.9rem,
-        rgba(255, 255, 255, 0.14) 3.9rem,
-        rgba(255, 255, 255, 0.14) calc(3.9rem + 2px),
-        transparent calc(3.9rem + 2px)
-      ),
-      repeating-linear-gradient(
-        to bottom,
+    height: 46.5rem;
+    background-color: #10391f;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 6.25%,
+      transparent 6.25%,
+      transparent 12.5%
+    );
+  }
+
+  :where(.match-pitch) :where(.mp-halfway, .mp-circle, .mp-end, .mp-end > *) {
+    position: absolute;
+    border: 0 solid var(--mark);
+    pointer-events: none;
+  }
+  .mp-halfway {
+    inset: calc(50% - 0.5px) 0 auto;
+    border-top-width: 1px;
+  }
+  .mp-circle,
+  .mp-arc {
+    width: calc(var(--radius) * 2);
+    height: calc(var(--radius) * 2);
+    border-width: 1px;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+  .mp-circle {
+    left: 50%;
+    top: 50%;
+  }
+
+  /* One half, drawn for the end at the top (or left); the far one is the same
+     half turned round. Depths are a share of the half: 16.5m, 5.5m and 11m. */
+  .mp-end {
+    inset: 0 0 50%;
+  }
+  .mp-far {
+    inset: 50% 0 0;
+    rotate: 180deg;
+  }
+  .mp-area,
+  .mp-six {
+    top: 0;
+    border-width: 0 1px 1px;
+  }
+  .mp-area {
+    inset-inline: 20.35%;
+    height: 31.4%;
+  }
+  .mp-six {
+    inset-inline: 36.5%;
+    height: 10.5%;
+  }
+  .mp-spot {
+    left: 50%;
+    top: 21%;
+    width: 3px;
+    height: 3px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--mark);
+  }
+  /* A circle round the spot, clipped to the part outside the area (5.5m on). */
+  .mp-arc {
+    left: 50%;
+    top: 21%;
+    clip-path: inset(calc(50% + var(--long) * 0.0524) 0 0 0);
+  }
+
+  /* A player. Anchored by the middle of a full-height marker rather than his
+     own, so a name on two lines never lifts his photo out of line. */
+  .mp-marker {
+    position: absolute;
+    left: var(--tall-x);
+    top: var(--tall-y);
+    width: var(--marker);
+    margin-left: calc(var(--marker) / -2);
+    margin-top: -2.1875rem;
+  }
+
+  /* On its side. It turns on its own width, not the window's, because the
+     sidebar and the odds column take their share: 38rem is what is left of a
+     1280px laptop or a 768px tablet, scrollbar included. */
+  @container (min-width: 38rem) {
+    .match-pitch {
+      --marker: 4.25rem;
+      --long: 100cqw;
+      --radius: 4.5rem;
+      height: 34rem;
+      background-image: repeating-linear-gradient(
+        to right,
         rgba(255, 255, 255, 0.03) 0,
         rgba(255, 255, 255, 0.03) 6.25%,
         transparent 6.25%,
         transparent 12.5%
       );
+    }
+    .mp-halfway {
+      inset: 0 auto 0 calc(50% - 0.5px);
+      border-width: 0 0 0 1px;
+    }
+    .mp-end {
+      inset: 0 50% 0 0;
+    }
+    .mp-far {
+      inset: 0 0 0 50%;
+    }
+    .mp-area,
+    .mp-six {
+      left: 0;
+      border-width: 1px 1px 1px 0;
+    }
+    .mp-area {
+      inset-block: 20.35%;
+      right: auto;
+      width: 31.4%;
+      height: auto;
+    }
+    .mp-six {
+      inset-block: 36.5%;
+      right: auto;
+      width: 10.5%;
+      height: auto;
+    }
+    .mp-spot,
+    .mp-arc {
+      left: 21%;
+      top: 50%;
+    }
+    .mp-arc {
+      clip-path: inset(0 0 0 calc(50% + var(--long) * 0.0524));
+    }
+    .mp-marker {
+      left: var(--wide-x);
+      top: var(--wide-y);
+    }
   }
 
-  @media (min-width: 768px) {
+  /* Room for bigger photos and 12px names. */
+  @container (min-width: 48rem) {
     .match-pitch {
-      background-image:
-        linear-gradient(
-          to right,
-          transparent calc(50% - 1px),
-          rgba(255, 255, 255, 0.14) calc(50% - 1px),
-          rgba(255, 255, 255, 0.14) calc(50% + 1px),
-          transparent calc(50% + 1px)
-        ),
-        radial-gradient(
-          circle at 50% 50%,
-          transparent 4.5rem,
-          rgba(255, 255, 255, 0.14) 4.5rem,
-          rgba(255, 255, 255, 0.14) calc(4.5rem + 2px),
-          transparent calc(4.5rem + 2px)
-        ),
-        repeating-linear-gradient(
-          to right,
-          rgba(255, 255, 255, 0.03) 0,
-          rgba(255, 255, 255, 0.03) 6.25%,
-          transparent 6.25%,
-          transparent 12.5%
-        );
+      --radius: 5rem;
+      --marker: 5.25rem;
+      height: 40rem;
+    }
+    .mp-marker {
+      margin-top: -2.59375rem;
     }
   }
 

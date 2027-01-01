@@ -204,3 +204,24 @@ position — the page never needs the rest.
 | `teams[].xCleanSheets` | Σ e^−xGC over matches — computed per match, never from the average |
 | `teams[].rank*` | League ranks per match played, 1 = best; ties share the lower rank |
 | `evidence` | Copied from `luck_evidence.json`, the committed history test (see model-log Experiment 4) |
+
+## Store: `data/formations/{season}.json`
+
+Real starting lineups, one match to a line, committed. Written by
+`python -m src.ingestion.match_lineups`, which asks the Premier League's match
+feed for finished matches it does not have yet. The feed is undocumented, so a
+match is kept only if both sides are eleven different players with one keeper,
+in lines that spell the formation.
+
+| Field | Meaning |
+|---|---|
+| `code` | The match, as `fixtures.code` |
+| `round` | Gameweek |
+| `kickoff` | UTC kick-off time; the order matches are read in |
+| `teams` | Keyed by `teams.code` |
+| `teams.*.formation` | For example `4-2-3-1`, keeper left out |
+| `teams.*.lines` | `players.code` by line, keeper first, each line from the team's own right to its left |
+
+Codes stay with a player or club across seasons; FPL ids do not. Past seasons,
+needed only for the back-test, go to `data/raw/formations/` with
+`--season 2025-26` and are not committed.

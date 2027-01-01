@@ -155,8 +155,8 @@ export const PAGES = {
     // {gameweek}
     standfirst: "Predicted elevens, odds and form for every Gameweek {gameweek} fixture.",
     note: {
-      lead: "Positions are the game's four, not the manager's.",
-      body: "A wing-back the game calls a midfielder is a midfielder here, so a back five can read as 3-6-1. The eleven is what matters; the shape is a rough guide.",
+      lead: "The shape is the one each club has been playing lately.",
+      body: "Managers change their minds, usually just after you have settled on a captain. Trust the eleven first and the formation second. Where it says our guess, we have not seen enough of a side to know, so it gets a 4-2-3-1 and our best wishes.",
     },
     // {seasons} {xi} {deputy} {fallback} {cases} {matches} {skill}
     footnote:
@@ -832,6 +832,8 @@ export const LINEUPS = {
   matchup: "{attack} create {xg} xG a game ({rank}); {defence} allow {xgc} ({rankc}).",
   picks: "Best picks from this match",
   news: "Team news",
+  /** Beside a formation that is a default rather than one the club has played. */
+  formationGuess: "our guess",
   form: "How they have been playing",
   empty: "No fixtures to predict yet. They appear once the next gameweek is scheduled.",
 };

@@ -88,20 +88,29 @@ def download_season(season: str, *, refresh: bool = False) -> Path:
     Raises:
         requests.HTTPError: if the archive does not have that season.
     """
-    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
-    path = ARCHIVE_DIR / f"{season}.csv"
+    return _cached(season_url(season), ARCHIVE_DIR / f"{season}.csv", refresh=refresh)
 
+
+def download_table(season: str, name: str) -> Path:
+    """Fetch one of a season's other files, e.g. "fixtures" or "players_raw"."""
+    url = f"{ARCHIVE_BASE}/{season}/{name}.csv"
+    return _cached(url, ARCHIVE_DIR / f"{season}-{name}.csv")
+
+
+def _cached(url: str, path: Path, *, refresh: bool = False) -> Path:
+    """Download a file unless it is already on disk. Raises on a bad status."""
     # Past seasons never change, so a cached file is as good as a fresh one and
     # saves the archive a few megabytes on every run.
     if path.exists() and not refresh:
-        logger.info("%s: using cached %s", season, path.name)
+        logger.info("using cached %s", path.name)
         return path
 
-    logger.info("%s: downloading", season)
-    response = requests.get(season_url(season), timeout=REQUEST_TIMEOUT)
+    logger.info("downloading %s", path.name)
+    response = requests.get(url, timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(response.content)
-    logger.info("%s: saved %.1f MB", season, len(response.content) / 1e6)
+    logger.info("saved %s, %.1f MB", path.name, len(response.content) / 1e6)
 
     return path
 

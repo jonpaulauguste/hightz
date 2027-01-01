@@ -479,6 +479,23 @@ export interface EoPlayerInfo {
   code: number;
 }
 
+/** Where a player lines up in his side's formation. */
+export type Role =
+  | "GK"
+  | "RB"
+  | "CB"
+  | "LB"
+  | "RWB"
+  | "LWB"
+  | "DM"
+  | "CM"
+  | "AM"
+  | "RM"
+  | "LM"
+  | "RW"
+  | "LW"
+  | "ST";
+
 /** One player in a predicted lineup. */
 export interface LineupPlayer {
   id: number;
@@ -489,15 +506,24 @@ export interface LineupPlayer {
   p: number;
   flag: boolean;
   news: string;
+  /** Set for the eleven; absent on the players around it (changes, risks, pushing). */
+  role?: Role;
 }
 
 export interface LineupSide {
   team: string;
   name: string;
   code: number;
-  /** DEF-MID-FWD in FPL's position classes, e.g. "4-5-1". */
-  shape: string;
-  xi: LineupPlayer[];
+  /** The shape the club has been playing, e.g. "4-2-3-1". */
+  formation: string;
+  /** False when nothing is on record and `formation` is the 4-2-3-1 default. */
+  formationKnown: boolean;
+  /**
+   * Player ids (`xi[].id`), the keeper's line first, each line from the team's
+   * own right to its left. Lengths after the keeper's spell `formation`.
+   */
+  lines: number[][];
+  xi: Array<LineupPlayer & { role: Role }>;
   changes: Array<{ out: LineupPlayer; reason: string; in: LineupPlayer | null; why: string }>;
   risks: LineupPlayer[];
   pushing: LineupPlayer[];
