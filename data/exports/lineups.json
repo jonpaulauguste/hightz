@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:14:44.991554+00:00",
+ "generated_at": "2027-01-02T04:36:33.503341+00:00",
  "gameweek": 20,
  "evidence": {
   "formations": {
@@ -253,7 +253,7 @@
       "name": "\u00d8degaard",
       "code": 184029,
       "position": "MID",
-      "xp": 4.3
+      "xp": 4.2
      },
      {
       "id": 26,
@@ -448,7 +448,7 @@
       "name": "Schade",
       "code": 513418,
       "position": "MID",
-      "xp": 3.2
+      "xp": 3.1
      }
     ]
    },
@@ -653,14 +653,14 @@
       "name": "Gro\u00df",
       "code": 60307,
       "position": "MID",
-      "xp": 4.6
+      "xp": 4.5
      },
      {
       "id": 138,
       "name": "Kostoulas",
       "code": 647850,
       "position": "FWD",
-      "xp": 4.2
+      "xp": 4.3
      },
      {
       "id": 127,
@@ -914,7 +914,7 @@
       "name": "Tavernier",
       "code": 201658,
       "position": "MID",
-      "xp": 3.7
+      "xp": 3.6
      }
     ]
    },
@@ -960,13 +960,13 @@
       226
      ],
      [
-      232,
+      246,
       229,
       230,
-      233
+      232
      ],
      [
-      244,
+      209,
       239
      ],
      [
@@ -975,7 +975,7 @@
       242
      ],
      [
-      209
+      249
      ]
     ],
     "xi": [
@@ -1004,20 +1004,10 @@
       "name": "Branthwaite",
       "code": 480455,
       "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": "",
+      "p": 0.75,
+      "flag": true,
+      "news": "Knee injury - 75% chance of playing",
       "role": "CB"
-     },
-     {
-      "id": 233,
-      "name": "Mykolenko",
-      "code": 224967,
-      "position": "DEF",
-      "p": 1.0,
-      "flag": false,
-      "news": "",
-      "role": "LB"
      },
      {
       "id": 232,
@@ -1027,7 +1017,7 @@
       "p": 0.6,
       "flag": false,
       "news": "",
-      "role": "RB"
+      "role": "LB"
      },
      {
       "id": 236,
@@ -1038,16 +1028,6 @@
       "flag": false,
       "news": "",
       "role": "AM"
-     },
-     {
-      "id": 244,
-      "name": "Armstrong",
-      "code": 609873,
-      "position": "MID",
-      "p": 0.85,
-      "flag": false,
-      "news": "",
-      "role": "DM"
      },
      {
       "id": 239,
@@ -1070,6 +1050,16 @@
       "role": "LW"
      },
      {
+      "id": 209,
+      "name": "Johnson",
+      "code": 242898,
+      "position": "MID",
+      "p": 0.6,
+      "flag": false,
+      "news": "",
+      "role": "DM"
+     },
+     {
       "id": 243,
       "name": "Alcaraz",
       "code": 502697,
@@ -1080,23 +1070,96 @@
       "role": "RW"
      },
      {
-      "id": 209,
-      "name": "Johnson",
-      "code": 242898,
+      "id": 246,
+      "name": "R\u00f6hl",
+      "code": 513466,
       "position": "MID",
-      "p": 0.6,
+      "p": 0.4,
+      "flag": false,
+      "news": "",
+      "role": "RB"
+     },
+     {
+      "id": 249,
+      "name": "Barry",
+      "code": 586309,
+      "position": "FWD",
+      "p": 0.4,
       "flag": false,
       "news": "",
       "role": "ST"
      }
     ],
-    "changes": [],
+    "changes": [
+     {
+      "out": {
+       "id": 233,
+       "name": "Mykolenko",
+       "code": 224967,
+       "position": "DEF",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 16 Jan"
+      },
+      "reason": "Suspended until 16 Jan",
+      "in": {
+       "id": 249,
+       "name": "Barry",
+       "code": 586309,
+       "position": "FWD",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "comes in after a reshuffle"
+     },
+     {
+      "out": {
+       "id": 244,
+       "name": "Armstrong",
+       "code": 609873,
+       "position": "MID",
+       "p": 0.0,
+       "flag": true,
+       "news": "Suspended until 16 Jan"
+      },
+      "reason": "Suspended until 16 Jan",
+      "in": {
+       "id": 246,
+       "name": "R\u00f6hl",
+       "code": 513466,
+       "position": "MID",
+       "p": 0.4,
+       "flag": false,
+       "news": ""
+      },
+      "why": "next in line in his position"
+     }
+    ],
     "risks": [
+     {
+      "id": 246,
+      "name": "R\u00f6hl",
+      "code": 513466,
+      "position": "MID",
+      "p": 0.4,
+      "flag": false,
+      "news": ""
+     },
      {
       "id": 232,
       "name": "O'Brien",
       "code": 512462,
       "position": "DEF",
+      "p": 0.6,
+      "flag": false,
+      "news": ""
+     },
+     {
+      "id": 209,
+      "name": "Johnson",
+      "code": 242898,
+      "position": "MID",
       "p": 0.6,
       "flag": false,
       "news": ""
@@ -1111,17 +1174,6 @@
       "news": ""
      },
      {
-      "id": 209,
-      "name": "Johnson",
-      "code": 242898,
-      "position": "MID",
-      "p": 0.6,
-      "flag": false,
-      "news": ""
-     }
-    ],
-    "pushing": [
-     {
       "id": 249,
       "name": "Barry",
       "code": 586309,
@@ -1129,29 +1181,13 @@
       "p": 0.4,
       "flag": false,
       "news": ""
-     },
+     }
+    ],
+    "pushing": [
      {
       "id": 245,
       "name": "Dibling",
       "code": 496661,
-      "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 247,
-      "name": "Hackney",
-      "code": 244860,
-      "position": "MID",
-      "p": 0.4,
-      "flag": false,
-      "news": ""
-     },
-     {
-      "id": 246,
-      "name": "R\u00f6hl",
-      "code": 513466,
       "position": "MID",
       "p": 0.4,
       "flag": false,
@@ -1164,7 +1200,7 @@
       "name": "Dewsbury-Hall",
       "code": 215413,
       "position": "MID",
-      "xp": 4.2
+      "xp": 3.9
      },
      {
       "id": 239,
@@ -1174,11 +1210,11 @@
       "xp": 3.7
      },
      {
-      "id": 229,
-      "name": "Tarkowski",
-      "code": 17761,
-      "position": "DEF",
-      "xp": 3.6
+      "id": 249,
+      "name": "Barry",
+      "code": 586309,
+      "position": "FWD",
+      "xp": 3.5
      }
     ]
    },
@@ -1393,29 +1429,29 @@
     ]
    },
    "odds": {
-    "homeGoals": 1.54,
-    "awayGoals": 1.72,
-    "homeWin": 0.345,
+    "homeGoals": 1.43,
+    "awayGoals": 1.77,
+    "homeWin": 0.311,
     "draw": 0.231,
-    "awayWin": 0.424,
-    "homeCleanSheet": 0.178,
-    "awayCleanSheet": 0.215,
-    "btts": 0.645,
+    "awayWin": 0.458,
+    "homeCleanSheet": 0.17,
+    "awayCleanSheet": 0.24,
+    "btts": 0.63,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.102
+      "p": 0.103
      },
      {
       "home": 1,
       "away": 2,
-      "p": 0.088
+      "p": 0.091
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.078
+      "p": 0.074
      }
     ]
    }
@@ -1858,10 +1894,10 @@
       "xp": 2.9
      },
      {
-      "id": 286,
-      "name": "Belloumi",
-      "code": 540324,
-      "position": "MID",
+      "id": 279,
+      "name": "Ajayi",
+      "code": 146426,
+      "position": "DEF",
       "xp": 2.8
      }
     ]
@@ -2263,7 +2299,7 @@
       "name": "Wirtz",
       "code": 494595,
       "position": "MID",
-      "xp": 4.5
+      "xp": 4.6
      },
      {
       "id": 368,
@@ -2900,6 +2936,13 @@
       "name": "Charles",
       "code": 463210,
       "position": "MID",
+      "xp": 3.3
+     },
+     {
+      "id": 271,
+      "name": "Muniz",
+      "code": 244042,
+      "position": "FWD",
       "xp": 3.2
      },
      {
@@ -2907,13 +2950,6 @@
       "name": "Affengruber",
       "code": 442299,
       "position": "DEF",
-      "xp": 3.2
-     },
-     {
-      "id": 271,
-      "name": "Muniz",
-      "code": 244042,
-      "position": "FWD",
       "xp": 3.2
      }
     ]
@@ -3832,7 +3868,7 @@
       "name": "Calvert-Lewin",
       "code": 177815,
       "position": "FWD",
-      "xp": 4.1
+      "xp": 4.5
      },
      {
       "id": 334,
@@ -3842,10 +3878,10 @@
       "xp": 3.8
      },
      {
-      "id": 385,
-      "name": "Trafford",
-      "code": 432720,
-      "position": "GKP",
+      "id": 598,
+      "name": "Elvedi",
+      "code": 173774,
+      "position": "DEF",
       "xp": 3.5
      }
     ]
@@ -4079,34 +4115,34 @@
       "name": "Gu\u00e9hi",
       "code": 209036,
       "position": "DEF",
-      "xp": 3.5
+      "xp": 3.3
      }
     ]
    },
    "odds": {
-    "homeGoals": 1.43,
-    "awayGoals": 1.47,
-    "homeWin": 0.366,
-    "draw": 0.248,
-    "awayWin": 0.386,
-    "homeCleanSheet": 0.23,
-    "awayCleanSheet": 0.24,
-    "btts": 0.585,
+    "homeGoals": 1.55,
+    "awayGoals": 1.44,
+    "homeWin": 0.402,
+    "draw": 0.243,
+    "awayWin": 0.354,
+    "homeCleanSheet": 0.237,
+    "awayCleanSheet": 0.213,
+    "btts": 0.6,
     "scores": [
      {
       "home": 1,
       "away": 1,
-      "p": 0.116
-     },
-     {
-      "home": 1,
-      "away": 2,
-      "p": 0.085
+      "p": 0.112
      },
      {
       "home": 2,
       "away": 1,
-      "p": 0.083
+      "p": 0.087
+     },
+     {
+      "home": 1,
+      "away": 2,
+      "p": 0.081
      }
     ]
    }
@@ -4514,7 +4550,7 @@
       "name": "Fernandez-Pardo",
       "code": 613221,
       "position": "FWD",
-      "xp": 3.4
+      "xp": 3.5
      },
      {
       "id": 449,

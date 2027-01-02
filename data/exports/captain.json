@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:14:42.456812+00:00",
+ "generated_at": "2027-01-02T04:36:28.764600+00:00",
  "gameweek": 20,
  "haulLine": 10,
  "options": [
@@ -11,10 +11,10 @@
    "teamCode": 1,
    "position": "MID",
    "price": 11.8,
-   "ownership": 21.7,
-   "xp": 5.97,
+   "ownership": 21.8,
+   "xp": 5.96,
    "pHaul": 0.195,
-   "pBlank": 0.297,
+   "pBlank": 0.298,
    "p90": 13.0,
    "fixtures": [
     {
@@ -37,7 +37,7 @@
    "teamCode": 17,
    "position": "MID",
    "price": 7.9,
-   "ownership": 13.9,
+   "ownership": 12.8,
    "xp": 5.44,
    "pHaul": 0.128,
    "pBlank": 0.347,
@@ -63,18 +63,18 @@
    "teamCode": 43,
    "position": "FWD",
    "price": 15.9,
-   "ownership": 78.4,
-   "xp": 5.41,
-   "pHaul": 0.12,
-   "pBlank": 0.419,
+   "ownership": 78.9,
+   "xp": 5.39,
+   "pHaul": 0.117,
+   "pBlank": 0.416,
    "p90": 13.0,
    "fixtures": [
     {
      "opponent": "LEE",
      "isHome": false,
      "difficulty": 4,
-     "teamGoals": 1.46,
-     "cleanSheet": 0.24
+     "teamGoals": 1.43,
+     "cleanSheet": 0.21
     }
    ],
    "p60": 0.93,
@@ -89,10 +89,10 @@
    "teamCode": 6,
    "position": "DEF",
    "price": 5.1,
-   "ownership": 17.9,
-   "xp": 4.74,
+   "ownership": 18.9,
+   "xp": 4.75,
    "pHaul": 0.098,
-   "pBlank": 0.372,
+   "pBlank": 0.371,
    "p90": 9.0,
    "fixtures": [
     {
@@ -103,35 +103,9 @@
      "cleanSheet": 0.33
     }
    ],
-   "p60": 0.9,
+   "p60": 0.91,
    "xg90": 0.11,
    "xa90": 0.06
-  },
-  {
-   "id": 124,
-   "code": 60307,
-   "name": "Gro\u00df",
-   "team": "BHA",
-   "teamCode": 36,
-   "position": "MID",
-   "price": 6.4,
-   "ownership": 48.5,
-   "xp": 4.56,
-   "pHaul": 0.094,
-   "pBlank": 0.405,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "BOU",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 1.92,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.93,
-   "xg90": 0.24,
-   "xa90": 0.25
   },
   {
    "id": 366,
@@ -140,11 +114,11 @@
    "team": "LIV",
    "teamCode": 14,
    "position": "MID",
-   "price": 8.1,
-   "ownership": 40.2,
-   "xp": 4.54,
-   "pHaul": 0.104,
-   "pBlank": 0.403,
+   "price": 8.2,
+   "ownership": 39.2,
+   "xp": 4.59,
+   "pHaul": 0.105,
+   "pBlank": 0.395,
    "p90": 10.0,
    "fixtures": [
     {
@@ -155,9 +129,87 @@
      "cleanSheet": 0.24
     }
    ],
-   "p60": 0.89,
+   "p60": 0.91,
    "xg90": 0.26,
    "xa90": 0.26
+  },
+  {
+   "id": 124,
+   "code": 60307,
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "teamCode": 36,
+   "position": "MID",
+   "price": 6.4,
+   "ownership": 49.5,
+   "xp": 4.51,
+   "pHaul": 0.093,
+   "pBlank": 0.414,
+   "p90": 9.0,
+   "fixtures": [
+    {
+     "opponent": "BOU",
+     "isHome": true,
+     "difficulty": 3,
+     "teamGoals": 1.92,
+     "cleanSheet": 0.23
+    }
+   ],
+   "p60": 0.92,
+   "xg90": 0.24,
+   "xa90": 0.25
+  },
+  {
+   "id": 346,
+   "code": 177815,
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "teamCode": 2,
+   "position": "FWD",
+   "price": 6.6,
+   "ownership": 33.5,
+   "xp": 4.5,
+   "pHaul": 0.1,
+   "pBlank": 0.521,
+   "p90": 11.0,
+   "fixtures": [
+    {
+     "opponent": "MCI",
+     "isHome": true,
+     "difficulty": 4,
+     "teamGoals": 1.55,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.88,
+   "xg90": 0.63,
+   "xa90": 0.04
+  },
+  {
+   "id": 166,
+   "code": 517052,
+   "name": "N.Jackson",
+   "team": "AVL",
+   "teamCode": 7,
+   "position": "FWD",
+   "price": 7.0,
+   "ownership": 28.7,
+   "xp": 4.44,
+   "pHaul": 0.091,
+   "pBlank": 0.514,
+   "p90": 8.0,
+   "fixtures": [
+    {
+     "opponent": "EVE",
+     "isHome": false,
+     "difficulty": 3,
+     "teamGoals": 1.76,
+     "cleanSheet": 0.24
+    }
+   ],
+   "p60": 0.85,
+   "xg90": 0.51,
+   "xa90": 0.1
   },
   {
    "id": 368,
@@ -167,7 +219,7 @@
    "teamCode": 14,
    "position": "MID",
    "price": 6.9,
-   "ownership": 18.9,
+   "ownership": 17.9,
    "xp": 4.43,
    "pHaul": 0.088,
    "pBlank": 0.376,
@@ -181,35 +233,9 @@
      "cleanSheet": 0.24
     }
    ],
-   "p60": 0.91,
+   "p60": 0.9,
    "xg90": 0.2,
    "xa90": 0.24
-  },
-  {
-   "id": 166,
-   "code": 517052,
-   "name": "N.Jackson",
-   "team": "AVL",
-   "teamCode": 7,
-   "position": "FWD",
-   "price": 7.0,
-   "ownership": 27.7,
-   "xp": 4.39,
-   "pHaul": 0.089,
-   "pBlank": 0.518,
-   "p90": 8.0,
-   "fixtures": [
-    {
-     "opponent": "EVE",
-     "isHome": false,
-     "difficulty": 3,
-     "teamGoals": 1.72,
-     "cleanSheet": 0.21
-    }
-   ],
-   "p60": 0.86,
-   "xg90": 0.5,
-   "xa90": 0.1
   },
   {
    "id": 4,
@@ -219,10 +245,10 @@
    "teamCode": 3,
    "position": "DEF",
    "price": 8.4,
-   "ownership": 31.9,
-   "xp": 4.33,
-   "pHaul": 0.103,
-   "pBlank": 0.42,
+   "ownership": 31.0,
+   "xp": 4.34,
+   "pHaul": 0.104,
+   "pBlank": 0.418,
    "p90": 10.0,
    "fixtures": [
     {
@@ -236,32 +262,6 @@
    "p60": 0.92,
    "xg90": 0.11,
    "xa90": 0.03
-  },
-  {
-   "id": 15,
-   "code": 184029,
-   "name": "\u00d8degaard",
-   "team": "ARS",
-   "teamCode": 3,
-   "position": "MID",
-   "price": 6.9,
-   "ownership": 23.7,
-   "xp": 4.31,
-   "pHaul": 0.081,
-   "pBlank": 0.438,
-   "p90": 9.0,
-   "fixtures": [
-    {
-     "opponent": "BRE",
-     "isHome": true,
-     "difficulty": 3,
-     "teamGoals": 2.28,
-     "cleanSheet": 0.23
-    }
-   ],
-   "p60": 0.9,
-   "xg90": 0.18,
-   "xa90": 0.26
   }
  ],
  "record": [
